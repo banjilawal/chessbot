@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar
 
 from artifcat import ProjectionDecision
-from authorization import ComputationPermitter, Permitter
+from authorization import ComputationPermitter
 from bootstrap import ProjectionAuthorizationLoader
 from request import ProjectionPermissionRequest
 

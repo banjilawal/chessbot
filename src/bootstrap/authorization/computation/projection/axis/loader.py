@@ -73,7 +73,7 @@ class AxisProjectionAuthorizationLoader(
                             -   axis_projection_request.node
                             -   axis_projection_request.delta
                         fails.
-                    -   The node is empty..
+                    -   The node is empty.
             2.  Otherwise, send an approval.
         Args:
             candidate: Any
@@ -197,23 +197,6 @@ class AxisProjectionAuthorizationLoader(
         transaction_id = cast(int, transaction_id_validation.payload)
         permission_id = cast(int, permission_id_validation.payload)
         
-        # Handle the case that the node is empty.
-        if node.is_empty:
-            # Send an exception chain in the denial.
-            return AxisProjectionDecision.denial(
-                exception=AxisProjectionAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AxisProjectionAuthorizationLoaderException.MSG,
-                    err_code=AxisProjectionAuthorizationLoaderException.ERR_CODE,
-                    ex=EmptyVectorNodeException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=EmptyVectorNodeException.MSG,
-                        err_code=EmptyVectorNodeException.ERR_CODE,
-                    ),
-                )
-            )
         # --- Prepare a transaction approval. ---#
         approved_applicant = AxisProjectionRequest(
             node=node,

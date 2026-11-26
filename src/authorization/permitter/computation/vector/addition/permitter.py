@@ -18,7 +18,9 @@ from request import VectorAdditionPermissionRequest, VectorAdditionRequest
 from util import LoggingLevelRouter
 
 
-class VectorAdditionPermitter(VectorComputationPermitter[VectorAdditionPermissionRequest]):
+class VectorAdditionPermitter(
+    VectorComputationPermitter[VectorAdditionPermissionRequest]
+):
     """
     Role:
         -   Permission Authorization
