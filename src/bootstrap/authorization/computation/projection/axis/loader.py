@@ -73,7 +73,6 @@ class AxisProjectionAuthorizationLoader(
                             -   axis_projection_request.node
                             -   axis_projection_request.delta
                         fails.
-                    -   The node is empty.
             2.  Otherwise, send an approval.
         Args:
             candidate: Any

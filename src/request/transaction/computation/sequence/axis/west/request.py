@@ -34,7 +34,7 @@ class WestAxisSequenceRequest(AxisSequenceRequest[WestAxis]):
      Provides:
 
      Super Class:
-        AxisVectorNodeSequenceRequest
+        AxisSequenceRequest
      """
     
     def __init__(

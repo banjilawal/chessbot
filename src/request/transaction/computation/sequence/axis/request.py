@@ -14,12 +14,12 @@ from typing import Generic, Optional, TypeVar, cast
 
 from domain import Vector, VectorNode
 from operation import AxisNodeStepper
-from request import VectorNodeSequenceRequest
+from request import SequenceRequest
 from surface import Axis
 
 T = TypeVar("T", bound="Axis")
 
-class AxisSequenceRequest(VectorNodeSequenceRequest, ABC, Generic[T]):
+class AxisSequenceRequest(SequenceRequest, ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -36,7 +36,7 @@ class AxisSequenceRequest(VectorNodeSequenceRequest, ABC, Generic[T]):
      Provides:
 
      Super Class:
-        VectorNodeSequenceRequest
+        SequenceRequest
      """
 
     _delta: Vector

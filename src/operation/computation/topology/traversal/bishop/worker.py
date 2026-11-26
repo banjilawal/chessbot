@@ -14,7 +14,7 @@ from typing import List, Optional, cast
 from artifcat import ComputationResult
 from collection import VectorChain, VectorTree
 from operation import TraversalTopologyComputer
-from request import BishopTopologyPermissionRequest, BishopTopologyRequest, VectorNodeSequencePermissionRequest
+from request import BishopTopologyPermissionRequest, BishopTopologyRequest, SequencePermissionRequest
 from transit import ComputationPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 

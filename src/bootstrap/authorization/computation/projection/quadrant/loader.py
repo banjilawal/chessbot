@@ -9,12 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, Optional, cast
+from typing import Any, cast
 
 from artifcat import QuadrantProjectionDecision
 from bootstrap import ProjectionAuthorizationLoader
-from domain import Vector, VectorNode
-from microservice import VectorValidationService
+from domain import VectorNode
 from request import (
     QuadrantProjectionPermissionRequest, QuadrantProjectionRequest, VectorNodeValidationRequest
 )
@@ -33,7 +32,6 @@ class QuadrantProjectionAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a ModelAuthorizer
         
     Attributes:
-        vector_validation_service: VectorValidationService
         
     Provides:
         -   def execute(candidate: Any) -> QuadrantProjectionDecision
@@ -62,7 +60,6 @@ class QuadrantProjectionAuthorizationLoader(
                             -   quadrant_projection_request.x_step
                             -   quadrant_prjection_request.slope
                         fails.
-                    -   The node is empty.
             2.  Otherwise, send an approval.
         Args:
             candidate: Any
@@ -185,23 +182,6 @@ class QuadrantProjectionAuthorizationLoader(
         transaction_id = cast(int, transaction_id_validation.payload)
         permission_id = cast(int, permission_id_validation.payload)
         
-        # Handle the case that the node is empty.
-        if node.is_empty:
-            # Send an exception chain in the denial.
-            return QuadrantProjectionDecision.denial(
-                exception=QuadrantProjectionAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=QuadrantProjectionAuthorizationLoaderException.MSG,
-                    err_code=QuadrantProjectionAuthorizationLoaderException.ERR_CODE,
-                    ex=EmptyVectorNodeException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=EmptyVectorNodeException.MSG,
-                        err_code=EmptyVectorNodeException.ERR_CODE,
-                    ),
-                )
-            )
         # --- Prepare a transaction approval. ---#
         approved_applicant = QuadrantProjectionRequest(
             node=node,

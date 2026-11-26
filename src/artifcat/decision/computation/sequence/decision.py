@@ -12,11 +12,11 @@ from __future__ import annotations
 from typing import Optional
 
 from artifcat import ComputationDecision, Permission
-from request import VectorNodeSequencePermissionRequest, VectorNodeSequenceRequest
+from request import SequencePermissionRequest, SequenceRequest
 
 
 class SequenceComputationDecision(
-    ComputationDecision[VectorNodeSequencePermissionRequest, VectorNodeSequenceRequest]
+    ComputationDecision[SequencePermissionRequest, SequenceRequest]
 ):
     """
     Role:
@@ -37,8 +37,8 @@ class SequenceComputationDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            permission_request: Optional[VectorNodeSequencePermissionRequest] | None = None,
-            transaction_request: Optional[VectorNodeSequenceRequest] | None = None,
+            permission_request: Optional[SequencePermissionRequest] | None = None,
+            transaction_request: Optional[SequenceRequest] | None = None,
     ):
         """
         Args:

@@ -11,11 +11,11 @@ from typing import Optional, cast
 from artifcat import ComputationResult
 from collection import VectorChain
 from microservice import ComputationMicroservice
-from request import VectorNodeSequenceRequest
+from request import SequenceRequest
 from util import LoggingLevelRouter
 
 class VectorNodeSequenceMicroservice(
-    ComputationMicroservice[VectorNodeSequenceRequest]
+    ComputationMicroservice[SequenceRequest]
 ):
     """
     Role:
@@ -30,7 +30,7 @@ class VectorNodeSequenceMicroservice(
         dispatcher: VectorNodeSequenceDispatcher
 
     Provides:
-        -   def execute(request: VectorNodeSequenceRequest) -> ComputationResult
+        -   def execute(request: SequenceRequest) -> ComputationResult
 
     Super Class:
         ComputationMicroservice
@@ -48,16 +48,16 @@ class VectorNodeSequenceMicroservice(
         return cast(VectorNodeSequenceDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: VectorNodeSequenceRequest) -> ComputationResult:
+    def execute(self, request: SequenceRequest) -> ComputationResult:
         """
-        Handles VectorNodeSequenceRequests.
+        Handles SequenceRequests.
 
         Action:
             1.  Send an exception chain in the ComputationResult if the request is
                 not fulfilled.
             2.  Otherwise, send the computation success result.
         Args:
-            request: VectorNodeSequenceRequest
+            request: SequenceRequest
         Result:
             ComputationResult[VectorChain]
         Raises:

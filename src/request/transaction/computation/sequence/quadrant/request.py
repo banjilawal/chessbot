@@ -14,12 +14,12 @@ from typing import Generic, TypeVar
 
 from domain import Vector, VectorNode
 from operation import QuadrantNodeStepper
-from request import VectorNodeSequenceRequest
+from request import SequenceRequest
 from surface import Quadrant
 
 T = TypeVar("T", bound="Quadrant")
 
-class QuadrantSequenceRequest(VectorNodeSequenceRequest, ABC, Generic[T]):
+class QuadrantSequenceRequest(SequenceRequest, ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -36,7 +36,7 @@ class QuadrantSequenceRequest(VectorNodeSequenceRequest, ABC, Generic[T]):
      Provides:
 
      Super Class:
-        VectorNodeSequenceRequest
+        SequenceRequest
      """
     
     def __init__(

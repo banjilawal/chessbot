@@ -19,7 +19,7 @@ from surface import Space
 
 T = TypeVar("T", bound="Space")
 
-class VectorNodeSequenceRequest(ComputationRequest, ABC, Generic[T]):
+class SequenceRequest(ComputationRequest, ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -75,6 +75,6 @@ class VectorNodeSequenceRequest(ComputationRequest, ABC, Generic[T]):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, VectorNodeSequenceRequest):
+        if isinstance(other, SequenceRequest):
             return self.id == other.id
         return False

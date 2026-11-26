@@ -1,4 +1,4 @@
-# src/bootstrap/authorization/projectionloader.py
+# src/bootstrap/authorization/projection/loader.py
 
 """
 Module: bootstrap.authorization.projection.loader
