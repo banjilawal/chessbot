@@ -1,7 +1,7 @@
-# src/domain/extract/context/extract.py
+# src/domain/extract/model/context/extract.py
 
 """
-Module: domain.extract.context.extract
+Module: domain.extract.model.context.extract.model
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

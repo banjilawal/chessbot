@@ -12,6 +12,8 @@ version: 0.0.2
 # Packages
 from .id import *
 from .model import *
+from .node import *
 from .name import *
 
 # Modules
+from .inspector import ContextInspector

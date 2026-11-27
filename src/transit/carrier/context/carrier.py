@@ -19,7 +19,7 @@ from transit import EntityCarrier
 T = TypeVar("T", bound="Context")
 
 
-class ContextCarrier(EntityCarrier[Context], ABC, Generic[T]):
+class ContextCarrier(EntityCarrier[T], ABC, Generic[T]):
     """
     Role:
         - Boundary Carrier Interface

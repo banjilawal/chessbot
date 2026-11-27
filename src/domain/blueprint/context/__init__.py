@@ -12,7 +12,8 @@ version: 0.0.2
 # Packages
 from .graph import *
 from .model import *
+from .node import *
 
 # Modules
-from  .blueprint import ContextBlueprint
+from .blueprint import ContextBlueprint
 from .state import FlagState

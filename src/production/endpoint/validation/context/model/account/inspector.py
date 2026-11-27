@@ -14,14 +14,14 @@ from typing import Any, Generic, Optional, TypeVar, cast
 
 from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
-from domain import AccountContextPrimeExtract
-from production import ContextInspector
+from domain import AccountContext, AccountContextPrimeExtract
+from production import ModelContextInspector
 from transit import AccountContextCarrier
 from util import LoggingLevelRouter
 
 T = TypeVar("T")
 
-class AccountContextInspector(ContextInspector[T], ABC, Generic[T]):
+class AccountContextInspector(ModelContextInspector[AccountContext], ABC, Generic[T]):
     """
     Role
         - Integrity, Consistency Maintenance

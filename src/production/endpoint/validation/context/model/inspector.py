@@ -14,13 +14,14 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
 from assurance import LayerToolkit
-from domain import Context, ContextPrimeExtract
+from domain import ContextPrimeExtract, ModelContext
+from production import ContextInspector
 from transit import ContextCarrier
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="Context")
+T = TypeVar("T", bound="ModelContext")
 
-class ContextInspector(ABC, Generic[T]):
+class ModelContextInspector(ContextInspector[T], ABC, Generic[T]):
     """
     Role
         - Integrity, Consistency Maintenance
@@ -40,14 +41,9 @@ class ContextInspector(ABC, Generic[T]):
     Super Class:
     """
     
-    _toolkit: LayerToolkit
     
     def __init__(self, toolkit: LayerToolkit):
-        self._toolkit = toolkit
-        
-    @property
-    def toolkit(self) -> LayerToolkit:
-        return self._toolkit
+        super().__init_subclass__(toolkit=toolkit)
     
     @abstractmethod
     @LoggingLevelRouter.monitor
