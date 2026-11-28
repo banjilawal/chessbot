@@ -10,11 +10,9 @@ version: 0.0.2
 # =========== PRODUCTION.ENDPOINT.VALIDATION.CONTEXT.NODE.VECTOR PACKAGE ===========#
 
 # Packages
-from .category import *
+from .vector import *
 from .x import *
-from .firstname import *
-from .lastname import *
-from .machine import *
+from .y import *
 
 # Modules
 from .inspector import VectorNodeContextInspector

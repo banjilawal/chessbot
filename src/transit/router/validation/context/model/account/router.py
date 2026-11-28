@@ -1,7 +1,7 @@
-# src/transit/route/validation/context/account/router.py
+# src/transit/route/validation/context/model/account/router.py
 
 """
-Module: transit.route.validation.context.account.router
+Module: transit.route.validation.context.model.account.router
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
