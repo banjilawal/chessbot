@@ -1,7 +1,7 @@
-# src/assurance/validator/context/account/validator.py
+# src/assurance/validator/context/model/account/validator.py
 
 """
-Module: assurance.validator.context.account.validator
+Module: assurance.validator.context.model.account.validator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 1.0.2
@@ -11,15 +11,10 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import Result, ValidationResult
-from assurance import ContextValidator
+from artifcat import ValidationResult
 from bootstrap import AccountContextValidationLoader
-from domain import AccountContext, AccountContextBlueprint, AccountContextPrimeExtract, ArenaContextNullWarningSet
-from err import (
-    AccountContextValidatorException, ArenaContextNullException, CapacityException,
-    ValidationRouterException
-)
-from fabrication.contractor.account import machine
+from domain import AccountContext
+from production import ContextValidationManager
 from transit import AccountContextCarrier, AccountContextValidationRouter
 from util import LoggingLevelRouter
 

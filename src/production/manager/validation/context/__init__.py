@@ -10,7 +10,7 @@ version: 0.0.2
 # =========== PRODUCTION.MANAGER.VALIDATION.CONTEXT PACKAGE ===========#
 
 # Packages
-from .account import *
+from .model import *
 
 # Modules
-from .manager import ContextColliderManager
+from .manager import ContextValidationManager
