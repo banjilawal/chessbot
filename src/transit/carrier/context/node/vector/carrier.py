@@ -38,50 +38,50 @@ class VectorNodeContextCarrier(NodeContextCarrier[VectorNodeContext]):
         NodeContextCarrier
     """
     
-    _node: Optional[VectorNodeContext]
+    _model: Optional[VectorNodeContext]
     _blueprint: Optional[VectorNodeContextBlueprint]
     
     def __init__(
             self,
-            node: Optional[VectorNodeContext] | None = None,
+            model: Optional[VectorNodeContext] | None = None,
             blueprint: Optional[VectorNodeContextBlueprint] | None = None,
     ):
         """
         Args:
-            node: Optional[VectorNodeContext]
+            model: Optional[VectorNodeContext]
             blueprint: Optional[VectorNodeContextBlueprint]
         """
         super().__init__()
-        self._node = node
+        self._model = model
         self._blueprint = blueprint
     
     @property
     def entity(self) -> Optional[VectorNodeContext |VectorNodeContextBlueprint]:
         if self.is_empty:
             return None
-        if self.has_node:
-            return self._node
+        if self.has_model:
+            return self._model
         return self._blueprint
     
     @property
-    def has_node(self) -> bool:
+    def has_model(self) -> bool:
         return (
-                self._node is not None and
+                self._model is not None and
                 self._blueprint is None and
-                isinstance(self._node, VectorNodeContext)
+                isinstance(self._model, VectorNodeContext)
         )
     
     @property
     def has_blueprint(self) -> bool:
         return (
-                self._node is None and
+                self._model is None and
                 self._blueprint is not None and
                 isinstance(self._blueprint, VectorNodeContextBlueprint)
         )
     
     @property
     def size(self) -> int:
-        return len([self._node, self._blueprint])
+        return len([self._model, self._blueprint])
     
     @property
     def is_empty(self) -> bool:
@@ -95,7 +95,7 @@ class VectorNodeContextCarrier(NodeContextCarrier[VectorNodeContext]):
         if self.is_empty: return None
         if self.has_blueprint: return self._blueprint
         
-        model = cast(VectorNodeContext, self._node)
+        model = cast(VectorNodeContext, self._model)
         return VectorNodeContextBlueprint(
             x=model.x,
             y=model.y,

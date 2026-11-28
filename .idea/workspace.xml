@@ -5,152 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/domain/blueprint/context/node/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/blueprint/context/node/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/blueprint/context/node/vector/blueprint.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/account/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/arena/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/board/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/coord/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/encounter/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/game/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/path/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/player/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/square/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/team/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/token/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/token/combatant/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/token/king/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/token/pawn/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domain/extract/context/model/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/inspector.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/inspector.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/category/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/category/inspector.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/email/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/email/inspector.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/firstname/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/firstname/inspector.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/inspector.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/lastname/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/lastname/inspector.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/machine/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/machine/inspector.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/carrier.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/carrier/context/node/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/carrier/context/node/carrier.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/carrier/context/node/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/carrier/context/node/vector/carrier.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/y/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axis/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axis/loader.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/quadrant/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/quadrant/loader.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/account/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/account/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/account/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/arena/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/arena/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/arena/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/board/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/board/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/board/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/coord/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/coord/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/coord/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/checkmate/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/checkmate/extract.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/encounter/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/kill/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/kill/extract.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/stalemate/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/stalemate/extract.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/warning/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/encounter/warning/extract.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/game/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/game/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/game/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/maneuver/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/maneuver/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/path/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/path/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/path/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/player/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/player/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/player/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/square/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/square/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/square/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/square/home/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/square/home/extract.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/team/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/team/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/team/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/token/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/token/combatant/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/token/combatant/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/token/combatant/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/token/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/token/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/token/king/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/token/king/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/token/king/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/token/pawn/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/token/pawn/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/token/pawn/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/vector/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/domain/extract/context/vector/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/extract/context/model/vector/extract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/east/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/east/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/east/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/east/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/north/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/north/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/north/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/north/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/south/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/south/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/south/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/south/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/west/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/west/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/west/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/west/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/axis/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/axis/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/northeast/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/northeast/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/northeast/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/northeast/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/northwest/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/northwest/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/northwest/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/northwest/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/southeast/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/southeast/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/southeast/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/southeast/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/southwest/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/southwest/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/southwest/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/southwest/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/quadrant/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/quadrant/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/step/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/step/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/model/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/model/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/model/account/inspector.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/model/account/inspector.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/model/inspector.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/model/inspector.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/account/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/account/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/arena/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/arena/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/arena/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/board/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/board/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/board/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/coord/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/coord/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/game/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/game/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/maneuver/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/maneuver/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/path/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/path/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/path/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/path/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/player/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/player/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/square/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/square/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/team/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/team/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/token/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/token/carrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/carrier/context/vector/carrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/carrier/context/model/vector/carrier.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/inspector.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/inspector.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/category/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/category/inspector.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/y/inspector.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/email/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/x/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/email/inspector.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/x/inspector.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/firstname/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/firstname/inspector.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/inspector.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/inspector.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/lastname/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/lastname/inspector.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/machine/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector/machine/inspector.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -197,60 +67,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0000000000000118" />
-      <entry key="M2" value="1.0000005287564087" />
-      <entry key="M5" value="1.0266274426794746" />
-      <entry key="M10" value="2.161843995497966" />
-      <entry key="M15" value="5.313689642778658" />
-      <entry key="M30" value="17.77936144784044" />
-      <entry key="H1" value="35.83260441878137" />
-      <entry key="H2" value="55.787858012581715" />
-      <entry key="H4" value="82.98461936454949" />
-      <entry key="D1" value="1708.9669054287394" />
-      <entry key="W1" value="17038.42342440892" />
+      <entry key="MS500" value="1.0000000009058556" />
+      <entry key="S2" value="1.005486135880356" />
+      <entry key="S5" value="1.1255356214063328" />
+      <entry key="S10" value="1.3827600451121502" />
+      <entry key="S30" value="2.0655473116186296" />
+      <entry key="S60" value="3.014113477567178" />
+      <entry key="M2" value="5.012189436956732" />
+      <entry key="M5" value="9.66895714506931" />
+      <entry key="M10" value="14.206847745233482" />
+      <entry key="M15" value="16.637600836197997" />
+      <entry key="M30" value="19.811103617798054" />
+      <entry key="H1" value="21.759119338060444" />
+      <entry key="H2" value="23.408766975794624" />
+      <entry key="H4" value="36.136860977932805" />
+      <entry key="D1" value="1155.5435182300957" />
+      <entry key="W1" value="16025.925895047281" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="2.102674667601857E-186" />
-      <entry key="S10" value="1.450060228956666E-93" />
-      <entry key="S30" value="1.1318699225552647E-31" />
-      <entry key="S60" value="3.3698505674579566E-16" />
-      <entry key="M2" value="1.9085572602032342E-8" />
-      <entry key="M5" value="0.0010273330517579207" />
-      <entry key="M10" value="0.043295612112277136" />
-      <entry key="M15" value="0.1536531901846307" />
-      <entry key="M30" value="0.5593542059381387" />
-      <entry key="H1" value="1.3190413129609004" />
-      <entry key="H2" value="3.035252113532339" />
-      <entry key="H4" value="6.006598524015855" />
-      <entry key="D1" value="78.4772136405765" />
-      <entry key="W1" value="849.6408219942007" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="1.2301991172032427E-307" />
+      <entry key="M2" value="4.953064700219488E-154" />
+      <entry key="M5" value="7.532186131682112E-62" />
+      <entry key="M10" value="4.582545163508589E-31" />
+      <entry key="M15" value="8.97183166925081E-21" />
+      <entry key="M30" value="1.9489115434315106E-10" />
+      <entry key="H1" value="3.299724832042714E-5" />
+      <entry key="H2" value="0.016918339267814865" />
+      <entry key="H4" value="0.4830611384760297" />
+      <entry key="D1" value="49.512156093304526" />
+      <entry key="W1" value="793.5530999032841" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.407852961337005E-7" />
-      <entry key="MS500" value="0.04262961983997982" />
-      <entry key="S2" value="0.45438905822426" />
-      <entry key="S5" value="0.729409047545872" />
-      <entry key="S10" value="0.8540544757483987" />
-      <entry key="S30" value="0.9487719962398894" />
-      <entry key="S60" value="0.97404927813736" />
-      <entry key="M2" value="0.9869398901765566" />
-      <entry key="M5" value="1.022288115673108" />
-      <entry key="M10" value="2.1998751268586045" />
-      <entry key="M15" value="5.458920852319415" />
-      <entry key="M30" value="18.324204422758758" />
-      <entry key="H1" value="37.13644720441375" />
-      <entry key="H2" value="58.81084997283361" />
-      <entry key="H4" value="88.98038240398613" />
-      <entry key="D1" value="1787.4194021476883" />
-      <entry key="W1" value="17888.044679058938" />
+      <entry key="MS100" value="6.676314376409692E-41" />
+      <entry key="MS500" value="9.223746440093587E-9" />
+      <entry key="S2" value="0.00980216920206895" />
+      <entry key="S5" value="0.16315832255971693" />
+      <entry key="S10" value="0.49328961857865866" />
+      <entry key="S30" value="1.4880925224610886" />
+      <entry key="S60" value="2.654849589094125" />
+      <entry key="M2" value="4.806200723483973" />
+      <entry key="M5" value="9.564554684657882" />
+      <entry key="M10" value="14.141613911831264" />
+      <entry key="M15" value="16.589174426674315" />
+      <entry key="M30" value="19.783591969057476" />
+      <entry key="H1" value="21.744371191796446" />
+      <entry key="H2" value="23.417967919806184" />
+      <entry key="H4" value="36.61536622631794" />
+      <entry key="D1" value="1205.0399122912322" />
+      <entry key="W1" value="16819.460650876586" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -264,47 +134,47 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Python.__init__.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.checker.executor&quot;: &quot;Run&quot;,
-    &quot;Python.node.executor&quot;: &quot;Run&quot;,
-    &quot;Python.notifier.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.ray.executor&quot;: &quot;Coverage&quot;,
-    &quot;Python.request.executor&quot;: &quot;Run&quot;,
-    &quot;Python.responder.executor&quot;: &quot;Run&quot;,
-    &quot;Python.roster.executor&quot;: &quot;Run&quot;,
-    &quot;Python.stack.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.table.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.validator (1).executor&quot;: &quot;Run&quot;,
-    &quot;Python.worker.executor&quot;: &quot;Coverage&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/griot/PycharmProjects/chessbot/src/domain/blueprint/context&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.__init__.executor": "Debug",
+    "Python.checker.executor": "Run",
+    "Python.node.executor": "Run",
+    "Python.notifier.executor": "Debug",
+    "Python.ray.executor": "Coverage",
+    "Python.request.executor": "Run",
+    "Python.responder.executor": "Run",
+    "Python.roster.executor": "Run",
+    "Python.stack.executor": "Debug",
+    "Python.table.executor": "Debug",
+    "Python.validator (1).executor": "Run",
+    "Python.worker.executor": "Coverage",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "/home/griot/PycharmProjects/chessbot/src/production/endpoint/validation/context/node/vector",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/production/endpoint/validation/context/node/vector" />
+      <recent name="$PROJECT_DIR$/src/domain/extract/context" />
       <recent name="$PROJECT_DIR$/src/domain/blueprint/context" />
       <recent name="$PROJECT_DIR$/src/transit/carrier/context" />
       <recent name="$PROJECT_DIR$/src/transit/carrier/context/model" />
-      <recent name="$PROJECT_DIR$/src/production/endpoint/validation/context" />
-      <recent name="$PROJECT_DIR$/src/bootstrap/authorization/computation" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/domain/extract/context/model" />
@@ -1128,7 +998,7 @@
       <workItem from="1793301751162" duration="38360000" />
       <workItem from="1793360739922" duration="298940000" />
       <workItem from="1794227184139" duration="423082000" />
-      <workItem from="1795669432848" duration="36013000" />
+      <workItem from="1795669432848" duration="41090000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />

@@ -14,19 +14,20 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
 from assurance import LayerToolkit
-from domain import Context, NodeContext
+from domain import ContextPrimeExtract, NodeContext
+from production import ContextInspector
 from transit import ContextCarrier
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="NodeContext")
 
-class NodeContextInspector(Context[T], ABC, Generic[T]):
+class NodeContextInspector(ContextInspector[T], ABC, Generic[T]):
     """
     Role
         - Integrity, Consistency Maintenance
 
     Responsibilities:
-        1.  Ensure a ContextCarrier and its payload are safe to use.
+        1.  Ensure a NodeContextCarrier and its payload are safe to use.
 
     Attributes:
         toolkit: LayerToolkit
@@ -38,7 +39,7 @@ class NodeContextInspector(Context[T], ABC, Generic[T]):
             ) -> ValidationResult[ContextCarrier[T]]
 
     Super Class:
-        NodeContext
+        ContextInspector
     """
     
     def __init__(self, toolkit: LayerToolkit):
@@ -49,14 +50,14 @@ class NodeContextInspector(Context[T], ABC, Generic[T]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: NodeContextPrimeExtract[T],
-    ) -> ValidationResult[NodeContextCarrier[T]]:
+            prime_extract: ContextPrimeExtract[T],
+    ) -> ValidationResult[ContextCarrier[T]]:
         """
         Assure a candidate is a safe Context to use or build.
 
         Args:
             candidate: Any
-            prime_extract: VectorContextPrimeExtract
+            prime_extract: VectorNodeContextPrimeExtract
         Returns:
             ValidationResult[ContextCarrier[T]]
         Raises:

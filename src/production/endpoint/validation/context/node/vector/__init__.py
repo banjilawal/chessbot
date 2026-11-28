@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .category import *
-from .email import *
+from .x import *
 from .firstname import *
 from .lastname import *
 from .machine import *

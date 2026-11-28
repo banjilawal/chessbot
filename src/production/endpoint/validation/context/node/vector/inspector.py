@@ -14,8 +14,8 @@ from typing import Any, Generic, Optional, TypeVar, cast
 
 from artifcat import ValidationResult
 from assurance import VectorNodeLayerToolkit
-from domain import VectorNodeContextPrimeExtract
-from production import ContextInspector
+from domain import VectorNodeContext, VectorNodeContextPrimeExtract
+from production import NodeContextInspector
 from transit import VectorNodeContextCarrier
 from util import LoggingLevelRouter
 
@@ -27,7 +27,7 @@ class VectorNodeContextInspector(NodeContextInspector[VectorNodeContext], ABC, G
         - Integrity, Consistency Maintenance
 
     Responsibilities:
-        1.  Ensure an VectorNodeContextCarrier and its payload are safe to use.
+        1.  Ensure a VectorNodeContextCarrier and its payload are safe to use.
 
     Attributes:
         toolkit: VectorNodeLayerToolkit
@@ -35,11 +35,11 @@ class VectorNodeContextInspector(NodeContextInspector[VectorNodeContext], ABC, G
     Provides:
         -   def execute(
                     candidate: Any,
-                    prime_extract: VectorNodeContextPrimeExtract,
+                    prime_extract: VectorNodeContextPrimeExtractPrimeExtract,
             ) -> ValidationResult[VectorNodeContextCarrier]
 
     Super Class:
-        ContextInspector
+        NodeContextInspector
     """
     
     def __init__(
@@ -68,7 +68,7 @@ class VectorNodeContextInspector(NodeContextInspector[VectorNodeContext], ABC, G
         
         Args:
             candidate: Any
-            prime_extract: VectorNodeContextPrimeExtract
+            prime_extract: VectorNodeContextPrimeExtractPrimeExtract
         Returns:
             ValidationResult[VectorNodeContextCarrier]
         Raises:
