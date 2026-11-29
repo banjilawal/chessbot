@@ -19,7 +19,7 @@ from err import (
     EmptyVectorNodeCarrierException, VectorNodeLoaderException,
     VectorNodeValidationRequestNullException
 )
-from exchange import VectorNodeValidationRequest
+from request import VectorNodeValidationRequest
 from transit import VectorNodeCarrier
 
 from util import LoggingLevelRouter
@@ -121,7 +121,7 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
             )
         # --- Cast model_validation payload to carrier then model blueprint. ---#
         carrier = cast(VectorNodeCarrier, model_validation.payload)
-        blueprint = carrier.model_blueprint()
+        blueprint = carrier.has_blueprint()
         
         # Handle the case that the blueprint is null.
         if blueprint is None:

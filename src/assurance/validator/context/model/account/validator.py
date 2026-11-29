@@ -1,7 +1,7 @@
-# src/assurance/validator/context/account/validator.py
+# src/assurance/validator/context/model/account/validator.py
 
 """
-Module: assurance.validator.context.account.validator
+Module: assurance.validator.context.model.account.validator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 1.0.2

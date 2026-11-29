@@ -96,7 +96,7 @@ class AccountContextValidationManager(
                     ex=result.exception,
                 )
             )
-        carrier = cast(AccountContextCarrier, result.authorization_applicant)
+        carrier = cast(AccountContextCarrier, result.payload)
         return ValidationResult.success(carrier)
 
 
