@@ -10,11 +10,11 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import AxisDelta, Vector
-from operation import AxisVectorNodeSpaceStepper
+from operation import AxisStepper
 from request import WestAxisProjectionRequest
 
 
-class WestAxisNodeStepper(AxisVectorNodeSpaceStepper[WestAxisProjectionRequest]):
+class WestAxisStepper(AxisStepper[WestAxisProjectionRequest]):
     """
     Role:
         - Computation
@@ -28,10 +28,10 @@ class WestAxisNodeStepper(AxisVectorNodeSpaceStepper[WestAxisProjectionRequest])
         delta: Vector
 
     Provides:
-        def execute(request: AxisMappingRequest) -> ComputationResult[Vector]
+        def execute(request: AxisProjectionRequest) -> ComputationResult
 
     Super Class:
-        AxisNodeStepper
+        AxisStepper
     """
     
     def __init__(self, delta: Vector = AxisDelta.WEST.vector):

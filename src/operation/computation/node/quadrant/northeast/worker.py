@@ -31,7 +31,7 @@ class NortheastQuadrantNodeStepper(QuadrantVectorNodeSpaceStepper[NortheastQuadr
         x_step: int
 
     Provides:
-        def next(self, vector: Vector) -> ComputationResult[Vector]
+        def next(self, vector: Vector) -> ComputationResult
 
     Super Class:
         QuadrantNodeStepper

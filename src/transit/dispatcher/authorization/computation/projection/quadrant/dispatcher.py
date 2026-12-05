@@ -33,7 +33,7 @@ class QuadrantProjectionPermissionDispatcher(
         permitter: QuadrantProjectionPermitter
 
     Provides:
-        -   def  execute(candidate: Any) ->QuadrantProjectionDecision
+        -   def  execute(candidate: Any) -> QuadrantProjectionDecision
 
     Super Class:
        ProjectionPermissionDispatcher

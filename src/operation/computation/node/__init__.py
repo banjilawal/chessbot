@@ -14,4 +14,4 @@ from .axis import *
 from .quadrant import *
 
 # Modules
-from .worker import VectorNodeSpaceStepper
+from .worker import SpaceStepper

@@ -17,13 +17,13 @@ from controller import VectorComputationController
 from domain import VectorNode
 from fabrication import VectorBuilder
 from operation import Computer
-from request import ProjectionRequest, VectorNodeSequencePermissionRequest, VectorNodeSequenceRequest
+from request import ProjectionRequest, SequencePermissionRequest, SequenceRequest
 from transit import ComputationPermissionDispatcher
 
 from util import IdFactory, LoggingLevelRouter
 
 
-class VectorNodeSequencer(Computer[VectorNodeSequenceRequest]):
+class Sequencer(Computer[SequenceRequest]):
     """
     Role:
         - Computation
@@ -72,7 +72,7 @@ class VectorNodeSequencer(Computer[VectorNodeSequenceRequest]):
         return self._compute
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: VectorNodeSequenceRequest) -> ComputationResult[VectorChain]:
+    def execute(self, request: SequenceRequest) -> ComputationResult[VectorChain]:
         """
         Get the next Vector using addition.
 
@@ -94,7 +94,7 @@ class VectorNodeSequencer(Computer[VectorNodeSequenceRequest]):
         
         # --- Get work authorization. ---#
         decision = self.permitter.execute(
-            candidate=VectorNodeSequencePermissionRequest(
+            candidate=SequencePermissionRequest(
                 authorization_applicant=request,
                 id=IdFactory.next_id(class_name="Request")
             )
@@ -111,7 +111,7 @@ class VectorNodeSequencer(Computer[VectorNodeSequenceRequest]):
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(VectorNodeSequenceRequest, decision.transaction_request)
+        transaction_request = cast(SequenceRequest, decision.transaction_request)
 
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin

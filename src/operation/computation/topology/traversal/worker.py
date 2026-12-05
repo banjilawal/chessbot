@@ -16,7 +16,7 @@ from artifcat import ComputationResult
 from collection import VectorSet, VectorTree
 from domain import Vector, VectorBlueprint
 from fabrication import VectorBuilder
-from operation import TopologyComputer, VectorNodeSequencer
+from operation import TopologyComputer, Sequencer
 from request import ComputationRequest, TraversalTopologyRequest, VectorBuildRequest
 from transit import ComputationPermissionDispatcher, VectorCarrier
 from util import IdFactory, LoggingLevelRouter
@@ -44,12 +44,12 @@ class TraversalTopologyComputer(TopologyComputer[TraversalTopologyRequest]):
         Worker
     """
     _vector_builder: VectorBuilder
-    _sequencer: VectorNodeSequencer
+    _sequencer: Sequencer
     
     def __init__(
             self, permitter: ComputationPermissionDispatcher,
             vector_builder: Optional[VectorBuilder] | None = None,
-            sequencer: Optional[VectorNodeSequencer] | None = None,
+            sequencer: Optional[Sequencer] | None = None,
     ):
         """
         Args:
@@ -61,7 +61,7 @@ class TraversalTopologyComputer(TopologyComputer[TraversalTopologyRequest]):
         self._sequencer = sequencer
         
     @property
-    def sequencer(self) -> VectorNodeSequencer:
+    def sequencer(self) -> Sequencer:
         return self._sequencer
         
     @property

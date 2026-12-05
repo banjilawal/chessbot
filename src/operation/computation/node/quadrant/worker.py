@@ -13,7 +13,7 @@ from typing import Generic, TypeVar, cast
 
 from artifcat import ComputationResult
 from domain import Vector, VectorBlueprint, VectorNode
-from operation import VectorNodeSpaceStepper
+from operation import SpaceStepper
 from request import (
     ProjectionRequest, QuadrantProjectionPermissionRequest, QuadrantProjectionRequest,
     VectorBuildRequest
@@ -25,7 +25,7 @@ from util import IdFactory, LoggingLevelRouter
 
 T = TypeVar("T", bound="QuadrantProjectionRequest")
 
-class QuadrantVectorNodeSpaceStepper(VectorNodeSpaceStepper[T], Generic[T]):
+class QuadrantVectorNodeSpaceStepper(SpaceStepper[T], Generic[T]):
     """
     Role:
         - Computation
@@ -40,7 +40,7 @@ class QuadrantVectorNodeSpaceStepper(VectorNodeSpaceStepper[T], Generic[T]):
         x_step: int
 
     Provides:
-        def next(self, vector: Vector) -> ComputationResult[Vector]
+        def next(self, vector: Vector) -> ComputationResult
 
     Super Class:
         SpaceNodeStepper
@@ -80,9 +80,9 @@ class QuadrantVectorNodeSpaceStepper(VectorNodeSpaceStepper[T], Generic[T]):
                 an exception chain in the ComputationResult.
             3.  Otherwise, cast the build product, then send in the success result.
         Args:
-            request: QuadrantMappingRequest
+            request: QuadrantProjectionRequest
         Returns:
-            ComputationResult[Vector]
+            ComputationResult
         Raises:
              QuadrantNodeStepperException
         """

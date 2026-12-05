@@ -13,13 +13,13 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from domain import Vector, VectorNode
-from operation import VectorNodeSpaceStepper
+from operation import SpaceStepper
 from request import ComputationRequest
 from surface import Space
 
 T = TypeVar("T", bound="Space")
 
-class VectorNodeSequenceRequest(ComputationRequest, ABC, Generic[T]):
+class SequenceRequest(ComputationRequest, ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -39,14 +39,14 @@ class VectorNodeSequenceRequest(ComputationRequest, ABC, Generic[T]):
      """
     _origin: VectorNode
     _terminus: Vector
-    _step_function: VectorNodeSpaceStepper[T]
+    _step_function: SpaceStepper[T]
     
     def __init__(
             self,
             id: int,
             origin: VectorNode,
             terminus: Vector,
-            step_function: VectorNodeSpaceStepper[T],
+            step_function: SpaceStepper[T],
     ):
         """
         Args:
@@ -69,12 +69,12 @@ class VectorNodeSequenceRequest(ComputationRequest, ABC, Generic[T]):
         return self._terminus
     
     @property
-    def step_function(self) -> VectorNodeSpaceStepper:
+    def step_function(self) -> SpaceStepper:
         return self._step_function
     
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, VectorNodeSequenceRequest):
+        if isinstance(other, SequenceRequest):
             return self.id == other.id
         return False

@@ -12,16 +12,16 @@ from __future__ import annotations
 from typing import Generic, TypeVar, cast
 
 from domain import Vector, VectorNode
-from err import AxisNodeStepperException, VectorNullException
+from err import AxisStepperException, VectorNullException
 
 from artifcat import ComputationResult, MethodResultType
-from operation import VectorNodeSpaceStepper
+from operation import SpaceStepper
 from request import AxisProjectionPermissionRequest, AxisProjectionRequest, VectorAdditionRequest
 from util import IdFactory, LoggingLevelRouter
 
 T = TypeVar("T", bound="AxisProjectionRequest")
 
-class AxisVectorNodeSpaceStepper(VectorNodeSpaceStepper[T], Generic[T]):
+class AxisStepper(SpaceStepper[T], Generic[T]):
     """
     Role:
         - Computation
@@ -35,10 +35,10 @@ class AxisVectorNodeSpaceStepper(VectorNodeSpaceStepper[T], Generic[T]):
         delta: Vector
 
     Provides:
-        def execute(request: AxisMappingRequest) -> ComputationResult[Vector]
+        def execute(request: AxisProjectionRequest) -> ComputationResult
 
     Super Class:
-        AxisNodeStepper
+        AxisStepper
     """
     _delta: Vector
     
@@ -67,11 +67,11 @@ class AxisVectorNodeSpaceStepper(VectorNodeSpaceStepper[T], Generic[T]):
                 an exception chain in the ComputationResult.
             3.  Otherwise, cast the build product, then send in the success result.
         Args:
-            request: AxisMappingRequest
+            request: AxisProjectionRequest
         Returns:
-            ComputationResult[Vector]
+            ComputationResult
         Raises:
-             AxisNodeStepperException
+             AxisStepperException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -85,11 +85,11 @@ class AxisVectorNodeSpaceStepper(VectorNodeSpaceStepper[T], Generic[T]):
         # Handle the case that the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
-                AxisNodeStepperException(
+                AxisStepperException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AxisNodeStepperException.MSG,
-                    err_code=AxisNodeStepperException.ERR_CODE,
+                    msg=AxisStepperException.MSG,
+                    err_code=AxisStepperException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
@@ -103,11 +103,11 @@ class AxisVectorNodeSpaceStepper(VectorNodeSpaceStepper[T], Generic[T]):
         if u is None:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                AxisNodeStepperException(
+                AxisStepperException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AxisNodeStepperException.MSG,
-                    err_code=AxisNodeStepperException.ERR_CODE,
+                    msg=AxisStepperException.MSG,
+                    err_code=AxisStepperException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                     ex=VectorNullException(
                         cls_mthd=method,
@@ -130,11 +130,11 @@ class AxisVectorNodeSpaceStepper(VectorNodeSpaceStepper[T], Generic[T]):
         if computation.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                AxisNodeStepperException(
+                AxisStepperException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AxisNodeStepperException.MSG,
-                    err_code=AxisNodeStepperException.ERR_CODE,
+                    msg=AxisStepperException.MSG,
+                    err_code=AxisStepperException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                     ex=computation.exception,
                 ),

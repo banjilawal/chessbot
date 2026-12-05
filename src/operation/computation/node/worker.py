@@ -1,7 +1,7 @@
-# src/operation/computation/node/worker.py
+# src/operation/computation/worker.py
 
 """
-Module: operation.computation.node.worker
+Module: operation.computation.worker
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="ProjectionRequest")
 
-class VectorNodeSpaceStepper(Computer[T], ABC, Generic[T]):
+class SpaceStepper(Computer[T], ABC, Generic[T]):
     """
     Role:
         - Computation
@@ -34,7 +34,7 @@ class VectorNodeSpaceStepper(Computer[T], ABC, Generic[T]):
         compute: VectorComputationController
 
     Provides:
-        def next(self, vector: Vector) -> ComputationResult[Vector]
+        def next(self, vector: Vector) -> ComputationResult
 
     Super Class:
         Computer

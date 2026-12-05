@@ -15,3 +15,4 @@ from .distance import *
 from .product import *
 
 # Module
+from .dispatcher import VectorComputationPermissionDispatcher

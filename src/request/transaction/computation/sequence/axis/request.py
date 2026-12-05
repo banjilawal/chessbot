@@ -13,13 +13,13 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar, cast
 
 from domain import Vector, VectorNode
-from operation import AxisVectorNodeSpaceStepper
-from request import VectorNodeSequenceRequest
+from operation import AxisStepper
+from request import SequenceRequest
 from surface import Axis
 
 T = TypeVar("T", bound="Axis")
 
-class AxisSequenceRequest(VectorNodeSequenceRequest, ABC, Generic[T]):
+class AxisSequenceRequest(SequenceRequest, ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -46,7 +46,7 @@ class AxisSequenceRequest(VectorNodeSequenceRequest, ABC, Generic[T]):
             id: int,
             node: VectorNode,
             terminus: Vector,
-            step_function: AxisVectorNodeSpaceStepper,
+            step_function: AxisStepper,
     ):
         """
         Args:
@@ -63,8 +63,8 @@ class AxisSequenceRequest(VectorNodeSequenceRequest, ABC, Generic[T]):
         )
     
     @property
-    def step_function(self) -> AxisVectorNodeSpaceStepper:
-        return cast(AxisVectorNodeSpaceStepper, super().step_function)
+    def step_function(self) -> AxisStepper:
+        return cast(AxisStepper, super().step_function)
     
     def __eq__(self, other):
         if other is self: return True

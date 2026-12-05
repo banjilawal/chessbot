@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import cast
 
-from request import ComputationPermissionRequest, VectorNodeSequenceRequest
+from request import ComputationPermissionRequest, SequenceRequest
 
 
-class VectorNodeSequencePermissionRequest(
-    ComputationPermissionRequest[VectorNodeSequenceRequest]
+class SequencePermissionRequest(
+    ComputationPermissionRequest[SequenceRequest]
 ):
     """
      Role:
@@ -34,7 +34,7 @@ class VectorNodeSequencePermissionRequest(
         ComputationPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: VectorNodeSequenceRequest):
+    def __init__(self, id: int, authorization_applicant: SequenceRequest):
         """
         Args:
             id: int
@@ -43,12 +43,12 @@ class VectorNodeSequencePermissionRequest(
         super().__init__(id=id, authorization_applicant=authorization_applicant)
         
     @property
-    def authorization_applicant(self) -> VectorNodeSequenceRequest:
-        return cast(VectorNodeSequenceRequest, super().authorization_applicant)
+    def authorization_applicant(self) -> SequenceRequest:
+        return cast(SequenceRequest, super().authorization_applicant)
 
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, VectorNodeSequencePermissionRequest):
+        if isinstance(other, SequencePermissionRequest):
             return self.id == other.id
         return False
