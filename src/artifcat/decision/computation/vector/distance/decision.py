@@ -9,6 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from typing import Optional, cast
 
 from artifcat import VectorComputationDecision, Permission
 from request import DistancePermissionRequest, DistanceRequest
@@ -44,8 +45,8 @@ class DistanceDecision(
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[P]
-            transaction_request: Optional[T]
+            permission_request: Optional[DistancePermissionRequest]
+            transaction_request: Optional[DistanceRequest]
         """
         super().__init__(
             exception=exception,
@@ -53,3 +54,11 @@ class DistanceDecision(
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[DistanceRequest]:
+        return cast(DistanceRequest, super().transaction_request)
+    
+    @property
+    def permission_request(self) -> Optional[DistancePermissionRequest]:
+        return cast(DistancePermissionRequest, super().permission_request)

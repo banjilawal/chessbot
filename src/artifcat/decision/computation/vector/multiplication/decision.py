@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from artifcat import Permission, VectorComputationDecision
 from request import ScalarProductPermissionRequest, ScalarProductRequest
@@ -53,3 +53,11 @@ class ScalarProductDecision(
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[ScalarProductRequest]:
+        return cast(ScalarProductRequest, super().transaction_request)
+    
+    @property
+    def permission_request(self) -> Optional[ScalarProductPermissionRequest]:
+        return cast(ScalarProductPermissionRequest, super().permission_request)
