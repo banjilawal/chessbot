@@ -87,6 +87,39 @@ class VectorAdditionPermissionDispatcher(
         # --- Extract the requests for additional processing. ---#
         permission_request = cast(VectorAdditionPermissionRequest, decision.permission_request)
         transaction_request = cast(VectorAdditionRequest, decision.transaction_request)
+        
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            return VectorAdditionDecision.denial(
+                exception=VectorAdditionPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=VectorAdditionPermissionDispatcherException.MSG,
+                    err_code=VectorAdditionPermissionDispatcherException.ERR_CODE,
+                    ex=VectorAdditionPermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=VectorAdditionPermissionRequestNullException.MSG,
+                        err_code=VectorAdditionPermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            return VectorAdditionDecision.denial(
+                exception=VectorAdditionPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=VectorAdditionPermissionDispatcherException.MSG,
+                    err_code=VectorAdditionPermissionDispatcherException.ERR_CODE,
+                    ex=VectorAdditionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=VectorAdditionRequestNullException.MSG,
+                        err_code=VectorAdditionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
 
         # --- Prepare and forward the transaction approval. ---#
         return VectorAdditionDecision.grant(

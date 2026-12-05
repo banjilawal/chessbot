@@ -37,8 +37,8 @@ class SequenceComputationDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            permission_request: Optional[SequencePermissionRequest] | None = None,
             transaction_request: Optional[SequenceRequest] | None = None,
+            permission_request: Optional[SequencePermissionRequest] | None = None,
     ):
         """
         Args:

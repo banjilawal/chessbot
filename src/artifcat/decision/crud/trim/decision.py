@@ -55,9 +55,9 @@ class TrimDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         """
         Args:
             permission: Permission
-            transaction_request: Optional[T]
-            permission_request: Optional[P]
-            exception: Optional[Exception]
+            exception: optional[Exception]
+            PERMISSION_request: optional[P]
+            TRANSACTION_request: Optional[T]
         """
         super().__init__(
             transaction_request=transaction_request,

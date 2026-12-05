@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, Optional, TypeVar
+from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import Decision, Permission
 from exchange import ManeuverPermissionRequest, ManeuverRequest
@@ -55,11 +55,11 @@ class ManeuverDecision(Decision[P, T], Generic[P, T]):
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
-    #
-    # @property
-    # def transaction_request(self) -> Optional[T]:
-    #     return cast(ManeuverRequest, super().transaction_request)
-    #
-    # @property
-    # def permission_request(self) -> Optional[ManeuverPermissionRequest]:
-    #     return cast(ManeuverPermissionRequest, super().permission_request)
+
+    @property
+    def transaction_request(self) -> Optional[ManeuverRequest]:
+        return cast(ManeuverRequest, super().transaction_request)
+
+    @property
+    def permission_request(self) -> Optional[ManeuverPermissionRequest]:
+        return cast(ManeuverPermissionRequest, super().permission_request)

@@ -88,6 +88,39 @@ class ManeuverPermissionDispatcher(
         # --- Extract the requests for additional processing. ---#
         permission_request = cast(ManeuverPermissionRequest, decision.permission_request)
         transaction_request = cast(ManeuverRequest, decision.transaction_request)
+        
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            return ManeuverDecision.denial(
+                exception=ManeuverPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=ManeuverPermissionDispatcherException.MSG,
+                    err_code=ManeuverPermissionDispatcherException.ERR_CODE,
+                    ex=ManeuverPermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=ManeuverPermissionRequestNullException.MSG,
+                        err_code=ManeuverPermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            return ManeuverDecision.denial(
+                exception=ManeuverPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=ManeuverPermissionDispatcherException.MSG,
+                    err_code=ManeuverPermissionDispatcherException.ERR_CODE,
+                    ex=ManeuverRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=ManeuverRequestNullException.MSG,
+                        err_code=ManeuverRequestNullException.ERR_CODE,
+                    )
+                )
+            )
 
         # --- Prepare and forward the transaction approval. ---#
         return ManeuverDecision.grant(
