@@ -9,13 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from artifcat import DevelopedPawnTopologyDecision, Permission
-from request import (
-    DevelopedAttackTopologyPermissionRequest, DevelopedAttackTopologyRequest
-)
-
+from request import DevelopedAttackTopologyPermissionRequest, DevelopedAttackTopologyRequest
 
 class DevelopedAttackTopologyDecision(
     DevelopedPawnTopologyDecision[
@@ -28,11 +25,13 @@ class DevelopedAttackTopologyDecision(
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a PawnTopology transaction is permitted.
+        1.  Report if a DevelopedPawnAttackTopology transaction is permitted.
 
     Attributes:
-        transaction_request: DevelopedAttackTopologyRequest
-        permission_request: DevelopedAttackTopologyPermissionRequest
+        permission: Permission
+        exception: Optional[Exception]
+        transaction_request: Optional[DevelopedAttackTopologyRequest]
+        permission_request: Optional[DevelopedAttackTopologyPermissionRequest]
         
     Provides:
 
@@ -44,15 +43,15 @@ class DevelopedAttackTopologyDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            permission_request: Optional[DevelopedAttackTopologyPermissionRequest] | None = None,
             transaction_request: Optional[DevelopedAttackTopologyRequest] | None = None,
+            permission_request: Optional[DevelopedAttackTopologyPermissionRequest] | None = None,
     ):
         """
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[DevelopedAttackTopologyPermissionRequest]
             transaction_request: Optional[DevelopedAttackTopologyRequest]
+            permission_request: Optional[DevelopedAttackTopologyPermissionRequest]
         """
         super().__init__(
             exception=exception,
@@ -60,3 +59,11 @@ class DevelopedAttackTopologyDecision(
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[DevelopedAttackTopologyRequest]:
+        return cast(DevelopedAttackTopologyRequest, super().transaction_request)
+    
+    @property
+    def permission_request(self) -> Optional[DevelopedAttackTopologyPermissionRequest]:
+        return cast(DevelopedAttackTopologyPermissionRequest, super().permission_request)

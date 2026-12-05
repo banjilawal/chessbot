@@ -9,12 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from artifcat import DevelopedPawnTopologyDecision, Permission
-from request import (
-    DevelopedManeuverTopologyPermissionRequest, DevelopedManeuverTopologyRequest
-)
+from request import DevelopedManeuverTopologyPermissionRequest, DevelopedManeuverTopologyRequest
 
 
 class DevelopedManeuverTopologyDecision(
@@ -28,11 +26,13 @@ class DevelopedManeuverTopologyDecision(
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a PawnTopology transaction is permitted.
+        1.  Report if a DevelopedPawnDevelopedManeuverTopology transaction is permitted.
 
     Attributes:
-        transaction_request: DevelopedManeuverTopologyRequest
-        permission_request: DevelopedManeuverTopologyPermissionRequest
+        permission: Permission
+        exception: Optional[Exception]
+        transaction_request: Optional[DevelopedManeuverTopologyRequest]
+        permission_request: Optional[DevelopedManeuverTopologyPermissionRequest]
         
     Provides:
 
@@ -44,15 +44,15 @@ class DevelopedManeuverTopologyDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            permission_request: Optional[DevelopedManeuverTopologyPermissionRequest] | None = None,
             transaction_request: Optional[DevelopedManeuverTopologyRequest] | None = None,
+            permission_request: Optional[DevelopedManeuverTopologyPermissionRequest] | None = None,
     ):
         """
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[DevelopedManeuverTopologyPermissionRequest]
             transaction_request: Optional[DevelopedManeuverTopologyRequest]
+            permission_request: Optional[DevelopedManeuverTopologyPermissionRequest]
         """
         super().__init__(
             exception=exception,
@@ -60,3 +60,11 @@ class DevelopedManeuverTopologyDecision(
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[DevelopedManeuverTopologyRequest]:
+        return cast(DevelopedManeuverTopologyRequest, super().transaction_request)
+    
+    @property
+    def permission_request(self) -> Optional[DevelopedManeuverTopologyPermissionRequest]:
+        return cast(DevelopedManeuverTopologyPermissionRequest, super().permission_request)

@@ -9,13 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from artifcat import OpeningPawnTopologyDecision, Permission
-from request import (
-    OpeningAttackTopologyPermissionRequest, OpeningAttackTopologyRequest
-)
-
+from request import OpeningAttackTopologyPermissionRequest, OpeningAttackTopologyRequest
 
 class OpeningAttackTopologyDecision(
     OpeningPawnTopologyDecision[
@@ -28,11 +25,13 @@ class OpeningAttackTopologyDecision(
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a PawnTopology transaction is permitted.
+        1.  Report if an OpeningPawnAttackTopology transaction is permitted.
 
     Attributes:
-        transaction_request: OpeningAttackTopologyRequest
-        permission_request: OpeningAttackTopologyPermissionRequest
+        permission: Permission
+        exception: Optional[Exception]
+        transaction_request: Optional[OpeningAttackTopologyRequest]
+        permission_request: Optional[OpeningAttackTopologyPermissionRequest]
         
     Provides:
 
@@ -44,15 +43,15 @@ class OpeningAttackTopologyDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            permission_request: Optional[OpeningAttackTopologyPermissionRequest] | None = None,
             transaction_request: Optional[OpeningAttackTopologyRequest] | None = None,
+            permission_request: Optional[OpeningAttackTopologyPermissionRequest] | None = None,
     ):
         """
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[OpeningAttackTopologyPermissionRequest]
             transaction_request: Optional[OpeningAttackTopologyRequest]
+            permission_request: Optional[OpeningAttackTopologyPermissionRequest]
         """
         super().__init__(
             exception=exception,
@@ -60,3 +59,11 @@ class OpeningAttackTopologyDecision(
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[OpeningAttackTopologyRequest]:
+        return cast(OpeningAttackTopologyRequest, super().transaction_request)
+    
+    @property
+    def permission_request(self) -> Optional[OpeningAttackTopologyPermissionRequest]:
+        return cast(OpeningAttackTopologyPermissionRequest, super().permission_request)

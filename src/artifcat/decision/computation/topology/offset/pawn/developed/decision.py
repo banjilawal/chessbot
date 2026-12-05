@@ -25,11 +25,13 @@ class DevelopedPawnTopologyDecision(PawnTopologyDecision[P, T], Generic[P, T]):
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a PawnTopology transaction is permitted.
+        1.  Report if a DevelopedPawnTopology transaction is permitted.
 
     Attributes:
-        transaction_request: T
-        permission_request: P
+        permission: Permission
+        exception: Optional[Exception]
+        permission_request: Optional[P]
+        transaction_request: Optional[T]
         
     Provides:
 
@@ -49,7 +51,7 @@ class DevelopedPawnTopologyDecision(PawnTopologyDecision[P, T], Generic[P, T]):
             permission: Permission
             exception: Optional[Exception]
             permission_request: Optional[P]
-            transaction_request: Optional[Q]
+            transaction_request: Optional[T]
         """
         super().__init__(
             exception=exception,

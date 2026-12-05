@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from artifcat import Permission, OffsetTopologyDecision
 from request import KingTopologyPermissionRequest, KingTopologyRequest
@@ -55,3 +55,11 @@ class KingTopologyDecision(
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[KingTopologyRequest]:
+        return cast(KingTopologyRequest, super().transaction_request)
+    
+    @property
+    def permission_request(self) -> Optional[KingTopologyPermissionRequest]:
+        return cast(KingTopologyPermissionRequest, super().permission_request)

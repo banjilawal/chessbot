@@ -9,12 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from artifcat import OpeningPawnTopologyDecision, Permission
-from request import (
-    OpeningManeuverTopologyPermissionRequest, OpeningManeuverTopologyRequest
-)
+from request import OpeningManeuverTopologyPermissionRequest, OpeningManeuverTopologyRequest
 
 
 class OpeningManeuverTopologyDecision(
@@ -28,11 +26,13 @@ class OpeningManeuverTopologyDecision(
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a PawnTopology transaction is permitted.
+        1.  Report if  an OpeningPawnManeuverTopology transaction is permitted.
 
     Attributes:
-        transaction_request: OpeningManeuverTopologyRequest
-        permission_request: OpeningManeuverTopologyPermissionRequest
+        permission: Permission
+        exception: Optional[Exception]
+        transaction_request: Optional[OpeningManeuverTopologyRequest]
+        permission_request: Optional[OpeningManeuverTopologyPermissionRequest]
         
     Provides:
 
@@ -44,15 +44,15 @@ class OpeningManeuverTopologyDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            permission_request: Optional[OpeningManeuverTopologyPermissionRequest] | None = None,
             transaction_request: Optional[OpeningManeuverTopologyRequest] | None = None,
+            permission_request: Optional[OpeningManeuverTopologyPermissionRequest] | None = None,
     ):
         """
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[OpeningManeuverTopologyPermissionRequest]
             transaction_request: Optional[OpeningManeuverTopologyRequest]
+            permission_request: Optional[OpeningManeuverTopologyPermissionRequest]
         """
         super().__init__(
             exception=exception,
@@ -60,3 +60,11 @@ class OpeningManeuverTopologyDecision(
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[OpeningManeuverTopologyRequest]:
+        return cast(OpeningManeuverTopologyRequest, super().transaction_request)
+    
+    @property
+    def permission_request(self) -> Optional[OpeningManeuverTopologyPermissionRequest]:
+        return cast(OpeningManeuverTopologyPermissionRequest, super().permission_request)
