@@ -26,6 +26,10 @@ class AddVectorNodeDecision(
         1.  Report if an AddVectorNode transaction is permitted.
 
     Attributes:
+        permission: Permission
+        exception: Optional[Exception]
+        transaction_request: Optional[AddVectorNodeRequest]
+        permission_request: Optional[AddVectorNodePermissionRequest]
 
     Provides:
 

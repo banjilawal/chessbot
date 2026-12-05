@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from artifcat import Permission, RemoveNodeDecision
 from request import RemoveVectorNodePermissionRequest, RemoveVectorNodeRequest
@@ -54,3 +54,11 @@ class RemoveVectorNodeDecision(
             permission=permission,
             permission_request=permission_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[RemoveVectorNodeRequest]:
+        return cast(RemoveVectorNodeRequest, super().transaction_request)
+    
+    @property
+    def permission_request(self) -> Optional[RemoveVectorNodePermissionRequest]:
+        return cast(RemoveVectorNodePermissionRequest, super().permission_request)

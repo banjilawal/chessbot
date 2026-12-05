@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import Decision, Permission
-from exchange import ManeuverPermissionRequest, ManeuverRequest
+from request import ManeuverPermissionRequest, ManeuverRequest
 
 P = TypeVar("P", bound="ManeuverPermissionRequest")
 T = TypeVar("T", bound="ManeuverRequest")
@@ -26,8 +26,10 @@ class ManeuverDecision(Decision[P, T], Generic[P, T]):
         1.  Report if a Maneuver transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[T]
-        permission_request: Optional[P]
+        permission: Permission
+        exception: Optional[Exception]
+        transaction_request: Optional[ManeuverRequest]
+        permission_request: Optional[ManeuverPermissionRequest]
 
     Provides:
 

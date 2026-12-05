@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import Decision, Permission
-from exchange import PromotionPermissionRequest, PromotionRequest
+from request import PromotionPermissionRequest, PromotionRequest
 
 
 class PromotionDecision(Decision[PromotionPermissionRequest, PromotionRequest]):
@@ -24,6 +24,8 @@ class PromotionDecision(Decision[PromotionPermissionRequest, PromotionRequest]):
         1.  Report if a Promotion transaction is permitted.
 
     Attributes:
+        permission: Permission
+        exception: Optional[Exception]
         permission_request: Optional[PermissionRequest]
         transaction_request: Optional[PromotionRequest]
 
