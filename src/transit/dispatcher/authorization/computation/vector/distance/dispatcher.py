@@ -1,7 +1,7 @@
-# src/transit/dispatcher/authorization/computation/distance/dispatcher.py
+# src/transit/dispatcher/authorization/computation/vector/distance/dispatcher.py
 
 """
-Module: transit.dispatcher.authorization.computation.distance.dispatcher
+Module: transit.dispatcher.authorization.computation.vector.distance.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2

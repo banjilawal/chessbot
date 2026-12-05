@@ -1,7 +1,7 @@
-# src/transit/dispatcher/authorization/computation/product/dispatcher.py
+# src/transit/dispatcher/authorization/computation/vector/product/dispatcher.py
 
 """
-Module: transit.dispatcher.authorization.computation.product.dispatcher
+Module: transit.dispatcher.authorization.computation.vector.product.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
