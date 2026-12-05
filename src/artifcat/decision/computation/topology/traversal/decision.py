@@ -24,10 +24,14 @@ class TraversalTopologyDecision(TopologyComputationDecision[P, T], ABC, Generic[
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a TopologyComputation transaction is permitted.
+        1.  Report if a TraversalTopology transaction is permitted.
 
     Attributes:
-
+        permission: Permission
+        exception: Optional[Exception]
+        permission_request: Optional[P]
+        transaction_request: Optional[T]
+        
     Provides:
 
     Super Class:

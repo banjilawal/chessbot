@@ -23,7 +23,7 @@ class KingTopologyDecision(
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a TopologyComputation transaction is permitted.
+        1.  Report if a KingTopology transaction is permitted.
 
     Attributes:
         transaction_request: KingTopologyRequest

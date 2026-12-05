@@ -28,7 +28,7 @@ class OpeningAttackTopologyDecision(
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a TopologyComputation transaction is permitted.
+        1.  Report if a PawnTopology transaction is permitted.
 
     Attributes:
         transaction_request: OpeningAttackTopologyRequest
