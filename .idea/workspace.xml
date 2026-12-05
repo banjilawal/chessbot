@@ -5,34 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/axis/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/axis/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/quadrant/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/quadrant/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/chessbot.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/chessbot.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/projection/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/projection/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/projection/axis/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/projection/axis/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/projection/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/projection/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/projection/quadrant/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/projection/quadrant/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/distance/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/distance/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/distance/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/distance/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/addition/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/addition/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/addition/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/addition/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/distance/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/distance/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/distance/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/distance/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/product/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/product/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/product/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/product/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/vector/distance/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/vector/distance/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/distance/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/distance/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/product/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/product/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/vector/distance/euclidean/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/vector/distance/euclidean/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/maneuver/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/maneuver/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/request.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -78,61 +57,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="5.598596605272708E-13" />
-      <entry key="MS500" value="0.0035449967004576592" />
-      <entry key="S2" value="0.24400794019405617" />
-      <entry key="S5" value="0.5688026590923067" />
-      <entry key="S10" value="0.7546024651920182" />
-      <entry key="S30" value="1.1752698832354134" />
-      <entry key="S60" value="2.7608146737670856" />
-      <entry key="M2" value="7.669556956193121" />
-      <entry key="M5" value="23.30474451538981" />
-      <entry key="M10" value="45.31589553951277" />
-      <entry key="M15" value="64.06008655821368" />
-      <entry key="M30" value="103.09542965221796" />
-      <entry key="H1" value="140.64304902891377" />
-      <entry key="H2" value="191.12750020218235" />
-      <entry key="H4" value="361.284720940937" />
-      <entry key="D1" value="2998.4862475321806" />
-      <entry key="W1" value="18373.882253642103" />
+      <entry key="MS100" value="1.000000051888857" />
+      <entry key="MS500" value="1.034915223064757" />
+      <entry key="S2" value="1.4322687011492001" />
+      <entry key="S5" value="1.7174667581817662" />
+      <entry key="S10" value="1.933767100087497" />
+      <entry key="S30" value="3.0601580719236083" />
+      <entry key="S60" value="4.477791508873951" />
+      <entry key="M2" value="6.653406185207393" />
+      <entry key="M5" value="13.455700208478492" />
+      <entry key="M10" value="29.78722171836104" />
+      <entry key="M15" value="47.25603058022607" />
+      <entry key="M30" value="89.32084819022697" />
+      <entry key="H1" value="134.48566834458939" />
+      <entry key="H2" value="191.01487249020767" />
+      <entry key="H4" value="361.8129892702796" />
+      <entry key="D1" value="2993.718109463446" />
+      <entry key="W1" value="18371.424607170924" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.000000006606585" />
-      <entry key="S10" value="1.000087769778596" />
-      <entry key="S30" value="1.0744054487566306" />
-      <entry key="S60" value="1.5279997040395017" />
-      <entry key="M2" value="2.7971281845496243" />
-      <entry key="M5" value="5.832418306070526" />
-      <entry key="M10" value="9.29752307080957" />
-      <entry key="M15" value="12.163487687907695" />
-      <entry key="M30" value="18.23815914111404" />
-      <entry key="H1" value="24.13608903053972" />
-      <entry key="H2" value="29.134705173964992" />
-      <entry key="H4" value="36.09507397961269" />
-      <entry key="D1" value="144.4976400095341" />
-      <entry key="W1" value="932.5062307492205" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.1652223673876155E-118" />
+      <entry key="S5" value="8.594111913214515E-48" />
+      <entry key="S10" value="2.931828871068631E-24" />
+      <entry key="S30" value="1.5376885097351617E-8" />
+      <entry key="S60" value="1.8279880554547513E-4" />
+      <entry key="M2" value="0.03059408092224905" />
+      <entry key="M5" value="0.9581172980953505" />
+      <entry key="M10" value="3.768359026400247" />
+      <entry key="M15" value="6.6616445922253735" />
+      <entry key="M30" value="13.497168521044717" />
+      <entry key="H1" value="20.763364778414086" />
+      <entry key="H2" value="27.022532323679684" />
+      <entry key="H4" value="34.76207121532726" />
+      <entry key="D1" value="143.59424644070103" />
+      <entry key="W1" value="931.671134463511" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.475831865360442E-13" />
-      <entry key="MS500" value="0.0038173964030385" />
-      <entry key="S2" value="0.3595846035805538" />
-      <entry key="S5" value="0.9896869452535895" />
-      <entry key="S10" value="1.4031901232881747" />
-      <entry key="S30" value="2.097854997767766" />
-      <entry key="S60" value="4.1637218717425375" />
-      <entry key="M2" value="10.337855622792238" />
-      <entry key="M5" value="29.0152972730088" />
-      <entry key="M10" value="54.50672413256757" />
-      <entry key="M15" value="76.12290801463656" />
-      <entry key="M30" value="121.24810824954466" />
-      <entry key="H1" value="164.71816037565114" />
-      <entry key="H2" value="220.22351592170511" />
-      <entry key="H4" value="397.35400414293" />
-      <entry key="D1" value="3142.963708504508" />
-      <entry key="W1" value="19306.370991850137" />
+      <entry key="MS100" value="6.256799472998775E-8" />
+      <entry key="MS500" value="0.03760891856496514" />
+      <entry key="S2" value="0.628441977314644" />
+      <entry key="S5" value="1.2363603380909054" />
+      <entry key="S10" value="1.642019699689559" />
+      <entry key="S30" value="2.9092186710678454" />
+      <entry key="S60" value="4.374332681915114" />
+      <entry key="M2" value="6.6120163528284195" />
+      <entry key="M5" value="14.355608296083759" />
+      <entry key="M10" value="33.490578452257516" />
+      <entry key="M15" value="53.84732970871742" />
+      <entry key="M30" value="102.74676115187604" />
+      <entry key="H1" value="155.19247390167004" />
+      <entry key="H2" value="217.99944185836816" />
+      <entry key="H4" value="396.54917607190833" />
+      <entry key="D1" value="3137.2921277040264" />
+      <entry key="W1" value="19303.078239688642" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -146,40 +125,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.__init__.executor": "Debug",
-    "Python.checker.executor": "Run",
-    "Python.node.executor": "Run",
-    "Python.notifier.executor": "Debug",
-    "Python.ray.executor": "Coverage",
-    "Python.request.executor": "Run",
-    "Python.responder.executor": "Run",
-    "Python.roster.executor": "Run",
-    "Python.stack.executor": "Debug",
-    "Python.table.executor": "Debug",
-    "Python.validator (1).executor": "Run",
-    "Python.worker.executor": "Coverage",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "/home/griot/PycharmProjects/chessbot/src/bootstrap/authorization/computation/projection",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "preferences.lookFeel",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.__init__.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.checker.executor&quot;: &quot;Run&quot;,
+    &quot;Python.node.executor&quot;: &quot;Run&quot;,
+    &quot;Python.notifier.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.ray.executor&quot;: &quot;Coverage&quot;,
+    &quot;Python.request.executor&quot;: &quot;Run&quot;,
+    &quot;Python.responder.executor&quot;: &quot;Run&quot;,
+    &quot;Python.roster.executor&quot;: &quot;Run&quot;,
+    &quot;Python.stack.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.table.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.validator (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.worker.executor&quot;: &quot;Coverage&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/griot/PycharmProjects/chessbot/src/bootstrap/authorization/computation/projection&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection" />
@@ -334,10 +313,10 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <module name="" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -360,9 +339,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/assurance/safe/generator/generator.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -410,9 +389,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/northeast/request.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -435,9 +414,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/exchange/response/validation/responder.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -485,9 +464,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/assurance/validator/model/token/enemy/validator.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -535,9 +514,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/assurance/checker/search/stack/coord/validator.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -560,9 +539,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/operation/crud/insertion/push/worker.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -1110,6 +1089,7 @@
           <url>file://$PROJECT_DIR$/src/transit/dispatcher/builder/model/state/arena/exception/transaction.py</url>
           <line>51</line>
           <log-expression expression="OP = &quot;Build&quot;&#10;    RSLT_TYPE = &quot;BuildResult&quot;&#10;    ERR_CODE = &quot;ARENA_BUILD_FAILURE&quot;&#10;    MSG = &quot;Failure in ArenaBuilder method.&quot;&#10;&#10;    def __init__(&#10;            self,&#10;            op: Optional[str] = None,&#10;            msg: Optional[str] = None,&#10;            mthd: Optional[str] = None,&#10;            ex: Optional[Exception] = None,&#10;            err_code: Optional[str] = None,&#10;            rslt_type: Optional[str] = None,&#10;    ):&#10;        &quot;&quot;&quot;&#10;        Args:&#10;            op: Optional[str]&#10;            ex: Optional[str]&#10;            msg: Optional[str]&#10;            mthd: Optional[str]&#10;            err_code: Optional[str]&#10;            rslt_type: Optional[str]  &#10;        &quot;&quot;&quot;&#10;        op = op or self.OP&#10;        msg = msg or self.MSG&#10;        mthd = mthd or self.MTHD&#10;        err_code = err_code or self.ERR_CODE&#10;        rslt_type = rslt_type or self.RSLT_TYPE&#10;        &#10;        super().__init__(&#10;            ex=ex,&#10;            op=op,&#10;            msg=msg,&#10;            mthd=mthd,&#10;            err_code=err_code,&#10;            rslt_type=rslt_type,&#10;        )" language="Python" />
+          <placement>INTER_LINE</placement>
           <option name="timeStamp" value="66" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -2176,6 +2156,7 @@
           <url>file://$PROJECT_DIR$/src/domain/blueprint/model/state/token/combatant/blueprint.py</url>
           <line>44</line>
           <log-expression expression="formation=formation,&#10;            deployment=deployment,&#10;            home_square=home_square,&#10;            previous_position=previous_position,&#10;            domain_class=domain_class or Type[CombatantToken],&#10;            domain_null_exception=domain_null_exception or CombatantNullException(),&#10;        )&#10;        self._captor = captor&#10;        self._readiness = readiness or CombatantReadiness.READY" language="Python" />
+          <placement>INTER_LINE</placement>
           <option name="timeStamp" value="449" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -2521,6 +2502,7 @@
         <line-breakpoint enabled="true" suspend="NONE" type="python-line">
           <url>file://$PROJECT_DIR$/src/domain/struct/register/coord/struct.py</url>
           <line>45</line>
+          <placement>INTER_LINE</placement>
           <option name="timeStamp" value="546" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -2931,6 +2913,7 @@
         <line-breakpoint enabled="true" suspend="NONE" type="python-line">
           <url>file://$PROJECT_DIR$/src/artifcat/decision/crud/search/decision.py</url>
           <line>37</line>
+          <placement>INTER_LINE</placement>
           <option name="timeStamp" value="656" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -3017,6 +3000,7 @@
           <url>file://$PROJECT_DIR$/src/environment/sensor/id/sensor.py</url>
           <line>58</line>
           <log-expression expression="  &#10;        ## --- Perform the check on the unique id attribute all Accounts have. ---##&#10;        for item in collection.items:&#10;            ## Handle the case there are duplicate ids.&#10;            if item.id == attractor.id:&#10;                ## Send an exception chain in the  report.&#10;                return CollisionReport.report_duplicate(&#10;                    attractor=attractor,&#10;                    collider=item,&#10;                    attribute=&quot;id&quot;,&#10;                    value=item.id,&#10;                    exception=AccountCollisionSensorException(&#10;                        cls_mthd=method,&#10;                        cls_name=self.__class__.__name__,&#10;                        msg=AccountCollisionSensorException.MSG,&#10;                        err_code=AccountCollisionSensorException.ERR_CODE,&#10;                        ex=AccountIdCollisionException(&#10;                            cls_mthd=method,&#10;                            cls_name=self.__class__.__name__,&#10;                            msg=AccountIdCollisionException.MSG,&#10;                            err_code=AccountIdCollisionException.ERR_CODE,&#10;                        )&#10;                    )&#10;                )&#10;        ## --- Run collision tests on unique sub class attributes. ---##&#10;        &#10;        ## Human account uniqueness branch.&#10;        if isinstance(attractor, HumanAccount):&#10;            return self._human_account_collider(&#10;                human_attractor=attractor,&#10;                humans=collection.human_accounts,&#10;                parent_method=method,&#10;            )&#10;        ## Otherwise run the default sub-collider.&#10;        return self._machine_account_collider(&#10;                machine_attractor=attractor,&#10;                machines=collection.machine_accounts,&#10;                parent_method=method,&#10;            )&#10;            &#10;    @LoggingLevelRouter.monitor&#10;    def _human_account_collider(&#10;            self,&#10;            human_attractor: HumanAccount,&#10;            humans: List[HumanAccount],&#10;            parent_method: str&#10;    ) -&gt; CollisionReport:&#10;        &quot;&quot;&quot;duplicate_email_detector&quot;&quot;&quot;&#10;        ## Set up the target.&#10;        attribute = &quot;email&quot;&#10;        target = human_attractor.email.upper()&#10;        &#10;        ## --- Run the collider. ---##&#10;        for human in humans:&#10;            ## Handle the case that an email address is shared.&#10;            if human.email.upper() == target:&#10;                ## Send an exception chain in the report.&#10;                return CollisionReport.report_duplicate(&#10;                    attractor=human_attractor,&#10;                    collider=human,&#10;                    attribute=attribute,&#10;                    value=target,&#10;                    exception=AccountCollisionSensorException(&#10;                        cls_mthd=parent_method,&#10;                        cls_name=self.__class__.__name__,&#10;                        ex=AccountEmailCollisionException()&#10;                    )&#10;                )&#10;        ## Otherwise report the attractor is unique&#10;        return CollisionReport.report_no_duplicates(attractor=human_attractor)&#10;    &#10;    @LoggingLevelRouter.monitor&#10;    def _machine_account_collider(&#10;            self,&#10;            machine_attractor: MachineAccount,&#10;            machines: List[MachineAccount],&#10;            parent_method: str&#10;    ):&#10;        &quot;&quot;&quot;duplicate_machine_name_detector&quot;&quot;&quot;&#10;        ## Set up the target.&#10;        attribute = &quot;machine_name&quot;&#10;        target = machine_attractor.name.upper()&#10;        &#10;        ## --- Run the collider. ---##&#10;        for machine in machines:&#10;            ## Handle the case that a machine_name is shared.&#10;            if machine.name.upper() == target:&#10;                ## Send an exception chain in the report.&#10;                return CollisionReport.report_duplicate(&#10;                    attractor=machine_attractor,&#10;                    collider=machine,&#10;                    attribute=attribute,&#10;                    value=target,&#10;                    exception=AccountCollisionSensorException(&#10;                        cls_mthd=parent_method,&#10;                        cls_name=self.__class__.__name__,&#10;                        msg=AccountCollisionSensorException.MSG,&#10;                        err_code=AccountCollisionSensorException.ERR_CODE,&#10;                        ex=AccountMachineCollisionException()&#10;                    )&#10;                )&#10;        ## Otherwise report the attractor is unique.&#10;        return CollisionReport.report_no_duplicates(attractor=machine_attractor)" language="Python" />
+          <placement>INTER_LINE</placement>
           <option name="timeStamp" value="679" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -3027,6 +3011,7 @@
         <line-breakpoint enabled="true" suspend="NONE" type="python-line">
           <url>file://$PROJECT_DIR$/src/production/endpoint/attractor/account/human/attractor.py</url>
           <line>132</line>
+          <placement>INTER_LINE</placement>
           <option name="timeStamp" value="683" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -3313,6 +3298,7 @@
           <url>file://$PROJECT_DIR$/src/microservice/computation/sequence/distance/euclidean/microservice.py</url>
           <line>48</line>
           <log-expression expression="err_code=EuclideanDistanceMicroserviceException.ERR_CODE,&#10;                    ex=result.exception,&#10;                )&#10;            )&#10;        ## --- Forward the work product to the client. ---##&#10;        scalar = cast(Scalar, result.payload)&#10;        return ComputationResult.success(scalar)" language="Python" />
+          <placement>INTER_LINE</placement>
           <option name="timeStamp" value="750" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -3324,6 +3310,11 @@
           <url>file://$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/loader.py</url>
           <line>11</line>
           <option name="timeStamp" value="752" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/request/transaction/maneuver/request.py</url>
+          <line>10</line>
+          <option name="timeStamp" value="753" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

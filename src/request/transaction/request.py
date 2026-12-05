@@ -1,7 +1,7 @@
 # src/request/transaction/request.py
 
 """
-Module: request.transaction.equest
+Module: request.transaction.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -27,7 +27,6 @@ class TransactionRequest(ABC, Generic[R]):
 
      Attributes:
         id: int
-        candidate: T
 
      Provides:
      

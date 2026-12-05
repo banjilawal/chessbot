@@ -14,6 +14,7 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import ComputationDecision
 from bootstrap import ComputationAuthorizationLoader
+from microservice import VectorValidationService
 from request import VectorComputationPermissionRequest
 
 from util import LoggingLevelRouter
@@ -38,9 +39,14 @@ class VectorComputationAuthorizationLoader(
     Super Class:
         ComputationAuthorizationLoader
     """
+    _vector_validation_service: VectorValidationService
     
     def __init__(self):
         super().__init__()
+        
+    @property
+    def vector_validation_service(self) -> VectorValidationService:
+        return self._vector_validation_service
     
     @abstractmethod
     @LoggingLevelRouter.monitor

@@ -30,9 +30,6 @@ class EuclideanDistanceRequest(DistanceRequest):
      Super Class:
         ComputationRequest
      """
-    
-    _u: Vector
-    _v: Vector
 
     def __init__(self, id: int, u: Vector, v: Vector):
         """

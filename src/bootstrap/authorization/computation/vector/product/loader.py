@@ -15,6 +15,7 @@ from artifcat import ScalarProductDecision
 from bootstrap import VectorComputationAuthorizationLoader
 from domain import Scalar, Vector
 from microservice import ScalarValidationService, VectorValidationService
+from request import ScalarProductPermissionRequest
 from transit import ScalarCarrier, VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
@@ -34,28 +35,25 @@ class ScalarProductAuthorizationLoader(
         -   def execute(candidate: Any) -> ProductDecision
 
     Super Class:
-        ProductAuthorizationLoader
+        VectorComputationAuthorizationLoader
     """
-    _vector_validation_service: VectorValidationService
+    
     _scalar_validation_service: ScalarValidationService
     
     def __init__(
             self,
-            vector_validation_service: Optional[VectorValidationService] | None = None,
             scalar_validation_service: Optional[ScalarValidationService] | None = None,
     ):
         """
         Args:
-            vector_validation_service: Optional[VectorValidationService]
             scalar_validation_service: Optional[ScalarValidationService]
         """
         super().__init__()
-        self._vector_validation_service = (
-                vector_validation_service or VectorValidationService()
-        )
-        self._scalar_validation_service = (
-                scalar_validation_service or ScalarValidationService()
-        )
+        self._scalar_validation_service = scalar_validation_service or ScalarValidationService()
+        
+    @property
+    def scalar_validation_service(self) -> ScalarValidationService:
+        return self._scalar_validation_service
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ScalarProductDecision:

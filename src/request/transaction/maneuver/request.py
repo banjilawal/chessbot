@@ -9,16 +9,12 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar
 
 from artifcat import ManeuverResult
 from domain import Path, Token
 from request import TransactionRequest
 
-R = TypeVar("R")
-T = TypeVar("T")
-
-class ManeuverRequest(TransactionRequest[ManeuverResult], Generic[R, T]):
+class ManeuverRequest(TransactionRequest[ManeuverResult]):
     """
      Role:
          -  Messaging
@@ -35,32 +31,34 @@ class ManeuverRequest(TransactionRequest[ManeuverResult], Generic[R, T]):
      Super Class:
         TransactionRequest
      """
-    _traveler: Token
     _path: Path
+    _traveler: Token
+
     
     def __init__(
             self,
             id: int,
-            traveler: Token,
             path: Path,
+            traveler: Token,
+
     ):
         """
         Args:
             id: int
-            traveler: Token
             path: Path
+            traveler: Token
         """
         super().__init__(id=id)
-        self._traveler = traveler
         self._path = path
-        
-    @property
-    def traveler(self) -> Token:
-        return self._traveler
+        self._traveler = traveler
     
     @property
     def path(self) -> Path:
         return self._path
+
+    @property
+    def traveler(self) -> Token:
+        return self._traveler
     
     def __eq__(self, other):
         if other is self: return True
