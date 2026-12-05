@@ -14,3 +14,4 @@ from .sensor import *
 from .validation import *
 
 # Modules
+from .endpoint import ProductionEndpoint

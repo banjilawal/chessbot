@@ -15,12 +15,13 @@ from typing import Generic, TypeVar
 from artifcat import CollisionReport
 from collection import Stack
 from domain import Model
+from production import ProductionEndpoint
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
 
 
-class AttributeSensor(ABC, Generic[T]):
+class AttributeSensor(ProductionEndpoint[T], ABC, Generic[T]):
     """
     Role:
         -   Sensor
