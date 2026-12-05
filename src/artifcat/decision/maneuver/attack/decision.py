@@ -1,7 +1,7 @@
-# src/artifact/decision/attack/attack/decision.py
+# src/artifact/decision/maneuver/attack/decision.py
 
 """
-Module: artfifact.decision.attack.attack.decision
+Module: artfifact.decision.maneuver.attack.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

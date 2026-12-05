@@ -86,8 +86,8 @@ class ManeuverPermissionDispatcher(
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        permission_request = cast(ManeuverPermissionRequest, decision.permission_request)
-        transaction_request = cast(ManeuverRequest, decision.transaction_request)
+        permission_request = decision.permission_request
+        transaction_request = ecision.transaction_request
         
         # Handle the case where permission_request is null.
         if permission_request is None:
