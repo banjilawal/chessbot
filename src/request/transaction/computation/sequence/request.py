@@ -13,7 +13,7 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from domain import Vector, VectorNode
-from operation import SpaceNodeStepper
+from operation import VectorNodeSpaceStepper
 from request import ComputationRequest
 from surface import Space
 
@@ -39,14 +39,14 @@ class VectorNodeSequenceRequest(ComputationRequest, ABC, Generic[T]):
      """
     _origin: VectorNode
     _terminus: Vector
-    _step_function: SpaceNodeStepper[T]
+    _step_function: VectorNodeSpaceStepper[T]
     
     def __init__(
             self,
             id: int,
             origin: VectorNode,
             terminus: Vector,
-            step_function: SpaceNodeStepper[T],
+            step_function: VectorNodeSpaceStepper[T],
     ):
         """
         Args:
@@ -69,7 +69,7 @@ class VectorNodeSequenceRequest(ComputationRequest, ABC, Generic[T]):
         return self._terminus
     
     @property
-    def step_function(self) -> SpaceNodeStepper:
+    def step_function(self) -> VectorNodeSpaceStepper:
         return self._step_function
     
     def __eq__(self, other):

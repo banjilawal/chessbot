@@ -59,7 +59,7 @@ class ProjectionAuthorizationLoader(
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ProjectionDecision[T]:
+    def execute(self, candidate: Any) -> ProjectionDecision:
         """
         Validates and type checks the candidate and its contents for the ComputationPermitter.
         

@@ -13,7 +13,7 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from domain import Vector, VectorNode
-from operation import QuadrantNodeStepper
+from operation import QuadrantVectorNodeSpaceStepper
 from request import VectorNodeSequenceRequest
 from surface import Quadrant
 
@@ -44,7 +44,7 @@ class QuadrantSequenceRequest(VectorNodeSequenceRequest, ABC, Generic[T]):
             id: int,
             node: VectorNode,
             terminus: Vector,
-            step_function: QuadrantNodeStepper,
+            step_function: QuadrantVectorNodeSpaceStepper,
     ):
         """
         Args:

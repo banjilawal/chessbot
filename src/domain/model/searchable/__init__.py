@@ -10,6 +10,7 @@ version: 0.0.2
 # =========== DOMAIN.MODEL.SEARCHABLE PACKAGE ===========#
 
 # Packages
+from .announcement import *
 from .coord import *
 from .encounter import *
 from .identity import *
