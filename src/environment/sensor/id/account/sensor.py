@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from artifcat import CollisionReport
 from collection import AccountStack
-from domain import Account
+from domain import Account, AccountContext
 from environment import IdSensor
 from err import AccountIdSensorException, DuplicateAccountIdException
 from util import LoggingLevelRouter
 
 
-class AccountIdSensor(IdSensor[Account, int]):
+class AccountIdSensor(IdSensor[Account]):
     """
     Role:
         -   Sensor
@@ -28,23 +28,23 @@ class AccountIdSensor(IdSensor[Account, int]):
     Attributes:
 
     Provides:
-        -   def execute(target: int, stream: AccountStack) -> CollisionReport
+        -   def execute(attribute: int, stream: AccountStack) -> CollisionReport
 
     Super Class:
         IdSensor
     """
 
     @LoggingLevelRouter.monitor
-    def execute(self, target: int, stream: AccountStack) -> CollisionReport:
+    def execute(self, attribute: int, stream: AccountStack) -> CollisionReport:
         """
-        Detect if the target_id exists in the AccountStack
+        Detect if the attribute_id exists in the AccountStack
 
         Action:
             1.  Send an exception chain in the report if an Account in the
-                stream hits the target id.
+                stream hits the attribute id.
             2.  Otherwise, report the attractor is unique.
         Args:
-            target: int
+            attribute: int
             stream: AccountStack
         Result:
             CollisionReport
@@ -54,17 +54,17 @@ class AccountIdSensor(IdSensor[Account, int]):
         method = f"{self.__class__.__name__}.execute"
         
         # --- Run the stream ---#
-        matches = [item for item in stream.items if item.id == target]
+        matches = [item for item in stream.items if item.id == attribute]
         
-        # Handle the case that no particle hits the target.
+        # Handle the case that no particle hits the attribute.
         if len(matches) == 0:
             return CollisionReport.empty()
         # Otherwise report a collision.
-        return CollisionReport.summary(
-            field_value=matches[0].id,
-            target=item,
-            particle=matches[0],
-            field_name=self.ID_IDENTIFIER,
+        particle = matches[0]
+        context = AccountContext(id=attribute)
+        return CollisionReport.collision(
+            context=context,
+            particle=particle,
             exception=AccountIdSensorException(
                 cls_mthd=method,
                 cls_name=self.__class__.__name__,
@@ -75,7 +75,7 @@ class AccountIdSensor(IdSensor[Account, int]):
                     cls_name=self.__class__.__name__,
                     msg=DuplicateAccountIdException.MSG,
                     err_code=DuplicateAccountIdException.ERR_CODE,
-                    var=f"duplicate_account_id: {target}"
+                    var=f"duplicate_account_id: {attribute}"
                 )
             )
         )

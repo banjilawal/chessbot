@@ -31,7 +31,7 @@ class TokenCollision(Collision[TokenCarrier]):
      Provides:
          - detect(
                     cls,
-                    target: Token,
+                    attribute: Token,
                     token_stack: TokenStackService,
             ) -> CollisionReport
             
@@ -46,17 +46,17 @@ class TokenCollision(Collision[TokenCarrier]):
     ) -> CollisionReport:
         """
         Report if any schema member has the same id, designation or
-        home_square_name as the target.
+        home_square_name as the attribute.
         
         Action:
             1.  Send only exception chain in the CollisionReport if:
-                    *   The target does not pass a validation check.
+                    *   The attribute does not pass a validation check.
             2.  Otherwise, send:
-                    *   The target.
+                    *   The attribute.
                     *   The collision.
                     *   The exception indicating which unique property is shared.
         Args:
-            target: TokenBlueprint
+            attribute: TokenBlueprint
             stream: TokenStackService
             identity_service: IdentityService
             priming_validator: PrimingValidator
@@ -72,12 +72,12 @@ class TokenCollision(Collision[TokenCarrier]):
         # --- Loop through the collision_candidates to find matches. ---#
         
         for item in stream.items:
-            # Handle the case that a token already has the target's id.
+            # Handle the case that a token already has the attribute's id.
             if item.id == attractor.entity.id:
                 # Return the collision details in the report.
                 return CollisionReport.summary(
                     collision=item,
-                    target_set=attractor,
+                    attribute_set=attractor,
                     colliding_variable="id",
                     collision_value=item.id,
                     exception=TokenIdCollisionException(
@@ -87,12 +87,12 @@ class TokenCollision(Collision[TokenCarrier]):
                         err_code=TokenIdCollisionException.ERR_CODE,
                     )
                 )
-            # Handle the case that a token already has the target's id.
+            # Handle the case that a token already has the attribute's id.
             if item.name.upper() == attractor.entity.name.upper():
                 # Return the collision details in the report.
                 return CollisionReport.summary(
                     collision=item,
-                    target_set=attractor,
+                    attribute_set=attractor,
                     colliding_variable="designation",
                     collision_value=item.name,
                     exception=TokenNameCollisionException(
@@ -102,12 +102,12 @@ class TokenCollision(Collision[TokenCarrier]):
                         err_code=TokenNameCollisionException.ERR_CODE,
                     )
                 )
-            # Handle the case that the target shares its home_square_name with a collision_candidates member.
+            # Handle the case that the attribute shares its home_square_name with a collision_candidates member.
             if item.home_square.name.upper() == attractor.entity.formation.home_square_name.upper():
                 # Return the collision, designation, and the exception.
                 return CollisionReport.summary(
                     collision=item,
-                    target_set=attractor,
+                    attribute_set=attractor,
                     colliding_variable="home_square",
                     collision_value=item.home_square,
                     exception=HomeSquareCollisionException(

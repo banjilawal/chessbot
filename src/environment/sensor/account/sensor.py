@@ -13,16 +13,15 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import CollisionReport
-from collection import Stack
+from collection import AccountStack
 from domain import Account
 from environment import AttributeSensor
 from util import LoggingLevelRouter
 
-P = TypeVar("P", bound="Account")
 T = TypeVar("T")
 
 
-class AccountSensor(AttributeSensor[P, T], ABC, Generic[P, T]):
+class AccountSensor(AttributeSensor[Account], ABC, Generic[T]):
     """
     Role:
         -   Sensor
@@ -41,13 +40,13 @@ class AccountSensor(AttributeSensor[P, T], ABC, Generic[P, T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, target: T, stream: Stack[P]) -> CollisionReport:
+    def execute(self, attribute: T, stream: AccountStack) -> CollisionReport:
         """
-        Detect if the attribute of an account in the stream matches the target.
+        Detect if the attribute of an account in the stream matches the attribute.
         
         Args:
-            target: T
-            stream: Stack[P]
+            attribute: T
+            stream: AccountStack
         Result:
             CollisionReport
         Raises:

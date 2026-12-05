@@ -31,7 +31,7 @@ class SquareCollision(Collision[SquareCarrier]):
      Provides:
          - detect(
                     cls,
-                    target: Square,
+                    attribute: Square,
                     square_stack: SquareStackService,
             ) -> CollisionReport
             
@@ -47,13 +47,13 @@ class SquareCollision(Collision[SquareCarrier]):
     ) -> CollisionReport:
         """
         Report if any schema member has the same id, schema or
-        coord as the target.
+        coord as the attribute.
         
         Action:
             1.  Send only exception chain in the CollisionReport if:
-                    *   The target does not pass a validation check.
+                    *   The attribute does not pass a validation check.
             2.  Otherwise, send:
-                    *   The target.
+                    *   The attribute.
                     *   The collision.
                     *   The exception indicating which unique property is shared.
         Args:
@@ -69,7 +69,7 @@ class SquareCollision(Collision[SquareCarrier]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the target does not pass a validation check.
+        # Handle the case that the attribute does not pass a validation check.
         validation_result = stream.microservice.execute.execute(attractor)
         if validation_result.is_failure:
             return AnalysisResult.failure(
@@ -84,11 +84,11 @@ class SquareCollision(Collision[SquareCarrier]):
         # --- Loop through the collision_candidates to find matches. ---#
         
         for square in stream.items:
-            # Handle the case that a candidate already has the target's id.
+            # Handle the case that a candidate already has the attribute's id.
             if square.id == attractor.entity.id:
                 # Return the collision details in the report.
                 return CollisionReport.summary(
-                    target_set=attractor,
+                    attribute_set=attractor,
                     collision=square,
                     colliding_variable=f"id",
                     collision_value=attractor.id,
@@ -99,11 +99,11 @@ class SquareCollision(Collision[SquareCarrier]):
                         err_code=SquareIdCollisionException.ERR_CODE,
                     )
                 )
-            # Handle the case that a candidate already has the target's name.
+            # Handle the case that a candidate already has the attribute's name.
             if square.name.upper() == attractor.entity.name.upper():
                 # Return the collision details in the report.
                 return CollisionReport.summary(
-                    target_set=attractor,
+                    attribute_set=attractor,
                     collision=square,
                     colliding_variable=f"name",
                     collision_value=attractor.name,
@@ -114,11 +114,11 @@ class SquareCollision(Collision[SquareCarrier]):
                         err_code=SquareNameCollisionException.ERR_CODE,
                     )
                 )
-            # Handle the case that a candidate already has the target's coord.
+            # Handle the case that a candidate already has the attribute's coord.
             if square.coord == attractor.entity.coord:
                 # Return the collision details in the report.
                 return CollisionReport.summary(
-                    target_set=attractor,
+                    attribute_set=attractor,
                     collision=square,
                     colliding_variable=f"coord",
                     collision_value=attractor.coord,

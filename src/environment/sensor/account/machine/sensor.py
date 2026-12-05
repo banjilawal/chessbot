@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from artifcat import CollisionReport
 from collection import AccountStack
-from domain import AccountContext, MachineAccount
+from domain import AccountContext
 from environment import AccountSensor
 from err import DuplicateMachineNameException, MachineAccountNameSensorException
 from util import LoggingLevelRouter
 
 
-class MachineAccountNameSensor(AccountSensor[MachineAccount, str]):
+class MachineAccountNameSensor(AccountSensor[str]):
     """
     Role:
         -   Sensor
@@ -28,23 +28,23 @@ class MachineAccountNameSensor(AccountSensor[MachineAccount, str]):
     Attributes:
 
     Provides:
-        -   def execute(target: str, stream: AccountStack) -> CollisionReport
+        -   def execute(attribute: str, stream: AccountStack) -> CollisionReport
 
     Super Class:
         NameSensor
     """
 
     @LoggingLevelRouter.monitor
-    def execute(self, target: str, stream: AccountStack) -> CollisionReport:
+    def execute(self, attribute: str, stream: AccountStack) -> CollisionReport:
         """
         Detect if the name has been assigned to a MachineAccount.
 
         Action:
             1.  Send an exception chain in the report if an Account in the
-                stream hits the target name.
+                stream hits the attribute name.
             2.  Otherwise, report no collisions occurred.
         Args:
-            target: str
+            attribute: str
             stream: AccountStack
         Result:
             CollisionReport
@@ -54,35 +54,36 @@ class MachineAccountNameSensor(AccountSensor[MachineAccount, str]):
         method = f"{self.__class__.__name__}.execute"
         
         # --- Run the stream ---#
-        context = AccountContext(machine_name=target)
+
         matches = [
-            item for item in stream.machine_accounts if (
-                    item.name.upper() == target.upper()
+            particle for particle in stream.machine_accounts if (
+                    particle.name.upper() == attribute.upper()
             )
         ]
-        # Handle the case that no particle hits the target.
-        if len(matches) > 0:
-            # Send an exception chain in the result.
-            return CollisionReport.collision(
-                particle=matches[0],
-                context=context,
-                exception=MachineAccountNameSensorException(
+        # Handle the case that no particle hits the attribute.
+        if len(matches) == 0:
+            return CollisionReport.empty()
+        # Otherwise report a collision.
+        particle = matches[0]
+        context = AccountContext(machine_name=attribute)
+        return CollisionReport.collision(
+            particle=particle,
+            context=context,
+            exception=MachineAccountNameSensorException(
+                cls_mthd=method,
+                cls_name=self.__class__.__name__,
+                msg=MachineAccountNameSensorException.MSG,
+                err_code=MachineAccountNameSensorException.ERR_CODE,
+                ex=DuplicateMachineNameException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=MachineAccountNameSensorException.MSG,
-                    err_code=MachineAccountNameSensorException.ERR_CODE,
-                    ex=DuplicateMachineNameException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=DuplicateMachineNameException.MSG,
-                        err_code=DuplicateMachineNameException.ERR_CODE,
-                        var=f"collider_id: {matches[0].id}, "
-                            f"duplicate_machine_name: {target}",
-                    )
+                    msg=DuplicateMachineNameException.MSG,
+                    err_code=DuplicateMachineNameException.ERR_CODE,
+                    var=f"collider_id: {particle.id}, "
+                        f"duplicate_machine_name: {attribute}",
                 )
             )
-        # Otherwise report a collision.
-        return CollisionReport.empty()
+        )
 
     
     

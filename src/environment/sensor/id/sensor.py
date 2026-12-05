@@ -18,11 +18,10 @@ from domain import Model
 from environment import AttributeSensor
 from util import LoggingLevelRouter
 
-P = TypeVar("P", bound="Model")
-T = TypeVar("T", bound="int")
+T = TypeVar("T", bound="Model")
 
 
-class IdSensor(AttributeSensor[P, T], ABC, Generic[P, T]):
+class IdSensor(AttributeSensor[T], ABC, Generic[T]):
     """
     Role:
         -   Sensor
@@ -39,22 +38,19 @@ class IdSensor(AttributeSensor[P, T], ABC, Generic[P, T]):
         AttributeSensor
     """
     
-    ID_IDENTIFIER = "id"
-    
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, target: T, stream: Stack[T]) -> CollisionReport:
+    def execute(self, attribute: int, stream: Stack[T]) -> CollisionReport:
         """
-        Detect if the id of an item in the stream matches the target.
+        Detect if the id of an item in the stream matches the attribute.
 
         Args:
-            target: T
-            stream: Stack[P]
+            attribute: int
+            stream: Stack[T]
         Result:
             CollisionReport
         Raises:
             IdSensorException
         """
         pass
-    
     

@@ -17,11 +17,10 @@ from collection import Stack
 from domain import Model
 from util import LoggingLevelRouter
 
-P = TypeVar("P", bound="Model")
-T = TypeVar("T")
+T = TypeVar("T", bound="Model")
 
 
-class AttributeSensor(ABC, Generic[P, T]):
+class AttributeSensor(ABC, Generic[T]):
     """
     Role:
         -   Sensor
@@ -35,17 +34,16 @@ class AttributeSensor(ABC, Generic[P, T]):
         -   def execute(attractor: T, collection: Stack[P]) -> CollisionReport
 
     Super Class:
-        Sensor
     """
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, target: T, stream: Stack[P]) -> CollisionReport:
+    def execute(self, attribute: T, stream: Stack[T]) -> CollisionReport:
         """
-        Detect if the attribute of an item in the stream matches the target.
+        Detect if the attribute of an item in the stream matches the attribute.
         
         Args:
-            target: T
+            attribute: T
             stream: Stack[P]
         Result:
             CollisionReport
