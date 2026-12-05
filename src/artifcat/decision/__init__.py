@@ -12,7 +12,6 @@ version: 0.0.2
 # Packages
 from .crud import *
 from .computation import *
-from .attack import *
 from .maneuver import *
 from .promotion import *
 

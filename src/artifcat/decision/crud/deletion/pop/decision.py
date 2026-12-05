@@ -26,7 +26,10 @@ class PopDecision(DeletionDecision[P, T], Generic[P, T]):
         1.  Report if a Crud transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[PopRequest]
+        permission: Permission
+        exception: optional[Exception]
+        permission_request: optional[P]
+        transaction_request: Optional[T]
 
     Provides:
 
@@ -37,20 +40,20 @@ class PopDecision(DeletionDecision[P, T], Generic[P, T]):
     def __init__(
             self,
             permission: Permission,
+            exception: Optional[Exception] | None = None,
             transaction_request: Optional[T] | None = None,
             permission_request: Optional[P] | None = None,
-            exception: Optional[Exception] | None = None,
     ):
         """
         Args:
             permission: Permission
             exception: optional[Exception]
-            PERMISSION_request: optional[P]
-            TRANSACTION_request: Optional[T]
+            permission_request: optional[P]
+            transaction_request: Optional[T]
         """
         super().__init__(
-            approval=approval,
-            exception=exception,
             permission=permission,
+            exception=exception,
+            transaction_request=transaction_request,
             permission_request=permission_request,
         )

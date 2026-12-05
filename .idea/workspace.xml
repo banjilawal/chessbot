@@ -5,51 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axis/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axis/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/quadrant/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/quadrant/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/sequence/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/sequence/axis/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/sequence/axis/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/sequence/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/sequence/quadrant/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/artifcat/decision/maneuver/attack/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/artifcat/decision/maneuver/attack/decision.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/sequence/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/sequence/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/east/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/east/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/east/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/east/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/north/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/north/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/north/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/north/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/south/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/south/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/south/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/south/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/west/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/west/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/west/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/west/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/axis/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/axis/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/quadrant/northeast/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/quadrant/northeast/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/quadrant/northwest/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/quadrant/northwest/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/quadrant/southeast/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/quadrant/southeast/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/quadrant/southwest/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/quadrant/southwest/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/quadrant/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/quadrant/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/node/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/node/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/sequencer/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/sequencer/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/sequencer/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/sequencer/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/bishop/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/bishop/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/sequence/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/sequence/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/sequence/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/sequence/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/projection/quadrant/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/projection/quadrant/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/vector/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/vector/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/deletion/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/crud/deletion/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/deletion/pop/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/crud/deletion/pop/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/insertion/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/crud/insertion/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/maneuver/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/maneuver/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/maneuver/decision.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,60 +59,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000971496" />
-      <entry key="S10" value="1.000012516994176" />
-      <entry key="S30" value="1.0357717614532471" />
-      <entry key="S60" value="1.266420405640039" />
-      <entry key="M2" value="1.7292330260182909" />
-      <entry key="M5" value="2.3374314800412543" />
-      <entry key="M10" value="3.3962332779380477" />
-      <entry key="M15" value="8.474604055962397" />
-      <entry key="M30" value="47.954379767905884" />
-      <entry key="H1" value="160.51812348537425" />
-      <entry key="H2" value="411.13804047406694" />
-      <entry key="H4" value="826.7119414995063" />
-      <entry key="D1" value="3659.9158484752115" />
-      <entry key="W1" value="19233.27255538096" />
+      <entry key="MS500" value="1.0000000596873317" />
+      <entry key="S2" value="1.0156304161508414" />
+      <entry key="S5" value="1.189490838007558" />
+      <entry key="S10" value="1.435308003408746" />
+      <entry key="S30" value="1.7767300268430009" />
+      <entry key="S60" value="2.2386236442601417" />
+      <entry key="M2" value="4.4286618569502965" />
+      <entry key="M5" value="13.443588067871511" />
+      <entry key="M10" value="32.22877236307805" />
+      <entry key="M15" value="56.13005512590345" />
+      <entry key="M30" value="139.04320475999992" />
+      <entry key="H1" value="299.6111021447195" />
+      <entry key="H2" value="587.1103116592819" />
+      <entry key="H4" value="1058.5383095545424" />
+      <entry key="D1" value="4040.52378890355" />
+      <entry key="W1" value="19690.543739036322" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.9345576302081415E-292" />
-      <entry key="S10" value="1.3908837586973761E-146" />
-      <entry key="S30" value="2.4049000308910887E-49" />
-      <entry key="S60" value="4.906116567075643E-25" />
-      <entry key="M2" value="7.149094583901368E-13" />
-      <entry key="M5" value="1.6668333824865317E-5" />
-      <entry key="M10" value="0.005417411131531726" />
-      <entry key="M15" value="0.038264807065751506" />
-      <entry key="M30" value="0.2781247074063682" />
-      <entry key="H1" value="0.8664110651541871" />
-      <entry key="H2" value="2.824483694848489" />
-      <entry key="H4" value="10.123922494450866" />
-      <entry key="D1" value="116.28393110163297" />
-      <entry key="W1" value="904.2092482797206" />
+      <entry key="MS500" value="5.0811755368040957E-290" />
+      <entry key="S2" value="5.017278859939899E-73" />
+      <entry key="S5" value="1.5966799454339588E-29" />
+      <entry key="S10" value="6.289108691581371E-15" />
+      <entry key="S30" value="4.284437071375977E-5" />
+      <entry key="S60" value="0.012938012434921873" />
+      <entry key="M2" value="0.2269592152690744" />
+      <entry key="M5" value="1.2977308264628535" />
+      <entry key="M10" value="2.424526600381264" />
+      <entry key="M15" value="3.0455069526314005" />
+      <entry key="M30" value="4.001423998955453" />
+      <entry key="H1" value="5.06155858587723" />
+      <entry key="H2" value="6.939679182299076" />
+      <entry key="H4" value="13.001557327670202" />
+      <entry key="D1" value="115.54052489926353" />
+      <entry key="W1" value="902.4951210303617" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8645372313078652" />
-      <entry key="MS500" value="0.9713074955416333" />
-      <entry key="S2" value="0.992748375440308" />
-      <entry key="S5" value="0.9970930153470574" />
-      <entry key="S10" value="0.9985516138096755" />
-      <entry key="S30" value="1.028615884471978" />
-      <entry key="S60" value="1.2410035674180246" />
-      <entry key="M2" value="1.6944920068611995" />
-      <entry key="M5" value="2.311978440864038" />
-      <entry key="M10" value="3.38587498705336" />
-      <entry key="M15" value="8.500784750050876" />
-      <entry key="M30" value="48.22262093533695" />
-      <entry key="H1" value="161.37483116826337" />
-      <entry key="H2" value="413.95160020865416" />
-      <entry key="H4" value="836.822541433759" />
-      <entry key="D1" value="3776.1818699962623" />
-      <entry key="W1" value="20137.46455523096" />
+      <entry key="MS100" value="0.9592641193252643" />
+      <entry key="MS500" value="0.9917167409443444" />
+      <entry key="S2" value="1.0079738384373356" />
+      <entry key="S5" value="1.1579814682190952" />
+      <entry key="S10" value="1.39810010729585" />
+      <entry key="S30" value="1.754525617175938" />
+      <entry key="S60" value="2.235262800777964" />
+      <entry key="M2" value="4.631624380516867" />
+      <entry key="M5" value="14.70676758415589" />
+      <entry key="M10" value="34.62278342643328" />
+      <entry key="M15" value="59.149996022085254" />
+      <entry key="M30" value="143.02696076322633" />
+      <entry key="H1" value="304.6594668430877" />
+      <entry key="H2" value="594.0381749291373" />
+      <entry key="H4" value="1071.527002178051" />
+      <entry key="D1" value="4156.046818483361" />
+      <entry key="W1" value="20593.02166670976" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -185,7 +148,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/bootstrap/authorization/computation",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/artifcat/decision/maneuver/attack",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -199,18 +162,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\maneuver\attack" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\vector" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\projection" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation\node" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\maneuver" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\maneuver\attack" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\sequence" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\vector" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\endpoint" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\domain\model\searchable\announcement" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\domain\model\searchable\encounter" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -3356,6 +3319,26 @@
           <url>file://$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/projection/quadrant/dispatcher.py</url>
           <line>11</line>
           <option name="timeStamp" value="757" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/artifcat/decision/computation/vector/multiplication/decision.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="759" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/artifcat/decision/crud/insertion/push/account/decision.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="760" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/artifcat/decision/crud/insertion/add/vector/decision.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="761" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/artifcat/decision/maneuver/attack/decision.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="762" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

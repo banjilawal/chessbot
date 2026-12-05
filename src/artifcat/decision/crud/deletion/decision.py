@@ -28,7 +28,10 @@ class DeletionDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         1.  Report if a Crud transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[DeletionRequest]
+        permission: Permission
+        exception: optional[Exception]
+        permission_request: optional[P]
+        transaction_request: Optional[T]
 
     Provides:
         -   def grant(
@@ -56,12 +59,12 @@ class DeletionDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         Args:
             permission: Permission
             exception: optional[Exception]
-            PERMISSION_request: optional[P]
-            TRANSACTION_request: Optional[T]
+            permission_request: optional[P]
+            transaction_request: Optional[T]
         """
         super().__init__(
-            transaction_request=transaction_request,
             exception=exception,
             permission=permission,
             permission_request=permission_request,
+            transaction_request=transaction_request,
         )

@@ -28,7 +28,11 @@ class InsertionDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         1.  Report if an Insertion transaction is permitted.
 
     Attributes:
-    
+        permission: Permission
+        exception: Optional[Exception]
+        permission_request: Optional[P]
+        transaction_request: Optional[T]
+        
     Provides:
         -   def do_nothing() -> InsertionDecision
         

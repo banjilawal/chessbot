@@ -10,6 +10,7 @@ version: 0.0.2
 # =========== ARTIFACT.DECISION.MANEUVER PACKAGE ===========#
 
 # Packages
+from .attack import *
 
 # Modules
 from .decision import ManeuverDecision

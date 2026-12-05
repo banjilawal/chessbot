@@ -9,15 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, Optional, TypeVar, cast
+from typing import Optional, cast
 
 from artifcat import Decision, Permission
 from request import ManeuverPermissionRequest, ManeuverRequest
 
-P = TypeVar("P", bound="ManeuverPermissionRequest")
-T = TypeVar("T", bound="ManeuverRequest")
 
-class ManeuverDecision(Decision[P, T], Generic[P, T]):
+class ManeuverDecision(Decision[ManeuverPermissionRequest, ManeuverRequest]):
     """
     Role:
         - Permission Reporting

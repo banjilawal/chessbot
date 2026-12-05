@@ -1,7 +1,7 @@
-# src/artifact/decision/attack/decision.py
+# src/artifact/decision/attack/attack/decision.py
 
 """
-Module: artfifact.decision.attack.decision
+Module: artfifact.decision.attack.attack.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,10 +12,9 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ManeuverDecision, Permission
-from exchange import AttackPermissionRequest, AttackRequest
+from request import AttackPermissionRequest, AttackRequest
 
-
-class AttackDecision(ManeuverDecision[AttackPermissionRequest, AttackRequest]):
+class AttackDecision(ManeuverDecision):
     """
     Role:
         - Permission Reporting
@@ -24,6 +23,8 @@ class AttackDecision(ManeuverDecision[AttackPermissionRequest, AttackRequest]):
         1.  Report if an Attack transaction is permitted.
 
     Attributes:
+        permission: Permission
+        exception: Optional[Exception]
         transaction_request: Optional[AttackRequest]
         permission_request: Optional[AttackPermissionRequest]
 
@@ -53,11 +54,11 @@ class AttackDecision(ManeuverDecision[AttackPermissionRequest, AttackRequest]):
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
-    #
-    # @property
-    # def transaction_request(self) -> Optional[AttackRequest]:
-    #     return cast(AttackRequest, super().transaction_request)
-    #
-    # @property
-    # def permission_request(self) -> Optional[AttackPermissionRequest]:
-    #     return cast(AttackPermissionRequest, super().permission_request)
+
+    @property
+    def transaction_request(self) -> Optional[AttackRequest]:
+        return cast(AttackRequest, super().transaction_request)
+
+    @property
+    def permission_request(self) -> Optional[AttackPermissionRequest]:
+        return cast(AttackPermissionRequest, super().permission_request)
