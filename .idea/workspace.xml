@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="" />
+    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -49,61 +51,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.3120826372254029" />
-      <entry key="MS500" value="1.792234810924969" />
-      <entry key="S2" value="1.94343825089536" />
-      <entry key="S5" value="1.976979367634513" />
-      <entry key="S10" value="1.9884464171680745" />
-      <entry key="S30" value="2.4762986315962907" />
-      <entry key="S60" value="9.499558138522968" />
-      <entry key="M2" value="35.15854813621628" />
-      <entry key="M5" value="87.83399985408991" />
-      <entry key="M10" value="123.12462998320807" />
-      <entry key="M15" value="144.2208748883982" />
-      <entry key="M30" value="204.9581594430762" />
-      <entry key="H1" value="306.8036672458833" />
-      <entry key="H2" value="441.71896020931825" />
-      <entry key="H4" value="645.6109960186063" />
-      <entry key="D1" value="3187.2333643849993" />
-      <entry key="W1" value="18614.00180498163" />
+      <entry key="MS100" value="1.0000801517506064" />
+      <entry key="MS500" value="1.4953121651042514" />
+      <entry key="S2" value="4.660420476176709" />
+      <entry key="S5" value="9.756060632469529" />
+      <entry key="S10" value="19.332494084255032" />
+      <entry key="S30" value="54.93386607805729" />
+      <entry key="S60" value="90.11104306424386" />
+      <entry key="M2" value="124.40094605515364" />
+      <entry key="M5" value="158.47111331356635" />
+      <entry key="M10" value="183.04694834395153" />
+      <entry key="M15" value="206.97349478504643" />
+      <entry key="M30" value="281.604951644179" />
+      <entry key="H1" value="409.5289253314424" />
+      <entry key="H2" value="581.3037020295761" />
+      <entry key="H4" value="816.4569318315285" />
+      <entry key="D1" value="3375.983305244827" />
+      <entry key="W1" value="18815.62654165647" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.1234115830746529E-238" />
-      <entry key="S10" value="1.0599111203655965E-119" />
-      <entry key="S30" value="2.1966278368079517E-40" />
-      <entry key="S60" value="1.4821068271280374E-20" />
-      <entry key="M2" value="1.2200928840327263E-10" />
-      <entry key="M5" value="1.2734639938799118E-4" />
-      <entry key="M10" value="0.0204974555586158" />
-      <entry key="M15" value="0.13648393607865303" />
-      <entry key="M30" value="1.0811356682157798" />
-      <entry key="H1" value="3.889667210753242" />
-      <entry key="H2" value="10.624762848678902" />
-      <entry key="H4" value="22.58627003925848" />
-      <entry key="D1" value="134.71619411274972" />
-      <entry key="W1" value="923.5833938751555" />
+      <entry key="S2" value="1.8831625362354033E-269" />
+      <entry key="S5" value="3.235602201817678E-108" />
+      <entry key="S10" value="1.798777974575433E-54" />
+      <entry key="S30" value="1.2161650551103545E-18" />
+      <entry key="S60" value="1.1027987373543519E-9" />
+      <entry key="M2" value="3.3208413653090145E-5" />
+      <entry key="M5" value="0.01616230447782434" />
+      <entry key="M10" value="0.12783406492779978" />
+      <entry key="M15" value="0.2672482247229789" />
+      <entry key="M30" value="0.8541876432264087" />
+      <entry key="H1" value="2.926533586197149" />
+      <entry key="H2" value="8.864184025884768" />
+      <entry key="H4" value="20.54352358852485" />
+      <entry key="D1" value="132.58416154610705" />
+      <entry key="W1" value="921.4970495335245" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.186441391577936" />
-      <entry key="MS500" value="1.7575054741423455" />
-      <entry key="S2" value="1.934012077361138" />
-      <entry key="S5" value="1.9731429769434017" />
-      <entry key="S10" value="1.9865169539121335" />
-      <entry key="S30" value="2.475486628673604" />
-      <entry key="S60" value="9.497870663304177" />
-      <entry key="M2" value="35.15425085090421" />
-      <entry key="M5" value="87.82270738723196" />
-      <entry key="M10" value="123.13109384775606" />
-      <entry key="M15" value="144.3425001720691" />
-      <entry key="M30" value="206.02154098008396" />
-      <entry key="H1" value="310.6736016242261" />
-      <entry key="H2" value="452.3230632197162" />
-      <entry key="H4" value="668.1774624709577" />
-      <entry key="D1" value="3321.9301940278283" />
-      <entry key="W1" value="19537.567778359513" />
+      <entry key="MS100" value="0.001143976257485202" />
+      <entry key="MS500" value="0.7274981307317147" />
+      <entry key="S2" value="4.3302666342832765" />
+      <entry key="S5" value="9.597688591663273" />
+      <entry key="S10" value="19.241084344719166" />
+      <entry key="S30" value="54.891279783196964" />
+      <entry key="S60" value="90.07744400754508" />
+      <entry key="M2" value="124.36029987401942" />
+      <entry key="M5" value="158.44252786133916" />
+      <entry key="M10" value="183.13525186050498" />
+      <entry key="M15" value="207.20529479869774" />
+      <entry key="M30" value="282.4298667025465" />
+      <entry key="H1" value="412.4299614707296" />
+      <entry key="H2" value="590.1443803591628" />
+      <entry key="H4" value="836.9790741447405" />
+      <entry key="D1" value="3508.5478220529203" />
+      <entry key="W1" value="19737.106123969723" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -2983,13 +2985,6 @@
           <line>12</line>
           <option name="timeStamp" value="678" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" log-message="true" suspend="NONE" type="python-line">
-          <url>file://$PROJECT_DIR$/src/environment/sensor/id/sensor.py</url>
-          <line>58</line>
-          <log-expression expression="  &#10;        ## --- Perform the check on the unique id attribute all Accounts have. ---##&#10;        for item in collection.items:&#10;            ## Handle the case there are duplicate ids.&#10;            if item.id == attractor.id:&#10;                ## Send an exception chain in the  report.&#10;                return CollisionReport.report_duplicate(&#10;                    attractor=attractor,&#10;                    collider=item,&#10;                    attribute=&quot;id&quot;,&#10;                    value=item.id,&#10;                    exception=AccountCollisionSensorException(&#10;                        cls_mthd=method,&#10;                        cls_name=self.__class__.__name__,&#10;                        msg=AccountCollisionSensorException.MSG,&#10;                        err_code=AccountCollisionSensorException.ERR_CODE,&#10;                        ex=AccountIdCollisionException(&#10;                            cls_mthd=method,&#10;                            cls_name=self.__class__.__name__,&#10;                            msg=AccountIdCollisionException.MSG,&#10;                            err_code=AccountIdCollisionException.ERR_CODE,&#10;                        )&#10;                    )&#10;                )&#10;        ## --- Run collision tests on unique sub class attributes. ---##&#10;        &#10;        ## Human account uniqueness branch.&#10;        if isinstance(attractor, HumanAccount):&#10;            return self._human_account_collider(&#10;                human_attractor=attractor,&#10;                humans=collection.human_accounts,&#10;                parent_method=method,&#10;            )&#10;        ## Otherwise run the default sub-collider.&#10;        return self._machine_account_collider(&#10;                machine_attractor=attractor,&#10;                machines=collection.machine_accounts,&#10;                parent_method=method,&#10;            )&#10;            &#10;    @LoggingLevelRouter.monitor&#10;    def _human_account_collider(&#10;            self,&#10;            human_attractor: HumanAccount,&#10;            humans: List[HumanAccount],&#10;            parent_method: str&#10;    ) -&gt; CollisionReport:&#10;        &quot;&quot;&quot;duplicate_email_detector&quot;&quot;&quot;&#10;        ## Set up the target.&#10;        attribute = &quot;email&quot;&#10;        target = human_attractor.email.upper()&#10;        &#10;        ## --- Run the collider. ---##&#10;        for human in humans:&#10;            ## Handle the case that an email address is shared.&#10;            if human.email.upper() == target:&#10;                ## Send an exception chain in the report.&#10;                return CollisionReport.report_duplicate(&#10;                    attractor=human_attractor,&#10;                    collider=human,&#10;                    attribute=attribute,&#10;                    value=target,&#10;                    exception=AccountCollisionSensorException(&#10;                        cls_mthd=parent_method,&#10;                        cls_name=self.__class__.__name__,&#10;                        ex=AccountEmailCollisionException()&#10;                    )&#10;                )&#10;        ## Otherwise report the attractor is unique&#10;        return CollisionReport.report_no_duplicates(attractor=human_attractor)&#10;    &#10;    @LoggingLevelRouter.monitor&#10;    def _machine_account_collider(&#10;            self,&#10;            machine_attractor: MachineAccount,&#10;            machines: List[MachineAccount],&#10;            parent_method: str&#10;    ):&#10;        &quot;&quot;&quot;duplicate_machine_name_detector&quot;&quot;&quot;&#10;        ## Set up the target.&#10;        attribute = &quot;machine_name&quot;&#10;        target = machine_attractor.name.upper()&#10;        &#10;        ## --- Run the collider. ---##&#10;        for machine in machines:&#10;            ## Handle the case that a machine_name is shared.&#10;            if machine.name.upper() == target:&#10;                ## Send an exception chain in the report.&#10;                return CollisionReport.report_duplicate(&#10;                    attractor=machine_attractor,&#10;                    collider=machine,&#10;                    attribute=attribute,&#10;                    value=target,&#10;                    exception=AccountCollisionSensorException(&#10;                        cls_mthd=parent_method,&#10;                        cls_name=self.__class__.__name__,&#10;                        msg=AccountCollisionSensorException.MSG,&#10;                        err_code=AccountCollisionSensorException.ERR_CODE,&#10;                        ex=AccountMachineCollisionException()&#10;                    )&#10;                )&#10;        ## Otherwise report the attractor is unique.&#10;        return CollisionReport.report_no_duplicates(attractor=machine_attractor)" language="Python" />
-          <placement>INTER_LINE</placement>
-          <option name="timeStamp" value="679" />
-        </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/environment/detector/detector.py</url>
           <line>11</line>
@@ -3000,11 +2995,6 @@
           <line>132</line>
           <placement>INTER_LINE</placement>
           <option name="timeStamp" value="683" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/environment/sensor/account/sensor.py</url>
-          <line>11</line>
-          <option name="timeStamp" value="684" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/authorization/permitter/crud/deletion/pop/account/permitter.py</url>
@@ -3312,6 +3302,11 @@
           <url>file://$PROJECT_DIR$/src/domain/model/searchable/encounter/__init__.py</url>
           <line>12</line>
           <option name="timeStamp" value="755" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/environment/sensor/id/account/sensor.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="756" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
