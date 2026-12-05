@@ -14,12 +14,12 @@ from typing import Any, Optional, cast
 from artifcat import DistanceDecision
 from authorization import DistanceComputationPermitter
 from request import DistanceComputationPermissionRequest, DistanceRequest, EuclideanDistanceRequest
-from transit import ComputationPermissionDispatcher
+from transit import VectorComputationPermission
 from util import LoggingLevelRouter
 
 
-class DistanceComputationPermissionDispatcher(
-    ComputationPermissionDispatcher[DistanceComputationPermissionRequest]
+class DistanceVectorComputationPermission(
+    VectorComputationPermission[DistanceComputationPermissionRequest]
 ):
     """
     Role
@@ -67,7 +67,7 @@ class DistanceComputationPermissionDispatcher(
         Returns:
             DistanceComputationDecision
         Raises:
-            DistanceComputationPermissionDispatcherException
+            DistanceVectorComputationPermissionException
         """
         method = f"{self.__class__.__name__}.execution"
         
@@ -76,11 +76,11 @@ class DistanceComputationPermissionDispatcher(
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return DistanceDecision.denial(
-                exception=DistanceComputationPermissionDispatcherException(
+                exception=DistanceVectorComputationPermissionException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=DistanceComputationPermissionDispatcherException.MSG,
-                    err_code=DistanceComputationPermissionDispatcherException.ERR_CODE,
+                    msg=DistanceVectorComputationPermissionException.MSG,
+                    err_code=DistanceVectorComputationPermissionException.ERR_CODE,
                     ex=decision.exception,
                 )
             )

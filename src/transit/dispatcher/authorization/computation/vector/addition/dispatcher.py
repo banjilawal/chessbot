@@ -14,12 +14,12 @@ from typing import Any, Optional, cast
 from artifcat import VectorAdditionDecision
 from authorization import VectorAdditionPermitter
 from request import VectorAdditionPermissionRequest, VectorAdditionRequest
-from transit import ComputationPermissionDispatcher
+from transit import VectorComputationPermission
 from util import LoggingLevelRouter
 
 
 class VectorAdditionPermissionDispatcher(
-    ComputationPermissionDispatcher[VectorAdditionPermissionRequest]
+    VectorComputationPermission[VectorAdditionPermissionRequest]
 ):
     """
     Role
