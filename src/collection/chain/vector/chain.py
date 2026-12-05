@@ -21,12 +21,8 @@ from util import LoggingLevelRouter
 
 class VectorChain(Chain[VectorNode]):
     
-    def __init__(
-            self,
-            head: Optional[VectorNode] | None = None,
-            tail: Optional[VectorNode] | None = None,
-    ):
-        super().__init__(head=head or VectorNode(), tail=tail or VectorNode())
+    def __init__():
+        super().__init__()
         
     @property
     def head(self) -> VectorNode:

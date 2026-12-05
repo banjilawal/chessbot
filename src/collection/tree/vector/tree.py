@@ -16,7 +16,7 @@ from domain import Vector, VectorNode
 
 
 
-class VectorTree(Tree[Vector]):
+class VectorTree(Tree[VectorNode]):
     """
     Role:
         - Data Holder
@@ -41,7 +41,7 @@ class VectorTree(Tree[Vector]):
             root: VectorNode
             branches: Optional[List[VectorChain]]
         """
-        super().__init__(root=root, branches=branches)
+        super().__init__(root=root, branches=branches or [])
         
     @property
     def root(self) -> VectorNode:

@@ -30,14 +30,10 @@ class Chain(DataStruct[T], ABC, Generic[T]):
     _tail: T
     _size: int
     
-    def __init__(
-            self,
-            head: Optional[T] | None = None,
-            tail: Optional[T] | None = None,
-    ):
+    def __init__(self):
         super().__init__()
-        self._head = head or Node()
-        self._tail = tail or Node()
+        self._head = Node()
+        self._tail = Node()
         
         self._head.previous = None
         self._tail.next = None
@@ -68,12 +64,28 @@ class Chain(DataStruct[T], ABC, Generic[T]):
         return (
                 self._head.next == self._tail and
                 self._tail.previous == self._head and
+                self.head.previous is None and
+                self.tail.next is None and
                 self._size == 0
         )
     
     @property
     def is_not_empty(self) -> bool:
         return not self.is_empty
+    
+    @property
+    def is_cycle(self) -> bool:
+        return (
+                self._head.next == self._tail and
+                self._tail.previous == self._head and
+                self._head.previous == self._tail and
+                self._tail.next == self._head and
+                self._size > 0
+        )
+    
+    @property
+    def is_not_cycle(self) -> bool:
+        return not self.is_cycle
     
     @property
     def iterator(self) -> ChainIterator:

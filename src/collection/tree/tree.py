@@ -54,7 +54,6 @@ class Tree(ABC, Generic[T]):
     def branches(self) -> List[Chain[T]]:
         return self._branches
     
-    
     @property
     def is_headless(self) -> bool:
         return self.root.is_empty
