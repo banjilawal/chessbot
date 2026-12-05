@@ -85,9 +85,42 @@ class SequencePermissionDispatcher(
                 )
             )
         # --- Extract the requests for  processing. ---#
-        permission_request = cast(SequencePermissionRequest, decision.permission_request)
-        transaction_request = cast(SequenceRequest, decision.transaction_request)
-
+        permission_request = decision.permission_request
+        transaction_request = decision.transaction_request
+        
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            return SequenceDecision.denial(
+                exception=SequencePermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=SequencePermissionDispatcherException.MSG,
+                    err_code=SequencePermissionDispatcherException.ERR_CODE,
+                    ex=SequencePermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=SequencePermissionRequestNullException.MSG,
+                        err_code=SequencePermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            return SequenceDecision.denial(
+                exception=SequencePermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=SequencePermissionDispatcherException.MSG,
+                    err_code=SequencePermissionDispatcherException.ERR_CODE,
+                    ex=SequenceRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=SequenceRequestNullException.MSG,
+                        err_code=SequenceRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        
         # --- Prepare and forward the transaction approval. ---#
         return SequenceDecision.grant(
             transaction_request=transaction_request,

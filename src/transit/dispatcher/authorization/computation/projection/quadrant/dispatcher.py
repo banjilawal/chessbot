@@ -85,8 +85,41 @@ class QuadrantProjectionPermissionDispatcher(
                 )
             )
         # --- Extract the requests for quadrant processing. ---#
-        permission_request = cast(QuadrantProjectionPermissionRequest, decision.permission_request)
-        transaction_request = cast(QuadrantProjectionRequest, decision.transaction_request)
+        permission_request = decision.permission_request
+        transaction_request = decision.transaction_request
+        
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            return QuadrantProjectionDecision.denial(
+                exception=QuadrantProjectionPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=QuadrantProjectionPermissionDispatcherException.MSG,
+                    err_code=QuadrantProjectionPermissionDispatcherException.ERR_CODE,
+                    ex=QuadrantProjectionPermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=QuadrantProjectionPermissionRequestNullException.MSG,
+                        err_code=QuadrantProjectionPermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            return QuadrantProjectionDecision.denial(
+                exception=QuadrantProjectionPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=QuadrantProjectionPermissionDispatcherException.MSG,
+                    err_code=QuadrantProjectionPermissionDispatcherException.ERR_CODE,
+                    ex=QuadrantProjectionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=QuadrantProjectionRequestNullException.MSG,
+                        err_code=QuadrantProjectionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
 
         # --- Prepare and forward the transaction approval. ---#
         return QuadrantProjectionDecision.grant(

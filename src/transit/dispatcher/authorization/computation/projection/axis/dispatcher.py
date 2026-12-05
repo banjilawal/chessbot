@@ -85,8 +85,41 @@ class AxisProjectionPermissionDispatcher(
                 )
             )
         # --- Extract the requests for axial processing. ---#
-        permission_request = cast(AxisProjectionPermissionRequest, decision.permission_request)
-        transaction_request = cast(AxisProjectionRequest, decision.transaction_request)
+        permission_request = decision.permission_request
+        transaction_request = decision.transaction_request
+        
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            return AxisProjectionDecision.denial(
+                exception=AxisProjectionPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=AxisProjectionPermissionDispatcherException.MSG,
+                    err_code=AxisProjectionPermissionDispatcherException.ERR_CODE,
+                    ex=AxisProjectionPermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=AxisProjectionPermissionRequestNullException.MSG,
+                        err_code=AxisProjectionPermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            return AxisProjectionDecision.denial(
+                exception=AxisProjectionPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=AxisProjectionPermissionDispatcherException.MSG,
+                    err_code=AxisProjectionPermissionDispatcherException.ERR_CODE,
+                    ex=AxisProjectionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=AxisProjectionRequestNullException.MSG,
+                        err_code=AxisProjectionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
 
         # --- Prepare and forward the transaction approval. ---#
         return AxisProjectionDecision.grant(
