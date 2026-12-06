@@ -144,10 +144,10 @@ class AxisProjector(SpaceProjector[T], Generic[T]):
         v = cast(Vector, computation.payload)
         
         node = VectorNode()
-        if (delta.x >= 0 and delta.y >= 0) or (delta.x > 0 and delta.y < 0):
+        if (delta.x >= 0 and delta.y == 0) or (delta.x == 0 and delta.y >= 0):
             node = VectorNode(content=v, previous=origin)
             origin.next = node
-        if (delta.x < 0 or delta.y < 0 )or (delta.x < 0 and delta.y > 0):
+        if (delta.x < 0 and delta.y == 0 )or (delta.x == 0 and delta.y < 0):
             node = VectorNode(content=v, next=origin)
             origin.previous = node
         # --- Forward the work product to the caller. ---#
