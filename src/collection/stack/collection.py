@@ -12,7 +12,6 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Generic, Iterator, List, Optional, TypeVar
 
-from artifcat import DeletionResult, InsertionResult, SearchResult
 from collection import DataStruct
 from domain import Model
 
@@ -25,21 +24,20 @@ class Stack(DataStruct, ABC, Generic[T]):
         -   Collection
 
     Responsibilities:
-        1.  Interface for defining reliable stack of unique items.
+        1.  Stack of immutable, unique items
 
     Attributes:
+        size: int
         items: List[T]
+        iterator: Iterator[T]
 
     Provides:
-        size: int
         is_empty: bool
         is_not_empty: bool
-        iterator: Iterator[T]
 
     Super Class:
         DataStruct
     """
-    
     _items: List[T]
     
     def __init__(self, items: Optional[List[T]] | None = None):
@@ -61,21 +59,6 @@ class Stack(DataStruct, ABC, Generic[T]):
     @property
     def is_not_empty(self) -> bool:
         return not self.is_empty
-    
-    @property
-    @abstractmethod
-    def push(self) -> InsertionResult:
-        pass
-    
-    @property
-    @abstractmethod
-    def search(self) -> SearchResult[List[T]]:
-        pass
-    
-    @property
-    @abstractmethod
-    def pop(self) -> DeletionResult[T]:
-        pass
     
     @property
     @abstractmethod
