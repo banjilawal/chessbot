@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import cast
 
 from domain import QuadrantDestination, QuadrantStepFunction, Vector, VectorNode
-from operation import SoutheastQuadrantNodeStepper
+from operation import SoutheastQuadrantProjector
 from request import QuadrantSequenceRequest
 from surface import SoutheastQuadrant
 
@@ -27,9 +27,9 @@ class SoutheastQuadrantSequenceRequest(QuadrantSequenceRequest[SoutheastQuadrant
 
      Attributes:
         id: int
-        node: VectorNode
+        origin: VectorNode
         terminus: Vector
-        step_function: SoutheastQuadrantNodeStepper
+        step_function: SoutheastQuadrantProjector
 
      Provides:
 
@@ -40,22 +40,22 @@ class SoutheastQuadrantSequenceRequest(QuadrantSequenceRequest[SoutheastQuadrant
     def __init__(
             self,
             id: int,
-            node: VectorNode,
+            origin: VectorNode,
             terminus: Vector = QuadrantDestination.SOUTHEAST.vector,
-            step_function: SoutheastQuadrantNodeStepper = SoutheastQuadrantNodeStepper()
+            step_function: SoutheastQuadrantProjector = SoutheastQuadrantProjector()
     ):
         """
         Args:
             id: int
-            node: VectorNode
+            origin: VectorNode
             terminus: Vector
-            step_function: SoutheastQuadrantNodeStepper
+            step_function: SoutheastQuadrantProjector
         """
         super().__init__(id=id, node=node, terminus=terminus, step_function=step_function)
     
     @property
-    def step_function(self) -> SoutheastQuadrantNodeStepper:
-        return cast(SoutheastQuadrantNodeStepper, super().step_function)
+    def step_function(self) -> SoutheastQuadrantProjector:
+        return cast(SoutheastQuadrantProjector, super().step_function)
     
     def __eq__(self, other):
         if other is self: return True

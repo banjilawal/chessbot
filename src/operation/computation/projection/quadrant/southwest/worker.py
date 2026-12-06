@@ -14,7 +14,7 @@ from typing import cast
 from domain import QuadrantStepFunction
 
 
-class SouthwestQuadrantNodeStepper(QuadrantNodeStepper):
+class SouthwestQuadrantProjector(QuadrantProjector):
     """
     Role:
         -   Computation
@@ -32,7 +32,7 @@ class SouthwestQuadrantNodeStepper(QuadrantNodeStepper):
         def next(self, vector: Vector) -> ComputationResult
 
     Super Class:
-        QuadrantNodeStepper
+        QuadrantProjector
     """
 
     

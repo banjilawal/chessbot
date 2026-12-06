@@ -15,11 +15,10 @@ from typing import Generic, Optional, TypeVar, cast
 from domain import Vector, VectorNode
 from operation import AxisProjector
 from request import SequenceRequest
-from surface import Axis
 
-T = TypeVar("T", bound="Axis")
+T = TypeVar("T", bound="AxisProjector")
 
-class AxisSequenceRequest(SequenceRequest, ABC, Generic[T]):
+class AxisSequenceRequest(SequenceRequest[T], Generic[T]):
     """
      Role:
          -  Messaging
@@ -28,43 +27,35 @@ class AxisSequenceRequest(SequenceRequest, ABC, Generic[T]):
          1. Provide a Computer details about a job.
 
      Attributes:
-        id: int
-        node: VectorNode
-        terminus: Vector
-        step_function: AxisNodeStepper
 
      Provides:
 
      Super Class:
-        VectorNodeSequenceRequest
+        SequenceRequest
      """
 
-    _delta: Vector
     
     def __init__(
             self,
             id: int,
-            node: VectorNode,
             terminus: Vector,
-            step_function: AxisProjector,
+            origin: VectorNode,
+            step_function: T,
     ):
         """
         Args:
             id: int
-            node: VectorNode
             terminus: Vector
-            step_function: AxisNodeStepper
+            origin: VectorNode
+            step_function: T
         """
         super().__init__(
-            id,
-            node=node,
+            id=id,
             terminus=terminus,
-            step_function=step_function
+            origin=origin,
+            step_function=step_function.permitter,
         )
-    
-    @property
-    def step_function(self) -> AxisProjector:
-        return cast(AxisProjector, super().step_function)
+
     
     def __eq__(self, other):
         if other is self: return True

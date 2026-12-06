@@ -16,7 +16,7 @@ from operation import QuadrantProjector
 from request import NortheastQuadrantProjectionRequest
 
 
-class NortheastQuadrantNodeStepper(QuadrantProjector[NortheastQuadrantProjectionRequest]):
+class NortheastQuadrantProjector(QuadrantProjector[NortheastQuadrantProjectionRequest]):
     """
     Role:
         -   Computation
@@ -34,7 +34,7 @@ class NortheastQuadrantNodeStepper(QuadrantProjector[NortheastQuadrantProjection
         def next(self, vector: Vector) -> ComputationResult
 
     Super Class:
-        QuadrantNodeStepper
+        QuadrantProjector
     """
 
     

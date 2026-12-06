@@ -90,7 +90,7 @@ class Sequencer(Computer[SequenceRequest]):
                 an exception chain in the ComputationResult.
             3.  Otherwise, cast the build product, then send in the success result.
         Args:
-            request: VectorNodeSequenceRequest
+            request: SequenceRequest
         Returns:
             ComputationResult[VectorChain]
         Raises:

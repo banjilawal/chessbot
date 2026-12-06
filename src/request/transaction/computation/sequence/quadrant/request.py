@@ -29,29 +29,29 @@ class QuadrantSequenceRequest(SequenceRequest, ABC, Generic[T]):
 
      Attributes:
         id: int
-        node: VectorNode
+        origin: VectorNode
         terminus: Vector
-        step_function: QuadrantNodeStepper
+        step_function: QuadrantProjector
 
      Provides:
 
      Super Class:
-        VectorNodeSequenceRequest
+        SequenceRequest
      """
     
     def __init__(
             self,
             id: int,
-            node: VectorNode,
+            origin: VectorNode,
             terminus: Vector,
             step_function: QuadrantProjector,
     ):
         """
         Args:
             id: int
-            node: VectorNode
+            origin: VectorNode
             terminus: Vector
-            step_function: QuadrantNodeStepper
+            step_function: QuadrantProjector
         """
         super().__init__(
             id,

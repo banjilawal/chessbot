@@ -11,10 +11,12 @@ from __future__ import annotations
 
 from domain import QuadrantStepFunction, VectorNode
 from request import QuadrantProjectionRequest
-from surface import SouthwestQuadrant
+from space import SouthwestQuadrant
 
 
-class SouthwestQuadrantProjectionRequest(QuadrantProjectionRequest[SouthwestQuadrant]):
+class SouthwestQuadrantProjectionRequest(
+    QuadrantProjectionRequest[SouthwestQuadrant]
+):
     """
      Role:
          -  Messaging

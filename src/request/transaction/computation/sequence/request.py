@@ -9,17 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
 from typing import Generic, TypeVar
 
 from domain import Vector, VectorNode
 from operation import SpaceProjector
 from request import ComputationRequest
-from surface import Space
 
-T = TypeVar("T", bound="Space")
+T = TypeVar("T", bound="SpaceProjector")
 
-class SequenceRequest(ComputationRequest, ABC, Generic[T]):
+class SequenceRequest(ComputationRequest, Generic[T]):
     """
      Role:
          -  Messaging
@@ -30,30 +28,30 @@ class SequenceRequest(ComputationRequest, ABC, Generic[T]):
      Attributes:
          id: int
          origin: VectorNode
-         step_function: SpaceNodeStepper[T]
+         step_function: T
 
      Provides:
 
      Super Class:
         ComputationRequest
      """
-    _origin: VectorNode
     _terminus: Vector
-    _step_function: SpaceProjector[T]
+    _origin: VectorNode
+    _step_function: T
     
     def __init__(
             self,
             id: int,
-            origin: VectorNode,
             terminus: Vector,
-            step_function: SpaceProjector[T],
+            origin: VectorNode,
+            step_function: T,
     ):
         """
         Args:
             id: int
-            origin: VectorNode
             terminus: Vector
-            step_function: SpaceNodeStepper[T]
+            origin: VectorNode
+            step_function: T
         """
         super().__init__(id)
         self._origin = origin
@@ -69,7 +67,7 @@ class SequenceRequest(ComputationRequest, ABC, Generic[T]):
         return self._terminus
     
     @property
-    def step_function(self) -> SpaceProjector:
+    def step_function(self) -> T:
         return self._step_function
     
     def __eq__(self, other):

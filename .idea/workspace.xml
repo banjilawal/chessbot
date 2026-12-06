@@ -6,28 +6,41 @@
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/axis/east/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/axis/east/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/axis/north/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/axis/north/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/axis/south/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/axis/south/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/axis/west/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/axis/west/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/axis/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/axis/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/microservice.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northeast/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northeast/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northeast/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northeast/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northwest/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northwest/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northwest/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northwest/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southeast/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southeast/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southeast/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southeast/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southwest/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southwest/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southwest/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southwest/worker.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/worker.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/operation/computation/sequencer/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/sequencer/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/vector/addition/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/vector/addition/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/vector/distance/euclidean/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/vector/distance/euclidean/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/vector/distance/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/vector/distance/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/vector/product/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/vector/product/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/sequence/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/sequence/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/east/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/east/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/north/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/north/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/south/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/south/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/west/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/west/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/northeast/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/northeast/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/northwest/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/northwest/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/southeast/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/southeast/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/southwest/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/quadrant/southwest/request.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/vector/multiplication/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/vector/multiplication/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/vector/multiplication/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/vector/multiplication/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/east/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/east/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/north/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/north/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/south/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/south/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/west/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/west/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/northeast/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/northeast/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/northwest/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/northwest/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/southeast/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/southeast/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/southwest/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/southwest/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/request.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/vector/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/vector/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/attack/signature/pawn/maneuver/pattern.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/attack/signature/pawn/maneuver/pattern.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,61 +86,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000010391678" />
-      <entry key="MS500" value="1.027257627600014" />
-      <entry key="S2" value="1.6088782629394807" />
-      <entry key="S5" value="2.228029789234368" />
-      <entry key="S10" value="2.565916102155753" />
-      <entry key="S30" value="3.0593437327246966" />
-      <entry key="S60" value="3.8150929885236557" />
-      <entry key="M2" value="5.148983308630283" />
-      <entry key="M5" value="10.774286065984585" />
-      <entry key="M10" value="41.50060661053921" />
-      <entry key="M15" value="88.04417510523679" />
-      <entry key="M30" value="242.85554959802747" />
-      <entry key="H1" value="538.1060743218754" />
-      <entry key="H2" value="977.9450085072478" />
-      <entry key="H4" value="1500.2556531498105" />
-      <entry key="D1" value="4620.201500000595" />
-      <entry key="W1" value="20736.603460804465" />
+      <entry key="MS100" value="1.0000000000000762" />
+      <entry key="MS500" value="1.0023780586302011" />
+      <entry key="S2" value="1.2208287628703662" />
+      <entry key="S5" value="1.5465403817153192" />
+      <entry key="S10" value="1.7392836950151944" />
+      <entry key="S30" value="1.9042123006532596" />
+      <entry key="S60" value="1.951529314386735" />
+      <entry key="M2" value="2.0411511286055815" />
+      <entry key="M5" value="3.4598916744838046" />
+      <entry key="M10" value="7.643804098726232" />
+      <entry key="M15" value="11.887112306385195" />
+      <entry key="M30" value="31.132467166030654" />
+      <entry key="H1" value="141.7882898834922" />
+      <entry key="H2" value="494.49145263260635" />
+      <entry key="H4" value="1104.2755929484513" />
+      <entry key="D1" value="4516.145084128129" />
+      <entry key="W1" value="20770.474251836964" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.0527082313212944E-228" />
-      <entry key="S5" value="6.440553727763022E-92" />
-      <entry key="S10" value="2.537824605397902E-46" />
-      <entry key="S30" value="6.331217032084114E-16" />
-      <entry key="S60" value="2.51619097687042E-8" />
-      <entry key="M2" value="1.586250604753857E-4" />
-      <entry key="M5" value="0.030217945742587068" />
-      <entry key="M10" value="0.1774845906596633" />
-      <entry key="M15" value="0.3407532574216811" />
-      <entry key="M30" value="0.7972729897331475" />
-      <entry key="H1" value="1.4490319191316472" />
-      <entry key="H2" value="2.2373946924094126" />
-      <entry key="H4" value="3.667249751880646" />
-      <entry key="D1" value="71.2696817277876" />
-      <entry key="W1" value="838.9759662858625" />
+      <entry key="S2" value="5.912387877350753E-94" />
+      <entry key="S5" value="5.113345840138941E-38" />
+      <entry key="S10" value="2.261270846258886E-19" />
+      <entry key="S30" value="6.092657636277674E-7" />
+      <entry key="S60" value="7.861626685534433E-4" />
+      <entry key="M2" value="0.030310425957324732" />
+      <entry key="M5" value="0.32818451437852914" />
+      <entry key="M10" value="0.7874864017245752" />
+      <entry key="M15" value="1.0674550885320027" />
+      <entry key="M30" value="1.4714720971045843" />
+      <entry key="H1" value="1.9059418081417385" />
+      <entry key="H2" value="2.679236205761629" />
+      <entry key="H4" value="4.159082773240893" />
+      <entry key="D1" value="67.6230244182521" />
+      <entry key="W1" value="831.1629409859136" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9659363391026653" />
-      <entry key="MS500" value="1.0202289583452377" />
-      <entry key="S2" value="1.6062961541764524" />
-      <entry key="S5" value="2.2266019550781366" />
-      <entry key="S10" value="2.5644819767936995" />
-      <entry key="S30" value="3.0253116281915675" />
-      <entry key="S60" value="3.729905975052103" />
-      <entry key="M2" value="5.041259876916287" />
-      <entry key="M5" value="10.712586327057332" />
-      <entry key="M10" value="41.610226351064085" />
-      <entry key="M15" value="88.33028705000692" />
-      <entry key="M30" value="243.61586074409223" />
-      <entry key="H1" value="539.5297409547387" />
-      <entry key="H2" value="980.1643757138654" />
-      <entry key="H4" value="1503.9098586729185" />
-      <entry key="D1" value="4691.457907435225" />
-      <entry key="W1" value="21575.56303913648" />
+      <entry key="MS100" value="0.003879267560300921" />
+      <entry key="MS500" value="0.3295427370278219" />
+      <entry key="S2" value="0.8628535442992543" />
+      <entry key="S5" value="1.3012524675199297" />
+      <entry key="S10" value="1.5834491030567879" />
+      <entry key="S30" value="1.842294816940891" />
+      <entry key="S60" value="1.9198855781922148" />
+      <entry key="M2" value="2.0539739640421883" />
+      <entry key="M5" value="3.7736816896803376" />
+      <entry key="M10" value="8.413884898389108" />
+      <entry key="M15" value="12.936675986125017" />
+      <entry key="M30" value="32.58784672564338" />
+      <entry key="H1" value="143.67910680844804" />
+      <entry key="H2" value="497.1560102547389" />
+      <entry key="H4" value="1108.421828444448" />
+      <entry key="D1" value="4583.754889460805" />
+      <entry key="W1" value="21601.6208491805" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -3400,6 +3413,11 @@
           <line>11</line>
           <placement>INTER_LINE</placement>
           <option name="timeStamp" value="775" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/space/__init__.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="776" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

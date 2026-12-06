@@ -11,13 +11,15 @@ from __future__ import annotations
 
 from typing import cast
 
-from domain import AxisDelta, AxisDestination, Vector, VectorNode
-from operation import EastAxisNodeStepper
+from domain import AxisDestination, Vector, VectorNode
+from operation import EastAxisProjector
 from request import AxisSequenceRequest
-from surface import EastAxis
+from space import EastAxis
 
 
-class EastAxisSequenceRequest(AxisSequenceRequest[EastAxis]):
+class EastAxisSequenceRequest(
+    AxisSequenceRequest[EastAxis]
+):
     """
      Role:
          -  Messaging
@@ -27,36 +29,41 @@ class EastAxisSequenceRequest(AxisSequenceRequest[EastAxis]):
 
      Attributes:
         id: int
-        node: VectorNode
-        delta: Vector
+        origin: VectorNode
         terminus: Vector
+        step_function: EastAxisProjector
         
      Provides:
 
      Super Class:
-        AxisVectorNodeSequenceRequest
+        AxisSequenceRequest
      """
     
     def __init__(
             self,
             id: int,
-            node: VectorNode,
+            origin: VectorNode,
             terminus: Vector = AxisDestination.EAST.vector,
-            step_function: EastAxisNodeStepper = EastAxisNodeStepper()
+            step_function: EastAxisProjector = EastAxisProjector()
     ):
         """
         Args:
             id: int
-            node: VectorNode
+            origin: VectorNode
             terminus: Vector
-            step_function: EastAxisNodeStepper
+            step_function: EastAxisProjector
         """
-        super().__init__(id=id, node=node, terminus=terminus, step_function=step_function)
+        super().__init__(
+            id=id,
+            terminus=terminus,
+            origin=origin,
+            step_function=step_function.permitter,
+        )
     
     @property
-    def step_function(self) -> EastAxisNodeStepper:
-        return cast(EastAxisNodeStepper, super().step_function)
-        
+    def step_function(self) -> EastAxisProjector:
+        return cast(EastAxisProjector, super().step_function)
+    
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False

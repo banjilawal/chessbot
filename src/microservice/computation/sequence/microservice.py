@@ -30,7 +30,7 @@ class VectorNodeSequenceMicroservice(
         dispatcher: VectorNodeSequenceDispatcher
 
     Provides:
-        -   def execute(request: VectorNodeSequenceRequest) -> ComputationResult
+        -   def execute(request: SequenceRequest) -> ComputationResult
 
     Super Class:
         ComputationMicroservice
@@ -50,14 +50,14 @@ class VectorNodeSequenceMicroservice(
     @LoggingLevelRouter.monitor
     def execute(self, request: SequenceRequest) -> ComputationResult:
         """
-        Handles VectorNodeSequenceRequests.
+        Handles SequenceRequests.
 
         Action:
             1.  Send an exception chain in the ComputationResult if the request is
                 not fulfilled.
             2.  Otherwise, send the computation success result.
         Args:
-            request: VectorNodeSequenceRequest
+            request: SequenceRequest
         Result:
             ComputationResult[VectorChain]
         Raises:

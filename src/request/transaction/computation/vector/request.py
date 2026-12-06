@@ -17,7 +17,7 @@ from request import ComputationRequest
 
 T = TypeVar("T", bound="Model")
 
-class VectorComputationRequest(ComputationRequest, ABC, Generic[T]):
+class VectorComputationRequest(ComputationRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging

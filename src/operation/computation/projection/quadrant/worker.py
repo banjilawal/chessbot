@@ -35,7 +35,7 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
         def next(self, vector: Vector) -> ComputationResult
 
     Super Class:
-        SpaceNodeStepper
+        SpaceProjector
     """
     _slope: int
     _x_step: int

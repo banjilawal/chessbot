@@ -9,12 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
 from typing import Generic, TypeVar
 
 from domain import Vector, VectorNode
 from request import ProjectionRequest
-from surface import Axis
+from space import Axis
 
 T = TypeVar("T", bound="Axis")
 

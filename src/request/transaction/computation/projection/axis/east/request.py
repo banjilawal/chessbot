@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from domain import AxisDelta, Vector, VectorNode
 from request import AxisProjectionRequest
-from surface import EastAxis
+from space import EastAxis
 
 
 class EastAxisProjectionRequest(AxisProjectionRequest[EastAxis]):

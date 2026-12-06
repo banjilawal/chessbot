@@ -26,7 +26,7 @@ class SequencePermissionRequest(
 
      Attributes:
         id: int
-        authorization_applicant: VectorNodeSequenceRequest
+        authorization_applicant: SequenceRequest
 
      Provides:
 
@@ -38,7 +38,7 @@ class SequencePermissionRequest(
         """
         Args:
             id: int
-            authorization_applicant: VectorNodeSequenceRequest
+            authorization_applicant: SequenceRequest
         """
         super().__init__(id=id, authorization_applicant=authorization_applicant)
         

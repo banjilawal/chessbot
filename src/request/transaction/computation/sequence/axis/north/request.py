@@ -12,12 +12,14 @@ from __future__ import annotations
 from typing import cast
 
 from domain import AxisDestination, Vector, VectorNode
-from operation import NorthAxisNodeStepper
+from operation import NorthAxisProjector
 from request import AxisSequenceRequest
-from surface import NorthAxis
+from space import NorthAxis
 
 
-class NorthAxisSequenceRequest(AxisSequenceRequest[NorthAxis]):
+class NorthAxisSequenceRequest(
+    AxisSequenceRequest[NorthAxis]
+):
     """
      Role:
          -  Messaging
@@ -27,35 +29,40 @@ class NorthAxisSequenceRequest(AxisSequenceRequest[NorthAxis]):
 
      Attributes:
         id: int
-        node: VectorNode
+        origin: VectorNode
         terminus: Vector
-        step_function: NorthAxisNodeStepper
+        step_function: NorthAxisProjector
         
      Provides:
 
      Super Class:
-        AxisVectorNodeSequenceRequest
+        AxisSequenceRequest
      """
     
     def __init__(
             self,
             id: int,
-            node: VectorNode,
+            origin: VectorNode,
             terminus: Vector = AxisDestination.NORTH.vector,
-            step_function: NorthAxisNodeStepper = NorthAxisNodeStepper()
+            step_function: NorthAxisProjector = NorthAxisProjector()
     ):
         """
         Args:
             id: int
-            node: VectorNode
+            origin: VectorNode
             terminus: Vector
-            step_function: NorthAxisNodeStepper
+            step_function: NorthAxisProjector
         """
-        super().__init__(id=id, node=node, terminus=terminus, step_function=step_function)
+        super().__init__(
+            id=id,
+            terminus=terminus,
+            origin=origin,
+            step_function=step_function.permitter,
+        )
     
     @property
-    def step_function(self) -> NorthAxisNodeStepper:
-        return cast(NorthAxisNodeStepper, super().step_function)
+    def step_function(self) -> NorthAxisProjector:
+        return cast(NorthAxisProjector, super().step_function)
     
     def __eq__(self, other):
         if other is self: return True

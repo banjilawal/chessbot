@@ -9,14 +9,17 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from ast import TypeVar
+from abc import ABC
+from typing import Generic, TypeVar
 
 from domain import VectorNode
 from request import ComputationRequest
+from space import Space
 
 T = TypeVar("T", bound="Space")
 
-class ProjectionRequest(ComputationRequest):
+
+class ProjectionRequest(ComputationRequest[T], Generic[T]):
     """
      Role:
          -  Messaging
@@ -51,6 +54,6 @@ class ProjectionRequest(ComputationRequest):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, ComputationRequest):
+        if isinstance(other, ProjectionRequest):
             return self.id == other.id
         return False

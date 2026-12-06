@@ -11,13 +11,15 @@ from __future__ import annotations
 
 from typing import cast
 
-from domain import AxisDelta, AxisDestination, Vector, VectorNode
-from operation import SouthAxisNodeStepper
+from domain import AxisDestination, Vector, VectorNode
+from operation import SouthAxisProjector
 from request import AxisSequenceRequest
-from surface import SouthAxis
+from space import SouthAxis
 
 
-class SouthAxisSequenceRequest(AxisSequenceRequest[SouthAxis]):
+class SouthAxisSequenceRequest(
+    AxisSequenceRequest[SouthAxis]
+):
     """
      Role:
          -  Messaging
@@ -27,35 +29,40 @@ class SouthAxisSequenceRequest(AxisSequenceRequest[SouthAxis]):
 
      Attributes:
         id: int
-        node: VectorNode
+        origin: VectorNode
         terminus: Vector
-        step_function: SouthAxisNodeStepper
+        step_function: SouthAxisProjector
         
      Provides:
 
      Super Class:
-        AxisVectorNodeSequenceRequest
+        AxisSequenceRequest
      """
     
     def __init__(
             self,
             id: int,
-            node: VectorNode,
+            origin: VectorNode,
             terminus: Vector = AxisDestination.SOUTH.vector,
-            step_function: SouthAxisNodeStepper = SouthAxisNodeStepper()
+            step_function: SouthAxisProjector = SouthAxisProjector()
     ):
         """
         Args:
             id: int
-            node: VectorNode
+            origin: VectorNode
             terminus: Vector
-            step_function: SouthAxisNodeStepper
+            step_function: SouthAxisProjector
         """
-        super().__init__(id=id, node=node, terminus=terminus, step_function=step_function)
+        super().__init__(
+            id=id,
+            terminus=terminus,
+            origin=origin,
+            step_function=step_function.permitter,
+        )
     
     @property
-    def step_function(self) ->SouthAxisNodeStepper:
-        return cast(SouthAxisNodeStepper, super().step_function)
+    def step_function(self) -> SouthAxisProjector:
+        return cast(SouthAxisProjector, super().step_function)
     
     def __eq__(self, other):
         if other is self: return True

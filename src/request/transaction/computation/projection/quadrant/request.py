@@ -9,12 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
 from typing import Generic, TypeVar
 
 from domain import VectorNode
 from request import ProjectionRequest
-from surface import Quadrant
+from space import Quadrant
 
 T = TypeVar("T", bound="Quadrant")
 
