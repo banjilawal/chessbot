@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/vector/dispatcher.py
+# src/transit/dispatcher/computation/vector/addition/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.vector.dispatcher
+Module: transit.dispatcher.computation.vector.addition.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -69,6 +69,7 @@ class VectorAdditionDispatcher(VectorComputationDispatcher[VectorAdditionRequest
         
         # --- Handoff the request to a worker. ---#
         result = self.worker.execute(request)
+        
         # Handle the case that the request is not fulfilled.
         if result.is_failure:
             # Send an exception chain in the result.
@@ -81,6 +82,6 @@ class VectorAdditionDispatcher(VectorComputationDispatcher[VectorAdditionRequest
                     ex=result.exception
                 )
             )
-        # --- Forward the work addition to the caller. ---#
+        # --- Forward the work product to the caller. ---#
         value = cast(Vector, result.payload)
         return ComputationResult.success(value)

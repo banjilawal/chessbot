@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/vector/dispatcher.py
+# src/transit/dispatcher/computation/vector/distance/euclidean/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.vector.dispatcher
+Module: transit.dispatcher.computation.vector.distance.euclidean.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -19,7 +19,7 @@ from transit import DistanceDispatcher
 from util import LoggingLevelRouter
 
 
-class EuclideanDistanceDispatcher(DistanceDispatcher):
+class EuclideanDistanceDispatcher(DistanceDispatcher[EuclideanDistanceRequest]):
     """
     Role
         -   Performance Management
@@ -40,7 +40,7 @@ class EuclideanDistanceDispatcher(DistanceDispatcher):
     def __init__(self, worker: Optional[EuclideanDistance] | None = None):
         """
         Args:
-            worker: Optional[Distance]
+            worker: EuclideanDistance
         """
         super().__init__(worker=worker or EuclideanDistance())
         
@@ -68,6 +68,7 @@ class EuclideanDistanceDispatcher(DistanceDispatcher):
         
         # --- Handoff the request to a worker. ---#
         result = self.worker.execute(request)
+        
         # Handle the case that the request is not fulfilled.
         if result.is_failure:
             # Send an exception chain in the result.
@@ -80,6 +81,6 @@ class EuclideanDistanceDispatcher(DistanceDispatcher):
                     ex=result.exception
                 )
             )
-        # --- Forward the work distance to the caller. ---#
+        # --- Forward the work product to the caller. ---#
         value = cast(Scalar, result.payload)
         return ComputationResult.success(value)
