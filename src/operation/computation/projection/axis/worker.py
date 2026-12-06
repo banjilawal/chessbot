@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar, cast
+from typing import cast
 
 from domain import Vector, VectorNode
 from err import AxisProjectorException, VectorNullException
@@ -19,9 +19,8 @@ from operation import SpaceProjector
 from request import AxisProjectionPermissionRequest, AxisProjectionRequest, VectorAdditionRequest
 from util import IdFactory, LoggingLevelRouter
 
-T = TypeVar("T", bound="AxisProjectionRequest")
 
-class AxisProjector(SpaceProjector[T], Generic[T]):
+class AxisProjector(SpaceProjector[AxisProjectionRequest]):
     """
     Role:
         -   Computation
@@ -32,30 +31,22 @@ class AxisProjector(SpaceProjector[T], Generic[T]):
                 - V.y = U.x + delta.y
 
     Attributes:
-        delta: Vector
 
     Provides:
         def execute(request: AxisProjectionRequest) -> ComputationResult
 
     Super Class:
-        AxisStepper
+        SpaceProjector
     """
-    _delta: Vector
     
-    def __init__(self, delta: Vector):
+    def __init__(self):
         """
         Args:
-            delta: Vector
         """
         super().__init__()
-        self._delta = delta
-        
-    @property
-    def delta(self) -> Vector:
-        return self.delta
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: T) -> ComputationResult[VectorNode]:
+    def execute(self, request: AxisProjectionRequest) -> ComputationResult:
         """
         Get the next Vector using addition.
 
@@ -69,7 +60,7 @@ class AxisProjector(SpaceProjector[T], Generic[T]):
         Args:
             request: AxisProjectionRequest
         Returns:
-            ComputationResult
+            ComputationResult[VectorNode]
         Raises:
              AxisProjectorException
         """
