@@ -27,27 +27,20 @@ class TopologyRequest(ComputationRequest[T], ABC, Generic[T]):
 
      Attributes:
          id: int
-         origin: VectorNode
 
      Provides:
 
      Super Class:
         ComputationRequest
      """
-    _origin: VectorNode
     
-    def __init__(self, id: int, origin: VectorNode):
+    def __init__(self, id: int):
         """
         Args:
             id: int
             origin: VectorNode
         """
         super().__init__(id)
-        self._origin = origin
-        
-    @property
-    def origin(self) -> VectorNode:
-        return self._origin
     
     def __eq__(self, other):
         if other is self: return True

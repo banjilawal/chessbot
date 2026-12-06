@@ -36,18 +36,28 @@ class OffsetTopologyRequest(TopologyRequest, ABC, Generic[T]):
      Super Class:
         TopologyRequest
      """
-
+    _origin: VectorNode
     _offsets: VectorSet
     
-    def __init__(self, id: int, origin: VectorNode, offsets: VectorSet):
+    def __init__(
+            self,
+            id: int,
+            origin: VectorNode,
+            offsets: VectorSet
+    ):
         """
         Args:
             id: int
             origin: VectorNode
             offsets: VectorSet
         """
-        super().__init__(id=id, origin=origin)
+        super().__init__(id=id)
+        self._origin = origin
         self._offsets = offsets
+    
+    @property
+    def origin(self) -> VectorNode:
+        return self._origin
     
     @property
     def offsets(self) -> VectorSet:
