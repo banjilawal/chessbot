@@ -13,6 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
+from operation import SpaceProjector
 from request import ProjectionRequest
 from transit import ComputationDispatcher
 from util import LoggingLevelRouter
@@ -28,7 +29,7 @@ class ProjectionDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: ProjectionWorker[T]
+        worker: SpaceProjector[T]
 
     Provides:
         -   def  execute(self, request: T) -> ComputationResult
@@ -37,7 +38,7 @@ class ProjectionDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         ComputationDispatcher
     """
     
-    def __init__(self, worker: ProjectionComputer[T]):
+    def __init__(self, worker: SpaceProjector[T]):
         """
         Args:
             worker: ComputationWorker[T]

@@ -10,9 +10,8 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.COMPUTATION.PROJECTION PACKAGE ===========#
 
 # Packages
-from .addition import *
-from .distance import *
-from .multiplication import *
+from .axis import *
+from .quadrant import *
 
 # Modules
 from .dispatcher import ProjectionDispatcher
