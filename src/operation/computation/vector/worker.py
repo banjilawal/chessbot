@@ -1,7 +1,7 @@
-# src/operation/computation/worker.py
+# src/operation/computation/vector/worker.py
 
 """
-Module: operation.computation.worker
+Module: operation.computation.vector.worker
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,10 +13,11 @@ from abc import ABC, abstractmethod
 from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
+from controller import VectorComputationController
 from fabrication import VectorBuilder
 from operation import Computer
 from request import VectorComputationRequest
-from transit import ComputationPermissionDispatcher
+from transit import VectorPermissionDispatcher
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="VectorComputationRequest")
@@ -32,7 +33,8 @@ class VectorComputer(Computer[T], ABC, Generic[T]):
 
     Attributes:
         vector_builder: VectorBuilder
-        permitter: ComputationPermissionDispatcher
+        permitter: VectorPermissionDispatcher
+        compute: VectorComputationController
         
     Provides:
         -   def execute(request: T) -> ComputationResult
@@ -41,25 +43,31 @@ class VectorComputer(Computer[T], ABC, Generic[T]):
         Computer
     """
     _vector_builder: VectorBuilder
+    _compute: VectorComputationController
     
     def __init__(
-            self, permitter: ComputationPermissionDispatcher,
+            self,
+            permitter: VectorPermissionDispatcher,
             vector_builder: Optional[VectorBuilder] | None = None,
+            compute: Optional[VectorComputationController] | None = None,
     ):
         """
         Args:
-            permitter: ComputationPermissionDispatcher
+            permitter: VectorPermissionDispatcher
+            vector_builder: Optional[VectorBuilder]
+            compute: Optional[VectorComputationController]
         """
         super().__init__(permitter=permitter)
         self._vector_builder = vector_builder or VectorBuilder()
-        
+        self._compute = compute or VectorComputationController()
+    
     @property
     def vector_builder(self) -> VectorBuilder:
         return self._vector_builder
     
     @property
-    def permitter(self) -> ComputationPermissionDispatcher:
-        return cast(ComputationPermissionDispatcher, super().permitter)
+    def compute(self) -> VectorComputationController:
+        return self._compute
     
     @abstractmethod
     @LoggingLevelRouter.monitor
@@ -68,7 +76,7 @@ class VectorComputer(Computer[T], ABC, Generic[T]):
         Args:
             request: T
         Result:
-            ComputationResult
+            ComputationResult[Vector]
         Raises:
             ComputerException
         """

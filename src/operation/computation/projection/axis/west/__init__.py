@@ -7,7 +7,7 @@ Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== OPERATION.COMPUTATION.PROJECTION.AXIS.WEST CONTENTS ===========#
+# =========== OPERATION.COMPUTATION.PROJECTION.AXIS.WEST PACKAGE ===========#
 
 # Packages
 

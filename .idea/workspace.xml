@@ -5,22 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/offset/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/offset/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/offset/king/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/offset/king/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/offset/queen/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/offset/queen/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/offset/rook/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/offset/rook/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/pawn/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/pawn/developed/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/pawn/developed/attack/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/pawn/developed/attack/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/pawn/developed/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/pawn/developed/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/pawn/developed/maneuver/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/pawn/dispatcher.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -67,61 +51,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000003578318" />
-      <entry key="MS500" value="1.0140641761915983" />
-      <entry key="S2" value="1.647400669716345" />
-      <entry key="S5" value="2.596463700843658" />
-      <entry key="S10" value="3.1824343786657616" />
-      <entry key="S30" value="3.7493913609181577" />
-      <entry key="S60" value="4.175087070995428" />
-      <entry key="M2" value="5.055170153714897" />
-      <entry key="M5" value="18.031480211586377" />
-      <entry key="M10" value="71.75158363492413" />
-      <entry key="M15" value="135.2824601581417" />
-      <entry key="M30" value="311.7474551516351" />
-      <entry key="H1" value="574.2643022850053" />
-      <entry key="H2" value="893.9120232126456" />
-      <entry key="H4" value="1261.8140920373478" />
-      <entry key="D1" value="4183.002266929124" />
-      <entry key="W1" value="20225.981392323367" />
+      <entry key="MS100" value="1.0563914369354541" />
+      <entry key="MS500" value="1.8782551968612973" />
+      <entry key="S2" value="4.406696930452844" />
+      <entry key="S5" value="10.114139983343211" />
+      <entry key="S10" value="20.082166525182394" />
+      <entry key="S30" value="51.03542469826707" />
+      <entry key="S60" value="75.47230760749791" />
+      <entry key="M2" value="96.0867419110537" />
+      <entry key="M5" value="119.11436917438576" />
+      <entry key="M10" value="163.19128708974435" />
+      <entry key="M15" value="219.36597006793664" />
+      <entry key="M30" value="389.19910121512345" />
+      <entry key="H1" value="654.8910113856275" />
+      <entry key="H2" value="984.2575525810199" />
+      <entry key="H4" value="1362.5316335115988" />
+      <entry key="D1" value="4295.039843786468" />
+      <entry key="W1" value="20342.351907124998" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="1.5808551300286393E-209" />
-      <entry key="S60" value="3.976010328354935E-105" />
-      <entry key="M2" value="6.317141365465982E-53" />
-      <entry key="M5" value="1.4240500435488552E-21" />
-      <entry key="M10" value="4.681951488690018E-11" />
-      <entry key="M15" value="1.605847881380171E-7" />
-      <entry key="M30" value="6.08756004388837E-4" />
-      <entry key="H1" value="0.04072091001045942" />
-      <entry key="H2" value="0.35941366605863684" />
-      <entry key="H4" value="1.6176096326776224" />
-      <entry key="D1" value="71.79797835647331" />
-      <entry key="W1" value="841.8555629641627" />
+      <entry key="MS500" value="3.312663922801963E-167" />
+      <entry key="S2" value="2.3990778690736853E-42" />
+      <entry key="S5" value="2.2491464653676203E-17" />
+      <entry key="S10" value="4.742516700410903E-9" />
+      <entry key="S30" value="0.0016801044790950596" />
+      <entry key="S60" value="0.04098907755847971" />
+      <entry key="M2" value="0.20245759446975428" />
+      <entry key="M5" value="0.5278780806725583" />
+      <entry key="M10" value="0.7265521871928212" />
+      <entry key="M15" value="0.8081859057110267" />
+      <entry key="M30" value="0.8995103494583202" />
+      <entry key="H1" value="0.9857440194243998" />
+      <entry key="H2" value="1.319061919165154" />
+      <entry key="H4" value="2.572380394948585" />
+      <entry key="D1" value="72.55701177886337" />
+      <entry key="W1" value="842.4547560931678" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.185123117696306E-4" />
-      <entry key="MS500" value="0.1990343132106137" />
-      <entry key="S2" value="1.2915906838521276" />
-      <entry key="S5" value="2.4270534227374885" />
-      <entry key="S10" value="3.091262717624351" />
-      <entry key="S30" value="3.715816541171945" />
-      <entry key="S60" value="4.155218866233714" />
-      <entry key="M2" value="5.042629267195121" />
-      <entry key="M5" value="18.02373091773627" />
-      <entry key="M10" value="71.74436303609978" />
-      <entry key="M15" value="135.27483304551885" />
-      <entry key="M30" value="311.7393906728555" />
-      <entry key="H1" value="574.2956740017894" />
-      <entry key="H2" value="894.262317116841" />
-      <entry key="H4" value="1263.4236358837031" />
-      <entry key="D1" value="4254.787630365419" />
-      <entry key="W1" value="21067.8206363158" />
+      <entry key="MS100" value="0.8881304088831355" />
+      <entry key="MS500" value="1.6339045307944329" />
+      <entry key="S2" value="4.289768202868646" />
+      <entry key="S5" value="10.052765472243806" />
+      <entry key="S10" value="20.042013543167723" />
+      <entry key="S30" value="51.0136578949484" />
+      <entry key="S60" value="75.49554321189302" />
+      <entry key="M2" value="96.27431011344325" />
+      <entry key="M5" value="119.63067988906874" />
+      <entry key="M10" value="163.9081919305837" />
+      <entry key="M15" value="220.1649282376007" />
+      <entry key="M30" value="390.0892457967069" />
+      <entry key="H1" value="655.8671024786448" />
+      <entry key="H2" value="985.5673319812838" />
+      <entry key="H4" value="1365.095845360586" />
+      <entry key="D1" value="4367.584238543104" />
+      <entry key="W1" value="21184.790345708825" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

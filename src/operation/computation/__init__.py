@@ -7,7 +7,7 @@ Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== OPERATION.COMPUTATION CONTENTS ===========#
+# =========== OPERATION.COMPUTATION PACKAGE ===========#
 
 # Packages
 from .projection import *

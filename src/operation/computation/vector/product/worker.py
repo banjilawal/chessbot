@@ -30,13 +30,13 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
         1.  Compute the contents of a VectorRegister to each other producing either a new Vector or a Coord.
 
     Attributes:
-            permitter: Optional[ScalarProductPermissionDispatcher]
+            permitter: ScalarProductPermissionDispatcher
             
     Provides:
-        -   def execute(self, request: ScalarProductRequest) -> ComputationResult[Vector]
+        -   def execute(self, request: ScalarProductRequest) -> ComputationResult
 
     Super Class:
-        Computation
+        VectorComputer
     """
     
     def __init__(
@@ -61,9 +61,9 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
         Action:
             1.  Send an exception chain in the ComputationResult if any of
                 these conditions occur
-                    - The operand is null
-                    - The operand is flagged unsafe.
-                    - Building the other type fails.
+                    - The request is not approved.
+                    - The approval contains a null transaction request.
+                    - The Vector build fails.
             2.  Otherwise, send the success result.
         Args:
             request: ScalarProductRequest
@@ -92,9 +92,21 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for productal processing. ---#
-        transaction_request = cast(ScalarProductRequest, decision.transaction_request)
-    
+        # --- Extract the approved request for processing. ---#
+        transaction_request = decision.transaction_request
+        
+        # Handle the case that the transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return ComputationResult.failure(
+                exception=ScalarProductException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=ScalarProductException.MSG,
+                    err_code=ScalarProductException.ERR_CODE,
+                    ex=ScalarProductRequestNullException()
+                )
+            )
         # --- Extract the transaction participants. ---#
         scalar = transaction_request.scalar
         vector = transaction_request.vector
@@ -105,7 +117,7 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
         # Safely build the new vector.
         build = self.vector_builder.execute(
             request=VectorBuildRequest(
-                id=IdFactory.next_id(class_name="VectorBuildRequest"),
+                id=IdFactory.next_id(class_name="Request"),
                 item=VectorCarrier(blueprint=VectorBlueprint(x=x, y=y))
             )
         )
@@ -122,7 +134,7 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
                 )
             )
         # --- Forward the work product to the caller. ---#
-        vector = cast(Vector, build.payload)
-        return ComputationResult.success(vector)
+        value = cast(Vector, build.payload)
+        return ComputationResult.success(value)
 
         

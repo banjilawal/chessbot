@@ -7,7 +7,7 @@ Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== OPERATION.COMPUTATION.SEQUENCER CONTENTS ===========#
+# =========== OPERATION.COMPUTATION.SEQUENCER PACKAGE ===========#
 
 # Packages
 

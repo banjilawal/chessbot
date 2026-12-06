@@ -7,7 +7,7 @@ Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== OPERATION.COMPUTATION.PROJECTION.QUADRANT.SOUTHWEST CONTENTS ===========#
+# =========== OPERATION.COMPUTATION.PROJECTION.QUADRANT.SOUTHWEST PACKAGE ===========#
 
 # Packages
 

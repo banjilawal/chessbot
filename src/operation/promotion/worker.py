@@ -77,22 +77,9 @@ class Promoter(Worker[PromotionResult]):
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
-        permission_request = decision.permission_request
+        # --- Extract the approved request for processing. ---#
         transaction_request = decision.transaction_request
         
-        # Handle the case that the permission_request is null.
-        if permission_request is None:
-            # Send the exception chain in the denial.
-            return PromotionResult.failure(
-                exception=PromoterException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=PromoterException.MSG,
-                    err_code=PromoterException.ERR_CODE,
-                    ex=PromotionPermissionRequestNullException(),
-                )
-            )
         # Handle the case that the transaction_request is null.
         if transaction_request is None:
             # Send the exception chain in the denial.

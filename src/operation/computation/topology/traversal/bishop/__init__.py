@@ -7,7 +7,7 @@ Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== OPERATION.COMPUTATION.TOPOLOGY.TRAVERSAL.BISHOP CONTENTS ===========#
+# =========== OPERATION.COMPUTATION.TOPOLOGY.TRAVERSAL.BISHOP PACKAGE ===========#
 
 # Packages
 
