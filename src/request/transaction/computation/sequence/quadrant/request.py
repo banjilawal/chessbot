@@ -9,15 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar
+from typing import Optional
 
-from domain import Vector, VectorNode
+from domain import Vector
 from operation import QuadrantProjector
-from request import SequenceRequest
+from request import QuadrantProjectionRequest, SequenceRequest
 
-T = TypeVar("T", bound="QuadrantProjector")
 
-class QuadrantSequenceRequest(SequenceRequest[T], Generic[T]):
+class QuadrantSequenceRequest(SequenceRequest[QuadrantProjectionRequest]):
     """
      Role:
          -  Messaging
@@ -26,34 +25,37 @@ class QuadrantSequenceRequest(SequenceRequest[T], Generic[T]):
          1. Provide a Computer details about a job.
 
      Attributes:
+        id: int
+        terminus: Vector
+        projection_request: QuadrantProjectionRequest
+        step_function: QuadrantProjector
 
      Provides:
 
      Super Class:
         SequenceRequest
      """
-    
+
     def __init__(
             self,
             id: int,
             terminus: Vector,
-            origin: VectorNode,
-            step_function: T,
+            projection_request: QuadrantProjectionRequest,
+            step_function: Optional[QuadrantProjector] | None = None,
     ):
         """
         Args:
             id: int
             terminus: Vector
-            origin: VectorNode
-            step_function: T
+            projection_request: QuadrantProjectionRequest
+            step_function: Optional[QuadrantProjector]
         """
         super().__init__(
             id=id,
             terminus=terminus,
-            origin=origin,
-            step_function=step_function.permitter,
+            projection_request=projection_request,
+            step_function=step_function or QuadrantProjector(),
         )
-
     
     def __eq__(self, other):
         if other is self: return True

@@ -9,15 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar
+from typing import Optional
 
-from domain import Vector, VectorNode
+from domain import Vector
 from operation import AxisProjector
-from request import SequenceRequest
+from request import AxisProjectionRequest, SequenceRequest
 
-T = TypeVar("T", bound="AxisProjector")
 
-class AxisSequenceRequest(SequenceRequest[T], Generic[T]):
+class AxisSequenceRequest(SequenceRequest[AxisProjectionRequest]):
     """
      Role:
          -  Messaging
@@ -26,34 +25,37 @@ class AxisSequenceRequest(SequenceRequest[T], Generic[T]):
          1. Provide a Computer details about a job.
 
      Attributes:
+        id: int
+        terminus: Vector
+        projection_request: AxisProjectionRequest
+        step_function: AxisProjector
 
      Provides:
 
      Super Class:
         SequenceRequest
      """
-    
+
     def __init__(
             self,
             id: int,
             terminus: Vector,
-            origin: VectorNode,
-            step_function: T,
+            projection_request: AxisProjectionRequest,
+            step_function: Optional[AxisProjector] | None = None,
     ):
         """
         Args:
             id: int
             terminus: Vector
-            origin: VectorNode
-            step_function: T
+            projection_request: AxisProjectionRequest
+            step_function: Optional[AxisProjector]
         """
         super().__init__(
             id=id,
             terminus=terminus,
-            origin=origin,
-            step_function=step_function.permitter,
+            projection_request=projection_request,
+            step_function=step_function or AxisProjector(),
         )
-
     
     def __eq__(self, other):
         if other is self: return True
