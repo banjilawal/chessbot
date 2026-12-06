@@ -15,7 +15,7 @@ from domain.blueprint import NorthAxisBlueprint
 from transit.dispatcher.transaction.attack import AxisAttack
 from err import NorthAxisAttackException
 from artifcat import AttackResult, MethodResultType
-from surface.space import NorthAxis
+from space import NorthAxis
 from operation.toolkit import NorthAxisAttackToolkit
 from util import LoggingLevelRouter
 

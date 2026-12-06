@@ -16,7 +16,7 @@ from domain.model import Vector
 from domain.struct.register import VectorRegister
 from artifcat import AttackResult, ComputationResult
 from domain.schema import AxisDestination
-from surface.space import WestTraversalPattern
+from space import WestTraversalPattern
 from operation.toolkit import MathToolkit
 from util import LoggingLevelRouter
 from transit.dispatcher.validator import VectorValidator

@@ -4,7 +4,16 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="" />
+    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/collection/chain/vector/chain.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/collection/chain/vector/chain.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/axis/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/axis/dispatcher.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/quadrant/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/quadrant/dispatcher.py" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -49,23 +58,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.3737147136558354" />
-      <entry key="MS500" value="2.945156432927451" />
-      <entry key="S2" value="5.794626612578063" />
-      <entry key="S5" value="10.74379810713266" />
-      <entry key="S10" value="20.027142366759183" />
-      <entry key="S30" value="42.80681099871497" />
-      <entry key="S60" value="56.302840334901674" />
-      <entry key="M2" value="71.04238260346179" />
-      <entry key="M5" value="112.3059690842829" />
-      <entry key="M10" value="170.27969240042142" />
-      <entry key="M15" value="211.03722729270888" />
-      <entry key="M30" value="279.4807515629456" />
-      <entry key="H1" value="361.68153395065116" />
-      <entry key="H2" value="489.38106424372444" />
-      <entry key="H4" value="703.8859432486692" />
-      <entry key="D1" value="3499.4042525473405" />
-      <entry key="W1" value="19480.840150693828" />
+      <entry key="MS100" value="1.2786476653902126" />
+      <entry key="MS500" value="3.0106886970559823" />
+      <entry key="S2" value="5.84477328051096" />
+      <entry key="S5" value="12.562689637221478" />
+      <entry key="S10" value="24.110105230626132" />
+      <entry key="S30" value="52.85821464534835" />
+      <entry key="S60" value="72.15035709028852" />
+      <entry key="M2" value="95.27695676153452" />
+      <entry key="M5" value="141.40763202780633" />
+      <entry key="M10" value="206.42677830675203" />
+      <entry key="M15" value="259.21971782789166" />
+      <entry key="M30" value="358.8965614067322" />
+      <entry key="H1" value="468.93791546968265" />
+      <entry key="H2" value="615.1638474350949" />
+      <entry key="H4" value="841.1473399636983" />
+      <entry key="D1" value="3642.0980181199357" />
+      <entry key="W1" value="19628.576666973186" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -73,37 +82,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="5.844098240150455E-131" />
-      <entry key="S60" value="7.644696026232555E-66" />
-      <entry key="M2" value="2.769982047821663E-33" />
-      <entry key="M5" value="1.0240184816245461E-13" />
-      <entry key="M10" value="3.9702529878952417E-7" />
-      <entry key="M15" value="6.677777086108166E-5" />
-      <entry key="M30" value="0.01241386491290347" />
-      <entry key="H1" value="0.1838862911355074" />
-      <entry key="H2" value="0.7637663593976817" />
-      <entry key="H4" value="2.3580700052911565" />
-      <entry key="D1" value="76.45267944149145" />
-      <entry key="W1" value="849.4440910186823" />
+      <entry key="S30" value="1.3089456448929144E-139" />
+      <entry key="S60" value="3.617947609453541E-70" />
+      <entry key="M2" value="1.905583486264414E-35" />
+      <entry key="M5" value="1.3974240245208408E-14" />
+      <entry key="M10" value="1.4666564161879502E-7" />
+      <entry key="M15" value="3.437996163627845E-5" />
+      <entry key="M30" value="0.008907252221999987" />
+      <entry key="H1" value="0.15576422585269473" />
+      <entry key="H2" value="0.7029423508006847" />
+      <entry key="H4" value="2.262227544447306" />
+      <entry key="D1" value="75.92578825233365" />
+      <entry key="W1" value="848.6053047556907" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.2652514656489549" />
-      <entry key="MS500" value="2.8989482996952503" />
-      <entry key="S2" value="5.772094236149696" />
-      <entry key="S5" value="10.727104341239954" />
-      <entry key="S10" value="20.01045839471823" />
-      <entry key="S30" value="42.79274268595037" />
-      <entry key="S60" value="56.29079540831416" />
-      <entry key="M2" value="71.02354751506289" />
-      <entry key="M5" value="112.27808794673659" />
-      <entry key="M10" value="170.25534774938725" />
-      <entry key="M15" value="211.01718879320543" />
-      <entry key="M30" value="279.4800382116014" />
-      <entry key="H1" value="361.85579983068646" />
-      <entry key="H2" value="490.13656657356125" />
-      <entry key="H4" value="706.2369447387617" />
-      <entry key="D1" value="3575.844185128293" />
-      <entry key="W1" value="20330.26787155169" />
+      <entry key="MS100" value="1.1061181371051467" />
+      <entry key="MS500" value="2.793405051542479" />
+      <entry key="S2" value="5.743084518637579" />
+      <entry key="S5" value="12.506299583022379" />
+      <entry key="S10" value="24.070775160224823" />
+      <entry key="S30" value="52.825865364891975" />
+      <entry key="S60" value="72.11419675371796" />
+      <entry key="M2" value="95.23684454883407" />
+      <entry key="M5" value="141.36790549369627" />
+      <entry key="M10" value="206.39215998027808" />
+      <entry key="M15" value="259.18995739719367" />
+      <entry key="M30" value="358.88492146263064" />
+      <entry key="H1" value="469.07956484106586" />
+      <entry key="H2" value="615.856093557437" />
+      <entry key="H4" value="843.4012133262354" />
+      <entry key="D1" value="3718.010881255688" />
+      <entry key="W1" value="20477.165579620323" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -154,10 +163,10 @@
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\transaction\computation" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\transaction\computation\sequence" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\transaction\computation\projection" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn\developed" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn\developed\attack" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology" />

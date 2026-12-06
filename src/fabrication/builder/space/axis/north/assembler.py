@@ -13,7 +13,7 @@ from domain.blueprint import NorthAxisBlueprint
 
 from artifcat import BuildResult
 from fabrication.builder import AxisBuilder
-from surface.space import NorthAxis
+from space import NorthAxis
 from util import  LoggingLevelRouter
   
   

@@ -10,8 +10,6 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.COMPUTATION.SEQUENCE PACKAGE ===========#
 
 # Packages
-from .axis import *
-from .quadrant import *
 
 # Modules
 from .dispatcher import SequenceDispatcher

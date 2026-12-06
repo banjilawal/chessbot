@@ -13,7 +13,6 @@ from typing import Optional, cast
 
 from artifcat import ComputationResult
 from collection import VectorNodeChain
-from domain import VectorNode
 from operation import Sequencer
 from request import SequenceRequest
 from transit import ComputationDispatcher

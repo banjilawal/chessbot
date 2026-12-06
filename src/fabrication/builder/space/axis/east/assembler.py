@@ -13,7 +13,7 @@ from domain.blueprint import EastAxisBlueprint
 
 from artifcat import BuildResult
 from fabrication.builder import AxisBuilder
-from surface.space import EastAxis
+from space import EastAxis
 from util import  LoggingLevelRouter
   
   

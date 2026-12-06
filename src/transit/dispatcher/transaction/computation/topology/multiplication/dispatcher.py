@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/sequence/axis/dispatcher.py
+# src/transit/dispatcher/computation/vector/multiplication/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.sequence.axis.dispatcher
+Module: transit.dispatcher.computation.vector.multiplication.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -12,15 +12,15 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from domain import VectorNode
-from operation import AxisProjector
-from request import AxisSequenceRequest
-from transit import SequenceDispatcher
+from domain import Vector
+from operation import ScalarProduct
+from request import ScalarProductRequest
+from transit import VectorComputationDispatcher
 from util import LoggingLevelRouter
 
 
 
-class AxisSequenceDispatcher(SequenceDispatcher[AxisSequenceRequest]):
+class ScalarProductDispatcher(VectorComputationDispatcher[ScalarProductRequest]):
     """
     Role
         -   Performance Management
@@ -29,41 +29,42 @@ class AxisSequenceDispatcher(SequenceDispatcher[AxisSequenceRequest]):
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: AxisProjector
+        worker: ScalarProduct
+
     Provides:
-        -   def  execute(self, request: AxisSequenceRequest) -> ComputationResult
+        -   def  execute(request: ScalarProductRequest) -> ComputationResult
 
     Super Class:
-        SequenceDispatcher
+        VectorComputationDispatcher
     """
     
-    def __init__(self, worker: Optional[AxisProjector] | None = None):
+    def __init__(self, worker: Optional[ScalarProduct] | None = None):
         """
         Args:
-            worker: Optional[AxisProjector]
+            worker: Optional[ScalarProduct]
         """
-        super().__init__(worker=worker or AxisProjector())
+        super().__init__(worker=worker or ScalarProduct())
         
     @property
-    def worker(self) -> AxisProjector:
-        return cast(AxisProjector, super().worker)
+    def worker(self) -> ScalarProduct:
+        return cast(ScalarProduct, super().worker)
     
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: AxisSequenceRequest) -> ComputationResult:
+    def execute(self, request: ScalarProductRequest) -> ComputationResult:
         """
-        Send AxisSequenceComputationRequest to a worker.
+        Send ScalarProductComputationRequest to a worker.
 
         Action:
             1.  Send an exception chain in the ComputationResult if the worker fails.
             2.  If the computation result is empy send a ComputationResult.empty otherwise, send
                 the success result.
         Args:
-            request: AxisSequenceComputationRequest
+            request: ScalarProductComputationRequest
         Result:
-            ComputationResult[List[AxisSequence]]
+            ComputationResult[ScalarProduct]
         Raises:
-            AxisSequenceDispatcherException
+            ScalarProductDispatcherException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -74,14 +75,14 @@ class AxisSequenceDispatcher(SequenceDispatcher[AxisSequenceRequest]):
         if result.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                AxisSequenceDispatcherException(
+                ScalarProductDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AxisSequenceDispatcherException.MSG,
-                    err_code=AxisSequenceDispatcherException.ERR_CODE,
+                    msg=ScalarProductDispatcherException.MSG,
+                    err_code=ScalarProductDispatcherException.ERR_CODE,
                     ex=result.exception
                 )
             )
         # --- Forward the work product to the caller. ---#
-        value = cast(VectorNode, result.payload)
+        value = cast(Vector, result.payload)
         return ComputationResult.success(value)

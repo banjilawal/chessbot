@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain.model import Vector
-from surface.space.quadrant.space import Space
+from space.quadrant.space import Space
 
 
 class Quadrant(Space):

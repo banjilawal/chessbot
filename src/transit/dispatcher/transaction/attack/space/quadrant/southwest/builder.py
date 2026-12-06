@@ -15,7 +15,7 @@ from domain.blueprint import SouthwestQuadrantBlueprint
 from transit.dispatcher.transaction.attack import QuadrantAttack
 from err import SouthwestQuadrantAttackException
 from artifcat import AttackResult, MethodResultType
-from surface.space import SouthwestQuadrant
+from space import SouthwestQuadrant
 from operation.toolkit import SouthwestQuadrantAttackToolkit
 from util import LoggingLevelRouter
 

@@ -15,7 +15,7 @@ from domain.blueprint import WestAxisBlueprint
 from transit.dispatcher.transaction.attack import AxisAttack
 from err import WestAxisAttackException
 from artifcat import AttackResult, MethodResultType
-from surface.space import WestAxis
+from space import WestAxis
 from operation.toolkit import WestAxisAttackToolkit
 from util import LoggingLevelRouter
 

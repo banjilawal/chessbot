@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 from artifcat import BuildResult
-from surface.space import AxisTraversalPattern
+from space import AxisTraversalPattern
 from util import LoggingLevelRouter
 from transit.dispatcher.fabrication import LinearSpaceBuilder
 

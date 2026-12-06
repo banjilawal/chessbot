@@ -15,7 +15,7 @@ from domain.blueprint import NorthwestQuadrantBlueprint
 from transit.dispatcher.transaction.attack import QuadrantAttack
 from err import NorthwestQuadrantAttackException
 from artifcat import AttackResult, MethodResultType
-from surface.space import NorthwestQuadrant
+from space import NorthwestQuadrant
 from operation.toolkit import NorthwestQuadrantAttackToolkit
 from util import LoggingLevelRouter
 
