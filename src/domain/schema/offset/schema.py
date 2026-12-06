@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from enum import Enum
 
-from collection import VectorSet
+from collection import VectorBasis
 from domain import Vector
 
 
 class Offset(Enum):
     def __new__(
             cls,
-            basis: VectorSet,
+            basis: VectorBasis,
     ):
         """
         Args:
             basis: Dict[str: VectorOffset]
         """
         obj = object.__new__(cls)
-        obj._basis = VectorSet
+        obj._basis = VectorBasis
         return obj
     
     KNIGHT = (
-        VectorSet(
+        VectorBasis(
             (
                 Vector(1, 2), Vector(-1, 2), Vector(1, -2), Vector(-1, -2),
                 Vector(2, 1), Vector(2, -1), Vector(-2, 1), Vector(-2, -1),
@@ -37,7 +37,7 @@ class Offset(Enum):
         )
     ),
     KING = (
-        VectorSet(
+        VectorBasis(
             (
                 Vector(1, 0), Vector(-1, 0), Vector(0, 1),
                 Vector(1, 1), Vector(-1, 1), Vector(-1, -1), Vector(1, -1)
@@ -45,22 +45,22 @@ class Offset(Enum):
         )
     )
     DEVELOPED_PAWN_MANEUVER = (
-        VectorSet(
+        VectorBasis(
             (Vector(x=0, y=1),)
         )
     )
     OPENING_PAWN_MANEUVER = (
-        VectorSet(
+        VectorBasis(
             (Vector(x=0, y=1), Vector(x=0, y=2),)
         )
     )
     DEVELOPED_PAWN_ATTACK = (
-        VectorSet(
+        VectorBasis(
             (Vector(x=-1, y=1), Vector(x=1, y=1),)
         )
     )
     OPENING_PAWN_ATTACK = (
-        VectorSet(
+        VectorBasis(
             (
                 Vector(x=-1, y=1), Vector(x=1, y=1),
                 Vector(x=-1, y=2), Vector(x=1, y=2),
@@ -69,7 +69,7 @@ class Offset(Enum):
     )
 
     @property
-    def basis(self) -> VectorSet:
+    def basis(self) -> VectorBasis:
         return self.basis
     
 

@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 
-from collection import VectorSet
+from collection import VectorBasis
 from domain.schema import Offset
 from surface.topology import ManeuverOffsetPattern
 
@@ -33,7 +33,7 @@ class DevelopedManeuverOffsetPattern(ManeuverOffsetPattern):
         ManeuverOffsetPattern
     """
     
-    def __init__(self, offsets: VectorSet = Offset.DEVELOPED_PAWN_MANEUVER.entries):
+    def __init__(self, offsets: VectorBasis = Offset.DEVELOPED_PAWN_MANEUVER.entries):
         """
         Args:
             offsets: VectorSet

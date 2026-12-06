@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from abc import ABC
 
-from collection import VectorSet
+from collection import VectorBasis
 from surface.topology import PawnSignature
 
 
@@ -35,7 +35,7 @@ class ManeuverSignature(ABC, PawnSignature):
         PawnVectorSet
     """
     
-    def __init__(self, offsets: VectorSet):
+    def __init__(self, offsets: VectorBasis):
         """
         Args:
             offsets: VectorSet

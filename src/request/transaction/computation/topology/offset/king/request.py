@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from collection import VectorSet
+from collection import VectorBasis
 from domain import King, Offset, VectorNode
 from request import OffsetTopologyRequest
 
@@ -33,7 +33,7 @@ class KingTopologyRequest(OffsetTopologyRequest[King]):
         OffsetTopologyRequest
      """
     
-    def __init__(self, id: int, origin: VectorNode, offsets: VectorSet = Offset.KING.basis):
+    def __init__(self, id: int, origin: VectorNode, offsets: VectorBasis = Offset.KING.basis):
         """
         Args:
             id: int

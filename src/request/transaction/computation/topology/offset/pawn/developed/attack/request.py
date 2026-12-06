@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from collection import VectorSet
+from collection import VectorBasis
 from domain import Offset, VectorNode
 from request import DevelopedTopologyRequest
 
@@ -37,7 +37,7 @@ class DevelopedAttackTopologyRequest(DevelopedTopologyRequest):
             self,
             id: int,
             origin: VectorNode,
-            offsets: VectorSet = Offset.DEVELOPED_PAWN_ATTACK.basis,
+            offsets: VectorBasis = Offset.DEVELOPED_PAWN_ATTACK.basis,
     ):
         """
         Args:

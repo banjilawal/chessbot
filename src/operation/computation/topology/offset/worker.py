@@ -13,7 +13,7 @@ from abc import abstractmethod
 from typing import List, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorSet, VectorNodeTree
+from collection import VectorNodeChain, VectorBasis, VectorNodeTree
 from domain import Vector, VectorBlueprint, VectorNode
 from fabrication import VectorBuilder
 from operation import TopologyComputer
@@ -101,7 +101,7 @@ class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
         # Handle the case that the basis is not valid.
         basis_validation = self._priming_validator.execute(
             request=basis_vectors,
-            candidate=Type[VectorSet],
+            candidate=Type[VectorBasis],
             null_exception=VectorSetNullException(),
         )
         if basis_validation.is_failure:

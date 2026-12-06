@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from collection import VectorSet
+from collection import VectorBasis
 from domain import Offset, VectorNode
 from request import PawnTopologyRequest
 
@@ -33,7 +33,7 @@ class DevelopedTopologyRequest(PawnTopologyRequest):
         PawnTopologyRequest
      """
     
-    def __init__(self, id: int, origin: VectorNode, offsets: VectorSet):
+    def __init__(self, id: int, origin: VectorNode, offsets: VectorBasis):
         """
         Args:
             id: int

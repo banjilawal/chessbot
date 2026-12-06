@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
-from collection import VectorSet, VectorNodeTree
+from collection import VectorBasis, VectorNodeTree
 from domain import Vector, VectorBlueprint
 from fabrication import VectorBuilder
 from operation import TopologyComputer, Sequencer
@@ -109,7 +109,7 @@ class TraversalTopology(TopologyComputer[T], ABC, Generic[T]):
         # Handle the case that the basis is not valid.
         basis_validation = self._priming_validator.execute(
             request=basis_vectors,
-            candidate=Type[VectorSet],
+            candidate=Type[VectorBasis],
             null_exception=VectorSetNullException(),
         )
         if basis_validation.is_failure:
@@ -127,7 +127,7 @@ class TraversalTopology(TopologyComputer[T], ABC, Generic[T]):
         origin = request.origin
         traversals = request.traversals
         root = cast(Vector, origin_validation.payload)
-        traversals = cast(VectorSet, basis_validation.payload)
+        traversals = cast(VectorBasis, basis_validation.payload)
         
         solutions = []
         
@@ -155,7 +155,7 @@ class TraversalTopology(TopologyComputer[T], ABC, Generic[T]):
                     ),
                 )
             solutions.append(cast(Vector, computation.payload))
-        vector_set = VectorSet(tuple(solutions))
+        vector_set = VectorBasis(tuple(solutions))
         tree = VectorNodeTree(root=origin, branches=[vector_set])
         # --- Send the work product. ---#
         return ComputationResult.success(tree)

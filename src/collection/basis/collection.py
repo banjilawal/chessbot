@@ -23,7 +23,7 @@ class Basis(DataStruct, ABC, Generic[T]):
         -   Collection
 
     Responsibilities:
-        1.  Interface for defining reliable Tuple of unique items.
+        1.  Immutable unordered set of items.
 
     Attributes:
         items: Tuple[T,...]

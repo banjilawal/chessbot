@@ -1,7 +1,7 @@
-# src/collection/sets/vector/set.py
+# src/collection/basis/vector/basis.py
 
 """
-Module: collection.sets.vector.set
+Module: collection.basis.vector.basis
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import Iterator, List, Optional, Tuple, cast
 
-from collection import SetCollection
-from domain.model import Coord, Vector
+from collection import Basis
+from domain.model import Vector
 
 
-class VectorSet(SetCollection[Vector]):
+class VectorBasis(Basis[Vector]):
     """
     Role:
         - Data Holder
@@ -38,7 +38,7 @@ class VectorSet(SetCollection[Vector]):
         Args:
             items: Optional[Tuple[Vector, ...]]
         """
-        super().__init__(items=items)
+        super().__init__(items=items or Tuple())
         
     @property
     def items(self) -> Tuple[Vector, ...]:

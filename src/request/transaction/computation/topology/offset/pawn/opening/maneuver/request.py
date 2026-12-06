@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from collection import VectorSet
+from collection import VectorBasis
 from domain import Offset, VectorNode
 from request import OpeningPawnTopologyRequest
 
@@ -37,7 +37,7 @@ class OpeningManeuverTopologyRequest(OpeningPawnTopologyRequest):
             self,
             id: int,
             origin: VectorNode,
-            offsets: VectorSet = Offset.OPENING_PAWN_MANEUVER.basis,
+            offsets: VectorBasis = Offset.OPENING_PAWN_MANEUVER.basis,
     ):
         """
         Args:
