@@ -15,11 +15,11 @@ from err import WorkerException
 
 __all__ = [
     # ======================# VECTOR_OPERATION_ERROR #======================#
-    "ComputationWorkerException",
+    "ComputerException",
 ]
 
 # ======================# VECTOR_OPERATION_ERROR #======================#
-class ComputationWorkerException(WorkerException):
+class ComputerException(WorkerException):
     """
     Role:
         - Error Tracing

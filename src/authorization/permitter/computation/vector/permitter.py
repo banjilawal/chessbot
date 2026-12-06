@@ -15,11 +15,11 @@ from typing import Any, Generic, TypeVar
 from artifcat import ComputationDecision
 from authorization import ComputationPermitter
 from bootstrap import ComputationAuthorizationLoader
-from request import VectorComputationPermissionRequest
+from request import VectorPermissionRequest
 
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorComputationPermissionRequest")
+T = TypeVar("T", bound="VectorPermissionRequest")
 
 class VectorComputationPermitter(ComputationPermitter[T], ABC, Generic[T]):
     """

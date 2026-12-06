@@ -13,9 +13,9 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar
 
 from artifcat import ComputationDecision, Permission
-from request import VectorComputationPermissionRequest, VectorComputationRequest
+from request import VectorPermissionRequest, VectorComputationRequest
 
-P = TypeVar("P", bound="VectorComputationPermissionRequest")
+P = TypeVar("P", bound="VectorPermissionRequest")
 T = TypeVar("T", bound="VectorComputationRequest")
 
 

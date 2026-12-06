@@ -15,7 +15,7 @@ from typing import cast
 from artifcat import ComputationResult
 from domain import Scalar, ScalarBlueprint
 from operation import DistanceComputer
-from request import DistanceComputationPermissionRequest, EuclideanDistanceRequest, ScalarBuildRequest
+from request import DistancePermissionRequest, EuclideanDistanceRequest, ScalarBuildRequest
 from transit import ScalarCarrier
 from util import IdFactory, LoggingLevelRouter
 
@@ -29,7 +29,7 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
         1.  Compute the contents of a VectorRegister to each other producing either a new Vector or a Coord.
 
     Attributes:
-            permitter: Optional[DistanceComputationPermissionDispatcher]
+            permitter: Optional[DistancePermissionDispatcher]
             
     Provides:
         -   def execute(self, request: EuclideanDistanceRequest) -> ComputationResult[Vector]
@@ -67,7 +67,7 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
         
         # --- Get work authorization. ---#
         decision = self.permitter.execute(
-            candidate=DistanceComputationPermissionRequest(
+            candidate=DistancePermissionRequest(
                 authorization_applicant=request,
                 id=IdFactory.next_id(class_name="PermissionRequest")
             )
@@ -111,7 +111,7 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- Forward the work distance to the caller. ---#
         scalar = cast(Scalar, build.payload)
         return ComputationResult.success(scalar)
 

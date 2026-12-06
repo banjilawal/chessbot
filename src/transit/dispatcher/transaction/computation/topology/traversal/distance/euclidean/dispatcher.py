@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/vector/distance/euclidean/dispatcher.py
+# src/transit/dispatcher/computation/topology/traversal/distance/euclidean/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.vector.distance.euclidean.dispatcher
+Module: transit.dispatcher.computation.topology.traversal.distance.euclidean.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2

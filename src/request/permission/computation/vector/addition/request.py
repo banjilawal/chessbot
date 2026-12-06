@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import cast
 
-from request import VectorAdditionRequest, VectorComputationPermissionRequest
+from request import VectorAdditionRequest, VectorPermissionRequest
 
 
 class VectorAdditionPermissionRequest(
-    VectorComputationPermissionRequest[VectorAdditionRequest]
+    VectorPermissionRequest[VectorAdditionRequest]
 ):
     """
      Role:
@@ -31,7 +31,7 @@ class VectorAdditionPermissionRequest(
      Provides:
 
      Super Class:
-        VectorComputationPermissionRequest
+        VectorPermissionRequest
      """
     
     def __init__(self, id: int, authorization_applicant: VectorAdditionRequest):

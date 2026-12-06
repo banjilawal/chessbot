@@ -30,7 +30,7 @@ class ComputationDispatcher(TransactionDispatcher[ComputationResult], ABC, Gener
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: ComputationWorker[T]
+        worker: Computer[T]
 
     Provides:
         -   def  execute(self, request: T) -> ComputationResult
@@ -42,7 +42,7 @@ class ComputationDispatcher(TransactionDispatcher[ComputationResult], ABC, Gener
     def __init__(self, worker: Computer[T]):
         """
         Args:
-            worker: ComputationWorker[T]
+            worker: Computer[T]
         """
         super().__init__(worker=worker)
         

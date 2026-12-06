@@ -22,7 +22,7 @@ from transit import ComputationPermissionDispatcher, VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
 P = TypeVar("P", bound="ComputationPermissionDispatcher")
-Q = TypeVar("Q", bound="ComputationRequest")
+T = TypeVar("T", bound="ComputationRequest")
 
 
 class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
@@ -38,7 +38,7 @@ class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
         permitter: ComputationPermissionDispatcher
         
     Provides:
-        -   def execute(request: Q) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         Worker

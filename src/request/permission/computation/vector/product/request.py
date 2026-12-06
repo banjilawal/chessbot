@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import cast
 
-from request import ScalarProductRequest, VectorComputationPermissionRequest
+from request import ScalarProductRequest, VectorPermissionRequest
 
 
 class ScalarProductPermissionRequest(
-    VectorComputationPermissionRequest[ScalarProductRequest]
+    VectorPermissionRequest[ScalarProductRequest]
 ):
     """
      Role:
@@ -31,7 +31,7 @@ class ScalarProductPermissionRequest(
      Provides:
 
      Super Class:
-        VectorComputationPermissionRequest
+        VectorPermissionRequest
      """
     
     def __init__(self, id: int, authorization_applicant: ScalarProductRequest):

@@ -41,7 +41,7 @@ class ProjectionDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     def __init__(self, worker: SpaceProjector[T]):
         """
         Args:
-            worker: ComputationWorker[T]
+            worker: Computer[T]
         """
         super().__init__(worker=worker)
     

@@ -13,13 +13,12 @@ from typing import Optional, cast
 
 from artifcat import ManeuverResult
 from domain import Maneuver, SquareState
-from exchange import ManeuverRequest
 from operation import Worker
 from transit import ManeuverPermissionDispatcher
 from util import LoggingLevelRouter
 
 
-class Mover(Worker[ManeuverRequest, ManeuverResult]):
+class Mover(Worker[ManeuverResult]):
     """
     Role:
         -   Transaction Worker
@@ -62,7 +61,7 @@ class Mover(Worker[ManeuverRequest, ManeuverResult]):
         decision = self.permitter.execute(
             ManeuverPermissionRequest(
                 authorization_applicant=request,
-                id=IdFactory.next_id(class_name="ManeuverPermissionRequest")
+                id=IdFactory.next_id(class_name="Request")
             )
         )
         if decision.request_is_denied:

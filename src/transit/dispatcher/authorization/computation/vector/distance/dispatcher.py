@@ -12,25 +12,25 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import DistanceDecision
-from authorization import DistanceComputationPermitter
-from request import DistanceComputationPermissionRequest, DistanceRequest, EuclideanDistanceRequest
-from transit import VectorComputationPermission
+from authorization import DistancePermitter
+from request import DistancePermissionRequest, DistanceRequest, EuclideanDistanceRequest
+from transit import VectorPermissionDispatcher
 from util import LoggingLevelRouter
 
 
 class DistanceVectorComputationPermission(
-    VectorComputationPermission[DistanceComputationPermissionRequest]
+    VectorPermissionDispatcher[DistancePermissionRequest]
 ):
     """
     Role
         -   Authorization Process Flow
 
     Responsibilities:
-        1.  Distribute jobs between DistanceComputationPermitters then send the results
+        1.  Distribute jobs between DistancePermitters then send the results
             back to clients.
 
     Attributes:
-        permitter: DistanceComputationPermitter
+        permitter: DistancePermitter
 
     Provides:
         -   def  execute(candidate: Any) -> PushDecision
@@ -39,16 +39,16 @@ class DistanceVectorComputationPermission(
         PushPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[DistanceComputationPermitter] | None = None):
+    def __init__(self, permitter: Optional[DistancePermitter] | None = None):
         """
         Args:
-             permitter: Optional[DistanceComputationPermitter]
+             permitter: Optional[DistancePermitter]
         """
-        super().__init__(permitter=permitter or DistanceComputationPermitter())
+        super().__init__(permitter=permitter or DistancePermitter())
         
     @property
-    def permitter(self) -> DistanceComputationPermitter:
-        return cast(DistanceComputationPermitter, super().permitter)
+    def permitter(self) -> DistancePermitter:
+        return cast(DistancePermitter, super().permitter)
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> DistanceDecision:
@@ -65,7 +65,7 @@ class DistanceVectorComputationPermission(
         Args:
             candidate: Any
         Returns:
-            DistanceComputationDecision
+            DistanceDecision
         Raises:
             DistanceVectorComputationPermissionException
         """
@@ -85,7 +85,7 @@ class DistanceVectorComputationPermission(
                 )
             )
         # --- Extract the requests for distance processing. ---#
-        permission_request = cast(DistanceComputationPermissionRequest, decision.permission_request)
+        permission_request = cast(DistancePermissionRequest, decision.permission_request)
         transaction_request = cast(DistanceRequest, decision.transaction_request)
 
         # --- Prepare and forward the transaction approval. ---#

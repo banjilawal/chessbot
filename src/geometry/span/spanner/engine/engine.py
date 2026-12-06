@@ -180,7 +180,7 @@ class SpannerEngine:
         """
         method = f"{cls.__name__}._compute_queen_span"
         
-        # --- ComputationWorker the queen's diagonal span. ---#
+        # --- Computer the queen's diagonal span. ---#
         diagonal_span_result = cls._compute_bishop_span(
             origin=origin,
             coord_service=coord_service,
@@ -205,7 +205,7 @@ class SpannerEngine:
                     )
                 )
             )
-        # --- ComputationWorker the queen's perpendicular span. ---#
+        # --- Computer the queen's perpendicular span. ---#
         perpendicular_span_result = cls._compute_rook_span(
             origin=origin,
             coord_service=coord_service,

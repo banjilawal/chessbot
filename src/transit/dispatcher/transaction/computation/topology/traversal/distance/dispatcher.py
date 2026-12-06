@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/vector/distance/dispatcher.py
+# src/transit/dispatcher/computation/topology/traversal/distance/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.vector.distance.dispatcher
+Module: transit.dispatcher.computation.topology.traversal.distance.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from typing import Generic, TypeVar
 from artifcat import ComputationResult
 from operation import DistanceComputer
 from request import DistanceRequest
-from transit import VectorComputationDispatcher
+from transit import TraversalTopologyDispatcher
 from util import LoggingLevelRouter
 
 T =TypeVar("T", bound="DistanceRequest")
 
-class DistanceDispatcher(VectorComputationDispatcher[T], ABC, Generic[T]):
+class DistanceDispatcher(TraversalTopologyDispatcher[T], ABC, Generic[T]):
     """
     Role
         -   Performance Management
@@ -35,7 +35,7 @@ class DistanceDispatcher(VectorComputationDispatcher[T], ABC, Generic[T]):
         -   def  execute(request: T) -> ComputationResult
 
     Super Class:
-        VectorComputationDispatcher
+        TraversalTopologyDispatcher
     """
     
     def __init__(self, worker: DistanceComputer[T]):
@@ -48,10 +48,10 @@ class DistanceDispatcher(VectorComputationDispatcher[T], ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, request: T) -> ComputationResult:
         """
-        Send DistanceComputationRequest to a worker.
+        Send DistanceRequest to a worker.
 
         Args:
-            request: DistanceComputationRequest
+            request: DistanceRequest
         Result:
             ComputationResult[Scalar]
         Raises:

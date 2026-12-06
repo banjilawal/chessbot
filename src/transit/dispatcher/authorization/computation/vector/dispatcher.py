@@ -14,14 +14,14 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import VectorComputationDecision
 from authorization import VectorComputationPermitter
-from request import VectorComputationPermissionRequest
+from request import VectorPermissionRequest
 from transit import ComputationPermissionDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorComputationPermissionRequest")
+T = TypeVar("T", bound="VectorPermissionRequest")
 
 
-class VectorComputationPermissionDispatcher(ComputationPermissionDispatcher[T], ABC, Generic[T]):
+class VectorPermissionDispatcher(ComputationPermissionDispatcher[T], ABC, Generic[T]):
     """
     Role
         -   Authorization Process Flow
@@ -57,6 +57,6 @@ class VectorComputationPermissionDispatcher(ComputationPermissionDispatcher[T], 
         Returns:
             VectorComputationDecision
         Raises:
-            VectorComputationPermissionDispatcherException
+            VectorPermissionDispatcherException
         """
         pass

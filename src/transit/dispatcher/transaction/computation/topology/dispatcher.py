@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/vector/dispatcher.py
+# src/transit/dispatcher/computation/topology/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.vector.dispatcher
+Module: transit.dispatcher.computation.topology.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -13,13 +13,14 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
-from request import VectorComputationRequest
+from operation import TopologyComputer
+from request import TopologyRequest
 from transit import ComputationDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorComputationRequest")
+T = TypeVar("T", bound="TopologyRequest")
 
-class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
+class TopologyDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     """
     Role
         -   Performance Management
@@ -28,7 +29,7 @@ class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: VectorComputationWorker[T]
+        worker: TopologyComputer[T]
 
     Provides:
         -   def  execute(self, request: T) -> ComputationResult
@@ -37,10 +38,10 @@ class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         ComputationDispatcher
     """
     
-    def __init__(self, worker: VectorComputer[T]):
+    def __init__(self, worker: TopologyComputer[T]):
         """
         Args:
-            worker: ComputationWorker[T]
+            worker: TopologyComputer[T]
         """
         super().__init__(worker=worker)
     
@@ -55,6 +56,6 @@ class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         Returns:
             ComputationResult
         Raises:
-            VectorComputationDispatcherException
+            TopologyDispatcherException
         """
         pass

@@ -28,7 +28,7 @@ class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: VectorComputationWorker[T]
+        worker: VectorComputer[T]
 
     Provides:
         -   def  execute(self, request: T) -> ComputationResult
@@ -40,7 +40,7 @@ class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     def __init__(self, worker: VectorComputer[T]):
         """
         Args:
-            worker: ComputationWorker[T]
+            worker: Computer[T]
         """
         super().__init__(worker=worker)
     

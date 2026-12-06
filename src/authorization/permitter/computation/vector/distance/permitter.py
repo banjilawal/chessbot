@@ -13,11 +13,11 @@ from typing import Any, cast
 
 
 from authorization import VectorComputationPermitter
-from bootstrap import DistanceComputationAuthorizationLoader
+from bootstrap import DistanceAuthorizationLoader
 from util import LoggingLevelRouter
 
 
-class DistanceComputationPermitter(VectorComputationPermitter[DistanceComputationPermissionRequest]):
+class DistancePermitter(VectorComputationPermitter[DistancePermissionRequest]):
     """
     Role:
         -   Permission Authorization
@@ -36,30 +36,30 @@ class DistanceComputationPermitter(VectorComputationPermitter[DistanceComputatio
         VectorComputationPermitter
     """
     
-    def __init__(self, loader: DistanceComputationAuthorizationLoader):
+    def __init__(self, loader: DistanceAuthorizationLoader):
         """
         Args:
-            loader: DistanceComputationAuthorizationLoader
+            loader: DistanceAuthorizationLoader
         """
         super().__init__(loader=loader)
     
     @property
-    def loader(self) -> DistanceComputationAuthorizationLoader:
-        return cast(DistanceComputationAuthorizationLoader, super().loader)
+    def loader(self) -> DistanceAuthorizationLoader:
+        return cast(DistanceAuthorizationLoader, super().loader)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> DistanceComputationDecision:
+    def execute(self, candidate: Any) -> DistanceDecision:
         """
-        Checks if a DistanceComputationPermissionRequest can be granted.
+        Checks if a DistancePermissionRequest can be granted.
 
         Action:
             1.  Send an exception in the denial if the loader cannot bootstrap
                 the process.
-            2.  Otherwise, send a DistanceComputation approval.
+            2.  Otherwise, send a Distance approval.
         Args:
             candidate: Any
         Returns:
-           DistanceComputationDecision
+           DistanceDecision
         Raises:
             VectorDistancePermitterException
         """
@@ -69,7 +69,7 @@ class DistanceComputationPermitter(VectorComputationPermitter[DistanceComputatio
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
-            return DistanceComputationDecision.denial(
+            return DistanceDecision.denial(
                 exception=VectorDistancePermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -79,11 +79,11 @@ class DistanceComputationPermitter(VectorComputationPermitter[DistanceComputatio
                 )
             )
         # --- Extract the transaction_request for processing. ---#
-        permission_request = cast(DistanceComputationPermissionRequest, bootstrap.permission_request)
+        permission_request = cast(DistancePermissionRequest, bootstrap.permission_request)
         transaction_request = cast(VectorDistanceRequest, bootstrap.transaction_request)
 
         # --- Forward the approval. ---#
-        return DistanceComputationDecision.grant(
+        return DistanceDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
         )

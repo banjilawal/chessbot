@@ -15,14 +15,14 @@ from typing import Generic, Optional, TypeVar, cast
 from artifcat import ComputationResult
 from fabrication import VectorBuilder
 from operation import Computer
+from request import VectorComputationRequest
 from transit import ComputationPermissionDispatcher
 from util import LoggingLevelRouter
 
-P = TypeVar("P", bound="ComputationPermissionDispatcher")
-Q = TypeVar("Q", bound="VectorComputerRequest")
+T = TypeVar("T", bound="VectorComputationRequest")
 
 
-class VectorComputer(Computer[Q], ABC, Generic[Q]):
+class VectorComputer(Computer[T], ABC, Generic[T]):
     """
     Role:
         -   Transaction Worker
@@ -35,7 +35,7 @@ class VectorComputer(Computer[Q], ABC, Generic[Q]):
         permitter: ComputationPermissionDispatcher
         
     Provides:
-        -   def execute(request: Q) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         Computer
@@ -63,13 +63,13 @@ class VectorComputer(Computer[Q], ABC, Generic[Q]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, request: Q) -> ComputationResult:
+    def execute(self, request: T) -> ComputationResult:
         """
         Args:
-            request: Q
+            request: T
         Result:
             ComputationResult
         Raises:
-            ComputationWorkerException
+            ComputerException
         """
         pass

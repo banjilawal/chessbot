@@ -80,7 +80,7 @@ class QuadrantProjector(SpaceProjector[T], Generic[T]):
                 an exception chain in the ComputationResult.
             3.  Otherwise, cast the build product, then send in the success result.
         Args:
-            request: QuadrantProjectionRequest
+            request: TuadrantProjectionRequest
         Returns:
             ComputationResult
         Raises:

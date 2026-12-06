@@ -14,12 +14,12 @@ from typing import Any, Optional, cast
 from artifcat import ScalarProductDecision
 from authorization import ScalarProductPermitter
 from request import ScalarProductPermissionRequest, ScalarProductRequest
-from transit import VectorComputationPermission
+from transit import VectorPermissionDispatcher
 from util import LoggingLevelRouter
 
 
 class ScalarProductPermissionDispatcher(
-    VectorComputationPermission[ScalarProductPermissionRequest]
+    VectorPermissionDispatcher[ScalarProductPermissionRequest]
 ):
     """
     Role

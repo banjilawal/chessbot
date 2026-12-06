@@ -17,11 +17,11 @@ __all__ = [
     "ScalarProductException",
 ]
 
-from err import ComputationWorkerException
+from err import ComputerException
 
 
 # ======================# SCALAR_PRODUCT_ERROR #======================#
-class ScalarProductException(ComputationWorkerException):
+class ScalarProductException(ComputerException):
     """
     Role:
         - Error Tracing

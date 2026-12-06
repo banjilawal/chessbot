@@ -20,7 +20,7 @@ from transit import ComputationPermissionDispatcher
 from util import LoggingLevelRouter
 
 P = TypeVar("P", bound="ComputationPermissionDispatcher")
-Q = TypeVar("Q", bound="ComputationRequest")
+T = TypeVar("T", bound="ComputationRequest")
 
 
 class TopologyComputer(Computer, ABC, Generic[P, Q]):
@@ -36,7 +36,7 @@ class TopologyComputer(Computer, ABC, Generic[P, Q]):
         permitter: ComputationPermissionDispatcher
         
     Provides:
-        -   def execute(request: Q) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         Worker
@@ -64,13 +64,13 @@ class TopologyComputer(Computer, ABC, Generic[P, Q]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, request: Q) -> ComputationResult:
+    def execute(self, request: T) -> ComputationResult:
         """
         Args:
-            request: Q
+            request: T
         Result:
-            R
+            COMPUTATIONRESULT
         Raises:
-            ComputationWorkerException
+            ComputerException
         """
         pass

@@ -17,11 +17,11 @@ __all__ = [
     "VectorAdditionException",
 ]
 
-from err import ComputationWorkerException
+from err import ComputerException
 
 
 # ======================# VECTOR_ADDITION_ERROR #======================#
-class VectorAdditionException(ComputationWorkerException):
+class VectorAdditionException(ComputerException):
     """
     Role:
         - Error Tracing

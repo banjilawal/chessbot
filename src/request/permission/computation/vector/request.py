@@ -17,7 +17,7 @@ from request import ComputationPermissionRequest, VectorComputationRequest
 
 T = TypeVar("T", bound="VectorComputationRequest")
 
-class VectorComputationPermissionRequest(ComputationPermissionRequest[T], ABC, Generic[T]):
+class VectorPermissionRequest(ComputationPermissionRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -32,7 +32,7 @@ class VectorComputationPermissionRequest(ComputationPermissionRequest[T], ABC, G
      Provides:
 
      Super Class:
-        VectorComputationPermissionRequest
+        VectorPermissionRequest
      """
     
     def __init__(self, id: int, authorization_applicant: T):
@@ -46,6 +46,6 @@ class VectorComputationPermissionRequest(ComputationPermissionRequest[T], ABC, G
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, VectorComputationPermissionRequest):
+        if isinstance(other, VectorPermissionRequest):
             return self.id == other.id
         return False

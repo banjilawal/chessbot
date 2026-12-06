@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/vector/multiplication/dispatcher.py
+# src/transit/dispatcher/computation/topology/traversal/addition/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.vector.multiplication.dispatcher
+Module: transit.dispatcher.computation.topology.traversal.addition.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -12,15 +12,15 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from domain import Vector
-from operation import ScalarProduct
-from request import ScalarProductRequest
-from transit import VectorComputationDispatcher
+from domain import Topology
+from operation import TopologyAddition
+from request import TopologyAdditionRequest
+from transit import TraversalTopologyDispatcher
 from util import LoggingLevelRouter
 
 
 
-class ScalarProductDispatcher(VectorComputationDispatcher[ScalarProductRequest]):
+class TopologyAdditionDispatcher(TraversalTopologyDispatcher[TopologyAdditionRequest]):
     """
     Role
         -   Performance Management
@@ -29,42 +29,41 @@ class ScalarProductDispatcher(VectorComputationDispatcher[ScalarProductRequest])
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: ScalarProduct
-
+        worker: TopologyAdder
     Provides:
-        -   def  execute(request: ScalarProductRequest) -> ComputationResult
+        -   def  execute(self, request: TopologyAdditionRequest) -> ComputationResult
 
     Super Class:
-        VectorComputationDispatcher
+        TopologyDispatcher
     """
     
-    def __init__(self, worker: Optional[ScalarProduct] | None = None):
+    def __init__(self, worker: Optional[TopologyAddition] | None = None):
         """
         Args:
-            worker: Optional[ScalarProduct]
+            worker: Optional[TopologyAdder]
         """
-        super().__init__(worker=worker or ScalarProduct())
+        super().__init__(worker=worker or TopologyAddition())
         
     @property
-    def worker(self) -> ScalarProduct:
-        return cast(ScalarProduct, super().worker)
+    def worker(self) -> TopologyAddition:
+        return cast(TopologyAddition, super().worker)
     
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: ScalarProductRequest) -> ComputationResult:
+    def execute(self, request: TopologyAdditionRequest) -> ComputationResult:
         """
-        Send ScalarProductComputationRequest to a worker.
+        Send TopologyAdditionComputationRequest to a worker.
 
         Action:
             1.  Send an exception chain in the ComputationResult if the worker fails.
             2.  If the computation result is empy send a ComputationResult.empty otherwise, send
                 the success result.
         Args:
-            request: ScalarProductComputationRequest
+            request: TopologyAdditionComputationRequest
         Result:
-            ComputationResult[ScalarProduct]
+            ComputationResult[List[TopologyAddition]]
         Raises:
-            ScalarProductDispatcherException
+            TopologyAdditionDispatcherException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -75,14 +74,14 @@ class ScalarProductDispatcher(VectorComputationDispatcher[ScalarProductRequest])
         if result.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                ScalarProductDispatcherException(
+                TopologyAdditionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=ScalarProductDispatcherException.MSG,
-                    err_code=ScalarProductDispatcherException.ERR_CODE,
+                    msg=TopologyAdditionDispatcherException.MSG,
+                    err_code=TopologyAdditionDispatcherException.ERR_CODE,
                     ex=result.exception
                 )
             )
         # --- Forward the work product to the caller. ---#
-        value = cast(Vector, result.payload)
+        value = cast(Topology, result.payload)
         return ComputationResult.success(value)

@@ -20,7 +20,7 @@ class KnightTopologyRequest(OffsetTopologyRequest[Knight]):
          -  Messaging
 
      Responsibilities:
-         1. Provide a ComputationWorker details about a job.
+         1. Provide a Computer details about a job.
 
      Attributes:
         id: int

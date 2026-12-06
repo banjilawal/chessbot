@@ -48,10 +48,10 @@ class DistanceDispatcher(VectorComputationDispatcher[T], ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, request: T) -> ComputationResult:
         """
-        Send DistanceComputationRequest to a worker.
+        Send DistanceRequest to a worker.
 
         Args:
-            request: DistanceComputationRequest
+            request: DistanceRequest
         Result:
             ComputationResult[Scalar]
         Raises:

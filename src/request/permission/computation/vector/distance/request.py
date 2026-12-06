@@ -12,12 +12,12 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from request import DistanceRequest, VectorComputationPermissionRequest
+from request import DistanceRequest, VectorPermissionRequest
 
 T = TypeVar("T", bound="DistanceRequest")
 
 class DistancePermissionRequest(
-    VectorComputationPermissionRequest[T], Generic[T]
+    VectorPermissionRequest[T], Generic[T]
 ):
     """
      Role:

@@ -31,7 +31,7 @@ class QueenTopologyComputer(TraversalTopologyComputer[QueenTopologyRequest]):
         permitter: ComputationPermissionDispatcher
         
     Provides:
-        -   def execute(request: QueenTopologyRequest) -> ComputationResult[VectorTree]
+        -   def execute(request: TueenTopologyRequest) -> ComputationResult[VectorTree]
 
     Super Class:
         TraversalTopologyComputer
@@ -52,7 +52,7 @@ class QueenTopologyComputer(TraversalTopologyComputer[QueenTopologyRequest]):
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: QueenTopologyRequest) -> ComputationResult[VectorTree]:
+    def execute(self, request: TueenTopologyRequest) -> ComputationResult[VectorTree]:
         """
         Generate the set of vectors in a Queen's traversal basis.
 
