@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.AUTHORIZATION PACKAGE ===========#
 
 # Packages
-from .attack import *
 from .computation import *
 from .crud import *
 from .maneuver import *
