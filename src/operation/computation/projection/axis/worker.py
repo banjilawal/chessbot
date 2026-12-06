@@ -97,9 +97,11 @@ class AxisProjector(SpaceProjector[T], Generic[T]):
         transaction_request = cast(AxisProjectionRequest, decision.transaction_request)
         
         # --- Extract the transaction participants. ---#
-        previous = transaction_request.projection
-        u = previous.content
+        origin = transaction_request.origin
+        delta = transaction_request.delta
+        u = origin.content
         
+        # Handle the case that the origin is empty
         if u is None:
             # Send an exception chain in the result.
             return ComputationResult.failure(
@@ -122,7 +124,7 @@ class AxisProjector(SpaceProjector[T], Generic[T]):
         computation = self.compute.addition.execute(
             request=VectorAdditionRequest(
                 u=u,
-                v=self.delta,
+                v=delta,
                 id=IdFactory.next_id(class_name="Request")
             )
         )
@@ -140,7 +142,13 @@ class AxisProjector(SpaceProjector[T], Generic[T]):
                 ),
             )
         v = cast(Vector, computation.payload)
-        node = VectorNode(content=v, previous=previous)
-        previous.next = node
+        
+        node = VectorNode()
+        if (delta.x >= 0 and delta.y >= 0) or (delta.x > 0 and delta.y < 0):
+            node = VectorNode(content=v, previous=origin)
+            origin.next = node
+        if (delta.x < 0 or delta.y < 0 )or (delta.x < 0 and delta.y > 0):
+            node = VectorNode(content=v, next=origin)
+            origin.previous = node
         # --- Forward the work product to the caller. ---#
         return ComputationResult.success(node)
