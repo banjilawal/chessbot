@@ -18,42 +18,25 @@ from domain import Scalar
 class Archetype(Enum):
     """
     Role:
-        - Configuration Table
-        - Metadata Set
-        
+        -   Metadata
+
     Responsibilities:
-        1.  Provides table of metadata used for building Team objects.
-        
+        1.  Static information for defining a Team object's constants.
+
     Attributes:
         rank_row: int
         color: GameColor
         advancing_step: Scalar
-        home_quadrant: Quadrant
-        
+
     Provides:
-    
+        pawn_row: int
+        enemy_archetype: Archetype
+
     Super Class:
         Enum
-    
-    About:
-        The Archetype implements a hashtable which a Team gets metadata about its initial deployment on
-        the Board and how it advances. The color assigned to the Team is the Archetype table's key.
-
-    ## STRUCT OF THE ARCHETYPE HASHTABLE:
-        *   Key (str)
-        *   Value   (List{str: Any})
-        
-    ### Archetype Vale: List[{str: Any}] each tuple in the list represents {Archetype.Entry.attribute: attribute_value}
-
-    ## WHO USES THE ARCHETYPE TABLE:
-        *   TeamBuild uses a Archetype.ELEMENT/ENTRY to create a Team object.
-        *   Team uses its archetype attribute to direct Token objects in its roster the direction of their advance.
-        *   TeamFinder can use the hashtable key to find Teams which match either the GameColor
-        *   Other EntityFinder classes can use the Team.archetype attribute to filter by their entity.team.archetype attribute.
-
-    # INHERITED ATTRIBUTES:
-        * archetype (str) -->  Name give to each Enum entry.
     """
+
+    
     def __new__(
             cls,
             color: GameColor,
@@ -65,7 +48,6 @@ class Archetype(Enum):
             rank_row: int
             color: GameColor
             advancing_step: Scalar
-            home_quadrant: Quadrant
         """
         obj = object.__new__(cls)
         obj._color = color
@@ -74,8 +56,8 @@ class Archetype(Enum):
         return obj
     
     WHITE = (GameColor.WHITE, 0, Scalar(1),)
-    BLACK = (GameColor.BLACK, (BoardSetting.max_row_index(), Scalar(-1),)
-    
+    BLACK = (GameColor.BLACK, (BoardSetting.max_row_index(), Scalar(-1),))
+
     @property
     def color(self) -> GameColor:
         return self._color
@@ -94,9 +76,14 @@ class Archetype(Enum):
     
     @property
     def enemy_archetype(self) -> Archetype:
-        if self.WHITE == Archetype.WHITE:
-            return Archetype.BLACK
-        return Archetype.WHITE
+        if self is Archetype.WHITE:
+            return Archetype(
+                GameColor.BLACK, (BoardSetting.max_row_index(), Scalar(-1),)
+            )
+        return Archetype(
+            GameColor.WHITE, 0,  Scalar(1),
+        )
+
     
     def __str__(self) -> str:
         return (
