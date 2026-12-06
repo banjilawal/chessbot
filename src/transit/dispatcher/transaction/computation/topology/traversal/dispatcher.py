@@ -54,7 +54,7 @@ class TraversalTopologyDispatcher(TopologyDispatcher[T], ABC, Generic[T]):
         Args:
             request: T
         Returns:
-            ComputationResult
+            ComputationResult[VectorNodeTree]
         Raises:
             TraversalTopologyDispatcherException
         """

@@ -54,7 +54,7 @@ class TopologyDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         Args:
             request: T
         Returns:
-            ComputationResult
+            ComputationResult[VectorNodeTree]
         Raises:
             TopologyDispatcherException
         """
