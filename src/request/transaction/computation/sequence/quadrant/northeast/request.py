@@ -14,10 +14,12 @@ from typing import cast
 from domain import QuadrantDestination, Vector, VectorNode
 from operation import NortheastQuadrantProjector
 from request import QuadrantSequenceRequest
-from surface import NortheastQuadrant
+from space import NortheastQuadrant
 
 
-class NortheastQuadrantSequenceRequest(QuadrantSequenceRequest[NortheastQuadrant]):
+class NortheastQuadrantSequenceRequest(
+    QuadrantSequenceRequest[NortheastQuadrant]
+):
     """
      Role:
          -  Messaging
@@ -28,9 +30,9 @@ class NortheastQuadrantSequenceRequest(QuadrantSequenceRequest[NortheastQuadrant
      Attributes:
         id: int
         origin: VectorNode
-        terminus: Vector
+        terminus: QuadrantDestination.NORTHEAST.vector
         step_function: NortheastQuadrantProjector
-
+        
      Provides:
 
      Super Class:
@@ -48,10 +50,15 @@ class NortheastQuadrantSequenceRequest(QuadrantSequenceRequest[NortheastQuadrant
         Args:
             id: int
             origin: VectorNode
-            terminus: Vector
+            terminus: ector = QuadrantDestination.NORTHEAST.vector
             step_function: NortheastQuadrantProjector
         """
-        super().__init__(id=id, node=node, terminus=terminus, step_function=step_function)
+        super().__init__(
+            id=id,
+            terminus=terminus,
+            origin=origin,
+            step_function=step_function.permitter,
+        )
     
     @property
     def step_function(self) -> NortheastQuadrantProjector:
