@@ -27,7 +27,6 @@ class NodeChain(Collectable, ABC, Generic[T]):
         1.  Interface for defining reliable Tuple of unique items.
 
     Attributes:
-        size: int
         head: T
         tail: T
         size: int
@@ -39,6 +38,7 @@ class NodeChain(Collectable, ABC, Generic[T]):
         is_cycle: bool
 
     Super Class:
+        Collectable
     """
     _head: T
     _tail: T

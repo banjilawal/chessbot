@@ -10,9 +10,8 @@ version: 0.0.2
 # =========== COLLECTION.CHAIN PACKAGE ===========#
 
 # Packages
-from .check import *
 from .iterator import *
 from .vector import *
 
 # Modules
-from .chain import NodeChain
+from .collection import NodeChain
