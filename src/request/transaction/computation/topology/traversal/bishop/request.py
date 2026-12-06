@@ -9,15 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import List
+from typing import cast
 
-from domain import Bishop, VectorNode
-from request import (
-    NortheastQuadrantSequenceRequest, NorthwestQuadrantSequenceRequest,
-    SoutheastQuadrantSequenceRequest, SouthwestQuadrantSequenceRequest,
-    TraversalTopologyRequest
-)
-from util import IdFactory
+from domain import Bishop
+from request import QuadrantSequenceRequest, TraversalTopologyRequest
 
 
 class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
@@ -30,7 +25,7 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
 
      Attributes:
         id: int
-        origin: VectorNode
+        sequence_request: QuadrantSequenceRequest
         
      Provides:
 
@@ -38,50 +33,54 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
         TraversalTopologyRequest
      """
     
-    def __init__(self, id: int, origin: VectorNode):
+    def __init__(self, id: int, sequence_request: QuadrantSequenceRequest):
         """
         Args:
             id: int
-            origin: VectorNode
+            sequence_request: QuadrantSequenceRequest
         """
-        super().__init__(id=id, origin=origin)
+        super().__init__(id=id, sequence_request=sequence_request)
         
     @property
-    def northeast_request(self) -> NortheastQuadrantSequenceRequest:
-        return NortheastQuadrantSequenceRequest(
-            node=self.origin,
-            id=IdFactory.next_id(class_name="Request"),
-        )
-    
-    @property
-    def northwest_request(self) -> NorthwestQuadrantSequenceRequest:
-        return NorthwestQuadrantSequenceRequest(
-            node=self.origin,
-            id=IdFactory.next_id(class_name="Request"),
-        )
-    
-    @property
-    def southeast_request(self) -> SoutheastQuadrantSequenceRequest:
-        return SoutheastQuadrantSequenceRequest(
-            node=self.origin,
-            id=IdFactory.next_id(class_name="Request"),
-        )
-    
-    @property
-    def southwest_request(self) -> SouthwestQuadrantSequenceRequest:
-        return SouthwestQuadrantSequenceRequest(
-            node=self.origin,
-            id=IdFactory.next_id(class_name="Request"),
-        )
-    
-    @property
-    def sequence_requests(self) -> List:
-        return [
-            self.northeast_request,
-            self.northwest_request,
-            self.southeast_request,
-            self.southwest_request
-        ]
+    def sequence_request(self) -> QuadrantSequenceRequest:
+        return cast(QuadrantSequenceRequest, super().sequence_request)
+        
+    # @property
+    # def northeast_request(self) -> NortheastQuadrantSequenceRequest:
+    #     return NortheastQuadrantSequenceRequest(
+    #         node=self.origin,
+    #         id=IdFactory.next_id(class_name="Request"),
+    #     )
+    #
+    # @property
+    # def northwest_request(self) -> NorthwestQuadrantSequenceRequest:
+    #     return NorthwestQuadrantSequenceRequest(
+    #         node=self.origin,
+    #         id=IdFactory.next_id(class_name="Request"),
+    #     )
+    #
+    # @property
+    # def southeast_request(self) -> SoutheastQuadrantSequenceRequest:
+    #     return SoutheastQuadrantSequenceRequest(
+    #         node=self.origin,
+    #         id=IdFactory.next_id(class_name="Request"),
+    #     )
+    #
+    # @property
+    # def southwest_request(self) -> SouthwestQuadrantSequenceRequest:
+    #     return SouthwestQuadrantSequenceRequest(
+    #         node=self.origin,
+    #         id=IdFactory.next_id(class_name="Request"),
+    #     )
+    #
+    # @property
+    # def sequence_requests(self) -> List:
+    #     return [
+    #         self.northeast_request,
+    #         self.northwest_request,
+    #         self.southeast_request,
+    #         self.southwest_request
+    #     ]
         
     def __eq__(self, other):
         if other is self: return True

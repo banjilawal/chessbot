@@ -12,8 +12,8 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from domain import TraversalRank, VectorNode
-from request import TopologyRequest
+from domain import TraversalRank
+from request import SequenceRequest, TopologyRequest
 
 T = TypeVar("T", bound="TraversalRank")
 
@@ -27,21 +27,27 @@ class TraversalTopologyRequest(TopologyRequest, ABC, Generic[T]):
 
      Attributes:
         id: int
-        origin: VectorNode
+        sequence_request: SequenceRequest
 
      Provides:
 
      Super Class:
         TopologyRequest
      """
+    _sequence_request: SequenceRequest
     
-    def __init__(self, id: int, origin: VectorNode):
+    def __init__(self, id: int, sequence_request: SequenceRequest):
         """
         Args:
             id: int
-            origin: VectorNode
+            sequence_request: SequenceRequest
         """
-        super().__init__(id=id, origin=origin)
+        super().__init__(id=id)
+        self._sequence_request = sequence_request
+        
+    @property
+    def sequence_request(self) -> SequenceRequest:
+        return self._sequence_request
     
     def __eq__(self, other):
         if other is self: return True
