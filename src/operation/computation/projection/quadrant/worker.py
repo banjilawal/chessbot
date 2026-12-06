@@ -13,6 +13,7 @@ from typing import cast
 
 from artifcat import ComputationResult
 from domain import Vector, VectorBlueprint, VectorNode
+from err import VectorNullException
 from operation import SpaceProjector
 from request import QuadrantProjectionPermissionRequest, QuadrantProjectionRequest, VectorBuildRequest
 from transit import VectorCarrier
@@ -23,46 +24,53 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
     """
     Role:
         -   Computation
+        
+    Background:
+        1.  Consider the diagonal series: p_1(0,0), p_2(1,1), p_3(2,2), ., p_n(n,n). For any
+                p_i, y_i = x_i.
+            We want to find some invariant only in terms of x that will gives us all the ys.
+        2.`Let us consider x in non-negative integers, {0, 1, 2,3,.,n} we know that
+                x_i <= x_j < x_n.
+        3.`The start of the X sequence is
+                X_0 = 0,
+                X_1 = 1,
+                x_2 = 2
+                x_3 = 3
+           Which reveals: x_j = x_i + (j-i) But we want to express only in terms of x and
+           restrict that i < j
+                when i = 0, xo = x
+                x_i = x_(i-1) + 1
+        5.  Since x_i = y_i, we can express the series in terms of x_(i-i)
+                y_i = (x_(i-1) + delta_x) + x_(i-1)
+                y_i = 2x_(i-1)
+        6.  In the quadrant(x<0, y>0) delta_x = -1.
+        7.  For thr quadrant (x<0, y>0) delta_x = 1.
+        8.  So for each quadrant we change the slope.
 
     Responsibilities:
-        1.  Compute the next VectorNode from a source in the Quadrant in the direction of travel.
+        1.  Get the next vector, V, after U in Quadrant Space, by addition of a delta_vector
+                - V.x = U.x + delta.x
+                - V.y = U.x + delta.y
 
     Attributes:
-        slope: int
-        x_step: int
 
     Provides:
-        def next(self, vector: Vector) -> ComputationResult
+        def execute(request: QuadrantProjectionRequest) -> ComputationResult
 
     Super Class:
         SpaceProjector
     """
-    _slope: int
-    _x_step: int
-
     
-    def __init__(self, slope:int, x_step: int,):
+    def __init__(self):
         """
         Args:
-            slope: int
-            x_step: int
         """
         super().__init__()
-        self._slope = slope
-        self._x_step = x_step
-        
-    @property
-    def slope(self) -> int:
-        return self._slope
-    
-    @property
-    def x_step(self) -> int:
-        return self._x_step
 
     @LoggingLevelRouter.monitor
     def execute(self, request: QuadrantProjectionRequest) -> ComputationResult:
         """
-        Get the next Vector using a linear function.
+        Get the next Vector using addition.
 
         Action:
             1.  Set
@@ -74,7 +82,7 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
         Args:
             request: QuadrantProjectionRequest
         Returns:
-            ComputationResult[VectrNode]
+            ComputationResult[VectorNode]
         Raises:
              QuadrantProjectorException
         """
@@ -98,28 +106,16 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
                     ex=decision.exception,
                 )
             )
-        # --- Extract the approved request for processing. ---#
-        transaction_request = decision.transaction_request
-        
-        # Handle the case that the transaction_request is null.
-        if transaction_request is None:
-            # Send the exception chain in the denial.
-            return ComputationResult.failure(
-                exception=QuadrantNodeProjectorException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=QuadrantNodeProjectorException.MSG,
-                    err_code=QuadrantNodeProjectorException.ERR_CODE,
-                    ex=QuadrantNodeProjectorRequestNullException()
-                )
-            )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = decision.transaction_request
-
-        # --- Extract the transaction participants. ---#
-        previous = transaction_request.
-        u = previous.content
+        transaction_request = cast(QuadrantProjectionRequest, decision.transaction_request)
         
+        # --- Extract the transaction participants. ---#
+        origin = transaction_request.origin
+        slope = transaction_request.slope
+        x_step = transaction_request.x_step
+        u = origin.content
+        
+        # Handle the case that the origin is empty
         if u is None:
             # Send an exception chain in the result.
             return ComputationResult.failure(
@@ -139,8 +135,8 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
                 ),
             )
         # --- Perform transaction and state management work. ---#
-        x = u.x + self.x_step
-        y = (2 * u.y * self.slope) + self.slope
+        x = u.x + x_step
+        y = (2 * u.y * slope) + slope
         
         build = self.vector_builder.execute(
             request=VectorBuildRequest(
@@ -162,7 +158,14 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
                 ),
             )
         v = cast(Vector, build.payload)
-        node = VectorNode(content=v, previous=previous)
-        previous.next = node
+        node = VectorNode()
+        
+        # --- Set the precedence between node and origin ---#
+        if (delta.x >= 0 and delta.y == 0) or (delta.x == 0 and delta.y >= 0):
+            node = VectorNode(content=v, previous=origin)
+            origin.next = node
+        if (delta.x < 0 and delta.y == 0 )or (delta.x == 0 and delta.y < 0):
+            node = VectorNode(content=v, next=origin)
+            origin.previous = node
         # --- Forward the work product to the caller. ---#
         return ComputationResult.success(node)

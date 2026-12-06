@@ -24,6 +24,19 @@ class AxisProjector(SpaceProjector[AxisProjectionRequest]):
     """
     Role:
         -   Computation
+        
+    Background:
+        1.  The perpendicular domain is defined by relations in the Cartesian plane.
+        2.  The X-Plane:
+                -   Given a range of ith-points where i = [0 < i < N] and for some c:
+                        -   p_i = p(x_(i-1), y_c)) = p(x_i, y_i)
+                -   These are points north and south of  p_c
+        3.  The Y-Plane:
+                -   Given a range of ith-points where i = [0 < i < N] and for some c:
+                        -   p_i = p(x_c, y_(i-1) + 1) = p(x_i, y_i)
+                -   These are points north and south of  p_c
+        4.  We can get the span by iterating over the quadrants with the in the
+            range [0, BOARD_DIMENSION - 1]
 
     Responsibilities:
         1.  Get the next vector, V, after U in Axis Space, by addition of a delta_vector
@@ -133,8 +146,9 @@ class AxisProjector(SpaceProjector[AxisProjectionRequest]):
                 ),
             )
         v = cast(Vector, computation.payload)
-        
         node = VectorNode()
+        
+        # --- Set the precedence between node and origin ---#
         if (delta.x >= 0 and delta.y == 0) or (delta.x == 0 and delta.y >= 0):
             node = VectorNode(content=v, previous=origin)
             origin.next = node

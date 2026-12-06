@@ -29,7 +29,7 @@ class SoutheastQuadrantProjector(QuadrantProjector):
         x_step: int
 
     Provides:
-        def next(self, vector: Vector) -> ComputationResult
+        def execute(request: quadrantProjectionRequest) -> ComputationResult
 
     Super Class:
         QuadrantProjector
