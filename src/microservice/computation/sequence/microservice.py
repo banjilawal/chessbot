@@ -9,7 +9,7 @@ version: 0.0.2
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorChain
+from collection import VectorNodeChain
 from microservice import ComputationMicroservice
 from request import SequenceRequest
 from util import LoggingLevelRouter
@@ -81,5 +81,5 @@ class VectorNodeSequenceMicroservice(
                 )
             )
         # --- Forward the work product to the client. ---#
-        chain = cast(VectorChain, result.payload)
+        chain = cast(VectorNodeChain, result.payload)
         return ComputationResult.success(chain)

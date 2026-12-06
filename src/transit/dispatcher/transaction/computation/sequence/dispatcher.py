@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
+from collection import VectorNodeChain
 from domain import VectorNode
 from operation import Sequencer
 from request import SequenceRequest
@@ -83,5 +84,5 @@ class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
                 )
             )
         # --- Forward the work product to the caller. ---#
-        value = cast(VectorNode, result.payload)
+        value = cast(VectorNodeChain, result.payload)
         return ComputationResult.success(value)

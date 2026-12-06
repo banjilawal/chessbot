@@ -15,4 +15,4 @@ from .iterator import *
 from .vector import *
 
 # Modules
-from .chain import Chain
+from .chain import NodeChain

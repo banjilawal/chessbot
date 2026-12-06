@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorChain
+from collection import VectorNodeChain
 from controller import VectorComputationController
 from domain import VectorNode
 from fabrication import VectorBuilder
@@ -78,7 +78,7 @@ class Sequencer(Computer[SequenceRequest]):
         return cast(SequencePermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: SequenceRequest) -> ComputationResult[VectorChain]:
+    def execute(self, request: SequenceRequest) -> ComputationResult[VectorNodeChain]:
         """
         Get the next Vector using addition.
 
@@ -108,11 +108,11 @@ class Sequencer(Computer[SequenceRequest]):
         # Handle the case that the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
-                VectorNodeSequencerException(
+                SequencerException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeSequencerException.MSG,
-                    err_code=VectorNodeSequencerException.ERR_CODE,
+                    msg=SequencerException.MSG,
+                    err_code=SequencerException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
@@ -137,11 +137,11 @@ class Sequencer(Computer[SequenceRequest]):
             if step.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(
-                    VectorNodeSequencerException(
+                    SequencerException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=VectorNodeSequencerException.MSG,
-                        err_code=VectorNodeSequencerException.ERR_CODE,
+                        msg=SequencerException.MSG,
+                        err_code=SequencerException.ERR_CODE,
                         mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                         ex=step.exception,
                     ),
@@ -149,7 +149,7 @@ class Sequencer(Computer[SequenceRequest]):
             cursor = cast(VectorNode, step.payload)
             counter = counter + 1
         # --- Perform transaction and state management work. ---#
-        chain = VectorChain()
+        chain = VectorNodeChain()
         origin.previous = chain.head
         cursor.next = chain.tail
         chain.head.next = origin

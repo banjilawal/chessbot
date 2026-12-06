@@ -12,7 +12,7 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, List, Optional, TypeVar
 
-from collection import Chain
+from collection import NodeChain
 from domain import Node
 
 T = TypeVar("T", bound="Node")
@@ -35,9 +35,9 @@ class Tree(ABC, Generic[T]):
     Super Class:
     """
     _root: T
-    _branches: List[Chain[T]]
+    _branches: List[NodeChain[T]]
     
-    def __init__(self, root: T, branches: Optional[List[Chain[T]]] | None = None):
+    def __init__(self, root: T, branches: Optional[List[NodeChain[T]]] | None = None):
         """
         Args:
             root: T
@@ -51,7 +51,7 @@ class Tree(ABC, Generic[T]):
         return self._root
     
     @property
-    def branches(self) -> List[Chain[T]]:
+    def branches(self) -> List[NodeChain[T]]:
         return self._branches
     
     @property

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from collection import CheckChain, TokenDatabase
+from collection import CheckNodeChain, TokenDatabase
 from domain import Archetype, Archetyped, Board, Player, StateModel, TeamState
 
 
@@ -47,7 +47,7 @@ class Team(StateModel, Archetyped):
     _state: TeamState
     _archetype: Archetype
     _roster: TokenDatabase
-    _check_event_log: CheckChain
+    _check_event_log: CheckNodeChain
 
     def __init__(
             self,
@@ -72,7 +72,7 @@ class Team(StateModel, Archetyped):
         self._owner = owner
         self._state = TeamState.NOT_READY_TO_PLAY
         self._roster = roster or TokenDatabase()
-        self._check_event_log = CheckChain(team=self)
+        self._check_event_log = CheckNodeChain(team=self)
     
     @property
     def id(self) -> int:
@@ -107,7 +107,7 @@ class Team(StateModel, Archetyped):
         return self._state
     
     @property
-    def check_event_log(self) -> CheckChain:
+    def check_event_log(self) -> CheckNodeChain:
         return self._check_event_log
     
     @state.setter

@@ -9,15 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from collection import Chain
+from collection import NodeChain
 from domain import Node
 
 
 class ChainIterator:
     _cursor: Node
-    _chain: Chain
+    _chain: NodeChain
     
-    def __init__(self, chain: Chain):
+    def __init__(self, chain: NodeChain):
         self._chain = chain
         self._cursor = self._chain.head
     

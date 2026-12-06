@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import List, Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorChain, VectorTree
+from collection import VectorNodeChain, VectorTree
 from operation import TraversalTopologyComputer
 from request import BishopTopologyPermissionRequest, BishopTopologyRequest, SequencePermissionRequest
 from transit import ComputationPermissionDispatcher
@@ -93,7 +93,7 @@ class BishopTopologyComputer(TraversalTopologyComputer[BishopTopologyRequest]):
         
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
-        branches: List[VectorChain] = []
+        branches: List[VectorNodeChain] = []
         
         # --- Perform transaction and state management work. ---#
         for job in request.sequence_requests:
@@ -111,7 +111,7 @@ class BishopTopologyComputer(TraversalTopologyComputer[BishopTopologyRequest]):
                     ),
                 )
             # --- Iteration completed. ---#
-            chain = cast(VectorChain, work.payload)
+            chain = cast(VectorNodeChain, work.payload)
             branches.append(chain)
         tree = VectorTree(root=origin, branches=branches)
         # --- Send the work product. ---#

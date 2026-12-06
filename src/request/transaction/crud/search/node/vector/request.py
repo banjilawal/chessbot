@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import cast
 
-from collection import VectorChain
+from collection import VectorNodeChain
 from domain import VectorNode, VectorNodeContext
 from request import NodeSearchRequest
 
@@ -35,7 +35,7 @@ class VectorNodeSearchRequest(NodeSearchRequest[VectorNode]):
         NodeSearchRequest
      """
     
-    def __init__(self, id: int, context: VectorNodeContext, collection: VectorChain):
+    def __init__(self, id: int, context: VectorNodeContext, collection: VectorNodeChain):
         """
         Args:
             id: int
@@ -49,8 +49,8 @@ class VectorNodeSearchRequest(NodeSearchRequest[VectorNode]):
         return cast(VectorNodeContext, super().context)
     
     @property
-    def collection(self) -> VectorChain:
-        return cast(VectorChain, super().collection)
+    def collection(self) -> VectorNodeChain:
+        return cast(VectorNodeChain, super().collection)
         
     def __eq__(self, other):
         if other is self: return True

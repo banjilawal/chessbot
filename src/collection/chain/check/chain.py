@@ -11,14 +11,14 @@ from __future__ import annotations
 
 from typing import List, Optional, cast
 
-from collection import Chain
+from collection import NodeChain
 from domain import CheckNode
 from err import SearchResultEmptyException, CheckChainException
 from artifcat import DeletionResult, InsertionResult, SearchResult
 from util import LoggingLevelRouter
 
 
-class CheckChain(Chain[CheckNode]):
+class CheckNodeChain(NodeChain[CheckNode]):
     _team: Team
     
     def __init__(

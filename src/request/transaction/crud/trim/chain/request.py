@@ -12,11 +12,11 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from collection import Chain
+from collection import NodeChain
 from domain import NodeContext
 from request import TrimRequest
 
-T = TypeVar("T", bound="Chain")
+T = TypeVar("T", bound="NodeChain")
 
 class ChainTrimRequest(TrimRequest[T], ABC, Generic[T]):
     """

@@ -13,7 +13,7 @@ from typing import Optional, cast
 
 from artifcat import RemoveVectorNodeDecision
 from bootstrap import RemoveNodeAuthorizationLoader
-from collection import VectorChain
+from collection import VectorNodeChain
 from domain import VectorNodeContext
 from err import (
     RemoveVectorNodePermissionLoaderException, VectorChainNullException
@@ -122,7 +122,7 @@ class RemoveVectorNodeAuthorizationLoader(
         # Handle the case that the collection has an error.
         collection_validation = self.priming_validator.execute(
             candidate=transaction_request.collection,
-            target_model=VectorChain,
+            target_model=VectorNodeChain,
             null_exception=VectorChainNullException(),
         )
         if collection_validation.is_failure:
@@ -156,7 +156,7 @@ class RemoveVectorNodeAuthorizationLoader(
             )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         context = cast(VectorNodeContext, context_validation.payload)
-        chain = cast(VectorChain, collection_validation.payload)
+        chain = cast(VectorNodeChain, collection_validation.payload)
         
         # --- Prepare an approval of the transaction. ---#
         transaction_request = RemoveVectorNodeRequest(

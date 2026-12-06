@@ -12,12 +12,12 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from collection import Chain
+from collection import NodeChain
 from controller import Controller
 from err import searchRouterException
 from microservice import ChainTrimMicroservice, DeletionMicroservice, InsertionMicroservice, SearchMicroservice
 
-T = TypeVar("T", bound="Chain")
+T = TypeVar("T", bound="NodeChain")
 
 class ChainController(Controller[T], ABC, Generic[T]):
     _chain: T

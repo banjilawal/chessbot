@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import List, Optional, cast
 
-from collection import Chain
+from collection import NodeChain
 from collection.chain.iterator import ChainIterator
 from domain import VectorNode
 from err import SearchResultEmptyException, VectorChainException
@@ -19,7 +19,7 @@ from artifcat import DeletionResult, InsertionResult, SearchResult
 from util import LoggingLevelRouter
 
 
-class VectorChain(Chain[VectorNode]):
+class VectorNodeChain(NodeChain[VectorNode]):
     
     def __init__():
         super().__init__()

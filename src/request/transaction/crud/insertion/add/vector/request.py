@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from collection import VectorChain
+from collection import VectorNodeChain
 from domain import VectorNode
 from request import AddNodeRequest
 
@@ -40,7 +40,7 @@ class AddVectorNodeRequest(AddNodeRequest[VectorNode]):
             self,
             id: int,
             item: VectorNode,
-            collection: VectorChain,
+            collection: VectorNodeChain,
             offset: Optional[int] | None = None,
     ):
         """
@@ -57,8 +57,8 @@ class AddVectorNodeRequest(AddNodeRequest[VectorNode]):
         return cast(VectorNode, super().item)
     
     @property
-    def collection(self) -> VectorChain:
-        return cast(VectorChain, super().collection)
+    def collection(self) -> VectorNodeChain:
+        return cast(VectorNodeChain, super().collection)
         
     def __eq__(self, other):
         if other is self: return True

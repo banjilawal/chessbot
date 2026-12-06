@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import List, Optional, cast
 
-from collection import Tree, VectorChain
+from collection import Tree, VectorNodeChain
 from domain import Vector, VectorNode
 
 
@@ -35,7 +35,7 @@ class VectorTree(Tree[VectorNode]):
         Tree
     """
     
-    def __init__(self, root: VectorNode, branches: Optional[List[VectorChain]] | None = None):
+    def __init__(self, root: VectorNode, branches: Optional[List[VectorNodeChain]] | None = None):
         """
         Args:
             root: VectorNode
@@ -48,8 +48,8 @@ class VectorTree(Tree[VectorNode]):
         return cast(VectorNode, super().root)
     
     @property
-    def branches(self) -> List[VectorChain]:
-        return cast(List[VectorChain], super().branches)
+    def branches(self) -> List[VectorNodeChain]:
+        return cast(List[VectorNodeChain], super().branches)
         
         
     

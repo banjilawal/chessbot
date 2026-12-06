@@ -13,7 +13,7 @@ from abc import abstractmethod
 from typing import List, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
-from collection import VectorChain, VectorSet, VectorTree
+from collection import VectorNodeChain, VectorSet, VectorTree
 from domain import Vector, VectorBlueprint, VectorNode
 from fabrication import VectorBuilder
 from operation import TopologyComputer
@@ -138,7 +138,7 @@ class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
                 ),
             )
         solutions = []
-        branches: List[VectorChain] = []
+        branches: List[VectorNodeChain] = []
         for offset in offsets.iterator:
             x = root.x + offset.x
             y = root.y + offset.y
@@ -164,7 +164,7 @@ class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
                 )
             vector = cast(Vector, build.payload)
             node = VectorNode(content=vector)
-            chain = VectorChain(head=node)
+            chain = VectorNodeChain(head=node)
             branches.append(chain)
         tree = VectorTree(root=origin, branches=branches)
         # --- Send the work product. ---#

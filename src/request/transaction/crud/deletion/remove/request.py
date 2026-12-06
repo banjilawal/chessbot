@@ -12,7 +12,7 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar, cast
 
-from collection import Chain
+from collection import NodeChain
 from domain import Node, NodeContext
 from request import DeletionRequest
 
@@ -37,7 +37,7 @@ class RemoveNodeRequest(DeletionRequest[T], ABC, Generic[T]):
         DeletionRequest
      """
     
-    def __init__(self, id: int, context: NodeContext[T], collection: Chain[T]):
+    def __init__(self, id: int, context: NodeContext[T], collection: NodeChain[T]):
         """
         Args:
             id: int

@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import TrimResult
-from collection import VectorChain
+from collection import VectorNodeChain
 from err import VectorChainTrimMicroserviceException
 from microservice import ChainTrimMicroservice
 from request import VectorChainTrimRequest
@@ -56,7 +56,7 @@ class VectorChainTrimMicroservice(ChainTrimMicroservice[VectorChainTrimRequest])
         return cast(VectorChainTrimDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: VectorChainTrimRequest) -> TrimResult[VectorChain]:
+    def execute(self, request: VectorChainTrimRequest) -> TrimResult[VectorNodeChain]:
         """
         Handles VectorChainTrimRequests.
 
@@ -91,7 +91,7 @@ class VectorChainTrimMicroservice(ChainTrimMicroservice[VectorChainTrimRequest])
         if result.is_nothing_to_trim:
             return TrimResult.nothing_to_trim()
         # --- Forward the work product to the client. ---#
-        chain = cast(VectorChain, result.payload)
+        chain = cast(VectorNodeChain, result.payload)
         return TrimResult.success(chain)
     
     

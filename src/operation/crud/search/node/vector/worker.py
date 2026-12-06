@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import List, Optional, cast
 
 from artifcat import SearchResult
-from collection import VectorChain
+from collection import VectorNodeChain
 from domain import Vector, VectorNode
 from err import VectorSearcherException, SearchRouteCoverageException
 from operation import ModelSearcher
@@ -151,7 +151,7 @@ class VectorNodeSearcher(NodeSearcher[VectorNodeSearchRequest]):
     def _find_by_y(
             self,
             y: int,
-            collection: VectorChain,
+            collection: VectorNodeChain,
     ) -> SearchResult:
         """y_context handler"""
         matches: List[VectorNode] = []
@@ -168,7 +168,7 @@ class VectorNodeSearcher(NodeSearcher[VectorNodeSearchRequest]):
     def _find_by_x(
             self,
             x: int,
-            collection: VectorChain,
+            collection: VectorNodeChain,
     ) -> SearchResult:
         """x_context handler"""
         matches: List[VectorNode] = []
@@ -185,7 +185,7 @@ class VectorNodeSearcher(NodeSearcher[VectorNodeSearchRequest]):
     def _find_by_vector(
             self,
             vector: Vector,
-            collection: VectorChain,
+            collection: VectorNodeChain,
     ) -> SearchResult:
         """vector_context handler"""
         matches: List[VectorNode] = []
@@ -202,7 +202,7 @@ class VectorNodeSearcher(NodeSearcher[VectorNodeSearchRequest]):
     def _find_by_offset(
             self,
             offset: int,
-            collection: VectorChain,
+            collection: VectorNodeChain,
     ) -> SearchResult:
         """offset_context handler"""
         counter = 0

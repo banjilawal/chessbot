@@ -11,18 +11,18 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from collection import VectorChain
+from collection import VectorNodeChain
 from controller.chain import ChainController
 from microservice import (
     VectorChainTrimMicroservice, VectorNodeDeletionMicroservice, 
     VectorNodeInsertionMicroservice, VectorNodeSearchMicroservice
 )
 
-class VectorChainController(ChainController[VectorChain]):
+class VectorChainController(ChainController[VectorNodeChain]):
     
     def __init__(
             self,
-            chain: VectorChain,
+            chain: VectorNodeChain,
             searcher: Optional[VectorNodeSearchMicroservice] | None = None,
             inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
             deleter: Optional[VectorNodeDeletionMicroservice] | None = None,
@@ -45,8 +45,8 @@ class VectorChainController(ChainController[VectorChain]):
         )
         
     @property
-    def chain(self) -> VectorChain:
-        return cast(VectorChain, super().chain)
+    def chain(self) -> VectorNodeChain:
+        return cast(VectorNodeChain, super().chain)
     
     @property
     def searcher(self) -> VectorNodeSearchMicroservice:

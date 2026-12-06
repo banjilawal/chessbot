@@ -13,7 +13,7 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar
 
 
-from collection import Chain
+from collection import NodeChain
 from domain import Node
 from request import InsertionRequest
 
@@ -44,7 +44,7 @@ class AddNodeRequest(InsertionRequest[T], ABC, Generic[T]):
             self,
             id: int,
             item: T,
-            collection: Chain[T],
+            collection: NodeChain[T],
             offset: Optional[int] | None = None,
     ):
         """

@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import AddVectorNodeDecision
 from bootstrap import AddNodeAuthorizationLoader
-from collection import VectorChain
+from collection import VectorNodeChain
 from domain import VectorNode
 from err import VectorChainNullException
 from microservice import VectorNodeValidationService
@@ -170,7 +170,7 @@ class AddVectorNodeAuthorizationLoader(
         # --- PROCESS_THE_VECTOR_ADD_COLLECTION_ATTRIBUTE. ---#
         collection_validation = self.priming_validator.execute(
             candidate=applicant.collection,
-            target_model=VectorChain,
+            target_model=VectorNodeChain,
             null_exception=VectorChainNullException()
         )
         # Handle the case that the vector_add collection is not safe.
@@ -187,7 +187,7 @@ class AddVectorNodeAuthorizationLoader(
             )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         item = cast(VectorNode, item_validation.payload)
-        collection = cast(VectorChain, collection_validation.payload)
+        collection = cast(VectorNodeChain, collection_validation.payload)
         transaction_id = cast(int, transaction_id_validation.payload)
         permission_id = cast(int, permission_id_validation.payload)
         

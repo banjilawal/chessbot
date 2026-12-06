@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import cast
 
-from collection import VectorChain
+from collection import VectorNodeChain
 from domain import VectorNodeContext
 from request import ChainTrimRequest
 
 
-class VectorChainTrimRequest(ChainTrimRequest[VectorChain]):
+class VectorChainTrimRequest(ChainTrimRequest[VectorNodeChain]):
     """
      Role:
          -  Messaging
@@ -35,7 +35,7 @@ class VectorChainTrimRequest(ChainTrimRequest[VectorChain]):
         ChainNodeRequest
      """
     
-    def __init__(self, id: int, collection: VectorChain, context: VectorNodeContext):
+    def __init__(self, id: int, collection: VectorNodeChain, context: VectorNodeContext):
         """
         Args:
             id: int
@@ -45,8 +45,8 @@ class VectorChainTrimRequest(ChainTrimRequest[VectorChain]):
         super().__init__(id=id, collection=collection, context=context)
     
     @property
-    def collection(self) -> VectorChain:
-        return cast(VectorChain, super().collection)
+    def collection(self) -> VectorNodeChain:
+        return cast(VectorNodeChain, super().collection)
         
     @property
     def context(self) -> VectorNodeContext:

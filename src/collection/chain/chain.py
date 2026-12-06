@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="Node")
 
 
-class Chain(DataStruct[T], ABC, Generic[T]):
+class NodeChain(DataStruct[T], ABC, Generic[T]):
     _number_validator: NumberValidator
     _iterator: ChainIterator
     
@@ -163,7 +163,7 @@ class Chain(DataStruct[T], ABC, Generic[T]):
         return DeletionResult.success(node)
     
     @LoggingLevelRouter.monitor
-    def trim_head(self, offset: int) -> BuildResult[Chain[T]]:
+    def trim_head(self, offset: int) -> BuildResult[NodeChain[T]]:
         method = f"{self.__class__.__name__}.execute"
         
         validation = self.offset_validator(offset)
@@ -190,7 +190,7 @@ class Chain(DataStruct[T], ABC, Generic[T]):
         return BuildResult.success(self)
     
     @LoggingLevelRouter.monitor
-    def trim_tail(self, offset: int) -> BuildResult[Chain[T]]:
+    def trim_tail(self, offset: int) -> BuildResult[NodeChain[T]]:
         method = f"{self.__class__.__name__}.execute"
         
         validation = self.offset_validator(offset)

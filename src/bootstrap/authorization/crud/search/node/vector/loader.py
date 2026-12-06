@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import VectorNodeSearchDecision
 from bootstrap import NodeSearchAuthorizationLoader
 
-from collection import VectorChain
+from collection import VectorNodeChain
 from domain import VectorNodeContext
 from err import (
     VectorNodeSearchAuthorizationLoaderException, VectorNodeSearchPermissionRequestNullException,
@@ -170,7 +170,7 @@ class VectorNodeNodeSearchAuthorizationLoader(
         # --- PROCESS_THE_VECTORNODE_COLLECTION_ATTRIBUTE. ---#
         collection_validation = self.priming_validator.execute(
             candidate=applicant.collection,
-            target_model=VectorChain,
+            target_model=VectorNodeChain,
             null_exception=VectorChainNullException()
         )
         # Handle the case that the vectorNode_node collection is not safe.
@@ -187,7 +187,7 @@ class VectorNodeNodeSearchAuthorizationLoader(
             )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         context = cast(VectorNodeContext, context_validation.payload)
-        collection = cast(VectorChain, collection_validation.payload)
+        collection = cast(VectorNodeChain, collection_validation.payload)
         transaction_id = cast(int, transaction_id_validation.payload)
         permission_id = cast(int, permission_id_validation.payload)
         
