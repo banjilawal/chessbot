@@ -12,13 +12,13 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, Optional, TypeVar
 
-from artifcat import Permission, TopologyComputationDecision
+from artifcat import Permission, TopologyDecision
 from request import OffsetTopologyPermissionRequest, OffsetTopologyRequest
 
 P = TypeVar("P", bound="OffsetTopologyPermissionRequest")
 T = TypeVar("T", bound="OffsetTopologyRequest")
 
-class OffsetTopologyDecision(TopologyComputationDecision[P, T], ABC, Generic[P, T]):
+class OffsetTopologyDecision(TopologyDecision[P, T], ABC, Generic[P, T]):
     """
     Role:
         - Permission Reporting

@@ -12,13 +12,13 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, Optional, TypeVar
 
-from artifcat import Permission, TopologyComputationDecision
+from artifcat import Permission, TopologyDecision
 from request import TraversalTopologyPermissionRequest, TraversalTopologyRequest
 
 P = TypeVar("P", bound="TraversalTopologyPermissionRequest")
 T = TypeVar("T", bound="TraversalTopologyRequest")
 
-class TraversalTopologyDecision(TopologyComputationDecision[P, T], ABC, Generic[P, T]):
+class TraversalTopologyDecision(TopologyDecision[P, T], ABC, Generic[P, T]):
     """
     Role:
         - Permission Reporting

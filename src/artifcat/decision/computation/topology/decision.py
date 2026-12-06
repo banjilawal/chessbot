@@ -19,7 +19,7 @@ P = TypeVar("P", bound="TopologyPermissionRequest")
 T = TypeVar("T", bound="TopologyRequest")
 
 
-class TopologyComputationDecision(ComputationDecision[P, T], ABC, Generic[P, T]):
+class TopologyDecision(ComputationDecision[P, T], ABC, Generic[P, T]):
     """
     Role:
         - Permission Reporting

@@ -14,4 +14,4 @@ from .offset import *
 from .traversal import *
 
 # Modules
-from .decision import TopologyComputationDecision
+from .decision import TopologyDecision

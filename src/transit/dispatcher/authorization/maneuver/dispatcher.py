@@ -87,10 +87,11 @@ class ManeuverPermissionDispatcher(
             )
         # --- Extract the requests for additional processing. ---#
         permission_request = decision.permission_request
-        transaction_request = ecision.transaction_request
+        transaction_request = decision.transaction_request
         
         # Handle the case where permission_request is null.
         if permission_request is None:
+            # Send an exception chain in the denial.
             return ManeuverDecision.denial(
                 exception=ManeuverPermissionDispatcherException(
                     cls_mthd=method,
@@ -107,6 +108,7 @@ class ManeuverPermissionDispatcher(
             )
         # Handle the case where transaction_request is null.
         if transaction_request is None:
+            # Send an exception chain in the denial.
             return ManeuverDecision.denial(
                 exception=ManeuverPermissionDispatcherException(
                     cls_mthd=method,
@@ -121,8 +123,7 @@ class ManeuverPermissionDispatcher(
                     )
                 )
             )
-
-        # --- Prepare and forward the transaction approval. ---#
+        # --- Otherwise, prepare and forward the transaction approval. ---#
         return ManeuverDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
