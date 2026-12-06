@@ -11,22 +11,23 @@ from __future__ import annotations
 
 from enum import Enum
 
-from domain.model import Vector
+import config
+from domain import Vector
 
 
 class AxisDestination(Enum):
     """
     Role:
-        - Configuration Table
-        - Metadata Set
-
+        -   Metadata
 
     Responsibilities:
-        1.  Destination of each axis
+        1.  Static information for Axis destination terminals.
 
     Attributes:
         orientation: str
         destination: Vector
+
+    Provides:
 
     Super Class:
         Enum
@@ -51,7 +52,7 @@ class AxisDestination(Enum):
         "north",
         Vector(
             x=0,
-            y=-config.setting.board.dimension.config.num_rows - 1,
+            y=config.setting.board.dimension.config.num_rows - 1,
         )
     )
     EAST = (

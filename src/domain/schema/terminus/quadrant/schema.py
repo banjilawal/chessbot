@@ -18,16 +18,16 @@ from domain import Vector
 class QuadrantDestination(Enum):
     """
     Role:
-        - Configuration Table
-        - Metadata Set
-
+        -   Metadata
 
     Responsibilities:
-        1.  Destination of each quadrant
+        1.  Static information for Quadrant destination terminals.
 
     Attributes:
         orientation: str
         vector: Vector
+
+    Provides:
 
     Super Class:
         Enum
