@@ -1,7 +1,7 @@
-# src/operation/computation/vector/addition/worker.py
+# src/operation/computation/vector/distance/euclidean/worker.py
 
 """
-Module: operation.computation.vector.addition.worker
+Module: operation.computation.vector.distance.euclidean.worker
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

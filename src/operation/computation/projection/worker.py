@@ -1,7 +1,7 @@
-# src/operation/computation/worker.py
+# src/operation/computation/projection/worker.py
 
 """
-Module: operation.computation.worker
+Module: operation.computation.projection.worker
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -27,14 +27,14 @@ class SpaceProjector(Computer[T], ABC, Generic[T]):
         - Computation
 
     Responsibilities:
-        1.  Stepping function which gives the next vector in a Space.
+        1.  Stepping function which computes the next VectorNode from the current position.
 
     Attributes:
         vector_builder: VectorBuilder
         compute: VectorComputationController
 
     Provides:
-        def next(self, vector: Vector) -> ComputationResult
+        def execute(request: T) -> ComputationResult
 
     Super Class:
         Computer
@@ -68,4 +68,14 @@ class SpaceProjector(Computer[T], ABC, Generic[T]):
     @abstractmethod
     @LoggingLevelRouter.monitor
     def execute(self, request: T) -> ComputationResult:
+        """
+        Compute the next VectorNode from the current bearing.
+
+        Args:
+            request: SpaceProjectorRequest
+        Result:
+            ComputationResult[VectorNode]
+        Raises:
+           SpaceProjectorException
+        """
         pass
