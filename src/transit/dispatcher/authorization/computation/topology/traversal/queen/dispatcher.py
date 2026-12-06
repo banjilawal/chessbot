@@ -1,7 +1,7 @@
 # src/transit/dispatcher/authorization/computation/topology/traversal/queen/dispatcher.py
 
 """
-Module: transit.dispatcher.authorization.computation.topology.traversal.queen.ispatcher
+Module: transit.dispatcher.authorization.computation.topology.traversal.queen.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -14,12 +14,12 @@ from typing import Any, Optional, cast
 from artifcat import QueenTopologyDecision
 from authorization import QueenTopologyPermitter
 from request import QueenTopologyPermissionRequest
-from transit import TopologyPermissionDispatcher
+from transit import TraversalTopologyPermissionDispatcher
 from util import LoggingLevelRouter
 
 
-class BishoTopologyPermissionDispatcher(
-    TopologyPermissionDispatcher[QueenTopologyPermissionRequest]
+class QueenTopologyPermissionDispatcher(
+    TraversalTopologyPermissionDispatcher[QueenTopologyPermissionRequest]
 ):
     """
     Role
@@ -36,7 +36,7 @@ class BishoTopologyPermissionDispatcher(
         -   def  execute(candidate: Any) -> QueenTopologyDecision
 
     Super Class:
-       TopologyPermissionDispatcher
+       TraversalTopologyPermissionDispatcher
     """
     
     def __init__(self, permitter: Optional[QueenTopologyPermitter] | None = None):

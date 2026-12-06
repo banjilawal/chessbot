@@ -10,6 +10,8 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.AUTHORIZATION.COMPUTATION.TOPOLOGY.OFFSET PACKAGE ===========#
 
 # Packages
+from .king import *
+from .knight import *
 
 # Modules
 from .dispatcher import OffsetTopologyPermissionDispatcher

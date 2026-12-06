@@ -1,7 +1,7 @@
 # src/transit/dispatcher/authorization/computation/topology/traversal/rook/dispatcher.py
 
 """
-Module: transit.dispatcher.authorization.computation.topology.traversal.rook.ispatcher
+Module: transit.dispatcher.authorization.computation.topology.traversal.rook.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -14,12 +14,12 @@ from typing import Any, Optional, cast
 from artifcat import RookTopologyDecision
 from authorization import RookTopologyPermitter
 from request import RookTopologyPermissionRequest
-from transit import TopologyPermissionDispatcher
+from transit import TraversalTopologyPermissionDispatcher
 from util import LoggingLevelRouter
 
 
-class BishoTopologyPermissionDispatcher(
-    TopologyPermissionDispatcher[RookTopologyPermissionRequest]
+class RookpTopologyPermissionDispatcher(
+    TraversalTopologyPermissionDispatcher[RookTopologyPermissionRequest]
 ):
     """
     Role
@@ -36,7 +36,7 @@ class BishoTopologyPermissionDispatcher(
         -   def  execute(candidate: Any) -> RookTopologyDecision
 
     Super Class:
-       TopologyPermissionDispatcher
+       TraversalTopologyPermissionDispatcher
     """
     
     def __init__(self, permitter: Optional[RookTopologyPermitter] | None = None):

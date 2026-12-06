@@ -1,7 +1,7 @@
 # src/transit/dispatcher/authorization/computation/topology/traversal/bishop/dispatcher.py
 
 """
-Module: transit.dispatcher.authorization.computation.topology.traversal.bishop.ispatcher
+Module: transit.dispatcher.authorization.computation.topology.traversal.bishop.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -14,12 +14,12 @@ from typing import Any, Optional, cast
 from artifcat import BishopTopologyDecision
 from authorization import BishopTopologyPermitter
 from request import BishopTopologyPermissionRequest
-from transit import TopologyPermissionDispatcher
+from transit import TraversalTopologyPermissionDispatcher
 from util import LoggingLevelRouter
 
 
-class BishoTopologyPermissionDispatcher(
-    TopologyPermissionDispatcher[BishopTopologyPermissionRequest]
+class BishopTopologyPermissionDispatcher(
+    TraversalTopologyPermissionDispatcher[BishopTopologyPermissionRequest]
 ):
     """
     Role
@@ -36,7 +36,7 @@ class BishoTopologyPermissionDispatcher(
         -   def  execute(candidate: Any) -> BishopTopologyDecision
 
     Super Class:
-       TopologyPermissionDispatcher
+       TraversalTopologyPermissionDispatcher
     """
     
     def __init__(self, permitter: Optional[BishopTopologyPermitter] | None = None):

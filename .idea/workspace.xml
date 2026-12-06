@@ -5,22 +5,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/bishop/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/bishop/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/dispatcher.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/king/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/king/dispatcher.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/knight/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/knight/dispatcher.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/developed/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/developed/attack/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/developed/attack/dispatcher.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/developed/dispatcher.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/dispatcher.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/traversal/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/traversal/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/maneuver/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/maneuver/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/promotion/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/promotion/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/bishop/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/bishop/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/queen/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/queen/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/rook/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/traversal/rook/dispatcher.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,60 +69,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000026816" />
-      <entry key="S2" value="1.0012797032510605" />
-      <entry key="S5" value="1.0711529698354703" />
-      <entry key="S10" value="1.350794396726157" />
-      <entry key="S30" value="3.805636875575352" />
-      <entry key="S60" value="7.444078763661783" />
-      <entry key="M2" value="11.475831165121548" />
-      <entry key="M5" value="16.160394875885544" />
-      <entry key="M10" value="19.055989768534904" />
-      <entry key="M15" value="20.38632849464613" />
-      <entry key="M30" value="22.001880131685173" />
-      <entry key="H1" value="23.18153198973729" />
-      <entry key="H2" value="40.351552116817125" />
-      <entry key="H4" value="206.89444408877677" />
-      <entry key="D1" value="3087.3664876678076" />
-      <entry key="W1" value="19000.02176048597" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.000000000024695" />
+      <entry key="S5" value="1.000057277590293" />
+      <entry key="S10" value="1.0082716975603556" />
+      <entry key="S30" value="1.6471301076018605" />
+      <entry key="S60" value="4.1146620750532765" />
+      <entry key="M2" value="8.77820429971593" />
+      <entry key="M5" value="18.744156499312343" />
+      <entry key="M10" value="33.968420377741886" />
+      <entry key="M15" value="51.79340240502562" />
+      <entry key="M30" value="103.48454600088388" />
+      <entry key="H1" value="165.63560604142373" />
+      <entry key="H2" value="226.52398895734677" />
+      <entry key="H4" value="394.72530792352967" />
+      <entry key="D1" value="3231.9679259962786" />
+      <entry key="W1" value="19161.604263693356" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.1680271091879364E-145" />
-      <entry key="S5" value="1.0640968781028925E-58" />
-      <entry key="S10" value="1.0315507152355096E-29" />
-      <entry key="S30" value="2.1768584742372483E-10" />
-      <entry key="S60" value="1.4754180676124459E-5" />
-      <entry key="M2" value="0.0038411171130446507" />
-      <entry key="M5" value="0.10808937844323102" />
-      <entry key="M10" value="0.3287694913510544" />
-      <entry key="M15" value="0.4763516492147455" />
-      <entry key="M30" value="0.6901833428115285" />
-      <entry key="H1" value="0.8333180956337962" />
-      <entry key="H2" value="1.067107875648266" />
-      <entry key="H4" value="2.9018043495914805" />
-      <entry key="D1" value="85.18989994268334" />
-      <entry key="W1" value="863.6026463990466" />
+      <entry key="S2" value="1.9744077206571105E-168" />
+      <entry key="S5" value="8.282753491816048E-68" />
+      <entry key="S10" value="2.8779773264944354E-34" />
+      <entry key="S30" value="6.602308135619092E-12" />
+      <entry key="S60" value="2.5695043787942536E-6" />
+      <entry key="M2" value="0.0016059111919139073" />
+      <entry key="M5" value="0.0823390066057187" />
+      <entry key="M10" value="0.35601401532929766" />
+      <entry key="M15" value="0.6209612890745843" />
+      <entry key="M30" value="1.1970803992029913" />
+      <entry key="H1" value="1.8057495104938452" />
+      <entry key="H2" value="2.393396225766715" />
+      <entry key="H4" value="4.174300714120993" />
+      <entry key="D1" value="84.08732763103866" />
+      <entry key="W1" value="861.0734633035074" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.368040530516997E-16" />
-      <entry key="MS500" value="9.136948245346521E-4" />
-      <entry key="S2" value="0.17510927286976172" />
-      <entry key="S5" value="0.567025029688552" />
-      <entry key="S10" value="1.0511910752849019" />
-      <entry key="S30" value="3.672608118114626" />
-      <entry key="S60" value="7.357572838538075" />
-      <entry key="M2" value="11.425696725239272" />
-      <entry key="M5" value="16.2423898128446" />
-      <entry key="M10" value="19.370339081113066" />
-      <entry key="M15" value="20.852627134967285" />
-      <entry key="M30" value="22.68675980950954" />
-      <entry key="H1" value="24.01210757042351" />
-      <entry key="H2" value="41.416994903931645" />
-      <entry key="H4" value="209.79358989841643" />
-      <entry key="D1" value="3172.543496120971" />
-      <entry key="W1" value="19863.60795208937" />
+      <entry key="MS100" value="1.4837838561731186E-10" />
+      <entry key="MS500" value="0.010821167719616593" />
+      <entry key="S2" value="0.32252882328920895" />
+      <entry key="S5" value="0.6360098792566325" />
+      <entry key="S10" value="0.8053832467118466" />
+      <entry key="S30" value="1.5637056037743668" />
+      <entry key="S60" value="4.056635336735801" />
+      <entry key="M2" value="8.734870980541697" />
+      <entry key="M5" value="18.7830942025747" />
+      <entry key="M10" value="34.2810022452257" />
+      <entry key="M15" value="52.37342952200617" />
+      <entry key="M30" value="104.64911898937201" />
+      <entry key="H1" value="167.4194404459914" />
+      <entry key="H2" value="228.90420133978657" />
+      <entry key="H4" value="398.89090805020044" />
+      <entry key="D1" value="3316.0416535250956" />
+      <entry key="W1" value="20022.661188633803" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -134,54 +136,54 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Python.__init__.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.checker.executor&quot;: &quot;Run&quot;,
-    &quot;Python.node.executor&quot;: &quot;Run&quot;,
-    &quot;Python.notifier.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.ray.executor&quot;: &quot;Coverage&quot;,
-    &quot;Python.request.executor&quot;: &quot;Run&quot;,
-    &quot;Python.responder.executor&quot;: &quot;Run&quot;,
-    &quot;Python.roster.executor&quot;: &quot;Run&quot;,
-    &quot;Python.stack.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.table.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.validator (1).executor&quot;: &quot;Run&quot;,
-    &quot;Python.worker.executor&quot;: &quot;Coverage&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/banji/PycharmProjects/chessbot/src/transit/dispatcher/authorization/computation/topology/traversal/bishop&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.__init__.executor": "Debug",
+    "Python.checker.executor": "Run",
+    "Python.node.executor": "Run",
+    "Python.notifier.executor": "Debug",
+    "Python.ray.executor": "Coverage",
+    "Python.request.executor": "Run",
+    "Python.responder.executor": "Run",
+    "Python.roster.executor": "Run",
+    "Python.stack.executor": "Debug",
+    "Python.table.executor": "Debug",
+    "Python.validator (1).executor": "Run",
+    "Python.worker.executor": "Coverage",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/transit/dispatcher/authorization/computation/topology/pawn/developed",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\traversal\bishop" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\maneuver\attack" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\vector" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn\developed" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn\developed\attack" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\traversal" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\maneuver" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\maneuver\attack" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\sequence" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\vector" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\endpoint" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -3347,6 +3349,16 @@
           <url>file://$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/dispatcher.py</url>
           <line>11</line>
           <option name="timeStamp" value="764" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/offset/dispatcher.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="765" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/developed/dispatcher.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="766" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
