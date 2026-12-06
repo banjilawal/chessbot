@@ -13,46 +13,46 @@ from typing import List, cast
 
 from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorTree
-from operation import TraversalTopologyComputer
-from request import QueenTopologyRequest
-from transit import ComputationPermissionDispatcher
+from operation import TraversalTopology
+from request import QueenTopologyPermissionRequest, QueenTopologyRequest
+from transit import TraversalTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class QueenTopologyComputer(TraversalTopologyComputer[QueenTopologyRequest]):
+class QueenTopology(TraversalTopology[QueenTopologyRequest]):
     """
     Role:
         -   Transaction Worker
 
     Responsibilities:
-        1.  Executes a ComputationRequest
+        1.  Executes a TraversalTopologyRequest
 
     Attributes:
-        permitter: ComputationPermissionDispatcher
+        permitter: TraversalTopologyPermissionDispatcher
         
     Provides:
-        -   def execute(request: TueenTopologyRequest) -> ComputationResult[VectorTree]
+        -   def execute(request: QueenTopologyRequest) -> ComputationResult[VectorTree]
 
     Super Class:
         TraversalTopologyComputer
     """
     
     def __init__(
-            self, permitter: ComputationPermissionDispatcher,
+            self, permitter: TraversalTopologyPermissionDispatcher,
     ):
         """
         Args:
-            permitter: ComputationPermissionDispatcher
+            permitter: TraversalTopologyPermissionDispatcher
         """
         super().__init__(permitter=permitter)
     
     @property
-    def permitter(self) -> ComputationPermissionDispatcher:
-        return cast(ComputationPermissionDispatcher, super().permitter)
+    def permitter(self) -> TraversalTopologyPermissionDispatcher:
+        return cast(TraversalTopologyPermissionDispatcher, super().permitter)
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: TueenTopologyRequest) -> ComputationResult[VectorTree]:
+    def execute(self, request: QueenTopologyRequest) -> ComputationResult[VectorTree]:
         """
         Generate the set of vectors in a Queen's traversal basis.
 
@@ -80,11 +80,11 @@ class QueenTopologyComputer(TraversalTopologyComputer[QueenTopologyRequest]):
         # Handle the case that the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
-                QueenTopologyComputerException(
+                QueenTopologyException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=QueenTopologyComputerException.MSG,
-                    err_code=QueenTopologyComputerException.ERR_CODE,
+                    msg=QueenTopologyException.MSG,
+                    err_code=QueenTopologyException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
@@ -101,11 +101,11 @@ class QueenTopologyComputer(TraversalTopologyComputer[QueenTopologyRequest]):
             if work.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(
-                    QueenTopologyComputerException(
+                    QueenTopologyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=QueenTopologyComputerException.MSG,
-                        err_code=QueenTopologyComputerException.ERR_CODE,
+                        msg=QueenTopologyException.MSG,
+                        err_code=QueenTopologyException.ERR_CODE,
                         mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                         ex=work.exception,
                     ),

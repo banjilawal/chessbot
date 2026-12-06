@@ -10,9 +10,9 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.COMPUTATION.TOPOLOGY.TRAVERSAL PACKAGE ===========#
 
 # Packages
-from .addition import *
-from .distance import *
-from .multiplication import *
+from .bishop import *
+from .queen import *
+from .rook import *
 
 # Modules
 from .dispatcher import TraversalTopologyDispatcher

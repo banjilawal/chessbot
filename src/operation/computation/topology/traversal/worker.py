@@ -9,33 +9,33 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import abstractmethod
-from typing import Optional, TypeVar, cast
+from abc import ABC, abstractmethod
+from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
 from collection import VectorSet, VectorTree
 from domain import Vector, VectorBlueprint
 from fabrication import VectorBuilder
 from operation import TopologyComputer, Sequencer
-from request import ComputationRequest, TraversalTopologyRequest, VectorBuildRequest
-from transit import ComputationPermissionDispatcher, VectorCarrier
+from request import TraversalTopologyRequest, VectorBuildRequest
+from transit import TraversalTopologyPermissionDispatcher, VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
-P = TypeVar("P", bound="ComputationPermissionDispatcher")
-T = TypeVar("T", bound="ComputationRequest")
+
+T = TypeVar("T", bound="TraversalTopologyRequest")
 
 
-class TraversalTopologyComputer(TopologyComputer[TraversalTopologyRequest]):
+class TraversalTopology(TopologyComputer[T], ABC, Generic[T]):
     """
     Role:
         -   Transaction Worker
 
     Responsibilities:
-        1.  Executes a ComputationRequest
+        1.  Executes a TraversalTopologyRequest
 
     Attributes:
         vector_builder: VectorBuilder
-        permitter: ComputationPermissionDispatcher
+        permitter: TraversalTopologyPermissionDispatcher
         
     Provides:
         -   def execute(request: T) -> ComputationResult
@@ -47,18 +47,18 @@ class TraversalTopologyComputer(TopologyComputer[TraversalTopologyRequest]):
     _sequencer: Sequencer
     
     def __init__(
-            self, permitter: ComputationPermissionDispatcher,
+            self, permitter: TraversalTopologyPermissionDispatcher,
             vector_builder: Optional[VectorBuilder] | None = None,
             sequencer: Optional[Sequencer] | None = None,
     ):
         """
         Args:
-            permitter: ComputationPermissionDispatcher
+            permitter: TraversalTopologyPermissionDispatcher
             sequencer: Optional[VectorNodeSequencer]
         """
         super().__init__(permitter=permitter)
         self._vector_builder = vector_builder or VectorBuilder()
-        self._sequencer = sequencer
+        self._sequencer = sequencer or Sequencer()
         
     @property
     def sequencer(self) -> Sequencer:
@@ -69,8 +69,8 @@ class TraversalTopologyComputer(TopologyComputer[TraversalTopologyRequest]):
         return self._vector_builder
     
     @property
-    def permitter(self) -> ComputationPermissionDispatcher:
-        return cast(ComputationPermissionDispatcher, super().permitter)
+    def permitter(self) -> TraversalTopologyPermissionDispatcher:
+        return cast(TraversalTopologyPermissionDispatcher, super().permitter)
     
     @abstractmethod
     @LoggingLevelRouter.monitor

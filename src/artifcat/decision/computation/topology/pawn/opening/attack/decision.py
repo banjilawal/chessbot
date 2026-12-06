@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/topology/offset/pawn/opening/attack/decision.py
+# src/artifact/decision/computation/topology/pawn/opening/attack/decision.py
 
 """
-Module: artifact.decision.computation.topology.offset.pawn.opening.attack.decision
+Module: artifact.decision.computation.topology.pawn.opening.attack.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

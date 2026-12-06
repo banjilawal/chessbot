@@ -5,16 +5,39 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/addition/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/addition/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/distance/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/distance/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/distance/euclidean/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/distance/euclidean/dispatcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/multiplication/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/traversal/multiplication/dispatcher.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/bishop/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/attack/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/attack/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/attack/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/attack/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/maneuver/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/maneuver/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/developed/maneuver/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/attack/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/attack/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/attack/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/attack/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/maneuver/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/maneuver/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/topology/offset/pawn/opening/maneuver/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/bishop/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/bishop/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/bishop/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/bishop/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/queen/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/queen/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/queen/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/queen/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/rook/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/rook/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/rook/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/rook/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/topology/traversal/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/addition/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/addition/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/bishop/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/distance/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/distance/dispatcher.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/distance/euclidean/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/distance/euclidean/dispatcher.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/multiplication/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/multiplication/dispatcher.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,23 +83,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.1815041959316601" />
-      <entry key="MS500" value="2.350941501183801" />
-      <entry key="S2" value="5.787472716021071" />
-      <entry key="S5" value="11.863626590249698" />
-      <entry key="S10" value="20.386533891970846" />
-      <entry key="S30" value="37.65326940421701" />
-      <entry key="S60" value="46.15863886911573" />
-      <entry key="M2" value="52.01564953151284" />
-      <entry key="M5" value="71.77341251961064" />
-      <entry key="M10" value="127.09113582620077" />
-      <entry key="M15" value="183.69142593687852" />
-      <entry key="M30" value="308.364210789744" />
-      <entry key="H1" value="449.79698111988733" />
-      <entry key="H2" value="620.3447346919694" />
-      <entry key="H4" value="862.250796202722" />
-      <entry key="D1" value="3673.0053684946424" />
-      <entry key="W1" value="19665.65714385025" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000303272116" />
+      <entry key="S10" value="1.000297248707101" />
+      <entry key="S30" value="1.138463679977019" />
+      <entry key="S60" value="1.7082833122288197" />
+      <entry key="M2" value="5.864158632909728" />
+      <entry key="M5" value="48.977039709584815" />
+      <entry key="M10" value="118.08822095832856" />
+      <entry key="M15" value="170.8471399135923" />
+      <entry key="M30" value="302.2237303867462" />
+      <entry key="H1" value="491.478033456294" />
+      <entry key="H2" value="723.8471074639921" />
+      <entry key="H4" value="1016.6443571279341" />
+      <entry key="D1" value="3865.710937357138" />
+      <entry key="W1" value="19880.275078818944" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -84,37 +107,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="6.044485196210252E-149" />
-      <entry key="S60" value="7.774655004296179E-75" />
-      <entry key="M2" value="8.833593434724199E-38" />
-      <entry key="M5" value="1.6284408038228785E-15" />
-      <entry key="M10" value="5.0066850408077524E-8" />
-      <entry key="M15" value="1.679267867556986E-5" />
-      <entry key="M30" value="0.006225167554900422" />
-      <entry key="H1" value="0.13021810426860955" />
-      <entry key="H2" value="0.6427195838800382" />
-      <entry key="H4" value="2.1631527989917716" />
-      <entry key="D1" value="75.36119817345613" />
-      <entry key="W1" value="847.7009478311671" />
+      <entry key="S30" value="9.07160032544198E-180" />
+      <entry key="S60" value="3.0119199241394837E-90" />
+      <entry key="M2" value="1.738675580038679E-45" />
+      <entry key="M5" value="1.3471142646427068E-18" />
+      <entry key="M10" value="1.4400132933410092E-9" />
+      <entry key="M15" value="1.5763916686306373E-6" />
+      <entry key="M30" value="0.0019073180632060444" />
+      <entry key="H1" value="0.07207877661314246" />
+      <entry key="H2" value="0.4781779571717307" />
+      <entry key="H4" value="1.8658262870236146" />
+      <entry key="D1" value="73.52670932748671" />
+      <entry key="W1" value="844.721827807455" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0881413733974246" />
-      <entry key="MS500" value="2.307783019180593" />
-      <entry key="S2" value="5.760788645801225" />
-      <entry key="S5" value="11.842660345089667" />
-      <entry key="S10" value="20.365356560667923" />
-      <entry key="S30" value="37.631463339920074" />
-      <entry key="S60" value="46.14249068968655" />
-      <entry key="M2" value="52.00549870899843" />
-      <entry key="M5" value="71.76424239450877" />
-      <entry key="M10" value="127.0769456070916" />
-      <entry key="M15" value="183.67528435237134" />
-      <entry key="M30" value="308.35526117377805" />
-      <entry key="H1" value="449.9149889465854" />
-      <entry key="H2" value="620.9774684917252" />
-      <entry key="H4" value="864.4058575382144" />
-      <entry key="D1" value="3748.353720444629" />
-      <entry key="W1" value="20513.341714581376" />
+      <entry key="MS100" value="0.08362047217413199" />
+      <entry key="MS500" value="0.6087830093314931" />
+      <entry key="S2" value="0.8833150514814652" />
+      <entry key="S5" value="0.9515820977567266" />
+      <entry key="S10" value="0.9757521138461893" />
+      <entry key="S30" value="1.1244671766632064" />
+      <entry key="S60" value="1.6906226803146314" />
+      <entry key="M2" value="5.847093175085758" />
+      <entry key="M5" value="48.96495516902279" />
+      <entry key="M10" value="118.07875077596238" />
+      <entry key="M15" value="170.8379594760621" />
+      <entry key="M30" value="302.21563948559765" />
+      <entry key="H1" value="491.5400526555251" />
+      <entry key="H2" value="724.3160007974844" />
+      <entry key="H4" value="1018.5022176861326" />
+      <entry key="D1" value="3939.2249398652993" />
+      <entry key="W1" value="20724.980562095025" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -171,11 +194,11 @@
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn\developed" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\computation\topology" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\transaction\computation\topology" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\maneuver" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\maneuver\attack" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -3366,6 +3389,11 @@
           <url>file://$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/distance/__init__.py</url>
           <line>12</line>
           <option name="timeStamp" value="770" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/topology/traversal/__init__.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="771" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

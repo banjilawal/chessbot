@@ -11,24 +11,24 @@ from __future__ import annotations
 
 from typing import List, Optional, cast
 
-from artifcat import ComputationResult
+from artifcat import ComputationResult, MethodResultType
 from collection import VectorNodeChain, VectorTree
-from operation import TraversalTopologyComputer
-from request import BishopTopologyPermissionRequest, BishopTopologyRequest, SequencePermissionRequest
-from transit import ComputationPermissionDispatcher
+from operation import TraversalTopology
+from request import BishopTopologyPermissionRequest, BishopTopologyRequest
+from transit import TraversalTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class BishopTopologyComputer(TraversalTopologyComputer[BishopTopologyRequest]):
+class BishopTopology(TraversalTopology[BishopTopologyRequest]):
     """
     Role:
         -   Transaction Worker
 
     Responsibilities:
-        1.  Executes a ComputationRequest
+        1.  Executes a TraversalTopologyRequest
 
     Attributes:
-        permitter: ComputationPermissionDispatcher
+        permitter: TraversalTopologyPermissionDispatcher
         
     Provides:
         -   def execute(request: BishopTopologyRequest) -> ComputationResult[VectorTree]
@@ -38,17 +38,17 @@ class BishopTopologyComputer(TraversalTopologyComputer[BishopTopologyRequest]):
     """
     
     def __init__(
-            self, permitter: ComputationPermissionDispatcher,
+            self, permitter: TraversalTopologyPermissionDispatcher,
     ):
         """
         Args:
-            permitter: ComputationPermissionDispatcher
+            permitter: TraversalTopologyPermissionDispatcher
         """
         super().__init__(permitter=permitter)
     
     @property
-    def permitter(self) -> ComputationPermissionDispatcher:
-        return cast(ComputationPermissionDispatcher, super().permitter)
+    def permitter(self) -> TraversalTopologyPermissionDispatcher:
+        return cast(TraversalTopologyPermissionDispatcher, super().permitter)
     
 
     @LoggingLevelRouter.monitor
@@ -80,11 +80,11 @@ class BishopTopologyComputer(TraversalTopologyComputer[BishopTopologyRequest]):
         # Handle the case that the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
-                BishopTopologyComputerException(
+                BishopTopologyException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=BishopTopologyComputerException.MSG,
-                    err_code=BishopTopologyComputerException.ERR_CODE,
+                    msg=BishopTopologyException.MSG,
+                    err_code=BishopTopologyException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
@@ -101,11 +101,11 @@ class BishopTopologyComputer(TraversalTopologyComputer[BishopTopologyRequest]):
             if work.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(
-                    BishopTopologyComputerException(
+                    BishopTopologyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=BishopTopologyComputerException.MSG,
-                        err_code=BishopTopologyComputerException.ERR_CODE,
+                        msg=BishopTopologyException.MSG,
+                        err_code=BishopTopologyException.ERR_CODE,
                         mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                         ex=work.exception,
                     ),

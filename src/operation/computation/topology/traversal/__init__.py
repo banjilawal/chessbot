@@ -15,4 +15,4 @@ from .queen import *
 from .rook import *
 
 # Modules
-from .worker import TraversalTopologyComputer
+from .worker import TraversalTopology

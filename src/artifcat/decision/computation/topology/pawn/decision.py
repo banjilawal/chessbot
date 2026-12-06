@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/topology/offset/pawn/developed.decision.py
+# src/artifact/decision/computation/topology/pawn/decision.py
 
 """
-Module: artifact.decision.computation.topology.offset.pawn.developed.decision
+Module: artifact.decision.computation.topology.pawn.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,27 +11,23 @@ from __future__ import annotations
 
 from typing import Generic, Optional, TypeVar
 
-from artifcat import PawnTopologyDecision, Permission
-from request import (
-    DevelopedTopologyRequest, DevelopedTopologyPermissionRequest,
-)
+from artifcat import OffsetTopologyDecision, Permission
+from request import PawnTopologyPermissionRequest, PawnTopologyRequest
 
-P = TypeVar("P", bound="DevelopedTopologyPermissionRequest")
-T = TypeVar("T", bound="DevelopedTopologyRequest")
+P = TypeVar("P", bound="PawnTopologyPermissionRequest")
+T = TypeVar("T", bound="PawnTopologyRequest")
 
-class DevelopedPawnTopologyDecision(PawnTopologyDecision[P, T], Generic[P, T]):
+class PawnTopologyDecision(OffsetTopologyDecision[P, T], Generic[P,T]):
     """
     Role:
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a DevelopedPawnTopology transaction is permitted.
+        1.  Report if a PawnTopology transaction is permitted.
 
     Attributes:
-        permission: Permission
-        exception: Optional[Exception]
-        permission_request: Optional[P]
-        transaction_request: Optional[T]
+        transaction_request: PawnTopologyRequest
+        permission_request: PawnTopologyPermissionRequest
         
     Provides:
 
@@ -50,8 +46,8 @@ class DevelopedPawnTopologyDecision(PawnTopologyDecision[P, T], Generic[P, T]):
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[P]
-            transaction_request: Optional[T]
+            permission_request: Optional[PawnTopologyPermissionRequest]
+            transaction_request: Optional[PawnTopologyRequest]
         """
         super().__init__(
             exception=exception,

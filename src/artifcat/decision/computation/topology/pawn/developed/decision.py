@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/topology/offset/pawn/decision.py
+# src/artifact/decision/computation/topology/pawn/developed.decision.py
 
 """
-Module: artifact.decision.computation.topology.offset.pawn.decision
+Module: artifact.decision.computation.topology.pawn.developed.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,23 +11,27 @@ from __future__ import annotations
 
 from typing import Generic, Optional, TypeVar
 
-from artifcat import OffsetTopologyDecision, Permission
-from request import PawnTopologyPermissionRequest, PawnTopologyRequest
+from artifcat import PawnTopologyDecision, Permission
+from request import (
+    DevelopedTopologyRequest, DevelopedTopologyPermissionRequest,
+)
 
-P = TypeVar("P", bound="PawnTopologyPermissionRequest")
-T = TypeVar("T", bound="PawnTopologyRequest")
+P = TypeVar("P", bound="DevelopedTopologyPermissionRequest")
+T = TypeVar("T", bound="DevelopedTopologyRequest")
 
-class PawnTopologyDecision(OffsetTopologyDecision[P, T], Generic[P,T]):
+class DevelopedPawnTopologyDecision(PawnTopologyDecision[P, T], Generic[P, T]):
     """
     Role:
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if a PawnTopology transaction is permitted.
+        1.  Report if a DevelopedPawnTopology transaction is permitted.
 
     Attributes:
-        transaction_request: PawnTopologyRequest
-        permission_request: PawnTopologyPermissionRequest
+        permission: Permission
+        exception: Optional[Exception]
+        permission_request: Optional[P]
+        transaction_request: Optional[T]
         
     Provides:
 
@@ -46,8 +50,8 @@ class PawnTopologyDecision(OffsetTopologyDecision[P, T], Generic[P,T]):
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[PawnTopologyPermissionRequest]
-            transaction_request: Optional[PawnTopologyRequest]
+            permission_request: Optional[P]
+            transaction_request: Optional[T]
         """
         super().__init__(
             exception=exception,

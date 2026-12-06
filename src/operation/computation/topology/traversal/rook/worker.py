@@ -13,22 +13,22 @@ from typing import List, cast
 
 from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorTree
-from operation import TraversalTopologyComputer
+from operation import TraversalTopology
 from request import RookTopologyPermissionRequest, RookTopologyRequest
-from transit import ComputationPermissionDispatcher
+from transit import TraversalTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class RookTopologyComputer(TraversalTopologyComputer[RookTopologyRequest]):
+class RookTopology(TraversalTopology[RookTopologyRequest]):
     """
     Role:
         -   Transaction Worker
 
     Responsibilities:
-        1.  Executes a ComputationRequest
+        1.  Executes a TraversalTopologyRequest
 
     Attributes:
-        permitter: ComputationPermissionDispatcher
+        permitter: TraversalTopologyPermissionDispatcher
         
     Provides:
         -   def execute(request: RookTopologyRequest) -> ComputationResult[VectorTree]
@@ -38,17 +38,17 @@ class RookTopologyComputer(TraversalTopologyComputer[RookTopologyRequest]):
     """
     
     def __init__(
-            self, permitter: ComputationPermissionDispatcher,
+            self, permitter: TraversalTopologyPermissionDispatcher,
     ):
         """
         Args:
-            permitter: ComputationPermissionDispatcher
+            permitter: TraversalTopologyPermissionDispatcher
         """
         super().__init__(permitter=permitter)
     
     @property
-    def permitter(self) -> ComputationPermissionDispatcher:
-        return cast(ComputationPermissionDispatcher, super().permitter)
+    def permitter(self) -> TraversalTopologyPermissionDispatcher:
+        return cast(TraversalTopologyPermissionDispatcher, super().permitter)
     
 
     @LoggingLevelRouter.monitor
@@ -80,11 +80,11 @@ class RookTopologyComputer(TraversalTopologyComputer[RookTopologyRequest]):
         # Handle the case that the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
-                RookTopologyComputerException(
+                RookTopologyException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=RookTopologyComputerException.MSG,
-                    err_code=RookTopologyComputerException.ERR_CODE,
+                    msg=RookTopologyException.MSG,
+                    err_code=RookTopologyException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
@@ -101,11 +101,11 @@ class RookTopologyComputer(TraversalTopologyComputer[RookTopologyRequest]):
             if work.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(
-                    RookTopologyComputerException(
+                    RookTopologyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=RookTopologyComputerException.MSG,
-                        err_code=RookTopologyComputerException.ERR_CODE,
+                        msg=RookTopologyException.MSG,
+                        err_code=RookTopologyException.ERR_CODE,
                         mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                         ex=work.exception,
                     ),
