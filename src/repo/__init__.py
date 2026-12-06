@@ -11,8 +11,6 @@ version: 0.0.2
 
 # Packages
 from .account import *
-from .interface import *
-from .service import *
 
 # Modules
 from .repo import *

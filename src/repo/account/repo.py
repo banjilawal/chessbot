@@ -17,7 +17,23 @@ from repo import Repo
 
 
 class AccountRepo(Repo[AccountStack]):
+    """
+    Role:
+        -   Collection
 
+    Responsibilities:
+        1.  AccountStack wrapper which provides Insertion and Search services.
+
+    Attributes:
+        data: AccountStack
+        searcher: AccountSearchMicroservice
+        inserter: AccountInsertionMicroservice
+
+    Provides:
+
+    Super Class:
+        Repo
+    """
     
     def __init__(
             self,

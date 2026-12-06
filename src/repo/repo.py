@@ -18,6 +18,22 @@ from microservice import InsertionMicroservice, SearchMicroservice
 T = TypeVar("T", bound="DataStruct")
 
 class Repo(ABC, Generic[T]):
+    """
+    Role:
+        -   Collection
+
+    Responsibilities:
+        1.  Wrapper for DataStructs which provides Insertion and Search services.
+
+    Attributes:
+        data: T
+        searcher: SearchMicroservice,
+        inserter: InsertionMicroservice
+
+    Provides:
+
+    Super Class:
+    """
     _data: T
     _searcher: SearchMicroservice
     _inserter: InsertionMicroservice

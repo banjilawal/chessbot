@@ -22,7 +22,7 @@ class DataStruct(Collectable, ABC, Generic[T]):
         -   Collection
 
     Responsibilities:
-        1.  Interface for defining reliable and safe, domain-specific data structures.
+        1.  Interface for defining data structures for domain objects.
 
     Attributes:
         size: int
@@ -31,9 +31,12 @@ class DataStruct(Collectable, ABC, Generic[T]):
         iterator: Iterator[T]
 
     Provides:
-    
+        is_empty: bool
+        is_not_empty: bool
+
     Super Class:
     """
+
     def __init__(self):
         pass
     
