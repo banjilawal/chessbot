@@ -12,7 +12,6 @@ version: 0.0.2
 # Packages
 from .basis import *
 from .chain import *
-from .database import *
 from .stack import *
 from .tree import *
 

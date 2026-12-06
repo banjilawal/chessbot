@@ -4,41 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/collection/stack/account/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/collection/stack/account/collection.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/arena/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/arena/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/attack/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/attack/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/attack/state.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/board/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/board/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/collection.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/collection/stack/collection.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/coord/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/coord/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/edge/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/edge/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/game/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/game/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/maneuver/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/maneuver/state.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/model/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/model/account/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/model/account/collection.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/model/collection.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/node/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/node/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/path/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/path/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/path/state.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/player/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/player/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/stack/stack.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/collection/tree/tree.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/collection/tree/collection.py" afterDir="false" />
-    </list>
+    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -83,61 +49,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000107" />
-      <entry key="MS500" value="1.0016019002171812" />
-      <entry key="S2" value="1.2001033088426394" />
-      <entry key="S5" value="1.5542987594078137" />
-      <entry key="S10" value="2.0331445505664583" />
-      <entry key="S30" value="4.292415697716242" />
-      <entry key="S60" value="7.598795136926944" />
-      <entry key="M2" value="14.727468034188544" />
-      <entry key="M5" value="49.5420558595668" />
-      <entry key="M10" value="114.98520611466299" />
-      <entry key="M15" value="180.88281066692727" />
-      <entry key="M30" value="391.698896473919" />
-      <entry key="H1" value="754.2548312358323" />
-      <entry key="H2" value="1264.285350513582" />
-      <entry key="H4" value="2050.637289801418" />
-      <entry key="D1" value="6250.946771461909" />
-      <entry key="W1" value="22970.425592642187" />
+      <entry key="MS100" value="1.0123497346577548" />
+      <entry key="MS500" value="1.5738328314048522" />
+      <entry key="S2" value="3.8135872612332395" />
+      <entry key="S5" value="11.479235381329126" />
+      <entry key="S10" value="21.909139126586233" />
+      <entry key="S30" value="37.54938538784261" />
+      <entry key="S60" value="43.685403482668455" />
+      <entry key="M2" value="48.48820919976526" />
+      <entry key="M5" value="68.51082934836312" />
+      <entry key="M10" value="121.60142437102886" />
+      <entry key="M15" value="182.1240093549842" />
+      <entry key="M30" value="384.9134493216397" />
+      <entry key="H1" value="747.5466435502309" />
+      <entry key="H2" value="1266.008020212364" />
+      <entry key="H4" value="2061.2990021158994" />
+      <entry key="D1" value="6281.294773918797" />
+      <entry key="W1" value="23010.57093057263" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="6.373128958388459E-146" />
-      <entry key="S5" value="8.351049973555287E-59" />
-      <entry key="S10" value="9.138407943156882E-30" />
-      <entry key="S30" value="2.0906925921420284E-10" />
-      <entry key="S60" value="1.4459228245779033E-5" />
-      <entry key="M2" value="0.003803579526971894" />
-      <entry key="M5" value="0.11455887943868724" />
-      <entry key="M10" value="0.48857997936413644" />
-      <entry key="M15" value="1.0011037429038767" />
-      <entry key="M30" value="2.786838042820147" />
-      <entry key="H1" value="5.617591548399156" />
-      <entry key="H2" value="8.867973336847385" />
-      <entry key="H4" value="12.49455803755442" />
-      <entry key="D1" value="69.61281568320146" />
-      <entry key="W1" value="822.0285216264416" />
+      <entry key="S2" value="5.4209426211780764E-208" />
+      <entry key="S5" value="1.2405947077542858E-83" />
+      <entry key="S10" value="3.5222076993758996E-42" />
+      <entry key="S30" value="1.5214989396509262E-14" />
+      <entry key="S60" value="1.23349061673373E-7" />
+      <entry key="M2" value="3.513078623527182E-4" />
+      <entry key="M5" value="0.044180121335905376" />
+      <entry key="M10" value="0.3034133883924833" />
+      <entry key="M15" value="0.7286939003836258" />
+      <entry key="M30" value="2.377632644812431" />
+      <entry key="H1" value="5.188796889810799" />
+      <entry key="H2" value="8.522806625123645" />
+      <entry key="H4" value="12.248982855295893" />
+      <entry key="D1" value="69.38289045611435" />
+      <entry key="W1" value="821.6401013861214" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="8.187414026953713E-14" />
-      <entry key="MS500" value="0.003227901966505018" />
-      <entry key="S2" value="0.39066741371257013" />
-      <entry key="S5" value="1.0613080542951019" />
-      <entry key="S10" value="1.7150103924888644" />
-      <entry key="S30" value="4.103967732222585" />
-      <entry key="S60" value="7.465699634788149" />
-      <entry key="M2" value="14.64529493548712" />
-      <entry key="M5" value="49.610033957511234" />
-      <entry key="M10" value="115.44156823065079" />
-      <entry key="M15" value="181.8554553133247" />
-      <entry key="M30" value="394.4581258290229" />
-      <entry key="H1" value="759.8450674826938" />
-      <entry key="H2" value="1273.1291721001155" />
-      <entry key="H4" value="2063.111830997929" />
-      <entry key="D1" value="6320.544902023465" />
-      <entry key="W1" value="23792.437644805337" />
+      <entry key="MS100" value="0.9278964953912742" />
+      <entry key="MS500" value="1.4048999113590879" />
+      <entry key="S2" value="3.7176059359189977" />
+      <entry key="S5" value="11.424054601226084" />
+      <entry key="S10" value="21.870435634449677" />
+      <entry key="S30" value="37.52979338816647" />
+      <entry key="S60" value="43.67303494389541" />
+      <entry key="M2" value="48.474570346388035" />
+      <entry key="M5" value="68.53451117812386" />
+      <entry key="M10" value="121.88354295300535" />
+      <entry key="M15" value="182.83112550401154" />
+      <entry key="M30" value="387.26709359264134" />
+      <entry key="H1" value="752.7099558086773" />
+      <entry key="H2" value="1274.507506308239" />
+      <entry key="H4" value="2073.52830709965" />
+      <entry key="D1" value="6350.663018676472" />
+      <entry key="W1" value="23832.194568980158" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -2065,7 +2031,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/collection/stack/__init__.py</url>
-          <line>15</line>
+          <line>12</line>
           <option name="timeStamp" value="413" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
