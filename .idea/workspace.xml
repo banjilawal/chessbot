@@ -4,20 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northeast/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northeast/worker.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northwest/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/northwest/worker.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/quadrant_projector.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southeast/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southeast/worker.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southwest/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/quadrant/southwest/worker.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" afterDir="false" />
-    </list>
+    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -62,61 +49,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5602127804312902" />
-      <entry key="MS500" value="3.9678978179529723" />
-      <entry key="S2" value="10.074287176790769" />
-      <entry key="S5" value="14.987859446979144" />
-      <entry key="S10" value="17.89247509896266" />
-      <entry key="S30" value="29.979627627950165" />
-      <entry key="S60" value="58.52154197413596" />
-      <entry key="M2" value="111.6347466586403" />
-      <entry key="M5" value="192.84315533700624" />
-      <entry key="M10" value="243.53512746815633" />
-      <entry key="M15" value="269.4055399883095" />
-      <entry key="M30" value="311.64711039958206" />
-      <entry key="H1" value="392.8121761638822" />
-      <entry key="H2" value="663.7848034914632" />
-      <entry key="H4" value="1300.352400505395" />
-      <entry key="D1" value="5196.037256863983" />
-      <entry key="W1" value="21756.66944002475" />
+      <entry key="MS100" value="1.0091497649315062" />
+      <entry key="MS500" value="1.9863273484729076" />
+      <entry key="S2" value="6.135668129633455" />
+      <entry key="S5" value="11.678470935092014" />
+      <entry key="S10" value="19.201481205765695" />
+      <entry key="S30" value="44.29181378971699" />
+      <entry key="S60" value="79.51002122474074" />
+      <entry key="M2" value="148.7390564892391" />
+      <entry key="M5" value="298.8456861223312" />
+      <entry key="M10" value="422.3432889955408" />
+      <entry key="M15" value="485.7015551071207" />
+      <entry key="M30" value="575.7266721849293" />
+      <entry key="H1" value="683.4945397169491" />
+      <entry key="H2" value="964.2132993811313" />
+      <entry key="H4" value="1603.9064521823636" />
+      <entry key="D1" value="5510.38726451365" />
+      <entry key="W1" value="22078.316741749015" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="2.0126604232076308E-82" />
-      <entry key="S5" value="2.0965643785947318E-33" />
-      <entry key="S10" value="4.578825590259844E-17" />
-      <entry key="S30" value="3.5779680775318736E-6" />
-      <entry key="S60" value="0.0019120887889768842" />
-      <entry key="M2" value="0.04803487649341887" />
-      <entry key="M5" value="0.40094392910849597" />
-      <entry key="M10" value="0.8741796438312592" />
-      <entry key="M15" value="1.1455231394440704" />
-      <entry key="M30" value="1.518513171282222" />
-      <entry key="H1" value="1.934897819397108" />
-      <entry key="H2" value="2.9535942552235004" />
-      <entry key="H4" value="4.995935609248097" />
-      <entry key="D1" value="62.63324767428711" />
-      <entry key="W1" value="818.0806218311517" />
+      <entry key="S2" value="1.632570918851989E-144" />
+      <entry key="S5" value="3.0559681417667644E-58" />
+      <entry key="S10" value="1.7481327586247988E-29" />
+      <entry key="S30" value="2.595632668026205E-10" />
+      <entry key="S60" value="1.6285887862624646E-5" />
+      <entry key="M2" value="0.004433108603323117" />
+      <entry key="M5" value="0.15457680233518492" />
+      <entry key="M10" value="0.5427889874803048" />
+      <entry key="M15" value="0.8337274333960331" />
+      <entry key="M30" value="1.295473925169149" />
+      <entry key="H1" value="1.7871585845540887" />
+      <entry key="H2" value="2.838594538520259" />
+      <entry key="H4" value="4.897710338245954" />
+      <entry key="D1" value="62.42630675645745" />
+      <entry key="W1" value="817.6939386418052" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4757798082992102" />
-      <entry key="MS500" value="3.923361704145856" />
-      <entry key="S2" value="10.045870778080639" />
-      <entry key="S5" value="14.97076505031004" />
-      <entry key="S10" value="17.882208118082076" />
-      <entry key="S30" value="29.9737739851839" />
-      <entry key="S60" value="58.517115991912526" />
-      <entry key="M2" value="111.66939952329209" />
-      <entry key="M5" value="193.21105735250515" />
-      <entry key="M10" value="244.3709871599248" />
-      <entry key="M15" value="270.5136508519353" />
-      <entry key="M30" value="313.13472235014336" />
-      <entry key="H1" value="394.724295110277" />
-      <entry key="H2" value="666.7203343678958" />
-      <entry key="H4" value="1305.3328977247638" />
-      <entry key="D1" value="5258.656837864293" />
-      <entry key="W1" value="22574.733719606294" />
+      <entry key="MS100" value="0.9546040347293773" />
+      <entry key="MS500" value="1.9633561221306095" />
+      <entry key="S2" value="6.117604003260971" />
+      <entry key="S5" value="11.664305467054776" />
+      <entry key="S10" value="19.189241717545315" />
+      <entry key="S30" value="44.28033799969972" />
+      <entry key="S60" value="79.49928966985159" />
+      <entry key="M2" value="148.733224385288" />
+      <entry key="M5" value="298.9819390655903" />
+      <entry key="M10" value="422.8589739744725" />
+      <entry key="M15" value="486.50571054337087" />
+      <entry key="M30" value="576.9945383599407" />
+      <entry key="H1" value="685.26001636241" />
+      <entry key="H2" value="967.034207587085" />
+      <entry key="H4" value="1608.788863242573" />
+      <entry key="D1" value="5572.799922165818" />
+      <entry key="W1" value="22895.994341920636" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -130,40 +117,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.__init__.executor": "Debug",
-    "Python.checker.executor": "Run",
-    "Python.node.executor": "Run",
-    "Python.notifier.executor": "Debug",
-    "Python.ray.executor": "Coverage",
-    "Python.request.executor": "Run",
-    "Python.responder.executor": "Run",
-    "Python.roster.executor": "Run",
-    "Python.stack.executor": "Debug",
-    "Python.table.executor": "Debug",
-    "Python.validator (1).executor": "Run",
-    "Python.worker.executor": "Coverage",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/request/transaction/computation/sequence/quadrant",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "preferences.lookFeel",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.__init__.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.checker.executor&quot;: &quot;Run&quot;,
+    &quot;Python.node.executor&quot;: &quot;Run&quot;,
+    &quot;Python.notifier.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.ray.executor&quot;: &quot;Coverage&quot;,
+    &quot;Python.request.executor&quot;: &quot;Run&quot;,
+    &quot;Python.responder.executor&quot;: &quot;Run&quot;,
+    &quot;Python.roster.executor&quot;: &quot;Run&quot;,
+    &quot;Python.stack.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.table.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.validator (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.worker.executor&quot;: &quot;Coverage&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/banji/PycharmProjects/chessbot/src/request/transaction/computation/sequence/quadrant&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\computation\sequence\quadrant" />
@@ -268,10 +255,10 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <module name="" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
