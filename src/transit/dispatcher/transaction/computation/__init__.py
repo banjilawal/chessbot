@@ -10,6 +10,7 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.COMPUTATION PACKAGE ===========#
 
 # Packages
+from .projection import *
 from .vector import *
 
 # Modules

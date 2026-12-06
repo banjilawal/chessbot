@@ -12,11 +12,11 @@ from __future__ import annotations
 from typing import cast
 
 from domain import QuadrantStepFunction
-from operation import QuadrantVectorNodeSpaceStepper
+from operation import QuadrantProjector
 from request import NortheastQuadrantProjectionRequest
 
 
-class NortheastQuadrantNodeStepper(QuadrantVectorNodeSpaceStepper[NortheastQuadrantProjectionRequest]):
+class NortheastQuadrantNodeStepper(QuadrantProjector[NortheastQuadrantProjectionRequest]):
     """
     Role:
         - Computation

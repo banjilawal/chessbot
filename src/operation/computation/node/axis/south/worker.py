@@ -10,11 +10,11 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import AxisDelta, Vector
-from operation import AxisStepper
+from operation import AxisProjector
 from request import SouthAxisProjectionRequest
 
 
-class SouthAxisStepper(AxisStepper[SouthAxisProjectionRequest]):
+class SouthAxisProjector(AxisProjector[SouthAxisProjectionRequest]):
     """
     Role:
         - Computation

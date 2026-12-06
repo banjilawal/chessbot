@@ -13,6 +13,5 @@ version: 0.0.2
 from .attack import *
 from .maneuver import *
 
-
 # Modules
 from .dispatcher import DevelopedTopologyPermissionDispatcher

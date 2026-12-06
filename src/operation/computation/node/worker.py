@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="ProjectionRequest")
 
-class SpaceStepper(Computer[T], ABC, Generic[T]):
+class SpaceProjector(Computer[T], ABC, Generic[T]):
     """
     Role:
         - Computation

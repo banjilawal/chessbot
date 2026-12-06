@@ -13,7 +13,7 @@ from typing import Generic, TypeVar, cast
 
 from artifcat import ComputationResult
 from domain import Vector, VectorBlueprint, VectorNode
-from operation import SpaceStepper
+from operation import SpaceProjector
 from request import (
     ProjectionRequest, QuadrantProjectionPermissionRequest, QuadrantProjectionRequest,
     VectorBuildRequest
@@ -25,7 +25,7 @@ from util import IdFactory, LoggingLevelRouter
 
 T = TypeVar("T", bound="QuadrantProjectionRequest")
 
-class QuadrantVectorNodeSpaceStepper(SpaceStepper[T], Generic[T]):
+class QuadrantProjector(SpaceProjector[T], Generic[T]):
     """
     Role:
         - Computation
@@ -84,7 +84,7 @@ class QuadrantVectorNodeSpaceStepper(SpaceStepper[T], Generic[T]):
         Returns:
             ComputationResult
         Raises:
-             QuadrantNodeStepperException
+             QuadrantNodeProjectorException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -98,11 +98,11 @@ class QuadrantVectorNodeSpaceStepper(SpaceStepper[T], Generic[T]):
         # Handle the case that the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
-                QuadrantNodeStepperException(
+                QuadrantNodeProjectorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=QuadrantNodeStepperException.MSG,
-                    err_code=QuadrantNodeStepperException.ERR_CODE,
+                    msg=QuadrantNodeProjectorException.MSG,
+                    err_code=QuadrantNodeProjectorException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
@@ -116,11 +116,11 @@ class QuadrantVectorNodeSpaceStepper(SpaceStepper[T], Generic[T]):
         if u is None:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                QuadrantNodeStepperException(
+                QuadrantNodeProjectorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=QuadrantNodeStepperException.MSG,
-                    err_code=QuadrantNodeStepperException.ERR_CODE,
+                    msg=QuadrantNodeProjectorException.MSG,
+                    err_code=QuadrantNodeProjectorException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                     ex=VectorNullException(
                         cls_mthd=method,
@@ -145,11 +145,11 @@ class QuadrantVectorNodeSpaceStepper(SpaceStepper[T], Generic[T]):
         if build.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                QuadrantNodeStepperException(
+                QuadrantNodeProjectorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=QuadrantNodeStepperException.MSG,
-                    err_code=QuadrantNodeStepperException.ERR_CODE,
+                    msg=QuadrantNodeProjectorException.MSG,
+                    err_code=QuadrantNodeProjectorException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                     ex=build.exception,
                 ),

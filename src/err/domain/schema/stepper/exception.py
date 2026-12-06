@@ -17,11 +17,11 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# STEPPER_ERROR #======================#
-    "StepperException",
+    "ProjectorException",
 ]
 
 # ======================# STEPPER_ERROR #======================#
-class StepperException(SchemaException):
+class ProjectorException(SchemaException):
     """
     Role:
         - Error Tracing

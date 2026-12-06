@@ -16,4 +16,4 @@ from .southeast import *
 from .southwest import *
 
 # Modules
-from .worker import QuadrantVectorNodeSpaceStepper
+from .worker import QuadrantProjector

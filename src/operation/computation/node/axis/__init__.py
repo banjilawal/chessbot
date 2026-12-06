@@ -16,4 +16,4 @@ from .south import *
 from .west import *
 
 # Modules
-from .worker import AxisStepper
+from .worker import AxisProjector

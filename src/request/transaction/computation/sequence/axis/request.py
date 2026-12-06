@@ -13,7 +13,7 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar, cast
 
 from domain import Vector, VectorNode
-from operation import AxisStepper
+from operation import AxisProjector
 from request import SequenceRequest
 from surface import Axis
 
@@ -46,7 +46,7 @@ class AxisSequenceRequest(SequenceRequest, ABC, Generic[T]):
             id: int,
             node: VectorNode,
             terminus: Vector,
-            step_function: AxisStepper,
+            step_function: AxisProjector,
     ):
         """
         Args:
@@ -63,8 +63,8 @@ class AxisSequenceRequest(SequenceRequest, ABC, Generic[T]):
         )
     
     @property
-    def step_function(self) -> AxisStepper:
-        return cast(AxisStepper, super().step_function)
+    def step_function(self) -> AxisProjector:
+        return cast(AxisProjector, super().step_function)
     
     def __eq__(self, other):
         if other is self: return True
