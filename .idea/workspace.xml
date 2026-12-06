@@ -4,7 +4,33 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="" />
+    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/microservice/computation/vector/product/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/multiplication/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/multiplication/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/multiplication/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/multiplication/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/multiplication/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/multiplication/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/multiplication/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/multiplication/permitter.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controller/computation/vector/controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/computation/vector/controller.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domain/struct/toggle/orientation/struct.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/struct/toggle/orientation/struct.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/operation/computation/product/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/operation/computation/product/exception.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/multiplication/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/multiplication/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/multiplication/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/multiplication/microservice.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/multiplication/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/multiplication/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/product/microservice.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/axis/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/attack/toggle/vector/builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/attack/toggle/vector/builder.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/multiplication/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/multiplication/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/multiplication/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/multiplication/dispatcher.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -49,61 +75,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0091497649315062" />
-      <entry key="MS500" value="1.9863273484729076" />
-      <entry key="S2" value="6.135668129633455" />
-      <entry key="S5" value="11.678470935092014" />
-      <entry key="S10" value="19.201481205765695" />
-      <entry key="S30" value="44.29181378971699" />
-      <entry key="S60" value="79.51002122474074" />
-      <entry key="M2" value="148.7390564892391" />
-      <entry key="M5" value="298.8456861223312" />
-      <entry key="M10" value="422.3432889955408" />
-      <entry key="M15" value="485.7015551071207" />
-      <entry key="M30" value="575.7266721849293" />
-      <entry key="H1" value="683.4945397169491" />
-      <entry key="H2" value="964.2132993811313" />
-      <entry key="H4" value="1603.9064521823636" />
-      <entry key="D1" value="5510.38726451365" />
-      <entry key="W1" value="22078.316741749015" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000000937940668" />
+      <entry key="S2" value="1.031120304784202" />
+      <entry key="S5" value="1.2495844580256077" />
+      <entry key="S10" value="1.4996243295964757" />
+      <entry key="S30" value="1.8806053737734625" />
+      <entry key="S60" value="2.5541274930522864" />
+      <entry key="M2" value="4.26075305292064" />
+      <entry key="M5" value="26.59805074465198" />
+      <entry key="M10" value="118.52127198776078" />
+      <entry key="M15" value="210.82808967133397" />
+      <entry key="M30" value="391.97021171840606" />
+      <entry key="H1" value="581.581602224463" />
+      <entry key="H2" value="903.9087188831546" />
+      <entry key="H4" value="1561.7548944870348" />
+      <entry key="D1" value="5509.699309842547" />
+      <entry key="W1" value="22101.896579077416" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.632570918851989E-144" />
-      <entry key="S5" value="3.0559681417667644E-58" />
-      <entry key="S10" value="1.7481327586247988E-29" />
-      <entry key="S30" value="2.595632668026205E-10" />
-      <entry key="S60" value="1.6285887862624646E-5" />
-      <entry key="M2" value="0.004433108603323117" />
-      <entry key="M5" value="0.15457680233518492" />
-      <entry key="M10" value="0.5427889874803048" />
-      <entry key="M15" value="0.8337274333960331" />
-      <entry key="M30" value="1.295473925169149" />
-      <entry key="H1" value="1.7871585845540887" />
-      <entry key="H2" value="2.838594538520259" />
-      <entry key="H4" value="4.897710338245954" />
-      <entry key="D1" value="62.42630675645745" />
-      <entry key="W1" value="817.6939386418052" />
+      <entry key="MS100" value="1.7448912682544047E-12" />
+      <entry key="MS500" value="0.004449935067273885" />
+      <entry key="S2" value="0.2582785969210331" />
+      <entry key="S5" value="0.5818825956269753" />
+      <entry key="S10" value="0.7628208737335174" />
+      <entry key="S30" value="0.9341768344272614" />
+      <entry key="S60" value="1.098985101986707" />
+      <entry key="M2" value="1.3609972809156772" />
+      <entry key="M5" value="1.7974031983678957" />
+      <entry key="M10" value="2.2897003837177805" />
+      <entry key="M15" value="2.6804984043472784" />
+      <entry key="M30" value="3.4299236366770733" />
+      <entry key="H1" value="4.202509562105859" />
+      <entry key="H2" value="5.408674032664642" />
+      <entry key="H4" value="7.553684883264553" />
+      <entry key="D1" value="64.7798591830598" />
+      <entry key="W1" value="819.4940681526506" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9546040347293773" />
-      <entry key="MS500" value="1.9633561221306095" />
-      <entry key="S2" value="6.117604003260971" />
-      <entry key="S5" value="11.664305467054776" />
-      <entry key="S10" value="19.189241717545315" />
-      <entry key="S30" value="44.28033799969972" />
-      <entry key="S60" value="79.49928966985159" />
-      <entry key="M2" value="148.733224385288" />
-      <entry key="M5" value="298.9819390655903" />
-      <entry key="M10" value="422.8589739744725" />
-      <entry key="M15" value="486.50571054337087" />
-      <entry key="M30" value="576.9945383599407" />
-      <entry key="H1" value="685.26001636241" />
-      <entry key="H2" value="967.034207587085" />
-      <entry key="H4" value="1608.788863242573" />
-      <entry key="D1" value="5572.799922165818" />
-      <entry key="W1" value="22895.994341920636" />
+      <entry key="MS100" value="2.6937957650471624E-5" />
+      <entry key="MS500" value="0.12192053822878823" />
+      <entry key="S2" value="0.6417652247930733" />
+      <entry key="S5" value="1.2676679001951139" />
+      <entry key="S10" value="1.8556096889087612" />
+      <entry key="S30" value="2.6304378757859093" />
+      <entry key="S60" value="3.535831236110198" />
+      <entry key="M2" value="5.538961666219262" />
+      <entry key="M5" value="28.333010502014567" />
+      <entry key="M10" value="120.7573121916913" />
+      <entry key="M15" value="213.45954864180334" />
+      <entry key="M30" value="395.36000539231236" />
+      <entry key="H1" value="585.754200953987" />
+      <entry key="H2" value="909.2949015157744" />
+      <entry key="H4" value="1569.2906677134854" />
+      <entry key="D1" value="5574.465057391297" />
+      <entry key="W1" value="22921.374246359494" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

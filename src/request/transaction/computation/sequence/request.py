@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import Generic, TypeVar
 
-from domain import Vector, VectorNode
+from domain import Vector
 from operation import SpaceProjector
-from request import ComputationRequest
+from request import ComputationRequest, ProjectionRequest
 
-T = TypeVar("T", bound="SpaceProjector")
+T = TypeVar("T", bound="ProjectionRequest")
 
 class SequenceRequest(ComputationRequest, Generic[T]):
     """
@@ -26,9 +26,10 @@ class SequenceRequest(ComputationRequest, Generic[T]):
          1. Provide a Computer details about a job.
 
      Attributes:
-         id: int
-         origin: VectorNode
-         step_function: T
+        id: int,
+        terminus: Vector
+        projection_request: T
+        step_function: SpaceProjector[T]
 
      Provides:
 
@@ -36,38 +37,38 @@ class SequenceRequest(ComputationRequest, Generic[T]):
         ComputationRequest
      """
     _terminus: Vector
-    _origin: VectorNode
-    _step_function: T
+    _projection_request: T
+    _step_function: SpaceProjector[T]
     
     def __init__(
             self,
             id: int,
             terminus: Vector,
-            origin: VectorNode,
-            step_function: T,
+            projection_request: T,
+            step_function: SpaceProjector[T],
     ):
         """
         Args:
-            id: int
-            terminus: Vector
-            origin: VectorNode
-            step_function: T
+            id: int,
+            terminus: Vector,
+            projection_request: T,
+            step_function: SpaceProjector[T]
         """
         super().__init__(id)
-        self._origin = origin
         self._terminus = terminus
+        self._projection_request = projection_request
         self._step_function = step_function
-        
-    @property
-    def origin(self) -> VectorNode:
-        return self._origin
     
     @property
     def terminus(self) -> Vector:
         return self._terminus
     
     @property
-    def step_function(self) -> T:
+    def projection_request(self) -> T:
+        return self._projection_request
+    
+    @property
+    def step_function(self) -> SpaceProjector[T]:
         return self._step_function
     
     def __eq__(self, other):

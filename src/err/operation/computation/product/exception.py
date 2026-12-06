@@ -27,7 +27,7 @@ class ScalarProductException(ComputerException):
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred during scalar multiplication.
+        1.  Indicating an error occurred during scalar product.
 
     Attributes:
         msg: Optional[str]
@@ -44,7 +44,7 @@ class ScalarProductException(ComputerException):
     Super Class:
         VectorOperationException
     """
-    MSG = "Error during scalar multiplication."
+    MSG = "Error during scalar product."
     ERR_CODE = "SCALAR_PRODUCT_ERROR"
     
     def __init__(

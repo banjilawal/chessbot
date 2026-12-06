@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/vector/multiplication/__init__.py
+# src/transit/dispatcher/computation/vector/product/__init__.py
 
 """
-Module: transit.dispatcher.computation.vector.multiplication.__init__
+Module: transit.dispatcher.computation.vector.product.__init__
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2

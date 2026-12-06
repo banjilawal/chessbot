@@ -1,7 +1,7 @@
-# src/microservice/computation/vector/multiplication/microservice.py
+# src/microservice/computation/vector/product/microservice.py
 
 """
-Module: microservice.computation.vector.multiplication.microservice
+Module: microservice.computation.vector.product.microservice
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

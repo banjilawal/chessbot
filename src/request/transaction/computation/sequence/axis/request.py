@@ -9,14 +9,16 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from domain import Vector
 from operation import AxisProjector
 from request import AxisProjectionRequest, SequenceRequest
 
 
-class AxisSequenceRequest(SequenceRequest[AxisProjectionRequest]):
+class AxisSequenceRequest(
+    SequenceRequest[AxisProjectionRequest]
+):
     """
      Role:
          -  Messaging
@@ -56,6 +58,14 @@ class AxisSequenceRequest(SequenceRequest[AxisProjectionRequest]):
             projection_request=projection_request,
             step_function=step_function or AxisProjector(),
         )
+    
+    @property
+    def projection_request(self) -> AxisProjectionRequest:
+        return cast(AxisProjectionRequest, super().projection_request)
+        
+    @property
+    def step_function(self) -> AxisProjector:
+        return cast(AxisProjector, super().step_function)
     
     def __eq__(self, other):
         if other is self: return True

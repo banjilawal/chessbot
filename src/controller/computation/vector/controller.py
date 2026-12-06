@@ -16,28 +16,26 @@ from microservice import (
     EuclideanDistanceMicroservice, ScalarProductMicroservice, VectorAdditionMicroservice
 )
 
-
-
 class VectorComputationController(ComputationController):
     _addition: VectorAdditionMicroservice
     _euclidean: EuclideanDistanceMicroservice
-    _multiplication: ScalarProductMicroservice
+    _product: ScalarProductMicroservice
     
     def __init__(
             self,
             addition: Optional[VectorAdditionMicroservice] | None = None,
             euclidean: Optional[EuclideanDistanceMicroservice] | None = None,
-            multiplication: Optional[ScalarProductMicroservice] | None = None,
+            product: Optional[ScalarProductMicroservice] | None = None,
         ):
         """
         Args:
             addition: Optional[VectorAdditionMicroservice]
             euclidean: Optional[EuclideanDistanceMicroservice]
-            multiplication: Optional[ScalarProductMicroservice]
+            product: Optional[ScalarProductMicroservice]
         """
         self._addition = addition or VectorAdditionMicroservice()
         self._euclidean = euclidean or EuclideanDistanceMicroservice()
-        self._multiplication = multiplication or ScalarProductMicroservice()
+        self._product = product or ScalarProductMicroservice()
         
     @property
     def addition(self) -> VectorAdditionMicroservice:
@@ -48,6 +46,6 @@ class VectorComputationController(ComputationController):
         return self._euclidean
     
     @property
-    def multiplication(self) -> ScalarProductMicroservice:
-        return self._multiplication
+    def product(self) -> ScalarProductMicroservice:
+        return self._product
         

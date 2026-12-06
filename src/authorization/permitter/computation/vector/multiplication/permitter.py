@@ -1,7 +1,7 @@
-# src/authorization/permitter/computation/vector/multiplication/permitter.py
+# src/authorization/permitter/computation/vector/product/permitter.py
 
 """
-Module: authorization.permitter.computation.vector.multiplication.permitter
+Module: authorization.permitter.computation.vector.product.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

@@ -9,14 +9,16 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from domain import Vector
 from operation import QuadrantProjector
 from request import QuadrantProjectionRequest, SequenceRequest
 
 
-class QuadrantSequenceRequest(SequenceRequest[QuadrantProjectionRequest]):
+class QuadrantSequenceRequest(
+    SequenceRequest[QuadrantProjectionRequest]
+):
     """
      Role:
          -  Messaging
@@ -56,6 +58,14 @@ class QuadrantSequenceRequest(SequenceRequest[QuadrantProjectionRequest]):
             projection_request=projection_request,
             step_function=step_function or QuadrantProjector(),
         )
+        
+    @property
+    def projection_request(self) -> QuadrantProjectionRequest:
+        return cast(QuadrantProjectionRequest, super().projection_request)
+    
+    @property
+    def step_function(self) -> QuadrantProjector:
+        return cast(QuadrantProjector, super().step_function)
     
     def __eq__(self, other):
         if other is self: return True
