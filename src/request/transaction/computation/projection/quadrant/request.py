@@ -27,7 +27,7 @@ class QuadrantProjectionRequest(ProjectionRequest, Generic[T]):
 
      Attributes:
         id: int
-        node: VectorNode
+        orgin: VectorNode
         x_step: int
         slope: int
 
@@ -39,15 +39,15 @@ class QuadrantProjectionRequest(ProjectionRequest, Generic[T]):
     _x_step: int
     _slope: int
     
-    def __init__(self, id: int, node: VectorNode, x_step: int, slope: int):
+    def __init__(self, id: int, origin: VectorNode, x_step: int, slope: int):
         """
         Args:
             id: int
-            node: VectorNode
+            origin: VectorNode
             x_step: int
             slope: int
         """
-        super().__init__(id=id, node=node)
+        super().__init__(id=id, origin=origin)
         self._x_step = x_step
         self._slope = slope
     

@@ -9,7 +9,6 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
 from typing import Generic, TypeVar
 
 from domain import VectorNode
@@ -29,27 +28,27 @@ class ProjectionRequest(ComputationRequest[T], Generic[T]):
 
      Attributes:
          id: int
-         node: VectorNode
+         orgin: VectorNode
 
      Provides:
 
      Super Class:
         ComputationRequest
      """
-    _node: VectorNode
+    _origin: VectorNode
     
-    def __init__(self, id: int, node: VectorNode):
+    def __init__(self, id: int, origin: VectorNode):
         """
         Args:
             id: int
         """
         super().__init__(id)
-        self._node = node
+        self._origin = origin
         
         
     @property
-    def node(self) -> VectorNode:
-        return self._node
+    def origin(self) -> VectorNode:
+        return self._origin
     
     def __eq__(self, other):
         if other is self: return True

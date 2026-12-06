@@ -87,7 +87,7 @@ class VectorNodeChain(NodeChain[VectorNode]):
         return DeletionResult.success(node)
     
     @LoggingLevelRouter.monitor
-    def find_node(self, node: VectorNode) -> SearchResult[List[VectorNode]]:
+    def find_node(self, orgin: VectorNode) -> SearchResult[List[VectorNode]]:
         method = f"{self.__class__.__name__}.find_node"
         
         while self.iterator.has_next:
@@ -99,7 +99,7 @@ class VectorNodeChain(NodeChain[VectorNode]):
     
     def add_node(
             self,
-            node: VectorNode,
+            orgin: VectorNode,
             offset: Optional[int] | None = None,
     ) -> InsertionResult:
         method = f"{self.__class__.__name__}.execute"
@@ -174,7 +174,7 @@ class VectorNodeChain(NodeChain[VectorNode]):
     
     def remove_node(
             self,
-            node: VectorNode,
+            orgin: VectorNode,
     ) -> DeletionResult[VectorNode]:
         method = f"{self.__class__.__name__}.add_node"
         
@@ -207,7 +207,7 @@ class VectorNodeChain(NodeChain[VectorNode]):
     
     
     @LoggingLevelRouter.monitor
-    def trim_to_node(self, node: VectorNode):
+    def trim_to_node(self, orgin: VectorNode):
         method = f"{self.__class__.__name__}.execute"
         
         counter = 0

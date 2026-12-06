@@ -24,8 +24,8 @@ class NorthAxisProjectionRequest(AxisProjectionRequest[NorthAxis]):
 
      Attributes:
         id: int
-        node: VectorNode
-        delta: Vector
+        orgin: VectorNode
+        delta: Vector = AxisDelta.NORTH.vector
         
      Provides:
 
@@ -33,14 +33,14 @@ class NorthAxisProjectionRequest(AxisProjectionRequest[NorthAxis]):
         AxisProjectionRequest
      """
     
-    def __init__(self, id: int, node: VectorNode, delta: Vector = AxisDelta.NORTH.vector):
+    def __init__(self, id: int, origin: VectorNode, delta: Vector = AxisDelta.NORTH.vector):
         """
         Args:
             id: int
-            node: VectorNode
-            delta: Vector
+            origin: VectorNode
+            delta: Vector = AxisDelta.NORTH.vector
         """
-        super().__init__(id=id, node=node, delta=delta)
+        super().__init__(id=id, origin=origin, delta=delta)
         
     
     def __eq__(self, other):

@@ -145,7 +145,7 @@ class QuadrantProjectionAuthorizationLoader(
         # --- PROCESS_THE_VECTTOR_NODE_CANDIDATE_ATTRIBUTE. ---#
         node_validation = self.node_validation_service.extract_model(
             request=VectorNodeValidationRequest(
-                item=VectorNodeCarrier(model=applicant.node),
+                item=VectorNodeCarrier(model=applicant.origin),
                 id=IdFactory.next_id(class_name="Request")
             )
         )
@@ -204,7 +204,7 @@ class QuadrantProjectionAuthorizationLoader(
             )
         # --- Prepare a transaction approval. ---#
         approved_applicant = QuadrantProjectionRequest(
-            node=node,
+            origin=node,
             x_step=x_step,
             slope=slope,
             id=transaction_id,

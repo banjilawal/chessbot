@@ -26,7 +26,7 @@ class NorthwestQuadrantProjectionRequest(
 
      Attributes:
         id: int
-        node: VectorNode
+        orgin: VectorNode
         x_step: int
         slope: int
 
@@ -39,18 +39,18 @@ class NorthwestQuadrantProjectionRequest(
     def __init__(
             self,
             id: int,
-            node: VectorNode,
+            origin: VectorNode,
             x_step: int = QuadrantStepFunction.NORTHWEST.x_step,
             slope: int = QuadrantStepFunction.NORTHWEST.slope,
     ):
         """
         Args:
             id: int
-            node: VectorNode
+            origin: VectorNode
             x_step: int
             slope: int
         """
-        super().__init__(id=id, node=node, x_step=x_step, slope=slope)
+        super().__init__(id=id, origin=origin, x_step=x_step, slope=slope)
     
     def __eq__(self, other):
         if other is self: return True
