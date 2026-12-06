@@ -19,35 +19,20 @@ from domain.model import Vector
 class Persona(Enum):
     """
     Role:
-        - Configuration Table
-        - Metadata Set
-        
+        -   Metadata
 
     Responsibilities:
-        1.  Supply parameters to Token builders and factories.
-    
+        1.  Static information for defining a Rank's constants.
+
     Attributes:
         quota: int
         ransom: int
         designation: str
-        quadrants: List[Quadrant]
-        vectors: Optional[List[Vector]]
+
+    Provides:
 
     Super Class:
         Enum
-
-    About:
-        The Persona implements a hashtable of attributes assigned to concrete Rank classes.
-        The Rank's title is the hash key.
-
-    ## STRUCT OF THE PERSONA HASHTABLE:
-        *   Key (str)
-        *   Value   (List{str: Any})
-
-    ### Persona Value: List[{str: Any}] each tuple in the list represents {Persona.Entry.attribute: attribute_value}
-
-    ## WHO USES THE PERSONA TABLE:
-        *   RankBuilder uses a Persona.ELEMENT/ENTRY to create a Rank object.
     """
     
     def __new__(
@@ -55,40 +40,25 @@ class Persona(Enum):
             designation: str,
             quota: int,
             ransom: int,
-            vectors: Optional[List[Vector]]
     ):
         """
         Args:
             designation: str
             quota: int
             ransom: int
-            quadrants: List[Quadrant]
-            vectors: Optional[List[Vector]]
         """
         obj = object.__new__(cls)
         obj._designation = designation
         obj._quota = quota
         obj._ransom = ransom
-        obj._vectors = vectors
         return obj
     
-    PAWN = ("P", 8, 1, None)
-    BISHOP = ("B", 2, 3, None)
-    ROOK = ("C", 2, 5, None)
-    KNIGHT = ("N", 2, 3,
-              [
-                  Vector(1, 2), Vector(-1, 2), Vector(1, -2), Vector(-1, -2), Vector(2, 1),
-                  Vector(2, -1), Vector(-2, 1), Vector(-2, -1),
-              ]
-    )
-    KING = (
-        "K", 1, sys.maxsize,
-        [
-            Vector(1, 0), Vector(-1, 0), Vector(0, 1), Vector(1, 1), Vector(-1, 1),
-            Vector(-1, -1), Vector(1, -1)
-        ]
-    )
-    QUEEN = ("Q", 1, 9, None)
+    PAWN = ("P", 8, 1,)
+    BISHOP = ("B", 2, 3,)
+    ROOK = ("C", 2, 5,)
+    KNIGHT = ("N", 2, 3,)
+    KING = ("K", 1, sys.maxsize,)
+    QUEEN = ("Q", 1, 9,)
     
     @property
     def designation(self) -> str:
@@ -101,10 +71,6 @@ class Persona(Enum):
     @property
     def ransom(self) -> int:
         return self._ransom
-    
-    @property
-    def vectors(self) -> List[Vector]:
-        return self._vectors
     
     def __str__(self) -> str:
         return (
