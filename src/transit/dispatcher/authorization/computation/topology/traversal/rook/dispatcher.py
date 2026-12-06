@@ -18,7 +18,7 @@ from transit import TraversalTopologyPermissionDispatcher
 from util import LoggingLevelRouter
 
 
-class RookpTopologyPermissionDispatcher(
+class RookTopologyPermissionDispatcher(
     TraversalTopologyPermissionDispatcher[RookTopologyPermissionRequest]
 ):
     """

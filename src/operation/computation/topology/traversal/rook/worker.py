@@ -9,13 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import List, cast
+from typing import List, Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorTree
+from collection import VectorNodeChain, VectorNodeTree
 from operation import TraversalTopology
 from request import RookTopologyPermissionRequest, RookTopologyRequest
-from transit import TraversalTopologyPermissionDispatcher
+from transit import RookTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -25,11 +25,11 @@ class RookTopology(TraversalTopology[RookTopologyRequest]):
         -   Transaction Worker
 
     Responsibilities:
-        1.  Executes a TraversalTopologyRequest
+        1.  Executes a RookTopologyRequest
 
     Attributes:
-        permitter: TraversalTopologyPermissionDispatcher
-        
+        permitter: RookTopologyPermissionDispatcher
+
     Provides:
         -   def execute(request: RookTopologyRequest) -> ComputationResult[VectorTree]
 
@@ -38,21 +38,22 @@ class RookTopology(TraversalTopology[RookTopologyRequest]):
     """
     
     def __init__(
-            self, permitter: TraversalTopologyPermissionDispatcher,
+            self,
+            permitter: Optional[RookTopologyPermissionDispatcher] | None = None,
     ):
         """
         Args:
-            permitter: TraversalTopologyPermissionDispatcher
+            Optional[RookTopologyPermissionDispatcher]
         """
-        super().__init__(permitter=permitter)
+        super().__init__(permitter=permitter or RookTopologyPermissionDispatcher())
     
     @property
-    def permitter(self) -> TraversalTopologyPermissionDispatcher:
-        return cast(TraversalTopologyPermissionDispatcher, super().permitter)
+    def permitter(self) -> RookTopologyPermissionDispatcher:
+        return cast(RookTopologyPermissionDispatcher, super().permitter)
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: RookTopologyRequest) -> ComputationResult[VectorTree]:
+    def execute(self, request: RookTopologyRequest) -> ComputationResult[VectorNodeTree]:
         """
         Generate the set of vectors in a Rook's traversal basis.
 
@@ -113,6 +114,6 @@ class RookTopology(TraversalTopology[RookTopologyRequest]):
             # --- Iteration completed. ---#
             chain = cast(VectorNodeChain, work.payload)
             branches.append(chain)
-        tree = VectorTree(root=origin, branches=branches)
+        tree = VectorNodeTree(root=origin, branches=branches)
         # --- Send the work product. ---#
         return ComputationResult.success(tree)

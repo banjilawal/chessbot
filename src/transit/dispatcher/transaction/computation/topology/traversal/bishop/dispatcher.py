@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
+from collection import VectorNodeTree
 from operation import BishopTopology
 from request import BishopTopologyRequest
 from transit import TraversalTopologyDispatcher
@@ -19,7 +20,9 @@ from util import LoggingLevelRouter
 
 
 
-class BishopTopologyDispatcher(TraversalTopologyDispatcher[BishopTopologyRequest]):
+class BishopTopologyDispatcher(
+    TraversalTopologyDispatcher[BishopTopologyRequest]
+):
     """
     Role
         -   Performance Management
@@ -28,7 +31,8 @@ class BishopTopologyDispatcher(TraversalTopologyDispatcher[BishopTopologyRequest
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: TopologyAdder
+        worker: BishopTopology
+        
     Provides:
         -   def  execute(self, request: BishopTopologyRequest) -> ComputationResult
 
@@ -39,7 +43,7 @@ class BishopTopologyDispatcher(TraversalTopologyDispatcher[BishopTopologyRequest
     def __init__(self, worker: Optional[BishopTopology] | None = None):
         """
         Args:
-            worker: Optional[TopologyAdder]
+            worker: Optional[BishopTopology]
         """
         super().__init__(worker=worker or BishopTopology())
         
@@ -82,5 +86,5 @@ class BishopTopologyDispatcher(TraversalTopologyDispatcher[BishopTopologyRequest
                 )
             )
         # --- Forward the work product to the caller. ---#
-        value = cast(Topology, result.payload)
+        value = cast(VectorNodeTree, result.payload)
         return ComputationResult.success(value)

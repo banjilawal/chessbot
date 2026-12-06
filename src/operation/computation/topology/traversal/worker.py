@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
-from collection import VectorSet, VectorTree
+from collection import VectorSet, VectorNodeTree
 from domain import Vector, VectorBlueprint
 from fabrication import VectorBuilder
 from operation import TopologyComputer, Sequencer
@@ -74,7 +74,7 @@ class TraversalTopology(TopologyComputer[T], ABC, Generic[T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, request: TraversalTopologyRequest) -> ComputationResult[VectorTree]:
+    def execute(self, request: TraversalTopologyRequest) -> ComputationResult[VectorNodeTree]:
         """
         Generate the set of vectors in a Bishop's traversal basis.
 
@@ -156,6 +156,6 @@ class TraversalTopology(TopologyComputer[T], ABC, Generic[T]):
                 )
             solutions.append(cast(Vector, computation.payload))
         vector_set = VectorSet(tuple(solutions))
-        tree = VectorTree(root=origin, branches=[vector_set])
+        tree = VectorNodeTree(root=origin, branches=[vector_set])
         # --- Send the work product. ---#
         return ComputationResult.success(tree)

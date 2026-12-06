@@ -12,10 +12,10 @@ from __future__ import annotations
 from typing import List, Optional, cast
 
 from artifcat import ComputationResult, MethodResultType
-from collection import VectorNodeChain, VectorTree
+from collection import VectorNodeChain, VectorNodeTree
 from operation import TraversalTopology
 from request import BishopTopologyPermissionRequest, BishopTopologyRequest
-from transit import TraversalTopologyPermissionDispatcher
+from transit import BishopTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -25,10 +25,10 @@ class BishopTopology(TraversalTopology[BishopTopologyRequest]):
         -   Transaction Worker
 
     Responsibilities:
-        1.  Executes a TraversalTopologyRequest
+        1.  Executes a BishopTopologyRequest
 
     Attributes:
-        permitter: TraversalTopologyPermissionDispatcher
+        permitter: BishopTopologyPermissionDispatcher
         
     Provides:
         -   def execute(request: BishopTopologyRequest) -> ComputationResult[VectorTree]
@@ -38,21 +38,22 @@ class BishopTopology(TraversalTopology[BishopTopologyRequest]):
     """
     
     def __init__(
-            self, permitter: TraversalTopologyPermissionDispatcher,
+            self,
+            permitter: Optional[BishopTopologyPermissionDispatcher] | None = None,
     ):
         """
         Args:
-            permitter: TraversalTopologyPermissionDispatcher
+            Optional[BishopTopologyPermissionDispatcher]
         """
-        super().__init__(permitter=permitter)
+        super().__init__(permitter=permitter or BishopTopologyPermissionDispatcher())
     
     @property
-    def permitter(self) -> TraversalTopologyPermissionDispatcher:
-        return cast(TraversalTopologyPermissionDispatcher, super().permitter)
+    def permitter(self) -> BishopTopologyPermissionDispatcher:
+        return cast(BishopTopologyPermissionDispatcher, super().permitter)
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: BishopTopologyRequest) -> ComputationResult[VectorTree]:
+    def execute(self, request: BishopTopologyRequest) -> ComputationResult[VectorNodeTree]:
         """
         Generate the set of vectors in a Bishop's traversal basis.
 
@@ -113,6 +114,6 @@ class BishopTopology(TraversalTopology[BishopTopologyRequest]):
             # --- Iteration completed. ---#
             chain = cast(VectorNodeChain, work.payload)
             branches.append(chain)
-        tree = VectorTree(root=origin, branches=branches)
+        tree = VectorNodeTree(root=origin, branches=branches)
         # --- Send the work product. ---#
         return ComputationResult.success(tree)

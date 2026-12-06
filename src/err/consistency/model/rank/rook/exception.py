@@ -16,11 +16,11 @@ from err import RankPersonaConsistencyException
 
 __all__ = [
     # ======================# ROOK_PERSONA_CONSISTENCY_ERROR #======================#
-    "RookPersonaConsistencyException",
+    "RookersonaConsistencyException",
 ]
 
 # ======================# ROOK_PERSONA_CONSISTENCY_ERROR #======================#
-class RookPersonaConsistencyException(RankPersonaConsistencyException):
+class RookersonaConsistencyException(RankPersonaConsistencyException):
     """
     Role:
         - Error Tracing

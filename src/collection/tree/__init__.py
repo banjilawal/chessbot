@@ -14,4 +14,4 @@ from .coord import *
 from .vector import *
 
 # Modules
-from .tree import Tree
+from .tree import NodeTree

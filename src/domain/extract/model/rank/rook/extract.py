@@ -15,7 +15,7 @@ from domain import Rook, RookBlueprint, RankPrimeExtract
 from transit import RookCarrier
 
 
-class RookPrimeExtract(RankPrimeExtract[Rook]):
+class RookrimeExtract(RankPrimeExtract[Rook]):
     """
     Role
         - Data Holder

@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# ROOK_PRIME_EXTRACT_NULL_ERROR #======================#
-    "RookPrimeExtractNullException",
+    "RookrimeExtractNullException",
 ]
 
 # ======================# ROOK_PRIME_EXTRACT_NULL_ERROR #======================#
-class RookPrimeExtractNullException(RankPrimeExtractNullException):
+class RookrimeExtractNullException(RankPrimeExtractNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required RookPrimeExtract is null.
+        1.  Indicating a required RookrimeExtract is null.
 
     Attributes:
         msg: Optional[str]
@@ -44,7 +44,7 @@ class RookPrimeExtractNullException(RankPrimeExtractNullException):
     Super Class:
         RankPrimeExtractNullException
     """
-    MSG = "RookPrimeExtract cannot be null"
+    MSG = "RookrimeExtract cannot be null"
     ERR_CODE = "ROOK_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

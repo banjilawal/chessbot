@@ -27,7 +27,7 @@ class RookTopologyGeneratorException(TopologyGeneratorException):
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a RookPatternGenerator did not complete its task.
+        1.  Indicating a RookatternGenerator did not complete its task.
 
     Attributes:
         msg: Optional[str]
@@ -44,7 +44,7 @@ class RookTopologyGeneratorException(TopologyGeneratorException):
     Super Class:
         PatternGeneratorException
     """
-    MSG = "RookPatternGenerator failure."
+    MSG = "RookatternGenerator failure."
     ERR_CODE = "ROOK_SIGNATURE_GENERATOR_FAILURE"
     
     def __init__(

@@ -9,13 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import List, cast
+from typing import List, Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorTree
+from collection import VectorNodeChain, VectorNodeTree
 from operation import TraversalTopology
 from request import QueenTopologyPermissionRequest, QueenTopologyRequest
-from transit import TraversalTopologyPermissionDispatcher
+from transit import QueenTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -25,11 +25,11 @@ class QueenTopology(TraversalTopology[QueenTopologyRequest]):
         -   Transaction Worker
 
     Responsibilities:
-        1.  Executes a TraversalTopologyRequest
+        1.  Executes a QueenTopologyRequest
 
     Attributes:
-        permitter: TraversalTopologyPermissionDispatcher
-        
+        permitter: QueenTopologyPermissionDispatcher
+
     Provides:
         -   def execute(request: QueenTopologyRequest) -> ComputationResult[VectorTree]
 
@@ -38,21 +38,22 @@ class QueenTopology(TraversalTopology[QueenTopologyRequest]):
     """
     
     def __init__(
-            self, permitter: TraversalTopologyPermissionDispatcher,
+            self,
+            permitter: Optional[QueenTopologyPermissionDispatcher] | None = None,
     ):
         """
         Args:
-            permitter: TraversalTopologyPermissionDispatcher
+            Optional[QueenTopologyPermissionDispatcher]
         """
-        super().__init__(permitter=permitter)
+        super().__init__(permitter=permitter or QueenTopologyPermissionDispatcher())
     
     @property
-    def permitter(self) -> TraversalTopologyPermissionDispatcher:
-        return cast(TraversalTopologyPermissionDispatcher, super().permitter)
+    def permitter(self) -> QueenTopologyPermissionDispatcher:
+        return cast(QueenTopologyPermissionDispatcher, super().permitter)
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: QueenTopologyRequest) -> ComputationResult[VectorTree]:
+    def execute(self, request: QueenTopologyRequest) -> ComputationResult[VectorNodeTree]:
         """
         Generate the set of vectors in a Queen's traversal basis.
 
@@ -113,6 +114,6 @@ class QueenTopology(TraversalTopology[QueenTopologyRequest]):
             # --- Iteration completed. ---#
             chain = cast(VectorNodeChain, work.payload)
             branches.append(chain)
-        tree = VectorTree(root=origin, branches=branches)
+        tree = VectorNodeTree(root=origin, branches=branches)
         # --- Send the work product. ---#
         return ComputationResult.success(tree)

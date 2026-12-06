@@ -17,7 +17,7 @@ from domain import Node
 
 T = TypeVar("T", bound="Node")
 
-class Tree(ABC, Generic[T]):
+class NodeTree(ABC, Generic[T]):
     """
     Role:
         - Data Holder
@@ -28,7 +28,7 @@ class Tree(ABC, Generic[T]):
 
     Attributes:
         root: T
-        branches: List[Chain[T]]
+        branches: List[NodeChain[T]]
 
     Provides:
 
@@ -41,7 +41,7 @@ class Tree(ABC, Generic[T]):
         """
         Args:
             root: T
-            branches: Optional[List[Chain[T]]]
+            branches: Optional[List[NodeChain[T]]]
         """
         self._root = root
         self._branches = branches or []

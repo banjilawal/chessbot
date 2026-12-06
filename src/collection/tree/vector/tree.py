@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import List, Optional, cast
 
-from collection import Tree, VectorNodeChain
+from collection import NodeTree, VectorNodeChain
 from domain import Vector, VectorNode
 
 
 
-class VectorTree(Tree[VectorNode]):
+class VectorNodeTree(NodeTree[VectorNode]):
     """
     Role:
         - Data Holder

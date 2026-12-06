@@ -13,7 +13,7 @@ from abc import abstractmethod
 from typing import List, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorSet, VectorTree
+from collection import VectorNodeChain, VectorSet, VectorNodeTree
 from domain import Vector, VectorBlueprint, VectorNode
 from fabrication import VectorBuilder
 from operation import TopologyComputer
@@ -66,7 +66,7 @@ class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, request: OffsetTopologyRequest) -> ComputationResult[VectorTree]:
+    def execute(self, request: OffsetTopologyRequest) -> ComputationResult[VectorNodeTree]:
         """
         Generate the set of vectors in a Bishop's traversal basis.
 
@@ -166,6 +166,6 @@ class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
             node = VectorNode(content=vector)
             chain = VectorNodeChain(head=node)
             branches.append(chain)
-        tree = VectorTree(root=origin, branches=branches)
+        tree = VectorNodeTree(root=origin, branches=branches)
         # --- Send the work product. ---#
         return ComputationResult.success(tree)
