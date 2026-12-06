@@ -28,7 +28,7 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
     Background:
         1.  Consider the diagonal series: p_1(0,0), p_2(1,1), p_3(2,2), ., p_n(n,n). For any
                 p_i, y_i = x_i.
-            We want to find some invariant only in terms of x that will gives us all the ys.
+            We want to find some invariant only in terms of x that gives us all the ys.
         2.`Let us consider x in non-negative integers, {0, 1, 2,3,.,n} we know that
                 x_i <= x_j < x_n.
         3.`The start of the X sequence is
@@ -41,10 +41,14 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
                 when i = 0, xo = x
                 x_i = x_(i-1) + 1
         5.  Since x_i = y_i, we can express the series in terms of x_(i-i)
-                y_i = (x_(i-1) + delta_x) + x_(i-1)
+                y_i = (x_(i-1) + x_step) + x_(i-1)
                 y_i = 2x_(i-1)
-        6.  In the quadrant(x<0, y>0) delta_x = -1.
-        7.  For thr quadrant (x<0, y>0) delta_x = 1.
+        6.  In NortheastQuadrant where:
+                -   x>0, y>0, x_step = 1.
+        7.  In NorthwestQuadrant where:
+                -   x<0, y>0,x_step = -1.
+        8   In SouthwestQuadrant where:
+                -   x<0, y<0 ,x_step = 1.
         8.  So for each quadrant we change the slope.
 
     Responsibilities:
@@ -161,10 +165,10 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
         node = VectorNode()
         
         # --- Set the precedence between node and origin ---#
-        if (delta.x >= 0 and delta.y == 0) or (delta.x == 0 and delta.y >= 0):
+        if (v.x >= u.x and v.y >= u.y) or (v.x >= u.x and v.y < u.y):
             node = VectorNode(content=v, previous=origin)
             origin.next = node
-        if (delta.x < 0 and delta.y == 0 )or (delta.x == 0 and delta.y < 0):
+        if (v.x < u.x and v.y < u.x) or (v.x < u.x and v.y >= u.y):
             node = VectorNode(content=v, next=origin)
             origin.previous = node
         # --- Forward the work product to the caller. ---#
