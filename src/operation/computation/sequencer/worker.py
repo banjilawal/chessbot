@@ -18,7 +18,7 @@ from domain import VectorNode
 from fabrication import VectorBuilder
 from operation import Computer
 from request import ProjectionRequest, SequencePermissionRequest, SequenceRequest
-from transit import ComputationPermissionDispatcher
+from transit import SequencePermissionDispatcher
 
 from util import IdFactory, LoggingLevelRouter
 
@@ -37,6 +37,7 @@ class Sequencer(Computer[SequenceRequest]):
     Attributes:
         vector_builder: VectorBuilder
         compute: VectorComputationController
+        permitter: SequencePermissionDispatcher
 
     Provides:
         -   def execute(specification: Recurrence) -> ComputationResult[VectorSet]
@@ -50,16 +51,17 @@ class Sequencer(Computer[SequenceRequest]):
     
     def __init__(
             self,
-            permitter: ComputationPermissionDispatcher,
             vector_builder: Optional[VectorBuilder] | None = None,
             compute: Optional[VectorComputationController] | None = None,
+            permitter: Optional[SequencePermissionDispatcher] | None = None,
     ):
         """
         Args:
             vector_builder: Optional[VectorBuilder]
             compute: Optional[VectorComputationController]
+            permitter: Optional[SequencePermissionDispatcher]
         """
-        super().__init__(permitter=permitter)
+        super().__init__(permitter=permitter or SequencePermissionDispatcher())
         self._vector_builder = vector_builder or VectorBuilder()
         self._compute = compute or VectorComputationController()
     
@@ -70,6 +72,10 @@ class Sequencer(Computer[SequenceRequest]):
     @property
     def compute(self) -> VectorComputationController:
         return self._compute
+    
+    @property
+    def permitter(self) -> SequencePermissionDispatcher:
+        return cast(SequencePermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
     def execute(self, request: SequenceRequest) -> ComputationResult[VectorChain]:

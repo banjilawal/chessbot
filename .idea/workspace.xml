@@ -4,20 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/axis/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/quadrant/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/quadrant/euclidean/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/addition/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/addition/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/axis/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/distance/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/distance/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/quadrant/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/distance/euclidean/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/distance/euclidean/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/quadrant/euclidean/dispatcher.py" afterDir="false" />
-    </list>
+    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -62,23 +49,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000008307713535" />
-      <entry key="S5" value="1.00384301907911" />
-      <entry key="S10" value="1.0729182277576323" />
-      <entry key="S30" value="1.6249263826983964" />
-      <entry key="S60" value="2.227994742249222" />
-      <entry key="M2" value="4.609304496025559" />
-      <entry key="M5" value="27.863690272269498" />
-      <entry key="M10" value="66.61272497613807" />
-      <entry key="M15" value="90.79228349888024" />
-      <entry key="M30" value="129.23299643516904" />
-      <entry key="H1" value="191.24501098590514" />
-      <entry key="H2" value="307.2469836245959" />
-      <entry key="H4" value="514.7078432715125" />
-      <entry key="D1" value="3308.650452299031" />
-      <entry key="W1" value="19286.1242501335" />
+      <entry key="MS100" value="1.3737147136558354" />
+      <entry key="MS500" value="2.945156432927451" />
+      <entry key="S2" value="5.794626612578063" />
+      <entry key="S5" value="10.74379810713266" />
+      <entry key="S10" value="20.027142366759183" />
+      <entry key="S30" value="42.80681099871497" />
+      <entry key="S60" value="56.302840334901674" />
+      <entry key="M2" value="71.04238260346179" />
+      <entry key="M5" value="112.3059690842829" />
+      <entry key="M10" value="170.27969240042142" />
+      <entry key="M15" value="211.03722729270888" />
+      <entry key="M30" value="279.4807515629456" />
+      <entry key="H1" value="361.68153395065116" />
+      <entry key="H2" value="489.38106424372444" />
+      <entry key="H4" value="703.8859432486692" />
+      <entry key="D1" value="3499.4042525473405" />
+      <entry key="W1" value="19480.840150693828" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -86,37 +73,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="3.749216155571485E-123" />
-      <entry key="S60" value="6.123105006443737E-62" />
-      <entry key="M2" value="2.4790352228449294E-31" />
-      <entry key="M5" value="6.180592237499903E-13" />
-      <entry key="M10" value="9.753923157587814E-7" />
-      <entry key="M15" value="1.215829518837304E-4" />
-      <entry key="M30" value="0.016750485450597284" />
-      <entry key="H1" value="0.2136040805408029" />
-      <entry key="H2" value="0.8231720602755214" />
-      <entry key="H4" value="2.448058219463786" />
-      <entry key="D1" value="76.93138516524111" />
-      <entry key="W1" value="850.2018833208693" />
+      <entry key="S30" value="5.844098240150455E-131" />
+      <entry key="S60" value="7.644696026232555E-66" />
+      <entry key="M2" value="2.769982047821663E-33" />
+      <entry key="M5" value="1.0240184816245461E-13" />
+      <entry key="M10" value="3.9702529878952417E-7" />
+      <entry key="M15" value="6.677777086108166E-5" />
+      <entry key="M30" value="0.01241386491290347" />
+      <entry key="H1" value="0.1838862911355074" />
+      <entry key="H2" value="0.7637663593976817" />
+      <entry key="H4" value="2.3580700052911565" />
+      <entry key="D1" value="76.45267944149145" />
+      <entry key="W1" value="849.4440910186823" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.6736167884328451" />
-      <entry key="MS500" value="0.9240225724468234" />
-      <entry key="S2" value="0.9804393939460102" />
-      <entry key="S5" value="0.9944778059637983" />
-      <entry key="S10" value="1.0529618676982033" />
-      <entry key="S30" value="1.5736689798346757" />
-      <entry key="S60" value="2.1818794411609255" />
-      <entry key="M2" value="4.577922672220561" />
-      <entry key="M5" value="27.847362812430966" />
-      <entry key="M10" value="66.60245037549335" />
-      <entry key="M15" value="90.78457514294797" />
-      <entry key="M30" value="129.24459883356866" />
-      <entry key="H1" value="191.45331542013378" />
-      <entry key="H2" value="308.06409042160436" />
-      <entry key="H4" value="517.1499606031855" />
-      <entry key="D1" value="3385.5692404903875" />
-      <entry key="W1" value="20136.30978142651" />
+      <entry key="MS100" value="1.2652514656489549" />
+      <entry key="MS500" value="2.8989482996952503" />
+      <entry key="S2" value="5.772094236149696" />
+      <entry key="S5" value="10.727104341239954" />
+      <entry key="S10" value="20.01045839471823" />
+      <entry key="S30" value="42.79274268595037" />
+      <entry key="S60" value="56.29079540831416" />
+      <entry key="M2" value="71.02354751506289" />
+      <entry key="M5" value="112.27808794673659" />
+      <entry key="M10" value="170.25534774938725" />
+      <entry key="M15" value="211.01718879320543" />
+      <entry key="M30" value="279.4800382116014" />
+      <entry key="H1" value="361.85579983068646" />
+      <entry key="H2" value="490.13656657356125" />
+      <entry key="H4" value="706.2369447387617" />
+      <entry key="D1" value="3575.844185128293" />
+      <entry key="W1" value="20330.26787155169" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -167,10 +154,10 @@
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\transaction\computation" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\transaction\computation\projection" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn\developed" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology\pawn\developed\attack" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\authorization\computation\topology" />
@@ -3358,6 +3345,16 @@
           <url>file://$PROJECT_DIR$/src/transit/dispatcher/authorization/__init__.py</url>
           <line>11</line>
           <option name="timeStamp" value="767" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/distance/euclidean/dispatcher.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="769" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/distance/__init__.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="770" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
