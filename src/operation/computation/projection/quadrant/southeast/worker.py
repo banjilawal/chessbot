@@ -17,7 +17,7 @@ from domain import QuadrantStepFunction
 class SoutheastQuadrantNodeStepper(QuadrantNodeStepper):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
         1.  Get the next vector, V, after U in Quadrant Space, using the linear functions:

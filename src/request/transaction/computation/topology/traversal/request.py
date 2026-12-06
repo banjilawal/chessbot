@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/request.py
+# src/request/transaction/computation/topology/traversal/request.py
 
 """
-Module: request.transaction.computation.topology.request
+Module: request.transaction.computation.topology.traversal.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,8 +12,7 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from collection import VectorSet
-from domain import TraversalRank, Vector, VectorNode
+from domain import TraversalRank, VectorNode
 from request import TopologyRequest
 
 T = TypeVar("T", bound="TraversalRank")

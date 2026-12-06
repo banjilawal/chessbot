@@ -1,7 +1,7 @@
-# src/request/transaction/computation/vector/multiplication/request.py
+# src/request/transaction/computation/vector/product/request.py
 
 """
-Module: request.transaction.computation.vector.multiplication.request
+Module: request.transaction.computation.vector.product.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,7 +13,7 @@ from domain import Scalar, Vector
 from request import VectorComputationRequest
 
 
-class ScalarProductRequest(VectorComputationRequest):
+class ScalarProductRequest(VectorComputationRequest[Vector]):
     """
      Role:
          -  Messaging
@@ -28,7 +28,7 @@ class ScalarProductRequest(VectorComputationRequest):
      Provides:
 
      Super Class:
-        ComputationRequest
+        VectorComputationRequest
      """
     
     _vector: Vector

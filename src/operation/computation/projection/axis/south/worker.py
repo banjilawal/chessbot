@@ -17,7 +17,7 @@ from request import SouthAxisProjectionRequest
 class SouthAxisProjector(AxisProjector[SouthAxisProjectionRequest]):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
         1.  Get the next vector, V, after U in Axis Space, by addition of a delta_vector

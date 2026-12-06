@@ -17,7 +17,7 @@ from request import ComputationRequest
 
 T = TypeVar("T", bound="Rank")
 
-class TopologyRequest(ComputationRequest, ABC, Generic[T]):
+class TopologyRequest(ComputationRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -44,7 +44,6 @@ class TopologyRequest(ComputationRequest, ABC, Generic[T]):
         """
         super().__init__(id)
         self._origin = origin
-        
         
     @property
     def origin(self) -> VectorNode:

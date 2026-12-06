@@ -12,7 +12,7 @@ version: 0.0.2
 # Packages
 from .add import *
 from .distance import *
-from .multiplication import *
+from .product import *
 
 # Modules
 from .request import VectorComputationRequest

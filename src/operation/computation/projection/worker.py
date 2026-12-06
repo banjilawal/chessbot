@@ -24,7 +24,7 @@ T = TypeVar("T", bound="ProjectionRequest")
 class SpaceProjector(Computer[T], ABC, Generic[T]):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
         1.  Stepping function which computes the next VectorNode from the current position.

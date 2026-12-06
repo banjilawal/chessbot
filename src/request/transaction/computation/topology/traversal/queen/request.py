@@ -115,7 +115,6 @@ class QueenTopologyRequest(TraversalTopologyRequest[Queen]):
             self.southwest_request,
         ]
         
-    
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False

@@ -18,7 +18,7 @@ from surface.topology import PawnSignature
 class ManeuverSignature(ABC, PawnSignature):
     """
     Role:
-        - Computation Worker
+        -   Computation Worker
         - Integrity Management
 
     Responsibilities:

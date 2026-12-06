@@ -9,31 +9,23 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar, cast
+from typing import cast
 
 from artifcat import ComputationResult
 from domain import Vector, VectorBlueprint, VectorNode
 from operation import SpaceProjector
-from request import (
-    ProjectionRequest, QuadrantProjectionPermissionRequest, QuadrantProjectionRequest,
-    VectorBuildRequest
-)
-
+from request import QuadrantProjectionPermissionRequest, QuadrantProjectionRequest, VectorBuildRequest
 from transit import VectorCarrier
-
 from util import IdFactory, LoggingLevelRouter
 
-T = TypeVar("T", bound="QuadrantProjectionRequest")
 
-class QuadrantProjector(SpaceProjector[T], Generic[T]):
+class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
-        1.  Get the next vector, V, after U in Quadrant Space, using the linear functions:
-                - V.x = U.x + x_step
-                - V.y = (2 * slope * U.y) + slope
+        1.  Compute the next VectorNode from a source in the Quadrant in the direction of travel.
 
     Attributes:
         slope: int
@@ -68,7 +60,7 @@ class QuadrantProjector(SpaceProjector[T], Generic[T]):
         return self._x_step
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: T) -> ComputationResult[VectorNode]:
+    def execute(self, request: QuadrantProjectionRequest) -> ComputationResult:
         """
         Get the next Vector using a linear function.
 
@@ -80,11 +72,11 @@ class QuadrantProjector(SpaceProjector[T], Generic[T]):
                 an exception chain in the ComputationResult.
             3.  Otherwise, cast the build product, then send in the success result.
         Args:
-            request: TuadrantProjectionRequest
+            request: QuadrantProjectionRequest
         Returns:
-            ComputationResult
+            ComputationResult[VectrNode]
         Raises:
-             QuadrantNodeProjectorException
+             QuadrantProjectorException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -98,29 +90,44 @@ class QuadrantProjector(SpaceProjector[T], Generic[T]):
         # Handle the case that the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
-                QuadrantNodeProjectorException(
+                QuadrantProjectorException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=QuadrantProjectorException.MSG,
+                    err_code=QuadrantProjectorException.ERR_CODE,
+                    ex=decision.exception,
+                )
+            )
+        # --- Extract the approved request for processing. ---#
+        transaction_request = decision.transaction_request
+        
+        # Handle the case that the transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return ComputationResult.failure(
+                exception=QuadrantNodeProjectorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
                     msg=QuadrantNodeProjectorException.MSG,
                     err_code=QuadrantNodeProjectorException.ERR_CODE,
-                    ex=decision.exception,
+                    ex=QuadrantNodeProjectorRequestNullException()
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(QuadrantProjectionRequest, decision.transaction_request)
+        transaction_request = decision.transaction_request
 
         # --- Extract the transaction participants. ---#
-        previous = transaction_request.projection
+        previous = transaction_request.
         u = previous.content
         
         if u is None:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                QuadrantNodeProjectorException(
+                QuadrantProjectorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=QuadrantNodeProjectorException.MSG,
-                    err_code=QuadrantNodeProjectorException.ERR_CODE,
+                    msg=QuadrantProjectorException.MSG,
+                    err_code=QuadrantProjectorException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                     ex=VectorNullException(
                         cls_mthd=method,
@@ -145,11 +152,11 @@ class QuadrantProjector(SpaceProjector[T], Generic[T]):
         if build.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                QuadrantNodeProjectorException(
+                QuadrantProjectorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=QuadrantNodeProjectorException.MSG,
-                    err_code=QuadrantNodeProjectorException.ERR_CODE,
+                    msg=QuadrantProjectorException.MSG,
+                    err_code=QuadrantProjectorException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                     ex=build.exception,
                 ),

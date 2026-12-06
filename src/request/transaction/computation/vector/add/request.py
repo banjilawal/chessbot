@@ -13,7 +13,7 @@ from domain import Vector
 from request import VectorComputationRequest
 
 
-class VectorAdditionRequest(VectorComputationRequest):
+class VectorAdditionRequest(VectorComputationRequest[Vector]):
     """
      Role:
          -  Messaging

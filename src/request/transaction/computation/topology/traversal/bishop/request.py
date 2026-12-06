@@ -14,7 +14,7 @@ from typing import List
 from domain import Bishop, VectorNode
 from request import (
     NortheastQuadrantSequenceRequest, NorthwestQuadrantSequenceRequest,
-    QuadrantSequenceRequest, SoutheastQuadrantSequenceRequest, SouthwestQuadrantSequenceRequest,
+    SoutheastQuadrantSequenceRequest, SouthwestQuadrantSequenceRequest,
     TraversalTopologyRequest
 )
 from util import IdFactory
@@ -83,7 +83,6 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
             self.southwest_request
         ]
         
-    
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False

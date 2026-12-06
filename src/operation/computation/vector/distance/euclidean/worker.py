@@ -23,7 +23,7 @@ from util import IdFactory, LoggingLevelRouter
 class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
         1.  Compute the Euclidean distance between two vectors.

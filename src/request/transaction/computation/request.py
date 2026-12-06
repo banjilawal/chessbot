@@ -15,10 +15,11 @@ from typing import Generic, TypeVar
 from artifcat import ComputationResult
 from request import TransactionRequest
 
-R = TypeVar("R")
 T = TypeVar("T")
 
-class ComputationRequest(TransactionRequest[ComputationResult], ABC, Generic[T]):
+class ComputationRequest(
+    TransactionRequest[ComputationResult], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging

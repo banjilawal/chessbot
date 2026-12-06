@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class VectorAddition(VectorComputer[VectorAdditionRequest]):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
         1.  Compute the sum of two vectors.

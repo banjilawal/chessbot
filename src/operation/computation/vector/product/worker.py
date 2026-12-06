@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class ScalarProduct(VectorComputer[ScalarProductRequest]):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
         1.  Compute the product of a Vector and a Scalar.

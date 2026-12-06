@@ -19,7 +19,7 @@ from request import NortheastQuadrantProjectionRequest
 class NortheastQuadrantNodeStepper(QuadrantProjector[NortheastQuadrantProjectionRequest]):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
         1.  Get the next vector, V, after U in Quadrant Space, using the linear functions:

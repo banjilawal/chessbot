@@ -24,7 +24,7 @@ T = TypeVar("T", bound="AxisProjectionRequest")
 class AxisProjector(SpaceProjector[T], Generic[T]):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
         1.  Get the next vector, V, after U in Axis Space, by addition of a delta_vector

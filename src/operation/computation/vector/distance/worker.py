@@ -26,7 +26,7 @@ T = TypeVar("T", bound="DistanceRequest")
 class DistanceComputer(VectorComputer[T], ABC, Generic[T]):
     """
     Role:
-        - Computation
+        -   Computation
 
     Responsibilities:
         1.  Compute the distance between two vectors.

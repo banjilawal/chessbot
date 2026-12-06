@@ -26,7 +26,7 @@ from util import IdFactory, LoggingLevelRouter
 class Sequencer(Computer[SequenceRequest]):
     """
     Role:
-        - Computation
+        -   Computation
         - Integrity Assurance
 
     Responsibilities:

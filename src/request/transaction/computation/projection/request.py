@@ -9,12 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Generic, TypeVar
+from ast import TypeVar
 
 from domain import VectorNode
 from request import ComputationRequest
-from surface import Space
 
 T = TypeVar("T", bound="Space")
 

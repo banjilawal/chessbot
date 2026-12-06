@@ -13,8 +13,8 @@ from typing import List
 
 from domain import Rook, VectorNode
 from request import (
-    EastAxisSequenceRequest, NorthAxisSequenceRequest, SouthAxisSequenceRequest, TraversalTopologyRequest,
-    WestAxisSequenceRequest
+    EastAxisSequenceRequest, NorthAxisSequenceRequest, SouthAxisSequenceRequest,
+    TraversalTopologyRequest, WestAxisSequenceRequest
 )
 from util import IdFactory
 
@@ -81,7 +81,6 @@ class RookTopologyRequest(TraversalTopologyRequest[Rook]):
             self.south_request,
             self.west_request,
         ]
-        
     
     def __eq__(self, other):
         if other is self: return True
