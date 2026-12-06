@@ -13,7 +13,6 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
-from domain import Scalar
 from fabrication import ScalarBuilder
 from operation import VectorComputer
 from request import DistanceRequest
@@ -23,19 +22,21 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="DistanceRequest")
 
+
 class DistanceComputer(VectorComputer[T], ABC, Generic[T]):
     """
     Role:
         - Computation
 
     Responsibilities:
-        1.  Compute the contents of a VectorRegister to each other producing either a new Vector or a Coord.
+        1.  Compute the distance between two vectors.
 
     Attributes:
-            permitter: Optional[DistanceComputerPermissionDispatcher]
+        scalar_builder: ScalarBuilder
+        permitter: DistancePermissionDispatcher
             
     Provides:
-        -   def execute(self, request: DistanceRequest) -> ComputationResult[Vector]
+        -   def execute(self, request: T) -> ComputationResult
 
     Super Class:
         VectorComputer
@@ -50,7 +51,7 @@ class DistanceComputer(VectorComputer[T], ABC, Generic[T]):
         """
         Args:
             scalar_builder: Optional[ScalarBuilder]
-            permitter: Optional[DistanceComputerPermissionDispatcher]
+            permitter: Optional[DistancePermissionDispatcher]
         """
         super().__init__(permitter=permitter or DistancePermissionDispatcher())
         self._scalar_builder = scalar_builder or ScalarBuilder()
@@ -64,7 +65,17 @@ class DistanceComputer(VectorComputer[T], ABC, Generic[T]):
         return cast(DistancePermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: T) -> ComputationResult[Scalar]:
+    def execute(self, request: T) -> ComputationResult:
+        """
+        Calculate the distance between two vectors.
+
+        Args:
+            request: T
+        Result:
+            ComputationResult[Scalar]
+        Raises:
+           DistanceComputerException
+        """
         pass
 
         

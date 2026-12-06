@@ -27,10 +27,10 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
         - Computation
 
     Responsibilities:
-        1.  Compute the contents of a VectorRegister to each other producing either a new Vector or a Coord.
+        1.  Compute the sum of two vectors.
 
     Attributes:
-            permitter: Optional[VectorAdditionPermissionDispatcher]
+        permitter: VectorAdditionPermissionDispatcher
             
     Provides:
         -   def execute(self, request: VectorAdditionRequest) -> ComputationResult[Vector]
@@ -38,7 +38,6 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
     Super Class:
         VectorComputer
     """
-    
     
     def __init__(
             self,
@@ -55,17 +54,17 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
         return cast(VectorAdditionPermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: VectorAdditionRequest) -> ComputationResult[Vector]:
+    def execute(self, request: VectorAdditionRequest) -> ComputationResult:
         """
         Add the contents of a VectorRegister to each other.
 
         Action:
             1.  Send an exception chain in the ComputationResult if any of
                 these conditions occur
-                    - The operand is null
-                    - The operand is flagged unsafe.
-                    - Building the other type fails.
-            2.  Otherwise, send the success result.
+                    - The request is not approved.
+                    - The approval contains a null transaction request.
+                    - The VectorBuilder fails.
+            2.  Otherwise, send the success result
         Args:
             request: VectorAdditionRequest
         Result:
@@ -93,9 +92,21 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(VectorAdditionRequest, decision.transaction_request)
-     
+        # --- Extract the approved request for processing. ---#
+        transaction_request = decision.transaction_request
+        
+        # Handle the case that the transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return ComputationResult.failure(
+                exception=VectorAdditionException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=VectorAdditionException.MSG,
+                    err_code=VectorAdditionException.ERR_CODE,
+                    ex=VectorAdditionRequestNullException()
+                )
+            )
         # --- Extract the transaction participants. ---#
         u = transaction_request.u
         v = transaction_request.v
@@ -106,7 +117,7 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
         # Safely build the new vector.
         build = self.vector_builder.execute(
             request=VectorBuildRequest(
-                id=IdFactory.next_id(class_name="VectorBuildRequest"),
+                id=IdFactory.next_id(class_name="Request"),
                 item=VectorCarrier(blueprint=VectorBlueprint(x=x, y=y))
             )
         )
@@ -123,7 +134,7 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
                 )
             )
         # --- Forward the work product to the caller. ---#
-        vector = cast(Vector, build.payload)
-        return ComputationResult.success(vector)
+        value = cast(Vector, build.payload)
+        return ComputationResult.success(value)
 
         

@@ -13,12 +13,12 @@ from typing import Any, Optional, cast
 
 from artifcat import DistanceDecision
 from authorization import DistancePermitter
-from request import DistancePermissionRequest, DistanceRequest, EuclideanDistanceRequest
+from request import DistancePermissionRequest, DistanceRequest
 from transit import VectorPermissionDispatcher
 from util import LoggingLevelRouter
 
 
-class DistanceVectorComputationPermission(
+class DistancePermissionDispatcher(
     VectorPermissionDispatcher[DistancePermissionRequest]
 ):
     """

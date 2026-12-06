@@ -15,7 +15,7 @@ from typing import cast
 from artifcat import ComputationResult
 from domain import Scalar, ScalarBlueprint
 from operation import DistanceComputer
-from request import DistancePermissionRequest, EuclideanDistanceRequest, ScalarBuildRequest
+from request import EuclideanDistancePermissionRequest, EuclideanDistanceRequest, ScalarBuildRequest
 from transit import ScalarCarrier
 from util import IdFactory, LoggingLevelRouter
 
@@ -26,40 +26,37 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
         - Computation
 
     Responsibilities:
-        1.  Compute the contents of a VectorRegister to each other producing either a new Vector or a Coord.
+        1.  Compute the Euclidean distance between two vectors.
 
     Attributes:
-            permitter: Optional[DistancePermissionDispatcher]
             
     Provides:
-        -   def execute(self, request: EuclideanDistanceRequest) -> ComputationResult[Vector]
+        -   def execute(self, request: EuclideanDistanceRequest) -> ComputationResult
 
     Super Class:
         DistanceComputer
     """
     
     def __init__(self):
-        """
-        Args:
-        """
+        """Args:"""
         super().__init__()
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: EuclideanDistanceRequest) -> ComputationResult[Scalar]:
+    def execute(self, request: EuclideanDistanceRequest) -> ComputationResult:
         """
-        Add the contents of a VectorRegister to each other.
+        calculate the Euclidean distance between two vectors.
 
         Action:
             1.  Send an exception chain in the ComputationResult if any of
                 these conditions occur
-                    - The operand is null
-                    - The operand is flagged unsafe.
-                    - Building the other type fails.
-            2.  Otherwise, send the success result.
+                    - The request is not approved.
+                    - The approval contains a null transaction request.
+                    - The ScalarBuilder fails.
+            2.  Otherwise, send the success result
         Args:
             request: EuclideanDistanceRequest
         Result:
-            ComputationResult[Vector]
+            ComputationResult[Scalar]
         Raises:
            EuclideanDistanceException
         """
@@ -67,9 +64,9 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
         
         # --- Get work authorization. ---#
         decision = self.permitter.execute(
-            candidate=DistancePermissionRequest(
+            candidate=EuclideanDistancePermissionRequest(
                 authorization_applicant=request,
-                id=IdFactory.next_id(class_name="PermissionRequest")
+                id=IdFactory.next_id(class_name="Request")
             )
         )
         # Handle the case that the request is not authorized.
@@ -83,19 +80,31 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(EuclideanDistanceRequest, decision.transaction_request)
-
+        # --- Extract the approved request for processing. ---#
+        transaction_request = decision.transaction_request
+        
+        # Handle the case that the transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return ComputationResult.failure(
+                exception=EuclideanDistanceException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=EuclideanDistanceException.MSG,
+                    err_code=EuclideanDistanceException.ERR_CODE,
+                    ex=EuclideanDistanceRequestNullException()
+                )
+            )
         # --- Extract the transaction participants. ---#
         u = transaction_request.u
         v = transaction_request.v
         
         # --- Perform transaction and state management work. ---#
         magnitude = cast(int, sqrt((u.y - v.y) ** 2 + (u.x - v.x) ** 2))
-        # Safely build the new vector.
+        # Safely build the new scalar.
         build = self.scalar_builder.execute(
             request=ScalarBuildRequest(
-                id=IdFactory.next_id(class_name="ScalarBuildRequest"),
+                id=IdFactory.next_id(class_name="Request"),
                 item=ScalarCarrier(blueprint=ScalarBlueprint(magnitude=magnitude))
             )
         )
@@ -112,7 +121,7 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
                 )
             )
         # --- Forward the work distance to the caller. ---#
-        scalar = cast(Scalar, build.payload)
-        return ComputationResult.success(scalar)
+        value = cast(Scalar, build.payload)
+        return ComputationResult.success(value)
 
         

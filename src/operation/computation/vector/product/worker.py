@@ -27,10 +27,10 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
         - Computation
 
     Responsibilities:
-        1.  Compute the contents of a VectorRegister to each other producing either a new Vector or a Coord.
+        1.  Compute the product of a Vector and a Scalar.
 
     Attributes:
-            permitter: ScalarProductPermissionDispatcher
+        permitter: ScalarProductPermissionDispatcher
             
     Provides:
         -   def execute(self, request: ScalarProductRequest) -> ComputationResult
@@ -54,7 +54,7 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
         return cast(ScalarProductPermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: ScalarProductRequest) -> ComputationResult[Vector]:
+    def execute(self, request: ScalarProductRequest) -> ComputationResult:
         """
         Add the contents of a VectorRegister to each other.
 
