@@ -5,7 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/topology/traversal/queen/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/topology/traversal/queen/request.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/collection/sets/collection.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,60 +52,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000133389077668" />
-      <entry key="S2" value="1.061324168856499" />
-      <entry key="S5" value="1.4036534588405125" />
-      <entry key="S10" value="2.0533787336371594" />
-      <entry key="S30" value="4.010439270531717" />
-      <entry key="S60" value="6.301826912142509" />
-      <entry key="M2" value="18.3986956040663" />
-      <entry key="M5" value="73.65200877914766" />
-      <entry key="M10" value="161.08282734264134" />
-      <entry key="M15" value="248.2642571437965" />
-      <entry key="M30" value="466.33213425239916" />
-      <entry key="H1" value="731.3485425419336" />
-      <entry key="H2" value="1108.9241675715116" />
-      <entry key="H4" value="1796.5681897676589" />
-      <entry key="D1" value="5806.529583184592" />
-      <entry key="W1" value="22432.68005053197" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000094600832" />
+      <entry key="S5" value="1.0006171034582818" />
+      <entry key="S10" value="1.024841567146256" />
+      <entry key="S30" value="1.29198711140539" />
+      <entry key="S60" value="1.7022287428933296" />
+      <entry key="M2" value="7.076330444429214" />
+      <entry key="M5" value="59.79637216270955" />
+      <entry key="M10" value="165.19986376407527" />
+      <entry key="M15" value="264.6032839136232" />
+      <entry key="M30" value="514.2043554905426" />
+      <entry key="H1" value="830.5817609005005" />
+      <entry key="H2" value="1252.0739520614707" />
+      <entry key="H4" value="1966.5498043048003" />
+      <entry key="D1" value="6023.6851091364615" />
+      <entry key="W1" value="22672.713257687203" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.3689632957907026E-124" />
-      <entry key="S2" value="1.0816778860504323E-31" />
-      <entry key="S5" value="4.1080827245673396E-13" />
-      <entry key="S10" value="6.409432677844612E-7" />
-      <entry key="S30" value="0.008625623929919533" />
-      <entry key="S60" value="0.09495800095008043" />
-      <entry key="M2" value="0.36824592158568853" />
-      <entry key="M5" value="1.2589029302198247" />
-      <entry key="M10" value="2.4416224925765877" />
-      <entry key="M15" value="3.3211706921890736" />
-      <entry key="M30" value="4.993653171183426" />
-      <entry key="H1" value="6.611146295420075" />
-      <entry key="H2" value="8.377351924754246" />
-      <entry key="H4" value="10.85198780752188" />
-      <entry key="D1" value="67.88809753002383" />
-      <entry key="W1" value="821.9045323992445" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.370977281035753E-188" />
+      <entry key="S5" value="8.911913386637E-76" />
+      <entry key="S10" value="2.985282798659273E-38" />
+      <entry key="S30" value="3.103457593500788E-13" />
+      <entry key="S60" value="5.695858757044872E-7" />
+      <entry key="M2" value="9.018862579941591E-4" />
+      <entry key="M5" value="0.11365741492119105" />
+      <entry key="M10" value="0.7336370939333848" />
+      <entry key="M15" value="1.4899088734480241" />
+      <entry key="M30" value="3.3446650383567285" />
+      <entry key="H1" value="5.410580899884244" />
+      <entry key="H2" value="7.5786233546305555" />
+      <entry key="H4" value="10.321696360359663" />
+      <entry key="D1" value="67.32359033733543" />
+      <entry key="W1" value="820.9246993150064" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4454999604324324E-6" />
-      <entry key="MS500" value="0.06792505154812287" />
-      <entry key="S2" value="0.5558745226347884" />
-      <entry key="S5" value="1.1069815721496472" />
-      <entry key="S10" value="1.8189998189049077" />
-      <entry key="S30" value="3.8493355071932207" />
-      <entry key="S60" value="6.276320770110393" />
-      <entry key="M2" value="18.685072646737666" />
-      <entry key="M5" value="74.85525799812639" />
-      <entry key="M10" value="163.47642718555923" />
-      <entry key="M15" value="251.53991371309957" />
-      <entry key="M30" value="471.28513927717313" />
-      <entry key="H1" value="737.9270619858349" />
-      <entry key="H2" value="1117.2765611748232" />
-      <entry key="H4" value="1807.4006546035764" />
-      <entry key="D1" value="5874.403244502684" />
-      <entry key="W1" value="23254.568139963063" />
+      <entry key="MS100" value="0.9659363289248456" />
+      <entry key="MS500" value="0.9930924954370359" />
+      <entry key="S2" value="0.998268635655953" />
+      <entry key="S5" value="0.9996999249696277" />
+      <entry key="S10" value="1.019473475843241" />
+      <entry key="S30" value="1.2707136588030672" />
+      <entry key="S60" value="1.682176049064093" />
+      <entry key="M2" value="7.06237140878002" />
+      <entry key="M5" value="59.89399633539655" />
+      <entry key="M10" value="165.91038335007906" />
+      <entry key="M15" value="266.06577555872" />
+      <entry key="M30" value="517.5174897973877" />
+      <entry key="H1" value="835.9632370482938" />
+      <entry key="H2" value="1259.6287254711574" />
+      <entry key="H4" value="1976.8522776278974" />
+      <entry key="D1" value="6090.9942716396645" />
+      <entry key="W1" value="23493.62151761856" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -119,47 +119,47 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Python.__init__.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.checker.executor&quot;: &quot;Run&quot;,
-    &quot;Python.node.executor&quot;: &quot;Run&quot;,
-    &quot;Python.notifier.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.ray.executor&quot;: &quot;Coverage&quot;,
-    &quot;Python.request.executor&quot;: &quot;Run&quot;,
-    &quot;Python.responder.executor&quot;: &quot;Run&quot;,
-    &quot;Python.roster.executor&quot;: &quot;Run&quot;,
-    &quot;Python.stack.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.table.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.validator (1).executor&quot;: &quot;Run&quot;,
-    &quot;Python.worker.executor&quot;: &quot;Coverage&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/banji/PycharmProjects/chessbot/src/request/transaction/computation/sequence/quadrant&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.__init__.executor": "Debug",
+    "Python.checker.executor": "Run",
+    "Python.node.executor": "Run",
+    "Python.notifier.executor": "Debug",
+    "Python.ray.executor": "Coverage",
+    "Python.request.executor": "Run",
+    "Python.responder.executor": "Run",
+    "Python.roster.executor": "Run",
+    "Python.stack.executor": "Debug",
+    "Python.table.executor": "Debug",
+    "Python.validator (1).executor": "Run",
+    "Python.worker.executor": "Coverage",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/collection/sets",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\collection\sets" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\computation\sequence\quadrant" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\projection\quadrant" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\computation\sequence\quadrant\southwest" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\computation\sequence\axis" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\transaction\computation\topology\pawn" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\dispatcher\transaction\computation\topology\pawn" />

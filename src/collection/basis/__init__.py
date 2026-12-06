@@ -14,4 +14,5 @@ from .coord import *
 from .vector import *
 
 # Modules
+from .collection import Basis
 from .set import SetCollection

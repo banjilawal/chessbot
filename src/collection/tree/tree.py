@@ -10,14 +10,14 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Generic, List, Optional, TypeVar
+from typing import Generic, TypeVar
 
-from collection import NodeChain
+from collection import DataStruct, NodeChain
 from domain import Node
 
 T = TypeVar("T", bound="Node")
 
-class NodeTree(ABC, Generic[T]):
+class NodeTree(DataStruct[T], ABC, Generic[T]):
     """
     Role:
         - Data Holder

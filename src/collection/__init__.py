@@ -10,9 +10,9 @@ version: 0.0.2
 # =========== COLLECTION PACKAGE ===========#
 
 # Packages
+from .basis import *
 from .chain import *
 from .database import *
-from .sets import *
 from .stack import *
 from .tree import *
 

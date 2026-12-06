@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, Iterator, List, Optional, TypeVar
 
 from artifcat import DeletionResult, InsertionResult, SearchResult
-from collection.stack.collection import DataStruct
+from collection import DataStruct
 from domain import Model
 
 T = TypeVar("T", bound="Model")
@@ -28,21 +28,23 @@ class Stack(DataStruct, ABC, Generic[T]):
         1.  Interface for defining reliable stack of unique items.
 
     Attributes:
+        items: List[T]
+
+    Provides:
         size: int
         is_empty: bool
         is_not_empty: bool
         iterator: Iterator[T]
 
-    Provides:
-
     Super Class:
+        DataStruct
     """
     
     _items: List[T]
     
     def __init__(self, items: Optional[List[T]] | None = None):
-        self._items = items or []
         super().__init__()
+        self._items = items or []
         
     @property
     def items(self) -> List[T]:
