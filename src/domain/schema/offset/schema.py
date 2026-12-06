@@ -16,6 +16,22 @@ from domain import Vector
 
 
 class Offset(Enum):
+    """
+    Role:
+        -   Metadata
+
+    Responsibilities:
+        1.  Static information which defines an OffsetTopology Basis set.
+
+    Attributes:
+        basis: VectorBasis
+        
+    Provides:
+
+    Super Class:
+        Enum
+    """
+    
     def __new__(
             cls,
             basis: VectorBasis,

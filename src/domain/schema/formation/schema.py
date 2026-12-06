@@ -19,12 +19,11 @@ from config.setting import GameColor
 class Formation(Enum):
     """
     Role:
-        - Configuration Table
-        - Metadata Set
+        -   Metadata
 
     Responsibilities:
-        1.  Supply parameters to Token builders and factories.
-    
+        1.  Static information for defining a Token's constants.
+
     Attributes:
         square_name: str
         color: GameColor
@@ -33,9 +32,12 @@ class Formation(Enum):
         rank: rank
         persona: Persona
 
+    Provides:
+
     Super Class:
         Enum
     """
+
     def __new__(
             cls,
             square_name: str,

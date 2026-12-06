@@ -21,7 +21,7 @@ class Archetype(Enum):
         -   Metadata
 
     Responsibilities:
-        1.  Static information for defining a Team object's constants.
+        1.  Static information for defining a Team's constants.
 
     Attributes:
         rank_row: int
@@ -36,7 +36,6 @@ class Archetype(Enum):
         Enum
     """
 
-    
     def __new__(
             cls,
             color: GameColor,
