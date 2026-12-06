@@ -37,7 +37,7 @@ class BishopTopologyDispatcher(
         -   def  execute(self, request: BishopTopologyRequest) -> ComputationResult
 
     Super Class:
-        TopologyDispatcher
+        TraversalTopologyDispatcher
     """
     
     def __init__(self, worker: Optional[BishopTopology] | None = None):
@@ -55,16 +55,15 @@ class BishopTopologyDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, request: BishopTopologyRequest) -> ComputationResult:
         """
-        Send BishopTopologyComputationRequest to a worker.
+        Send BishopTopologyRequest to an available worker.
 
         Action:
             1.  Send an exception chain in the ComputationResult if the worker fails.
-            2.  If the computation result is empy send a ComputationResult.empty otherwise, send
-                the success result.
+            2.  Otherwise, send the success result.
         Args:
-            request: BishopTopologyComputationRequest
+            request: BishopTopologyRequest
         Result:
-            ComputationResult[List[BishopTopology]]
+            ComputationResult[VectorNodeTree]
         Raises:
             BishopTopologyDispatcherException
         """
