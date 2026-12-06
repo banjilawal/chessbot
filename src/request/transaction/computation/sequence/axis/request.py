@@ -1,7 +1,7 @@
-# src/request/transaction/computation/sequence/request.py
+# src/request/transaction/computation/sequence/axis/request.py
 
 """
-Module: request.transaction.computation.sequence.request
+Module: request.transaction.computation.sequence.axis.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -32,7 +32,6 @@ class AxisSequenceRequest(SequenceRequest[T], Generic[T]):
      Super Class:
         SequenceRequest
      """
-
     
     def __init__(
             self,
