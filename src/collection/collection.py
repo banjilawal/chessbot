@@ -12,11 +12,11 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Generic, Iterator, TypeVar
 
-from domain import DomainDataObject
+from collection import Collectable
 
 T = TypeVar("T")
 
-class DataStruct(ABC, Generic[T]):
+class DataStruct(Collectable, ABC, Generic[T]):
     """
     Role:
         -   Collection

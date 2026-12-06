@@ -18,3 +18,4 @@ from .tree import *
 
 # Modules
 from .collection import DataStruct
+from .interface import Collectable

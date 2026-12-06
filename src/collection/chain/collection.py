@@ -12,13 +12,13 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from collection import ChainIterator
+from collection import ChainIterator, Collectable
 from domain import Node
 
 T = TypeVar("T", bound="Node")
 
 
-class NodeChain(ABC, Generic[T]):
+class NodeChain(Collectable, ABC, Generic[T]):
     """
     Role:
         -   Collection
