@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== OPERATION.COMPUTATION.TOPOLOGY PACKAGE ===========#
 
 # Packages
-from .offset import *
 from .traversal import *
 
 # Modules
