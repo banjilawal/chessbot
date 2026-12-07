@@ -1,7 +1,7 @@
-# src/operation/computation/worker.py
+# src/operation/computation/topology/offset/worker.py
 
 """
-Module: operation.computation.worker
+Module: operation.computation.topology.offset.worker
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import abstractmethod
-from typing import List, Optional, TypeVar, cast
+from typing import Generic, List, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorBasis, VectorNodeTree
@@ -21,11 +21,10 @@ from request import ComputationRequest, OffsetTopologyRequest, VectorBuildReques
 from transit import ComputationPermissionDispatcher, VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
-P = TypeVar("P", bound="ComputationPermissionDispatcher")
-T = TypeVar("T", bound="ComputationRequest")
+T = TypeVar("T", bound="OffsetTopologyRequest")
 
 
-class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
+class OffsetTopology(TopologyComputer[T], Generic[T]):
     """
     Role:
         -   Transaction Worker
@@ -41,7 +40,7 @@ class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
         -   def execute(request: T) -> ComputationResult
 
     Super Class:
-        Worker
+        TopologyComputer
     """
     _vector_builder: VectorBuilder
     
@@ -116,7 +115,7 @@ class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
                     ex=basis_validation.exception,
                 ),
             )
-        origin = request.origin
+        origin = request.root
         offsets = request.offsets
         root = origin.content
         if root is None:
@@ -164,7 +163,15 @@ class OffsetTopologyComputer(TopologyComputer[OffsetTopologyRequest]):
                 )
             vector = cast(Vector, build.payload)
             node = VectorNode(content=vector)
-            chain = VectorNodeChain(head=node)
+            origin.next = node
+            chain = VectorNodeChain()
+            origin.previous = chain.head
+            chain.head.next = origin
+            node.next = chain.tail
+            chain.tail.previous = node
+            origin.next = node
+            node.previous = origin
+            
             branches.append(chain)
         tree = VectorNodeTree(root=origin, branches=branches)
         # --- Send the work product. ---#

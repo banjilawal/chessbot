@@ -33,14 +33,14 @@ class KingTopologyRequest(OffsetTopologyRequest[King]):
         OffsetTopologyRequest
      """
     
-    def __init__(self, id: int, origin: VectorNode, offsets: VectorBasis = Offset.KING.basis):
+    def __init__(self, id: int, root: VectorNode, offsets: VectorBasis = Offset.KING.basis):
         """
         Args:
             id: int
-            origin: VectorNode
+            root: VectorNode
             offsets: VectorSet
         """
-        super().__init__(id=id, origin=origin, offsets=offsets)
+        super().__init__(id=id, root=root, offsets=offsets)
     
     def __eq__(self, other):
         if other is self: return True

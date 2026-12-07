@@ -18,7 +18,7 @@ from request import TopologyRequest
 
 T = TypeVar("T", bound="OffsetRank")
 
-class OffsetTopologyRequest(TopologyRequest, ABC, Generic[T]):
+class OffsetTopologyRequest(TopologyRequest, Generic[T]):
     """
      Role:
          -  Messaging
@@ -28,7 +28,7 @@ class OffsetTopologyRequest(TopologyRequest, ABC, Generic[T]):
 
      Attributes:
         id: int
-        origin: VectorNode
+        root: VectorNode
         offsets: VectorSet
 
      Provides:
@@ -36,28 +36,28 @@ class OffsetTopologyRequest(TopologyRequest, ABC, Generic[T]):
      Super Class:
         TopologyRequest
      """
-    _origin: VectorNode
+    _root: VectorNode
     _offsets: VectorBasis
     
     def __init__(
             self,
             id: int,
-            origin: VectorNode,
+            root: VectorNode,
             offsets: VectorBasis
     ):
         """
         Args:
             id: int
-            origin: VectorNode
+            root: VectorNode
             offsets: VectorSet
         """
         super().__init__(id=id)
-        self._origin = origin
+        self._root = root
         self._offsets = offsets
     
     @property
-    def origin(self) -> VectorNode:
-        return self._origin
+    def root(self) -> VectorNode:
+        return self._root
     
     @property
     def offsets(self) -> VectorBasis:
