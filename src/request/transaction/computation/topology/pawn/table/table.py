@@ -11,6 +11,9 @@ from __future__ import annotations
 
 from typing import Dict, List
 
+from collection import VectorBasis
+from domain import Offset
+
 
 class PawnBasisTable:
     """
@@ -32,11 +35,10 @@ class PawnBasisTable:
      """
     _offset_table: Dict[str, VectorBasis] = {}
     
-    def __init__():
+    def __init__(self):
         """
         Args:
         """
-        super().__init__()
         self._offset_table = {
             "opening_maneuver_basis": Offset.OPENING_PAWN_MANEUVER.basis,
             "opening_attack_basis": Offset.OPENING_PAWN_MANEUVER.basis,
