@@ -1,7 +1,7 @@
-# src/operation/computation/worker.py
+# src/operation/computation/topology/worker.py
 
 """
-Module: operation.computation.worker
+Module: operation.computation.topology.worker
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -19,11 +19,11 @@ from request import ComputationRequest
 from transit import ComputationPermissionDispatcher
 from util import LoggingLevelRouter
 
-P = TypeVar("P", bound="ComputationPermissionDispatcher")
+
 T = TypeVar("T", bound="ComputationRequest")
 
 
-class TopologyComputer(Computer, ABC, Generic[P, Q]):
+class TopologyComputer(Computer, ABC, Generic[T]):
     """
     Role:
         -   Transaction Worker
@@ -44,7 +44,8 @@ class TopologyComputer(Computer, ABC, Generic[P, Q]):
     _vector_builder: VectorBuilder
     
     def __init__(
-            self, permitter: ComputationPermissionDispatcher,
+            self,
+            permitter: ComputationPermissionDispatcher,
             vector_builder: Optional[VectorBuilder] | None = None,
     ):
         """

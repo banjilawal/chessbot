@@ -93,7 +93,7 @@ class BishopTopology(TraversalTopology[BishopTopologyRequest]):
         transaction_request = cast(BishopTopologyRequest, decision.transaction_request)
         
         # --- Extract the transaction participants. ---#
-        origin = transaction_request.origin
+        origin = transaction_request.
         branches: List[VectorNodeChain] = []
         
         # --- Perform transaction and state management work. ---#

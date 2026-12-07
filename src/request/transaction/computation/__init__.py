@@ -13,6 +13,7 @@ version: 0.0.2
 from .projection import *
 from .sequence import *
 from .topology import *
+from .tree import *
 from .vector import *
 
 # Modules

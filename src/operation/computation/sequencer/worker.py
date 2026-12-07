@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
+from wheel.cli.pack import compute_tagline
+
 from artifcat import ComputationResult
 from collection import VectorNodeChain
 from controller import VectorComputationController
@@ -120,21 +122,22 @@ class Sequencer(Computer[SequenceRequest]):
         transaction_request = cast(SequenceRequest, decision.transaction_request)
 
         # --- Extract the transaction participants. ---#
-        origin = transaction_request.origin
-        cursor = transaction_request.origin
         terminus = transaction_request.terminus
         step_function = transaction_request.step_function
+        project_request = transaction_request.projection_request
         
         # --- Cast the validation product and setup for the iteration. ---#
-        counter = 0
+        chain: VectorNodeChain = VectorNodeChain()
+        cursor = project_request.origin
+
         while cursor.content != terminus:
-            step = step_function.execute(
+            computation = step_function.execute(
                 request=ProjectionRequest(
                     origin=cursor,
                     id=IdFactory.next_id(class_name="Request")
                 )
             )
-            if step.is_failure:
+            if computation.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(
                     SequencerException(
@@ -143,18 +146,18 @@ class Sequencer(Computer[SequenceRequest]):
                         msg=SequencerException.MSG,
                         err_code=SequencerException.ERR_CODE,
                         mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                        ex=step.exception,
+                        ex=conputation.exception,
                     ),
                 )
-            cursor = cast(VectorNode, step.payload)
-            counter = counter + 1
-        # --- Perform transaction and state management work. ---#
-        chain = VectorNodeChain()
-        origin.previous = chain.head
-        cursor.next = chain.tail
-        chain.head.next = origin
-        chain.tail.previous = cursor
-        chain.size = counter
+            size = chain.size + cursor.length
+            cursor = cast(VectorNode, computation.payload)
+
+            # --- Perform transaction and state management work. ---#
+            cursor.previous = chain.head
+            cursor.next = chain.tail
+            chain.head.next = cursor
+            chain.tail.previous = cursor
+            chain.size = size
         
         # --- Forward the work product to the caller. ---#
         return ComputationResult.success(chain)
