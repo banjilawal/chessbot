@@ -14,4 +14,4 @@ from .pawn import *
 from .traversal import *
 
 # Modules
-from .generator import RequestGenerator
+from .generator import TreeRequestGenerator

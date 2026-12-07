@@ -9,14 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
+from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
-from domain import Rank, VectorNode
+from domain import VectorNode
+from request import TreeRequest
 
-T = TypeVar("T", bound="Rank")
+T = TypeVar("T", bound="TreeRequest")
 
-class RequestGenerator(ABC, Generic[T]):
+class TreeRequestGenerator(ABC, Generic[T]):
     """
      Role:
          -  Generator
@@ -44,3 +45,8 @@ class RequestGenerator(ABC, Generic[T]):
     @property
     def root(self) -> VectorNode:
         return self._root
+    
+    @property
+    @abstractmethod
+    def tree_request(self) -> T:
+        pass

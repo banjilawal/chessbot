@@ -9,9 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from typing import Generic, TypeVar
+
 from collection import VectorBasis
 from domain import VectorNode
 from request import TreeRequest
+
+T = TypeVar("T", bound="VectorBasis")
 
 
 class OffsetTreeRequest(TreeRequest[VectorBasis]):
@@ -23,16 +27,16 @@ class OffsetTreeRequest(TreeRequest[VectorBasis]):
          1. Provide a Computer details about a job.
 
      Attributes:
-        basis: VectorBasis
+        offsets: VectorBasis
         
      Provides:
 
      Super Class:
         TreeRequest
      """
-    _offset: VectorBasis
+    _offsets: VectorBasis
     
-    def __init__(self, id:int, root: VectorNode, basis: VectorBasis):
+    def __init__(self, id: int, root: VectorNode, offsets: VectorBasis):
         """
         Args:
             id: int
@@ -40,11 +44,11 @@ class OffsetTreeRequest(TreeRequest[VectorBasis]):
             offset: VectorBasis
         """
         super().__init__(id=id, root=root)
-        self.basis = basis
+        self._offsets= offsets
         
     @property
-    def offset(self) -> VectorBasis:
-        return self._basis
+    def offsets(self) -> VectorBasis:
+        return self._offsets
     
     def __eq__(self, other):
         if other is self: return True
