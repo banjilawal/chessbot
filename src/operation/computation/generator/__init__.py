@@ -10,10 +10,8 @@ version: 0.0.2
 # =========== OPERATION.COMPUTATION.GENERATOR PACKAGE ===========#
 
 # Packages
-from .bishop import *
 from .pawn import *
-from .queen import *
-from .rook import *
+from .traversal import *
 
 # Modules
 from .generator import TreeRequestGenerator

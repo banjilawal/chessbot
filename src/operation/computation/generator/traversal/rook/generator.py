@@ -1,7 +1,7 @@
-# src/operation/computation/generator/rook/generator.py
+# src/operation/computation/generator/traversal/rook/generator/traversal.py
 
 """
-Module: operation.computation.generator.rook.generator
+Module: operation.computation.generator.traversal.rook.generator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,12 +12,12 @@ from __future__ import annotations
 from typing import Optional, Tuple, cast
 
 from domain import AxisDelta, Rook, AxisDestination, VectorNode
-from operation import AxisProjector, TreeRequestGenerator
+from operation import AxisProjector, TraversalRankTreeGenerator
 from request import AxisProjectionRequest, SequenceRequest
 from util import IdFactory
 
 
-class RookTreeRequestGenerator(TreeRequestGenerator[Rook]):
+class RookTreeRequestGenerator(TraversalRankTreeGenerator[Rook]):
     """
      Role:
          -  Generator
@@ -34,7 +34,7 @@ class RookTreeRequestGenerator(TreeRequestGenerator[Rook]):
         sequence_requests: Tuple[SequenceRequest]
 
      Super Class:
-        TreeRequestGenerator
+        TraversalRankTreeGenerator
      """
     
     def __init__(
@@ -58,7 +58,7 @@ class RookTreeRequestGenerator(TreeRequestGenerator[Rook]):
         
     @property
     def east_sequence_request(self) -> SequenceRequest:
-        request = SequenceRequest(
+        return SequenceRequest(
             step_function=AxisProjector(),
             terminus=AxisDestination.EAST.vector,
             id=IdFactory.next_id(class_name="Request"),
@@ -68,11 +68,11 @@ class RookTreeRequestGenerator(TreeRequestGenerator[Rook]):
                 id=IdFactory.next_id(class_name="Request")
             ),
         )
-        return request
+
     
     @property
     def north_sequence_request(self) -> SequenceRequest:
-        request = SequenceRequest(
+        return SequenceRequest(
             step_function=AxisProjector(),
             terminus=AxisDestination.NORTH.vector,
             id=IdFactory.next_id(class_name="Request"),
@@ -82,11 +82,11 @@ class RookTreeRequestGenerator(TreeRequestGenerator[Rook]):
                 id=IdFactory.next_id(class_name="Request")
             ),
         )
-        return request
+
     
     @property
     def west_sequence_request(self) -> SequenceRequest:
-        request = SequenceRequest(
+        return SequenceRequest(
             step_function=AxisProjector(),
             terminus=AxisDestination.WEST.vector,
             id=IdFactory.next_id(class_name="Request"),
@@ -96,11 +96,11 @@ class RookTreeRequestGenerator(TreeRequestGenerator[Rook]):
                 id=IdFactory.next_id(class_name="Request")
             ),
         )
-        return request
+
     
     @property
     def south_sequence_request(self) -> SequenceRequest:
-        request = SequenceRequest(
+        return SequenceRequest(
             step_function=AxisProjector(),
             terminus=AxisDestination.SOUTH.vector,
             id=IdFactory.next_id(class_name="Request"),
@@ -110,7 +110,7 @@ class RookTreeRequestGenerator(TreeRequestGenerator[Rook]):
                 id=IdFactory.next_id(class_name="Request")
             ),
         )
-        return request
+
         
     @property 
     def sequence_requests(self) -> Tuple[SequenceRequest]:

@@ -10,10 +10,6 @@ version: 0.0.2
 # =========== OPERATION.COMPUTATION.PROJECTION.QUADRANT PACKAGE ===========#
 
 # Packages
-from .northeast import *
-from .northwest import *
-from .southeast import *
-from .southwest import *
 
 # Modules
 from .worker import QuadrantProjector

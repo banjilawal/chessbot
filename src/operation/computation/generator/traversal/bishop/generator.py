@@ -1,7 +1,7 @@
-# src/operation/computation/generator/bishop/generator.py
+# src/operation/computation/generator/traversal/bishop/generator/traversal.py
 
 """
-Module: operation.computation.generator.bishop.generator
+Module: operation.computation.generator.traversal.bishop.generator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,12 +12,12 @@ from __future__ import annotations
 from typing import Optional, Tuple, cast
 
 from domain import Bishop, QuadrantDestination, QuadrantStepFunction, VectorNode
-from operation import QuadrantProjector, TreeRequestGenerator
+from operation import QuadrantProjector, TraversalRankTreeGenerator
 from request import QuadrantProjectionRequest, SequenceRequest
 from util import IdFactory
 
 
-class BishopTreeRequestGenerator(TreeRequestGenerator[Bishop]):
+class BishopTreeRequestGenerator(TraversalRankTreeGenerator[Bishop]):
     """
      Role:
          -  Generator
@@ -34,7 +34,7 @@ class BishopTreeRequestGenerator(TreeRequestGenerator[Bishop]):
         sequence_requests: Tuple[SequenceRequest]
 
      Super Class:
-        TreeRequestGenerator
+        TraversalRankTreeGenerator
      """
     
     def __init__(
@@ -58,7 +58,7 @@ class BishopTreeRequestGenerator(TreeRequestGenerator[Bishop]):
         
     @property
     def northeast_sequence_request(self) -> SequenceRequest:
-        request = SequenceRequest(
+        return SequenceRequest(
             step_function=self.step_function,
             terminus=QuadrantDestination.NORTHEAST.vector,
             projection_request=QuadrantProjectionRequest(
@@ -68,11 +68,10 @@ class BishopTreeRequestGenerator(TreeRequestGenerator[Bishop]):
                 id=IdFactory.next_id(class_name="Request")
             )
         )
-        return request
 
     @property
     def northwest_sequence_request(self) -> SequenceRequest:
-        request = SequenceRequest(
+        return SequenceRequest(
             step_function=self.step_function,
             terminus=QuadrantDestination.NORTHWEST.vector,
             projection_request=QuadrantProjectionRequest(
@@ -82,11 +81,10 @@ class BishopTreeRequestGenerator(TreeRequestGenerator[Bishop]):
                 id=IdFactory.next_id(class_name="Request")
             )
         )
-        return request
     
     @property
     def southeast_sequence_request(self) -> SequenceRequest:
-        request = SequenceRequest(
+        return SequenceRequest(
             step_function=self.step_function,
             terminus=QuadrantDestination.SOUTHEAST.vector,
             projection_request=QuadrantProjectionRequest(
@@ -96,11 +94,10 @@ class BishopTreeRequestGenerator(TreeRequestGenerator[Bishop]):
                 id=IdFactory.next_id(class_name="Request")
             )
         )
-        return request
 
     @property
     def southwest_sequence_request(self) -> SequenceRequest:
-        request = SequenceRequest(
+        return  SequenceRequest(
             step_function=self.step_function,
             terminus=QuadrantDestination.SOUTHWEST.vector,
             projection_request=QuadrantProjectionRequest(
@@ -110,7 +107,6 @@ class BishopTreeRequestGenerator(TreeRequestGenerator[Bishop]):
                 id=IdFactory.next_id(class_name="Request")
             )
         )
-        return request
 
     @property
     def sequence_requests(self) -> Tuple[SequenceRequest]:
