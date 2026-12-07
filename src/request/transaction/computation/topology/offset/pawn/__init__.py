@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .developed import *
-from .opening import *
+from .table import *
 
 # Modules
 from .request import PawnTopologyRequest
