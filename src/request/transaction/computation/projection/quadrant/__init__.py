@@ -10,10 +10,6 @@ version: 0.0.2
 # =========== REQUEST.TRANSACTION.COMPUTATION.PROJECTION.QUADRANT PACKAGE ===========#
 
 # Packages
-from .northeast import *
-from .northwest import *
-from .southeast import *
-from .southwest import *
 
 # Modules
 from .request import QuadrantProjectionRequest
