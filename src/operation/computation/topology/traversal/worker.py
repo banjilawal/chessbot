@@ -17,8 +17,9 @@ from collection import VectorBasis, VectorNodeTree
 from domain import Vector, VectorBlueprint
 from fabrication import VectorBuilder
 from operation import TopologyComputer, Sequencer
+from operation.computation.tree.worker import TreeComputer
 from request import TraversalTopologyRequest, VectorBuildRequest
-from transit import TraversalTopologyPermissionDispatcher, VectorCarrier
+from transit import QueenTopologyPermissionDispatcher, TraversalTopologyPermissionDispatcher, VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -43,22 +44,31 @@ class TraversalTopology(TopologyComputer[T], ABC, Generic[T]):
     Super Class:
         Worker
     """
+    _tree_computer: TreeComputer
     _vector_builder: VectorBuilder
     _sequencer: Sequencer
     
     def __init__(
-            self, permitter: TraversalTopologyPermissionDispatcher,
+            self,
+            permitter: TraversalTopologyPermissionDispatcher,
+            tree_computer: Optional[TreeComputer] | None = None,
             vector_builder: Optional[VectorBuilder] | None = None,
             sequencer: Optional[Sequencer] | None = None,
     ):
         """
         Args:
-            permitter: TraversalTopologyPermissionDispatcher
+            permitter: raversalTopologyPermissionDispatcher
+            tree_computer: Optional[TreeComputer]
             sequencer: Optional[VectorNodeSequencer]
         """
         super().__init__(permitter=permitter)
+        self._tree_computer = tree_computer or TreeComputer()
         self._vector_builder = vector_builder or VectorBuilder()
         self._sequencer = sequencer or Sequencer()
+        
+    @property
+    def tree_computer(self) -> TreeComputer:
+        return self._tree_computer
         
     @property
     def sequencer(self) -> Sequencer:

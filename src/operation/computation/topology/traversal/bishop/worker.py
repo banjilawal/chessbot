@@ -14,7 +14,8 @@ from typing import List, Optional, cast
 from artifcat import ComputationResult, MethodResultType
 from collection import VectorNodeChain, VectorNodeTree
 from operation import TraversalTopology
-from request import BishopTopologyPermissionRequest, BishopTopologyRequest
+from operation.computation.tree.worker import TreeComputer
+from request import BishopTopologyPermissionRequest, BishopTopologyRequest, TreeRequest
 from transit import BishopTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
@@ -93,27 +94,29 @@ class BishopTopology(TraversalTopology[BishopTopologyRequest]):
         transaction_request = cast(BishopTopologyRequest, decision.transaction_request)
         
         # --- Extract the transaction participants. ---#
-        origin = transaction_request.
-        branches: List[VectorNodeChain] = []
+        root = transaction_request.root
+        sequence_requests = transaction_request.sequence_requests
         
         # --- Perform transaction and state management work. ---#
-        for job in request.sequence_requests:
-            work = self.sequencer.execute(request=job)
-            if work.is_failure:
-                # Send an exception chain in the result.
-                return ComputationResult.failure(
-                    BishopTopologyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=BishopTopologyException.MSG,
-                        err_code=BishopTopologyException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                        ex=work.exception,
-                    ),
-                )
-            # --- Iteration completed. ---#
-            chain = cast(VectorNodeChain, work.payload)
-            branches.append(chain)
-        tree = VectorNodeTree(root=origin, branches=branches)
+        computation = self.tree_computer.execute(
+            request=TreeRequest(
+                root=root,
+                sequence_requests=sequence_requests,
+                id=IdFactory.next_id(class_name="Request"),
+            )
+        )
+        if computation.is_failure:
+            # Send an exception chain in the result.
+            return ComputationResult.failure(
+                BishopTopologyException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=BishopTopologyException.MSG,
+                    err_code=BishopTopologyException.ERR_CODE,
+                    mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
+                    ex=computation.exception,
+                ),
+            )
+        tree = cast(VectorNodeTree, computation.payload)
         # --- Send the work product. ---#
         return ComputationResult.success(tree)

@@ -26,7 +26,7 @@ class TreeRequest(ComputationRequest[SequenceRequest]):
      Attributes:
         id: int
         root: VectorNode
-        sequence_request_set: Tuple[SequenceRequest,]
+        sequence_requests: Tuple[SequenceRequest,]
         
      Provides:
 
@@ -34,30 +34,30 @@ class TreeRequest(ComputationRequest[SequenceRequest]):
         ComputationRequest
      """
     _root: VectorNode
-    _sequence_request_set: Tuple[SequenceRequest,]
+    _sequence_requests: Tuple[SequenceRequest,]
     
     def __init__(
             self,
             id: int,
             root: VectorNode,
-            sequence_request_set: Tuple[SequenceRequest,] | None = None,
+            sequence_requests: Tuple[SequenceRequest,] | None = None,
     ):
         """
         Args:
             id: int
-            sequence_request_set: Tuple[SequenceRequest,]
+            sequence_request: Tuple[SequenceRequest,]
         """
         super().__init__(id)
         self._root = root
-        self._sequence_request_set = sequence_request_set or Tuple()
+        self._sequence_requests = sequence_requests or Tuple()
         
     @property
     def root(self) -> VectorNode:
         return self._root
         
     @property
-    def sequence_request_set(self) -> Tuple[SequenceRequest,]:
-        return self._sequence_request_set
+    def sequence_requests(self) -> Tuple[SequenceRequest,]:
+        return self._sequence_requests
     
     def __eq__(self, other):
         if other is self: return True

@@ -72,7 +72,7 @@ class TreeComputer:
         
         # --- Extract the transaction participants. ---#
         root = request.root
-        sequence_requests = request.sequence_request_set
+        sequence_requests = request.sequence_requests
         branches: List[VectorNodeChain] = []
         
         # --- Perform transaction and state management work. ---#
