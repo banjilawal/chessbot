@@ -13,11 +13,12 @@ from typing import List, Tuple
 
 from collection import VectorBasis
 from domain import Offset, Pawn, Vector, VectorNode
+from operation import RequestGenerator
 from request import PawnTopologyCategory, PawnTopologyRequest
 from util import IdFactory
 
 
-class PawnTreeRequestGenerator([Pawn]):
+class PawnTreeRequestGenerator(RequestGenerator[Pawn]):
     """
      Role:
          -  Generator
@@ -28,11 +29,11 @@ class PawnTreeRequestGenerator([Pawn]):
 
      Attributes:
         root: VectorNode
-        step_function: QuadrantProjector
+        category: PawnTopologyCategory
         
      Provides:
-        sequence_requests: Tuple[SequenceRequest]
-
+        pawn_topology_request(self) -> PawnTopologyRequest
+        
      Super Class:
         TreeRequestGenerator
      """
@@ -49,12 +50,9 @@ class PawnTreeRequestGenerator([Pawn]):
             root: VectorNode
             category: PawnTopologyCategory
         """
+        super().__init__(root=root)
         self._root = root
         self._category = category
-        
-    @property
-    def root(self) -> VectorNode:
-        return self._root
     
     @property
     def category(self) -> PawnTopologyCategory:

@@ -9,13 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Tuple
+from typing import Tuple, TypeVar
 
 from domain import VectorNode
 from request import ComputationRequest, SequenceRequest
 
+T = TypeVar("T")
 
-class TreeRequest(ComputationRequest[SequenceRequest]):
+class TreeRequest(ComputationRequest[T], Generic[T]):
     """
      Role:
          -  Messaging
@@ -26,7 +27,6 @@ class TreeRequest(ComputationRequest[SequenceRequest]):
      Attributes:
         id: int
         root: VectorNode
-        sequence_requests: Tuple[SequenceRequest,]
         
      Provides:
 
@@ -34,30 +34,19 @@ class TreeRequest(ComputationRequest[SequenceRequest]):
         ComputationRequest
      """
     _root: VectorNode
-    _sequence_requests: Tuple[SequenceRequest,]
     
-    def __init__(
-            self,
-            id: int,
-            root: VectorNode,
-            sequence_requests: Tuple[SequenceRequest,] | None = None,
-    ):
+    def __init__(self, id:int, root: VectorNode):
         """
         Args:
             id: int
-            sequence_request: Tuple[SequenceRequest,]
+            root: VectorNode
         """
-        super().__init__(id)
+        super().__init__(id=id)
         self._root = root
-        self._sequence_requests = sequence_requests or Tuple()
         
     @property
     def root(self) -> VectorNode:
         return self._root
-        
-    @property
-    def sequence_requests(self) -> Tuple[SequenceRequest,]:
-        return self._sequence_requests
     
     def __eq__(self, other):
         if other is self: return True

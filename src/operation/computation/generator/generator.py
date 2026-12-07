@@ -9,17 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-from typing import Generic, Tuple, TypeVar
+from abc import ABC
+from typing import Generic, TypeVar
 
-from domain import VectorNode
-from operation import SpaceProjector
-from request import SequenceRequest, TreeRequest
-from util import IdFactory
+from domain import Rank, VectorNode
 
 T = TypeVar("T", bound="Rank")
 
-class TreeRequestGenerator(ABC, Generic[T]):
+class RequestGenerator(ABC, Generic[T]):
     """
      Role:
          -  Generator

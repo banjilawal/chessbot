@@ -13,13 +13,13 @@ from abc import abstractmethod
 from typing import Generic, Tuple, TypeVar
 
 from domain import TraversalRank, VectorNode
-from operation import SpaceProjector
+from operation import RequestGenerator, SpaceProjector
 from request import SequenceRequest, TreeRequest
 from util import IdFactory
 
 T = TypeVar("T", bound="TraversalRank")
 
-class TraversalRankTreeGenerator(TreeGenerator[T], Generic[T]):
+class TraversalRankTreeGenerator(RequestGenerator[T], Generic[T]):
     """
      Role:
          -  Generator
@@ -30,7 +30,6 @@ class TraversalRankTreeGenerator(TreeGenerator[T], Generic[T]):
 
      Attributes:
         step_function: SpaceProjector
-
 
      Provides:
         sequence_requests: Tuple[SequenceRequest]
