@@ -22,18 +22,19 @@ T = TypeVar("T", bound="TraversalRank")
 class TreeRequestGenerator(ABC, Generic[T]):
     """
      Role:
-         -  Messaging
+         -  Generator
 
      Responsibilities:
-         1. Provide a Computer details about a job.
+        1.  Creates a VectorNodeTreeRequest from a set of SequenceRequests in a Space
+            from a common VectorNode.
 
      Attributes:
         root: VectorNode
-        step_function: SpaceProjector
-        sequence_requests: Tuple[SequenceRequest]
+        step_function: QuadrantProjector
 
      Provides:
-     
+        sequence_requests: Tuple[SequenceRequest]
+
      Super Class:
      """
     _root: VectorNode
