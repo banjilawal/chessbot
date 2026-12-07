@@ -1,0 +1,120 @@
+# src/request/permission/computation/tree/offset/request.py
+
+"""
+Module: request.permission.computation.tree.offset.request
+Author: Banji Lawal
+Created: 2026-04-03
+version: 0.0.2
+"""
+
+from __future__ import annotations
+
+from collection import VectorBasis
+from domain import Offset, VectorNode
+from request import OffsetTreeRequest
+from request.permission.computation.tree import TreePermissionRequest
+from util import IdFactory
+
+
+class OffsetTreePermissionRequest(
+    TreePermissionRequest[OffsetTreeRequest]
+):
+    """
+     Role:
+         -  Messaging
+
+     Responsibilities:
+        1.  Provides ComputationAuthorizer with a job.
+
+     Attributes:
+        id: int
+        authorization_applicant: T
+
+     Provides:
+
+     Super Class:
+        TreePermissionRequest
+     """
+    
+    def __init__(
+            self,
+            id: int, 
+            authorization_applicant: OffsetTreeRequest
+    ):
+        """
+        Args:
+            id: int
+            authorization_applicant: OffsetTreeRequest
+        """
+        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        
+    @property
+    def applicant(self) -> OffsetTreeRequest:
+        return super().authorization_applicant
+        
+    @classmethod
+    def king(
+            cls,
+            root: VectorNode,
+            offsets: VectorBasis = Offset.KING.basis,
+        ) -> OffsetTreePermissionRequest:
+        return OffsetTreePermissionRequest(
+            authorization_applicant=OffsetTreeRequest(
+                root=root,
+                offsets=offsets,
+                id=IdFactory.next_id(class_name="TreeRequest")
+            ),
+            id=IdFactory.next_id(class_name="PermissionRequest")
+        )
+    
+    @classmethod
+    def knight(
+            cls,
+            root: VectorNode,
+            offsets: VectorBasis = Offset.KNIGH.basis,
+    ) -> OffsetTreePermissionRequest:
+        return OffsetTreePermissionRequest(
+            authorization_applicant=OffsetTreeRequest(
+                root=root,
+                offsets=offsets,
+                id=IdFactory.next_id(class_name="TreeRequest")
+            ),
+            id=IdFactory.next_id(class_name="PermissionRequest")
+        )
+    
+    @classmethod
+    def developed_pawn(
+            cls,
+            root: VectorNode,
+            offsets: VectorBasis = Offset.DEVELOPED_PAWN.vector,
+    ) -> OffsetTreePermissionRequest:
+        return OffsetTreePermissionRequest(
+            authorization_applicant=OffsetTreeRequest(
+                root=root,
+                offsets=offsets,
+                id=IdFactory.next_id(class_name="TreeRequest")
+            ),
+            id=IdFactory.next_id(class_name="PermissionRequest")
+        )
+    
+    @classmethod
+    def opening_pawn(
+            cls,
+            root: VectorNode,
+            offsets: VectorBasis = Offset.OPENING_PAWN.vector,
+    ) -> OffsetTreePermissionRequest:
+        return OffsetTreePermissionRequest(
+            authorization_applicant=OffsetTreeRequest(
+                root=root,
+                offsets=offsets,
+                id=IdFactory.next_id(class_name="TreeRequest")
+            ),
+            id=IdFactory.next_id(class_name="PermissionRequest")
+        )
+
+    def __eq__(self, other):
+        if other is self: return True
+        if other is None: return False
+        if isinstance(other, OffsetTreePermissionRequest):
+            return self.id == other.id
+        return False

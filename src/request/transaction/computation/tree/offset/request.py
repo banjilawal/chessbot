@@ -9,13 +9,9 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar
-
 from collection import VectorBasis
 from domain import VectorNode
 from request import TreeRequest
-
-T = TypeVar("T", bound="VectorBasis")
 
 
 class OffsetTreeRequest(TreeRequest[VectorBasis]):

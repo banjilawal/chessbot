@@ -9,15 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar
-
 from domain import VectorNode
 from request import ProjectionRequest
-from space import Quadrant
 
-T = TypeVar("T", bound="Quadrant")
-
-class QuadrantProjectionRequest(ProjectionRequest, Generic[T]):
+class QuadrantProjectionRequest(ProjectionRequest):
     """
      Role:
          -  Messaging

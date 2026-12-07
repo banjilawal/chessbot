@@ -1,7 +1,7 @@
-# src/request/permission/computation/vector/vector/request.py
+# src/request/permission/computation/vector/request.py
 
 """
-Module: request.permission.computation.vector.vector.request
+Module: request.permission.computation.vector.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

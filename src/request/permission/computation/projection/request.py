@@ -1,7 +1,7 @@
-# src/request/permission/computation/projection/projection/request.py
+# src/request/permission/computation/projection/request.py
 
 """
-Module: request.permission.computation.projection.projection.request
+Module: request.permission.computation.projection.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

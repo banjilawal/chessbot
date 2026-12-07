@@ -33,7 +33,11 @@ class SequencePermissionRequest(
         ComputationPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: SequenceRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: SequenceRequest,
+    ):
         """
         Args:
             id: int
