@@ -61,11 +61,12 @@ class BishopTreeRequestGenerator(TraversalRankTreeGenerator[Bishop]):
         return SequenceRequest(
             step_function=self.step_function,
             terminus=QuadrantDestination.NORTHEAST.vector,
+            id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
                 x_step = QuadrantStepFunction.NORTHEAST.x_step,
                 slope = QuadrantStepFunction.NORTHEAST.slope,
-                id=IdFactory.next_id(class_name="Request")
+                id=IdFactory.next_id(class_name="SequenceRequest"),
             )
         )
 
@@ -74,11 +75,12 @@ class BishopTreeRequestGenerator(TraversalRankTreeGenerator[Bishop]):
         return SequenceRequest(
             step_function=self.step_function,
             terminus=QuadrantDestination.NORTHWEST.vector,
+            id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
                 x_step=QuadrantStepFunction.NORTHWEST.x_step,
                 slope=QuadrantStepFunction.NORTHWEST.slope,
-                id=IdFactory.next_id(class_name="Request")
+                id=IdFactory.next_id(class_name="SequenceRequest"),
             )
         )
     
@@ -87,11 +89,12 @@ class BishopTreeRequestGenerator(TraversalRankTreeGenerator[Bishop]):
         return SequenceRequest(
             step_function=self.step_function,
             terminus=QuadrantDestination.SOUTHEAST.vector,
+            id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
                 x_step=QuadrantStepFunction.SOUTHEAST.x_step,
                 slope=QuadrantStepFunction.SOUTHEAST.slope,
-                id=IdFactory.next_id(class_name="Request")
+                id=IdFactory.next_id(class_name="SequenceRequest"),
             )
         )
 
@@ -100,11 +103,12 @@ class BishopTreeRequestGenerator(TraversalRankTreeGenerator[Bishop]):
         return  SequenceRequest(
             step_function=self.step_function,
             terminus=QuadrantDestination.SOUTHWEST.vector,
+            id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
                 x_step=QuadrantStepFunction.SOUTHWEST.x_step,
                 slope=QuadrantStepFunction.SOUTHWEST.slope,
-                id=IdFactory.next_id(class_name="Request")
+                id=IdFactory.next_id(class_name="SequenceRequest"),
             )
         )
 

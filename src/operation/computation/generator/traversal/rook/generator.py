@@ -61,11 +61,11 @@ class RookTreeRequestGenerator(TraversalRankTreeGenerator[Rook]):
         return SequenceRequest(
             step_function=AxisProjector(),
             terminus=AxisDestination.EAST.vector,
-            id=IdFactory.next_id(class_name="Request"),
+            id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
                 delta=AxisDelta.EAST.vector,
-                id=IdFactory.next_id(class_name="Request")
+                id=IdFactory.next_id(class_name="SequenceRequest"),
             ),
         )
 
@@ -75,11 +75,11 @@ class RookTreeRequestGenerator(TraversalRankTreeGenerator[Rook]):
         return SequenceRequest(
             step_function=AxisProjector(),
             terminus=AxisDestination.NORTH.vector,
-            id=IdFactory.next_id(class_name="Request"),
+            id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
                 delta=AxisDelta.NORTH.vector,
-                id=IdFactory.next_id(class_name="Request")
+                id=IdFactory.next_id(class_name="SequenceRequest"),
             ),
         )
 
@@ -89,11 +89,11 @@ class RookTreeRequestGenerator(TraversalRankTreeGenerator[Rook]):
         return SequenceRequest(
             step_function=AxisProjector(),
             terminus=AxisDestination.WEST.vector,
-            id=IdFactory.next_id(class_name="Request"),
+            id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
                 delta=AxisDelta.WEST.vector,
-                id=IdFactory.next_id(class_name="Request")
+                id=IdFactory.next_id(class_name="SequenceRequest"),
             ),
         )
 
@@ -103,11 +103,11 @@ class RookTreeRequestGenerator(TraversalRankTreeGenerator[Rook]):
         return SequenceRequest(
             step_function=AxisProjector(),
             terminus=AxisDestination.SOUTH.vector,
-            id=IdFactory.next_id(class_name="Request"),
+            id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
                 delta=AxisDelta.SOUTH.vector,
-                id=IdFactory.next_id(class_name="Request")
+                id=IdFactory.next_id(class_name="SequenceRequest"),
             ),
         )
 
