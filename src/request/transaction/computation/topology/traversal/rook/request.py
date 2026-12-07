@@ -9,10 +9,12 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Optional, Tuple
 
-from domain import Rook
-from request import AxisSequenceRequest, TraversalTopologyRequest
+from domain import AxisDelta, AxisDestination, Rook, VectorNode
+from operation import AxisProjector
+from request import AxisProjectionRequest, SequenceRequest, TraversalTopologyRequest
+from util import IdFactory
 
 
 class RookTopologyRequest(TraversalTopologyRequest[Rook]):
@@ -21,11 +23,12 @@ class RookTopologyRequest(TraversalTopologyRequest[Rook]):
          -  Messaging
 
      Responsibilities:
-         1. Provide a Computer details about a job.
+        1.  Provide a TreeComputer with details about a Rook's job.
 
      Attributes:
         id: int
-        sequence_request: AxisSequenceRequest
+        root: VectorNode
+        step_function: AxisProjector
 
      Provides:
 
@@ -33,55 +36,91 @@ class RookTopologyRequest(TraversalTopologyRequest[Rook]):
         TraversalTopologyRequest
      """
     
-    def __init__(self, id: int, sequence_request: AxisSequenceRequest):
+    def __init__(
+            self,
+            id: int,
+            root: VectorNode,
+            step_function: Optional[AxisProjector] | None = None,
+    ):
         """
         Args:
             id: int
-            sequence_request: AxisSequenceRequest
+            root: VectorNode
+            step_function: Optional[AxisProjector]
         """
-        super().__init__(id=id, sequence_request=sequence_request)
+        super().__init__(
+            id=id,
+            root=root,
+            step_function=step_function or AxisProjector(),
+        )
+        
+    @property
+    def east_sequence_request(self) -> SequenceRequest:
+        request = SequenceRequest(
+            step_function=AxisProjector(),
+            terminus=AxisDestination.EAST.vector,
+            id=IdFactory.next_id(class_name="Request"),
+            projection_request=AxisProjectionRequest(
+                origin=self.root,
+                delta=AxisDelta.EAST.vector,
+                id=IdFactory.next_id(class_name="Request")
+            ),
+        )
+        return request
     
     @property
-    def sequence_request(self) -> AxisSequenceRequest:
-        return cast(AxisSequenceRequest, super().sequence_request)
+    def north_sequence_request(self) -> SequenceRequest:
+        request = SequenceRequest(
+            step_function=AxisProjector(),
+            terminus=AxisDestination.NORTH.vector,
+            id=IdFactory.next_id(class_name="Request"),
+            projection_request=AxisProjectionRequest(
+                origin=self.root,
+                delta=AxisDelta.NORTH.vector,
+                id=IdFactory.next_id(class_name="Request")
+            ),
+        )
+        return request
     
-    # @property
-    # def east_request(self) -> EastAxisSequenceRequest:
-    #     return EastAxisSequenceRequest(
-    #         node=self.origin,
-    #         id=IdFactory.next_id(class_name="Request"),
-    #     )
-    #
-    # @property
-    # def north_request(self) -> NorthAxisSequenceRequest:
-    #     return NorthAxisSequenceRequest(
-    #         node=self.origin,
-    #         id=IdFactory.next_id(class_name="Request"),
-    #     )
-    #
-    # @property
-    # def south_request(self) -> SouthAxisSequenceRequest:
-    #     return SouthAxisSequenceRequest(
-    #         node=self.origin,
-    #         id=IdFactory.next_id(class_name="Request"),
-    #     )
-    #
-    # @property
-    # def west_request(self) -> WestAxisSequenceRequest:
-    #     return WestAxisSequenceRequest(
-    #         node=self.origin,
-    #         id=IdFactory.next_id(class_name="Request"),
-    #     )
-    #
-    # @property
-    # def sequence_requests(self) -> List:
-    #     return [
-    #         self.east_request,
-    #         self.north_request,
-    #         self.south_request,
-    #         self.west_request,
-    #     ]
+    @property
+    def west_sequence_request(self) -> SequenceRequest:
+        request = SequenceRequest(
+            step_function=AxisProjector(),
+            terminus=AxisDestination.WEST.vector,
+            id=IdFactory.next_id(class_name="Request"),
+            projection_request=AxisProjectionRequest(
+                origin=self.root,
+                delta=AxisDelta.WEST.vector,
+                id=IdFactory.next_id(class_name="Request")
+            ),
+        )
+        return request
     
+    @property
+    def south_sequence_request(self) -> SequenceRequest:
+        request = SequenceRequest(
+            step_function=AxisProjector(),
+            terminus=AxisDestination.SOUTH.vector,
+            id=IdFactory.next_id(class_name="Request"),
+            projection_request=AxisProjectionRequest(
+                origin=self.root,
+                delta=AxisDelta.SOUTH.vector,
+                id=IdFactory.next_id(class_name="Request")
+            ),
+        )
+        return request
+        
+    @property 
+    def sequence_requests(self) -> Tuple[SequenceRequest]:
+        return Tuple(
+            [
+                self.east_sequence_request,
+                self.north_sequence_request,
+                self.west_sequence_request,
+                self.south_sequence_request,
+            ]
+        )
+
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False

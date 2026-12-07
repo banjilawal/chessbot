@@ -9,10 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Generic, TypeVar
+from abc import ABC, abstractmethod
+from typing import Generic, Tuple, TypeVar
 
-from domain import TraversalRank
+from domain import TraversalRank, VectorNode
+from operation import SpaceProjector
 from request import SequenceRequest, TopologyRequest
 
 T = TypeVar("T", bound="TraversalRank")
@@ -27,27 +28,46 @@ class TraversalTopologyRequest(TopologyRequest, ABC, Generic[T]):
 
      Attributes:
         id: int
-        sequence_request: SequenceRequest
+        root: VectorNode
+        step_function: SpaceProjector
+        sequence_requests: Tuple[SequenceRequest]
 
      Provides:
-
+     
      Super Class:
         TopologyRequest
      """
-    _sequence_request: SequenceRequest
+    _root: VectorNode
+    _step_function: SpaceProjector
     
-    def __init__(self, id: int, sequence_request: SequenceRequest):
+    def __init__(
+            self,
+            id: int,
+            root: VectorNode,
+            step_function: SpaceProjector
+    ):
         """
         Args:
             id: int
-            sequence_request: SequenceRequest
+            root: VectorNode
+            step_function: SpaceProjector
         """
         super().__init__(id=id)
-        self._sequence_request = sequence_request
+        self._root = root
+        self._step_function = step_function
         
     @property
-    def sequence_request(self) -> SequenceRequest:
-        return self._sequence_request
+    def root(self) -> VectorNode:
+        return self._root
+    
+    @property
+    def step_function(self) -> SpaceProjector:
+        return self._step_function
+    
+    @property
+    @abstractmethod
+    def sequence_requests(self) -> Tuple[SequenceRequest]:
+        pass
     
     def __eq__(self, other):
         if other is self: return True

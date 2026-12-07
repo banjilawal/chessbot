@@ -9,11 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import List, Tuple, cast
+from typing import Optional, Tuple
 
 from domain import Bishop, QuadrantDestination, QuadrantStepFunction, VectorNode
-from operation import QuadrantProjector
-from request import QuadrantProjectionRequest, QuadrantSequenceRequest, SequenceRequest, TraversalTopologyRequest
+from operation import QuadrantProjector, SpaceProjector
+from request import QuadrantProjectionRequest, SequenceRequest, TraversalTopologyRequest
 from util import IdFactory
 
 
@@ -23,43 +23,44 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
          -  Messaging
 
      Responsibilities:
-         1. Provide a Computer details about a job.
+        1.  Provide a TreeComputer with details about a Bishop's job.
 
      Attributes:
         id: int
-        sequence_request: QuadrantSequenceRequest
+        root: VectorNode
+        step_function: QuadrantProjector
         
      Provides:
 
      Super Class:
         TraversalTopologyRequest
      """
-    _root: VectorNode
     
     def __init__(
             self,
             id: int,
             root: VectorNode,
-            sequence_request: QuadrantSequenceRequest):
+            step_function: Optional[QuadrantProjector] | None = None,
+    ):
         """
         Args:
             id: int
             root: VectorNode
-            sequence_request: QuadrantSequenceRequest
+            step_function: Optional[QuadrantProjector]
         """
-        super().__init__(id=id, sequence_request=sequence_request)
-        self._root = root
+        super().__init__(
+            id=id,
+            root=root,
+            step_function=step_function or QuadrantProjector(),
+        )
         
     @property
-    def sequence_request(self) -> QuadrantSequenceRequest:
-        return cast(QuadrantSequenceRequest, super().sequence_request)
-        
-    @property
-    def northeast_request(self) -> SequenceRequest:
+    def northeast_sequence_request(self) -> SequenceRequest:
         request = SequenceRequest(
+            step_function=self.step_function,
             terminus=QuadrantDestination.NORTHEAST.vector,
             projection_request=QuadrantProjectionRequest(
-                origin=self._root,
+                origin=self.root,
                 x_step = QuadrantStepFunction.NORTHEAST.x_step,
                 slope = QuadrantStepFunction.NORTHEAST.slope,
                 id=IdFactory.next_id(class_name="Request")
@@ -68,11 +69,12 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
         return request
 
     @property
-    def northwest_request(self) -> SequenceRequest:
+    def northwest_sequence_request(self) -> SequenceRequest:
         request = SequenceRequest(
+            step_function=self.step_function,
             terminus=QuadrantDestination.NORTHWEST.vector,
             projection_request=QuadrantProjectionRequest(
-                origin=self._root,
+                origin=self.root,
                 x_step=QuadrantStepFunction.NORTHWEST.x_step,
                 slope=QuadrantStepFunction.NORTHWEST.slope,
                 id=IdFactory.next_id(class_name="Request")
@@ -81,11 +83,12 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
         return request
     
     @property
-    def southeast_request(self) -> SequenceRequest:
+    def southeast_sequence_request(self) -> SequenceRequest:
         request = SequenceRequest(
+            step_function=self.step_function,
             terminus=QuadrantDestination.SOUTHEAST.vector,
             projection_request=QuadrantProjectionRequest(
-                origin=self._root,
+                origin=self.root,
                 x_step=QuadrantStepFunction.SOUTHEAST.x_step,
                 slope=QuadrantStepFunction.SOUTHEAST.slope,
                 id=IdFactory.next_id(class_name="Request")
@@ -94,11 +97,12 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
         return request
 
     @property
-    def southwest_request(self) -> SequenceRequest:
+    def southwest_sequence_request(self) -> SequenceRequest:
         request = SequenceRequest(
+            step_function=self.step_function,
             terminus=QuadrantDestination.SOUTHWEST.vector,
             projection_request=QuadrantProjectionRequest(
-                origin=self._root,
+                origin=self.root,
                 x_step=QuadrantStepFunction.SOUTHWEST.x_step,
                 slope=QuadrantStepFunction.SOUTHWEST.slope,
                 id=IdFactory.next_id(class_name="Request")
@@ -110,10 +114,10 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
     def sequence_requests(self) -> Tuple[SequenceRequest]:
         return Tuple(
             [
-                self.northeast_request,
-                self.northwest_request,
-                self.southeast_request,
-                self.southwest_request,
+                self.northeast_sequence_request,
+                self.northwest_sequence_request,
+                self.southeast_sequence_request,
+                self.southwest_sequence_request,
              ]
         )
         
