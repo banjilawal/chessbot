@@ -12,10 +12,10 @@ from __future__ import annotations
 from enum import Enum
 
 from config import BoardSetting, GameColor
-from domain import Scalar
+from domain import Scalar, Schema
 
 
-class Archetype(Enum):
+class Archetype(Schema, Enum):
     """
     Role:
         -   Metadata
@@ -33,7 +33,7 @@ class Archetype(Enum):
         enemy_archetype: Archetype
 
     Super Class:
-        Enum
+        Schema
     """
 
     def __new__(
@@ -54,8 +54,8 @@ class Archetype(Enum):
         obj._advancing_step = advancing_step
         return obj
     
-    WHITE = (GameColor.WHITE, 0, Scalar(1),)
-    BLACK = (GameColor.BLACK, (BoardSetting.max_row_index(), Scalar(-1),))
+    WHITE = (GameColor.WHITE, 0, Scalar(magnitude=1),)
+    BLACK = (GameColor.BLACK, (BoardSetting.max_row_index(), Scalar(magnitude=-1),))
 
     @property
     def color(self) -> GameColor:
@@ -77,10 +77,10 @@ class Archetype(Enum):
     def enemy_archetype(self) -> Archetype:
         if self is Archetype.WHITE:
             return Archetype(
-                GameColor.BLACK, (BoardSetting.max_row_index(), Scalar(-1),)
+                GameColor.BLACK, (BoardSetting.max_row_index(), Scalar(magnitude=-1),)
             )
         return Archetype(
-            GameColor.WHITE, 0,  Scalar(1),
+            GameColor.WHITE, 0,  Scalar(magnitude=1),
         )
 
     

@@ -11,12 +11,11 @@ from __future__ import annotations
 
 from enum import Enum
 
-from domain.model import Bishop, King, Knight, Pawn, Rank, Rook
-from domain.schema import Persona
-from config.setting import GameColor
+from config import GameColor
+from domain import Bishop, King, Knight, Pawn, Persona, Rank, Rook, Schema
 
 
-class Formation(Enum):
+class Formation(Schema, Enum):
     """
     Role:
         -   Metadata
@@ -35,7 +34,7 @@ class Formation(Enum):
     Provides:
 
     Super Class:
-        Enum
+        Schema
     """
 
     def __new__(

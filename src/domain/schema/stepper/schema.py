@@ -11,24 +11,26 @@ from __future__ import annotations
 
 from enum import Enum
 
+from domain import Schema
 
-class QuadrantStepFunction(Enum):
+
+class QuadrantStepFunction(Schema, Enum):
     """
     Role:
-        - Configuration Table
-        - Metadata Set
-
+        -   Metadata
 
     Responsibilities:
-        1.  Destination of each quadrant
+        1.  Static information for defining linear function for traversing a Quadrant.
 
     Attributes:
         orientation: str
         x_step: int
         slope: int
 
+    Provides:
+
     Super Class:
-        Enum
+        Schema
     """
     
     def __new__(

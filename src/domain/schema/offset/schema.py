@@ -12,10 +12,10 @@ from __future__ import annotations
 from enum import Enum
 
 from collection import VectorBasis
-from domain import Vector
+from domain import Schema, Vector
 
 
-class Offset(Enum):
+class Offset(Schema, Enum):
     """
     Role:
         -   Metadata
@@ -29,7 +29,7 @@ class Offset(Enum):
     Provides:
 
     Super Class:
-        Enum
+        Schema
     """
     
     def __new__(

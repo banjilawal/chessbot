@@ -11,12 +11,11 @@ from __future__ import annotations
 
 import sys
 from enum import Enum
-from typing import List, Optional
 
-from domain.model import Vector
+from domain import Schema
 
 
-class Persona(Enum):
+class Persona(Schema, Enum):
     """
     Role:
         -   Metadata
@@ -32,7 +31,7 @@ class Persona(Enum):
     Provides:
 
     Super Class:
-        Enum
+        Schema
     """
     
     def __new__(

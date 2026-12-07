@@ -12,10 +12,10 @@ from __future__ import annotations
 from enum import Enum
 
 import config
-from domain import Vector
+from domain import Schema, Vector
 
 
-class QuadrantDestination(Enum):
+class QuadrantDestination(Schema, Enum):
     """
     Role:
         -   Metadata
@@ -30,7 +30,7 @@ class QuadrantDestination(Enum):
     Provides:
 
     Super Class:
-        Enum
+        Schema
     """
     
     def __new__(

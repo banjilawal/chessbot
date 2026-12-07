@@ -35,6 +35,10 @@ class Scalar(Model):
     _magnitude: int
     
     def __init__(self, magnitude: int):
+        """
+        Args:
+            magnitude: int
+        """
         self._magnitude = magnitude
     
     @property
