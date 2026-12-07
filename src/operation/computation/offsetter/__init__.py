@@ -10,6 +10,7 @@ version: 0.0.2
 # =========== OPERATION.COMPUTATION.OFFSETTER PACKAGE ===========#
 
 # Packages
+from .pawn import *
 
 # Modules
 from .worker import Offsetter

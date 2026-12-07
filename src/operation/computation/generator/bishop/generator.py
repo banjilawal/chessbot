@@ -1,7 +1,7 @@
-# src/operation/computation/tree/generator/bishop/generator.py
+# src/operation/computation/generator/bishop/generator.py
 
 """
-Module: operation.computation.tree.generator.bishop.generator
+Module: operation.computation.generator.bishop.generator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

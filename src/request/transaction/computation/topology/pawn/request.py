@@ -48,13 +48,13 @@ class PawnTopologyRequest(OffsetTopologyRequest[Pawn]):
     def basis_name(self) -> str:
         name: str = "unknow"
         
-        if self.offsets == Offset.OPENING_PAWN_MANEUVER.basis:
+        if selfs == Offset.OPENING_PAWN_MANEUVER.basis:
             name = "opening_maneuver_basis"
-        if self.offsets == Offset.OPENING_PAWN_ATTACK.basis:
+        if selfs == Offset.OPENING_PAWN_ATTACK.basis:
             name = "openin_attack_basis"
-        if self.offsets == Offset.DEVELOPED_PAWN_MANEUVER.basis:
+        if selfs == Offset.DEVELOPED_PAWN_MANEUVER.basis:
             name = "developed_maneuver_basis"
-        if self.offsets == Offset.DEVELOPED_PAWN_ATTACK.basis:
+        if selfs == Offset.DEVELOPED_PAWN_ATTACK.basis:
             name = "developed_attack_basis"
         return name
     

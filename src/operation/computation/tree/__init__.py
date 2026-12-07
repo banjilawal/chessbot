@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== OPERATION.COMPUTATION.TREE PACKAGE ===========#
 
 # Packages
-from .generator import *
 
 # Modules
 from .worker import TreeComputer

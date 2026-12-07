@@ -1,13 +1,13 @@
-# src/operation/computation/tree/generator/__init__.py
+# src/operation/computation/generator/__init__.py
 
 """
-Module: operation.computation.tree.generator.__init__
+Module: operation.computation.generator.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== OPERATION.COMPUTATION.TREE.GENERATOR PACKAGE ===========#
+# =========== OPERATION.COMPUTATION.GENERATOR PACKAGE ===========#
 
 # Packages
 from .bishop import *

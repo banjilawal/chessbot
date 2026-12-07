@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/offset/pawn/request.py
+# src/request/transaction/computation/topology/pawn/request.py
 
 """
-Module: request.transaction.computation.topology.offset.pawn.request
+Module: request.transaction.computation.topology.pawn.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -48,7 +48,7 @@ class PawnBasisTable:
         
     @property
     def opening_maneuver_basis(self) -> VectorBasis:
-        return super().offsets
+        return self._offset_table["opening_maneuver_basis"]
     
     @property
     def opening_attack_basis(self) -> VectorBasis:

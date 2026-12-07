@@ -1,7 +1,7 @@
-# src/operation/computation/tree/generator/rook/generator.py
+# src/operation/computation/generator/rook/generator.py
 
 """
-Module: operation.computation.tree.generator.rook.generator
+Module: operation.computation.generator.rook.generator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

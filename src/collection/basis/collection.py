@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Generic, Iterator, Optional, Tuple, TypeVar
+from typing import Generic, Iterator, List, Optional, Tuple, TypeVar
 
 from collection import DataStruct
 
@@ -62,6 +62,11 @@ class Basis(DataStruct, ABC, Generic[T]):
     @property
     @abstractmethod
     def iterator(self) -> Iterator[T]:
+        pass
+    
+    @property
+    @abstractmethod
+    def to_list(self) -> List[T]:
         pass
     
     
