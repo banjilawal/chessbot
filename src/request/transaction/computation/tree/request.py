@@ -9,14 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Tuple, TypeVar
+from abc import ABC
+from typing import Generic, TypeVar
 
 from domain import VectorNode
-from request import ComputationRequest, SequenceRequest
+from request import ComputationRequest
 
 T = TypeVar("T")
 
-class TreeRequest(ComputationRequest[T], Generic[T]):
+class TreeRequest(ComputationRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
