@@ -10,7 +10,7 @@ version: 0.0.2
 # =========== REQUEST.TRANSACTION.COMPUTATION.TOPOLOGY.PAWN PACKAGE ===========#
 
 # Packages
-from .table import *
 
 # Modules
+from .category import PawnTopologyCategory
 from .request import PawnTopologyRequest
