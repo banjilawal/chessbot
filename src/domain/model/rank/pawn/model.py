@@ -13,10 +13,10 @@ from __future__ import annotations
 
 from typing import Optional
 
-from domain import OffsetRank, Persona
+from domain import Persona, Rank
 
 
-class Pawn(OffsetRank):
+class Pawn(Rank):
     """
     Role:
         -   Data Holder

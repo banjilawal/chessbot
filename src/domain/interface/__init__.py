@@ -10,10 +10,11 @@ version: 0.0.2
 # =========== DOMAIN.INTERFACE PACKAGE ===========#
 
 # Packages
-from .actor import *
 from .actionable import *
 from .archetyped import *
+from .offsetable import *
 from .searchable import *
+from .traversable import *
 from .victimizable import *
 
 # Modules

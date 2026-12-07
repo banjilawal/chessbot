@@ -9,12 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
 
-from domain import Rank
+from domain import Offsetable, Rank
 
 
-class OffsetRank(Rank, ABC):
+class OffsetRank(Rank, Offsetable):
     """
     Role:
         -   Data Holder

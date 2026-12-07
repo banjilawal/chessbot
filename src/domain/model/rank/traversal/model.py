@@ -9,12 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
 
-from domain import Rank, Persona, Rank
+from domain import Persona, Rank, Traversable
 
 
-class TraversalRank(Rank, Rank, ABC):
+class TraversalRank(Rank,Traversable):
     """
     Role:
         -   Data Holder
