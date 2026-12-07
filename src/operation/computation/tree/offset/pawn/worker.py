@@ -20,7 +20,7 @@ from transit import OffsetTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class PawnOffsetter(Computer[PawnTopologyRequest]):
+class PawnOffsetTree(Computer[PawnTopologyRequest]):
     """
     Role:
         -   Transaction Worker
