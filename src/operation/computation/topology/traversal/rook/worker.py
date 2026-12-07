@@ -19,10 +19,12 @@ from transit import RookTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class RookTopology(TraversalTopology[RookTopologyRequest]):
+class RookTopology(
+    TraversalTopology[RookTopologyRequest]
+):
     """
     Role:
-        -   Transaction Worker
+        -   TraversalTopology
 
     Responsibilities:
         1.  Executes a RookTopologyRequest
@@ -34,7 +36,7 @@ class RookTopology(TraversalTopology[RookTopologyRequest]):
         -   def execute(request: RookTopologyRequest) -> ComputationResult[VectorTree]
 
     Super Class:
-        TraversalTopologyComputer
+        TraversalTopology
     """
     
     def __init__(
@@ -51,7 +53,6 @@ class RookTopology(TraversalTopology[RookTopologyRequest]):
     def permitter(self) -> RookTopologyPermissionDispatcher:
         return cast(RookTopologyPermissionDispatcher, super().permitter)
     
-
     @LoggingLevelRouter.monitor
     def execute(self, request: RookTopologyRequest) -> ComputationResult:
         """

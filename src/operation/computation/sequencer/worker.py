@@ -1,7 +1,7 @@
-# src/topology/generator/math.py
+# src/operation/computation/sequencer/worker.py
 
 """
-Module: topology.generator.math
+Module: operation.computation.sequencer.worker
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,17 +11,13 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from wheel.cli.pack import compute_tagline
-
 from artifcat import ComputationResult
 from collection import VectorNodeChain
-from controller import VectorComputationController
 from domain import VectorNode
-from fabrication import VectorBuilder
+from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
-from request import ProjectionRequest, SequencePermissionRequest, SequenceRequest
+from request import AddVectorNodeRequest, ProjectionRequest, SequencePermissionRequest, SequenceRequest
 from transit import SequencePermissionDispatcher
-
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -29,58 +25,46 @@ class Sequencer(Computer[SequenceRequest]):
     """
     Role:
         -   Computation
-        - Integrity Assurance
 
     Responsibilities:
-        Define x_step and slope for getting the next vector northeast of origin.
-            - x_step = -1,
-            - slope = 1
+        1.  Insert a series of VectorNodes into a chain using a stepping function.
 
     Attributes:
-        vector_builder: VectorBuilder
-        compute: VectorComputationController
         permitter: SequencePermissionDispatcher
+        vector_node_inserter: VectorNodeInsertionMicroservice
 
     Provides:
-        -   def execute(specification: Recurrence) -> ComputationResult[VectorSet]
-        
+        -   def execute(request: SequenceRequest) -> ComputationResult
+
     Super Class:
         Computer
     """
     
-    _vector_builder: VectorBuilder
-    _compute: VectorComputationController
+    _vector_node_inserter: VectorNodeInsertionMicroservice
     
     def __init__(
             self,
-            vector_builder: Optional[VectorBuilder] | None = None,
-            compute: Optional[VectorComputationController] | None = None,
             permitter: Optional[SequencePermissionDispatcher] | None = None,
+            vector_node_inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
     ):
         """
         Args:
-            vector_builder: Optional[VectorBuilder]
-            compute: Optional[VectorComputationController]
             permitter: Optional[SequencePermissionDispatcher]
+            vector_node_inserter: Optional[VectorNodeInsertionMicroservice]
         """
         super().__init__(permitter=permitter or SequencePermissionDispatcher())
-        self._vector_builder = vector_builder or VectorBuilder()
-        self._compute = compute or VectorComputationController()
+        self._vector_node_inserter = vector_node_inserter or VectorNodeInsertionMicroservice()
     
     @property
-    def vector_builder(self) -> VectorBuilder:
-        return self._vector_builder
-    
-    @property
-    def compute(self) -> VectorComputationController:
-        return self._compute
+    def vector_node_inserter(self) -> VectorNodeInsertionMicroservice:
+        return self._vector_node_inserter  
     
     @property
     def permitter(self) -> SequencePermissionDispatcher:
         return cast(SequencePermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: SequenceRequest) -> ComputationResult[VectorNodeChain]:
+    def execute(self, request: SequenceRequest) -> ComputationResult:
         """
         Get the next Vector using addition.
 
@@ -94,9 +78,9 @@ class Sequencer(Computer[SequenceRequest]):
         Args:
             request: SequenceRequest
         Returns:
-            ComputationResult[VectorChain]
+            ComputationResult[VectorNodeChain]
         Raises:
-             AxisMappingException
+             SequencerException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -146,18 +130,30 @@ class Sequencer(Computer[SequenceRequest]):
                         msg=SequencerException.MSG,
                         err_code=SequencerException.ERR_CODE,
                         mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                        ex=conputation.exception,
+                        ex=computation.exception,
                     ),
                 )
-            size = chain.size + cursor.length
-            cursor = cast(VectorNode, computation.payload)
-
-            # --- Perform transaction and state management work. ---#
-            cursor.previous = chain.head
-            cursor.next = chain.tail
-            chain.head.next = cursor
-            chain.tail.previous = cursor
-            chain.size = size
-        
+            # --- Append the new node to the chain. ---#
+            node = cast(VectorNode, computation.payload)
+            insertion = self.vector_node_inserter.execute(
+                request=AddVectorNodeRequest(
+                    item=node,
+                    collection=chain,
+                    id=IdFactory.next_id(class_name="Request")
+                )
+            )
+            # Handle the case that the insertion request is not granted.
+            if insertion.is_failure:
+                # Send an exception chain in the result.
+                return ComputationResult.failure(
+                    SequencerException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=SequencerException.MSG,
+                        err_code=SequencerException.ERR_CODE,
+                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
+                        ex=insertion.exception
+                    ),
+                )
         # --- Forward the work product to the caller. ---#
         return ComputationResult.success(chain)
