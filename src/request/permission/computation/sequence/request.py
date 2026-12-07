@@ -1,7 +1,7 @@
-# src/request/permission/computation/sequence/sequence/request.py
+# src/request/permission/computation/sequence/request.py
 
 """
-Module: request.permission.computation.sequence.sequence.request
+Module: request.permission.computation.sequence.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,7 +9,6 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
 
 from request import ComputationPermissionRequest, SequenceRequest
 
@@ -40,11 +39,14 @@ class SequencePermissionRequest(
             id: int
             authorization_applicant: SequenceRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id,
+            authorization_applicant=authorization_applicant,
+        )
         
     @property
     def authorization_applicant(self) -> SequenceRequest:
-        return cast(SequenceRequest, super().authorization_applicant)
+        return super().authorization_applicant
 
     def __eq__(self, other):
         if other is self: return True

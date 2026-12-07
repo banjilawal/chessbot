@@ -53,7 +53,7 @@ class QuadrantProjectionPermissionRequest(
         
     @property
     def authorization_applicant(self) -> QuadrantProjectionRequest:
-        return cast(QuadrantProjectionRequest, super().authorization_applicant)
+        return super().authorization_applicant
     
     @classmethod
     def northeast(cls, origin: VectorNode) -> QuadrantProjectionPermissionRequest:

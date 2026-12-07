@@ -49,7 +49,7 @@ class AxisProjectionPermissionRequest(
         
     @property
     def applicant(self) -> AxisProjectionRequest:
-        return cast(AxisProjectionRequest, super().authorization_applicant)
+        return super().authorization_applicant
         
     @classmethod
     def east(

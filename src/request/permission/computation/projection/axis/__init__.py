@@ -10,10 +10,6 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.COMPUTATION.PROJECTION.AXIS PACKAGE ===========#
 
 # Packages
-from .east import *
-from .north import *
-from .south import *
-from .west import *
 
 # Modules
 from .request import AxisProjectionPermissionRequest
