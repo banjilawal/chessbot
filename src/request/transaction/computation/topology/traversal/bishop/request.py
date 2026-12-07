@@ -9,10 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, Tuple
+from typing import Optional, Tuple, cast
 
 from domain import Bishop, QuadrantDestination, QuadrantStepFunction, VectorNode
-from operation import QuadrantProjector, SpaceProjector
+from operation import QuadrantProjector
 from request import QuadrantProjectionRequest, SequenceRequest, TraversalTopologyRequest
 from util import IdFactory
 
@@ -31,6 +31,7 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
         step_function: QuadrantProjector
         
      Provides:
+        sequence_requests: Tuple[SequenceRequest]
 
      Super Class:
         TraversalTopologyRequest
@@ -53,6 +54,10 @@ class BishopTopologyRequest(TraversalTopologyRequest[Bishop]):
             root=root,
             step_function=step_function or QuadrantProjector(),
         )
+    
+    @property
+    def step_function(self) -> QuadrantProjector:
+        return cast(QuadrantProjector, super().step_function)
         
     @property
     def northeast_sequence_request(self) -> SequenceRequest:

@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, Tuple
+from typing import Optional, Tuple, cast
 
 from domain import AxisDelta, AxisDestination, Rook, VectorNode
 from operation import AxisProjector
@@ -31,6 +31,7 @@ class RookTopologyRequest(TraversalTopologyRequest[Rook]):
         step_function: AxisProjector
 
      Provides:
+        sequence_requests: Tuple[SequenceRequest]
 
      Super Class:
         TraversalTopologyRequest
@@ -53,6 +54,10 @@ class RookTopologyRequest(TraversalTopologyRequest[Rook]):
             root=root,
             step_function=step_function or AxisProjector(),
         )
+    
+    @property
+    def step_function(self) -> AxisProjector:
+        return cast(AxisProjector, super().step_function)
         
     @property
     def east_sequence_request(self) -> SequenceRequest:
