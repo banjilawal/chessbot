@@ -9,15 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar
-
 from domain import Vector
 from operation import SpaceProjector
 from request import ComputationRequest, ProjectionRequest
 
-T = TypeVar("T", bound="ProjectionRequest")
-
-class SequenceRequest(ComputationRequest, Generic[T]):
+class SequenceRequest(ComputationRequest):
     """
      Role:
          -  Messaging
@@ -28,8 +24,8 @@ class SequenceRequest(ComputationRequest, Generic[T]):
      Attributes:
         id: int,
         terminus: Vector
-        projection_request: T
-        step_function: SpaceProjector[T]
+        projection_request: ProjectionRequest
+        step_function: SpaceProjector
 
      Provides:
 
@@ -37,22 +33,22 @@ class SequenceRequest(ComputationRequest, Generic[T]):
         ComputationRequest
      """
     _terminus: Vector
-    _projection_request: T
-    _step_function: SpaceProjector[T]
+    _projection_request: ProjectionRequest
+    _step_function: SpaceProjector
     
     def __init__(
             self,
             id: int,
             terminus: Vector,
-            projection_request: T,
-            step_function: SpaceProjector[T],
+            projection_request: ProjectionRequest,
+            step_function: SpaceProjector,
     ):
         """
         Args:
             id: int,
             terminus: Vector,
-            projection_request: T,
-            step_function: SpaceProjector[T]
+            projection_request: Projection
+            step_function: SpaceProjector
         """
         super().__init__(id)
         self._terminus = terminus
@@ -64,11 +60,11 @@ class SequenceRequest(ComputationRequest, Generic[T]):
         return self._terminus
     
     @property
-    def projection_request(self) -> T:
+    def projection_request(self) -> ProjectionRequest:
         return self._projection_request
     
     @property
-    def step_function(self) -> SpaceProjector[T]:
+    def step_function(self) -> SpaceProjector:
         return self._step_function
     
     def __eq__(self, other):

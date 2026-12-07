@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 from typing import Generic, Optional, TypeVar
 
 from artifcat import ComputationResult
@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="ProjectionRequest")
 
-class SpaceProjector(Computer[T], ABC, Generic[T]):
+class SpaceProjector(Computer[T], Generic[T]):
     """
     Role:
         -   Computation

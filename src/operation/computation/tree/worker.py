@@ -13,7 +13,6 @@ from typing import List, Optional, cast
 
 from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorNodeTree
-from fabrication import VectorBuilder
 from operation import Sequencer
 from request import TreeRequest
 from util import LoggingLevelRouter
@@ -28,14 +27,13 @@ class TreeComputer:
         1.  Executes a ComputationRequest
 
     Attributes:
-        vector_builder: VectorBuilder
         permitter: ComputationPermissionDispatcher
         
     Provides:
         -   def execute(request: T) -> ComputationResult
 
     Super Class:
-        Worker
+        Computer
     """
     _sequencer: Sequencer
     
@@ -71,7 +69,6 @@ class TreeComputer:
             RookBasisGeneratorException
         """
         method = f"{self.__class__.__name__}.execute"
-    
         
         # --- Extract the transaction participants. ---#
         root = request.root
