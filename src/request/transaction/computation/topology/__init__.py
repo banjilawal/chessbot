@@ -10,8 +10,6 @@ version: 0.0.2
 # =========== REQUEST.TRANSACTION.COMPUTATION.TOPOLOGY PACKAGE ===========#
 
 # Packages
-# from .offset import *
-from .traversal import *
 
 # Modules
 from .request import TopologyRequest
