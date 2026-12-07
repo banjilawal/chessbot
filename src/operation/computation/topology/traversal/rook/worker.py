@@ -9,12 +9,12 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import List, Optional, cast
+from typing import Optional, cast
 
-from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorNodeTree
+from artifcat import ComputationResult, MethodResultType
+from collection import VectorNodeTree
 from operation import TraversalTopology
-from request import RookTopologyPermissionRequest, RookTopologyRequest
+from request import RookTopologyPermissionRequest, RookTopologyRequest, TreeRequest
 from transit import RookTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
@@ -29,7 +29,7 @@ class RookTopology(TraversalTopology[RookTopologyRequest]):
 
     Attributes:
         permitter: RookTopologyPermissionDispatcher
-
+        
     Provides:
         -   def execute(request: RookTopologyRequest) -> ComputationResult[VectorTree]
 
@@ -53,7 +53,7 @@ class RookTopology(TraversalTopology[RookTopologyRequest]):
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: RookTopologyRequest) -> ComputationResult[VectorNodeTree]:
+    def execute(self, request: RookTopologyRequest) -> ComputationResult:
         """
         Generate the set of vectors in a Rook's traversal basis.
 
@@ -65,9 +65,9 @@ class RookTopology(TraversalTopology[RookTopologyRequest]):
         Args:
              request: TraversalTopologyRequest
         Returns:
-            ComputationResult[List[VectorSet]]
+            ComputationResult[VectorNodeTree]
         Raises:
-            RookBasisGeneratorException
+            RookTopologyException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -93,27 +93,29 @@ class RookTopology(TraversalTopology[RookTopologyRequest]):
         transaction_request = cast(RookTopologyRequest, decision.transaction_request)
         
         # --- Extract the transaction participants. ---#
-        origin = transaction_request.origin
-        branches: List[VectorNodeChain] = []
+        root = transaction_request.root
+        sequence_requests = transaction_request.sequence_requests
         
         # --- Perform transaction and state management work. ---#
-        for job in request.sequence_requests:
-            work = self.sequencer.execute(request=job)
-            if work.is_failure:
-                # Send an exception chain in the result.
-                return ComputationResult.failure(
-                    RookTopologyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=RookTopologyException.MSG,
-                        err_code=RookTopologyException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                        ex=work.exception,
-                    ),
-                )
-            # --- Iteration completed. ---#
-            chain = cast(VectorNodeChain, work.payload)
-            branches.append(chain)
-        tree = VectorNodeTree(root=origin, branches=branches)
+        computation = self.tree_computer.execute(
+            request=TreeRequest(
+                root=root,
+                sequence_requests=sequence_requests,
+                id=IdFactory.next_id(class_name="Request"),
+            )
+        )
+        if computation.is_failure:
+            # Send an exception chain in the result.
+            return ComputationResult.failure(
+                RookTopologyException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=RookTopologyException.MSG,
+                    err_code=RookTopologyException.ERR_CODE,
+                    mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
+                    ex=computation.exception,
+                ),
+            )
         # --- Send the work product. ---#
+        tree = cast(VectorNodeTree, computation.payload)
         return ComputationResult.success(tree)

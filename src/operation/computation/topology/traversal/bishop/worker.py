@@ -9,12 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import List, Optional, cast
+from typing import Optional, cast
 
 from artifcat import ComputationResult, MethodResultType
-from collection import VectorNodeChain, VectorNodeTree
+from collection import VectorNodeTree
 from operation import TraversalTopology
-from operation.computation.tree.worker import TreeComputer
 from request import BishopTopologyPermissionRequest, BishopTopologyRequest, TreeRequest
 from transit import BishopTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
@@ -54,7 +53,7 @@ class BishopTopology(TraversalTopology[BishopTopologyRequest]):
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: BishopTopologyRequest) -> ComputationResult[VectorNodeTree]:
+    def execute(self, request: BishopTopologyRequest) -> ComputationResult:
         """
         Generate the set of vectors in a Bishop's traversal basis.
 
@@ -66,9 +65,9 @@ class BishopTopology(TraversalTopology[BishopTopologyRequest]):
         Args:
              request: TraversalTopologyRequest
         Returns:
-            ComputationResult[List[VectorSet]]
+            ComputationResult[VectorNodeTree]
         Raises:
-            BishopBasisGeneratorException
+            BishopTopologyException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -117,6 +116,6 @@ class BishopTopology(TraversalTopology[BishopTopologyRequest]):
                     ex=computation.exception,
                 ),
             )
-        tree = cast(VectorNodeTree, computation.payload)
         # --- Send the work product. ---#
+        tree = cast(VectorNodeTree, computation.payload)
         return ComputationResult.success(tree)
