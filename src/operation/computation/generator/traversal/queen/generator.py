@@ -12,12 +12,14 @@ from __future__ import annotations
 from typing import Optional, Tuple, cast
 
 from domain import AxisDelta, AxisDestination, QuadrantDestination, QuadrantStepFunction, Queen, VectorNode
-from operation import AxisProjector, QuadrantProjector, TraversalRankTreeGenerator
+from operation import AxisProjector, QuadrantProjector, SequenceTreeRequestGenerator
 from request import AxisProjectionRequest, QuadrantProjectionRequest, SequenceRequest
 from util import IdFactory
 
 
-class QueenTreeRequestGenerator(TraversalRankTreeGenerator[Queen]):
+class QueenTreeRequestGenerator(
+    SequenceTreeRequestGenerator[Queen]
+):
     """
      Role:
          -  Generator

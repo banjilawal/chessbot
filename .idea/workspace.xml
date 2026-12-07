@@ -5,13 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/pawn/generator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/generator/pawn/generator.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/topology/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/topology/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/topology/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/tree/offset/pawn/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/topology/pawn/category.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/tree/offset/pawn/category.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/topology/pawn/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/tree/offset/pawn/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/tree/offset/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/tree/offset/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/generator/traversal/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/bishop/generator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/generator/traversal/bishop/generator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/generator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/generator/traversal/generator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/queen/generator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/generator/traversal/queen/generator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/rook/generator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/generator/traversal/rook/generator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/sequence/quadrant/request.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/tree/offset/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/tree/offset/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/tree/sequence/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/tree/sequence/request.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,61 +60,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="7.781411503932839E-83" />
-      <entry key="MS500" value="3.786270960476316E-17" />
-      <entry key="S2" value="7.949442572107351E-5" />
-      <entry key="S5" value="0.02694343181995923" />
-      <entry key="S10" value="0.22539979315631614" />
-      <entry key="S30" value="1.4244499348032262" />
-      <entry key="S60" value="3.637158384458749" />
-      <entry key="M2" value="10.73536498221753" />
-      <entry key="M5" value="49.64725111120088" />
-      <entry key="M10" value="121.07541837872496" />
-      <entry key="M15" value="191.3210612783723" />
-      <entry key="M30" value="391.6793434388249" />
-      <entry key="H1" value="701.1836033442836" />
-      <entry key="H2" value="1147.3048148025666" />
-      <entry key="H4" value="1904.805266878756" />
-      <entry key="D1" value="7591.147237349465" />
-      <entry key="W1" value="26034.848924133545" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000043458563098" />
+      <entry key="S2" value="1.0811993899966685" />
+      <entry key="S5" value="1.380602304770651" />
+      <entry key="S10" value="1.928434696066902" />
+      <entry key="S30" value="12.444431859074736" />
+      <entry key="S60" value="39.888972450463854" />
+      <entry key="M2" value="82.73935664658143" />
+      <entry key="M5" value="149.62617616187404" />
+      <entry key="M10" value="205.87820238904885" />
+      <entry key="M15" value="246.65275305074408" />
+      <entry key="M30" value="378.8416898064691" />
+      <entry key="H1" value="663.7098473371502" />
+      <entry key="H2" value="1141.042281675995" />
+      <entry key="H4" value="1938.7738095646919" />
+      <entry key="D1" value="7714.20047016198" />
+      <entry key="W1" value="26260.742495889404" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000000364" />
-      <entry key="S30" value="1.0000331400047138" />
-      <entry key="S60" value="1.0057567355952723" />
-      <entry key="M2" value="1.0758731549412925" />
-      <entry key="M5" value="1.3567243550230497" />
-      <entry key="M10" value="1.6248754804499104" />
-      <entry key="M15" value="1.8698197635779152" />
-      <entry key="M30" value="3.083414464486419" />
-      <entry key="H1" value="6.506282449509789" />
-      <entry key="H2" value="13.830688000176279" />
-      <entry key="H4" value="27.81107087957574" />
-      <entry key="D1" value="111.69642329874547" />
-      <entry key="W1" value="849.6567236879562" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.3775349814257996E-263" />
+      <entry key="S5" value="7.172012775402806E-106" />
+      <entry key="S10" value="2.6780613838003907E-53" />
+      <entry key="S30" value="2.9918524792594485E-18" />
+      <entry key="S60" value="1.7296972366439014E-9" />
+      <entry key="M2" value="4.159375568421523E-5" />
+      <entry key="M5" value="0.018268045064491" />
+      <entry key="M10" value="0.16668039169070747" />
+      <entry key="M15" value="0.40167354523934584" />
+      <entry key="M30" value="1.3575673333375993" />
+      <entry key="H1" value="4.12475988673212" />
+      <entry key="H2" value="10.858490962094399" />
+      <entry key="H4" value="24.583104769500455" />
+      <entry key="D1" value="109.7162873768136" />
+      <entry key="W1" value="847.3940549018316" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="4.048402840368669E-9" />
-      <entry key="MS500" value="0.02096315976378533" />
-      <entry key="S2" value="0.38052461749952643" />
-      <entry key="S5" value="0.6950738182670737" />
-      <entry key="S10" value="1.0037020510692651" />
-      <entry key="S30" value="2.2833617275697176" />
-      <entry key="S60" value="4.534059107195565" />
-      <entry key="M2" value="11.722175208608858" />
-      <entry key="M5" value="50.93235720387715" />
-      <entry key="M10" value="122.63793288880417" />
-      <entry key="M15" value="193.1335957096357" />
-      <entry key="M30" value="394.71145658911183" />
-      <entry key="H1" value="707.6403770189443" />
-      <entry key="H2" value="1161.0871980066527" />
-      <entry key="H4" value="1932.5696986634896" />
-      <entry key="D1" value="7702.815972184611" />
-      <entry key="W1" value="26884.487047233208" />
+      <entry key="MS100" value="0.9659363289248456" />
+      <entry key="MS500" value="0.9931355343152245" />
+      <entry key="S2" value="1.0792712680184218" />
+      <entry key="S5" value="1.379539020306573" />
+      <entry key="S10" value="1.927575949351875" />
+      <entry key="S30" value="12.440777810414993" />
+      <entry key="S60" value="39.88205939545733" />
+      <entry key="M2" value="82.73033810900402" />
+      <entry key="M5" value="149.62702765969297" />
+      <entry key="M10" value="206.01969303211965" />
+      <entry key="M15" value="247.0262539339561" />
+      <entry key="M30" value="380.16672975213055" />
+      <entry key="H1" value="667.7970648721274" />
+      <entry key="H2" value="1151.8592823209963" />
+      <entry key="H4" value="1963.3137717285106" />
+      <entry key="D1" value="7823.889198482772" />
+      <entry key="W1" value="27108.117934283902" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -168,11 +171,11 @@
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\offsetter\pawn" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\generator\pawn" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\computation\tree\offset" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\generator\traversal" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\tree" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\domain\model\rank" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">

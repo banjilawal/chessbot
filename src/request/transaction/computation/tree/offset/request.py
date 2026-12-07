@@ -36,7 +36,12 @@ class OffsetTreeRequest(TreeRequest[VectorBasis]):
      """
     _offsets: VectorBasis
     
-    def __init__(self, id: int, root: VectorNode, offsets: VectorBasis):
+    def __init__(
+            self,
+            id: int,
+            root: VectorNode,
+            offsets: VectorBasis,
+    ):
         """
         Args:
             id: int

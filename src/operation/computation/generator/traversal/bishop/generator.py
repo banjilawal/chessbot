@@ -12,12 +12,14 @@ from __future__ import annotations
 from typing import Optional, Tuple, cast
 
 from domain import Bishop, QuadrantDestination, QuadrantStepFunction, VectorNode
-from operation import QuadrantProjector, TraversalRankTreeGenerator
+from operation import QuadrantProjector, SequenceTreeRequestGenerator
 from request import QuadrantProjectionRequest, SequenceRequest
 from util import IdFactory
 
 
-class BishopTreeRequestGenerator(TraversalRankTreeGenerator[Bishop]):
+class BishopTreeRequestGenerator(
+    SequenceTreeRequestGenerator[Bishop]
+):
     """
      Role:
          -  Generator

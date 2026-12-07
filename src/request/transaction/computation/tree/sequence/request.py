@@ -15,7 +15,9 @@ from domain import VectorNode
 from request import SequenceRequest, TreeRequest
 
 
-class SequenceTreeRequest(TreeRequest[SequenceRequest]):
+class SequenceTreeRequest(
+    TreeRequest[SequenceRequest]
+):
     """
      Role:
          -  Messaging
@@ -31,7 +33,7 @@ class SequenceTreeRequest(TreeRequest[SequenceRequest]):
      Provides:
 
      Super Class:
-        ComputationRequest
+        TreeRequest
      """
     _sequence_requests: Tuple[SequenceRequest,]
     

@@ -12,12 +12,14 @@ from __future__ import annotations
 from typing import Optional, Tuple, cast
 
 from domain import AxisDelta, Rook, AxisDestination, VectorNode
-from operation import AxisProjector, TraversalRankTreeGenerator
+from operation import AxisProjector, SequenceTreeRequestGenerator
 from request import AxisProjectionRequest, SequenceRequest
 from util import IdFactory
 
 
-class RookTreeRequestGenerator(TraversalRankTreeGenerator[Rook]):
+class RookTreeRequestGenerator(
+    SequenceTreeRequestGenerator[Rook]
+):
     """
      Role:
          -  Generator

@@ -1,7 +1,7 @@
-# src/operation/computation/generator/traversal/traversal/generator.py
+# src/operation/computation/generator/traversal/generator.py
 
 """
-Module: operation.computation.generator.traversal.traversal.generator
+Module: operation.computation.generator.traversal.generator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -19,7 +19,10 @@ from util import IdFactory
 
 T = TypeVar("T", bound="TraversalRank")
 
-class TraversalRankTreeGenerator(TreeRequestGenerator[SequenceTreeRequest], Generic[T]):
+class SequenceTreeRequestGenerator(
+    TreeRequestGenerator[SequenceTreeRequest], 
+    Generic[T]
+):
     """
      Role:
          -  Generator
