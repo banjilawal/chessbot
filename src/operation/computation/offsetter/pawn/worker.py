@@ -9,20 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import List, Optional, cast
+from typing import Optional, cast
 
-from artifcat import ComputationResult, MethodResultType
+from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorNodeTree
 from controller import VectorComputationController
-from domain import Vector, VectorNode
-from err import VectorNullException
-from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
-from request import (
-    AddVectorNodeRequest, OffsetTopologyPermissionRequest, OffsetTopologyRequest, PawnTopologyRequest,
-    PermissionRequest,
-    VectorAdditionRequest
-)
+from operation.computation.offsetter import Offsetter
+from request import OffsetTopologyPermissionRequest, PawnTopologyRequest
 from transit import OffsetTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
@@ -46,39 +40,30 @@ class PawnOffsetter(Computer[PawnTopologyRequest]):
     Super Class:
         Computer
     """
-    _compute: VectorComputationController
-    _vector_node_inserter: VectorNodeInsertionMicroservice
+    _offsetter: Offsetter
     
     def __init__(
             self,
-            compute: Optional[VectorComputationController] | None = None,
-            permitter: Optional[OffsetTopologyPermissionDispatcher] | None = None,
-            vector_node_inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
+            offsetter: Optional[Offsetter] | None = None,
     ):
         """
         Args:
-            compute: Optional[VectorComputationController]
+            offsetter: Optional[Offsetter]
             permitter: Optional[OffsetTopologyPermissionDispatcher]
-            vector_node_inserter: Optional[VectorNodeInsertionMicroservice]
         """
-        super().__init__(permitter=permitter or OffsetTopologyPermissionDispatcher())
-        self._compute = compute or VectorComputationController()
-        self._vector_node_inserter = vector_node_inserter or VectorNodeInsertionMicroservice()
+        super().__init__(permitter=offsetter or OffsetTopologyPermissionDispatcher())
+        self._offsetter = offsetter or Offsetter()
     
     @property
-    def compute(self) -> VectorComputationController:
-        return self._compute
-    
-    @property
-    def vector_node_inserter(self) -> VectorNodeInsertionMicroservice:
-        return self._vector_node_inserter
-    
+    def offsetter(self) -> Offsetter:
+        return self._offsetter
+
     @property
     def permitter(self) -> OffsetTopologyPermissionDispatcher:
         return cast(OffsetTopologyPermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: OffsetTopologyRequest) -> ComputationResult:
+    def execute(self, request: PawnTopologyRequest) -> ComputationResult:
         """
         Generate a VectorNodeTree.
 
@@ -121,16 +106,11 @@ class PawnOffsetter(Computer[PawnTopologyRequest]):
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(OffsetTopologyRequest, decision.transaction_request)
+        transaction_request = cast(PawnTopologyRequest, decision.transaction_request)
         
-        # --- Extract the transaction participants. ---#
-        root = transaction_request.root
-        offsets = transaction_request.offsets
-        branches: List[VectorNodeChain] = []
-        u = root.content
-        
-        # Handle the case that the root_node does not contain a Vector.
-        if u is None:
+        computation = self._offsetter.execute(request=transaction_request)
+        # Handle the case that the addition request is not granted.
+        if computation.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(
                 PawnOffsetterException(
@@ -139,72 +119,16 @@ class PawnOffsetter(Computer[PawnTopologyRequest]):
                     msg=PawnOffsetterException.MSG,
                     err_code=PawnOffsetterException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                    ex=VectorNullException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=VectorNullException.MSG,
-                        err_code=VectorNullException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                    ),
+                    ex=computation.exception
                 ),
             )
-        # --- Perform transaction and state management work. ---#
-        for offset in offsets.to_list:
-            # --- Compute the destination vector from the root. ---#
-            computation = self._compute.addition.execute(
-                request=VectorAdditionRequest(
-                    u=u,
-                    v=offset,
-                    id=IdFactory.next_id(class_name="Request")
-                )
-            )
-            # Handle the case that the addition request is not granted.
-            if computation.is_failure:
-                # Send an exception chain in the result.
-                return ComputationResult.failure(
-                    PawnOffsetterException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=PawnOffsetterException.MSG,
-                        err_code=PawnOffsetterException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                        ex=computation.exception
-                    ),
-                )
-            # --- Build a VectorNode from the destination vector. ---#
-            content = cast(Vector, computation.payload)
-            node = VectorNode(content=content)
-            # --- Create the VectorChain which will contains destination_node. ---#
-            chain = VectorNodeChain()
-            insertion = self.vector_node_inserter.execute(
-                request=AddVectorNodeRequest(
-                    item=node,
-                    collection=chain,
-                    id=IdFactory.next_id(class_name="Request")
-                )
-            )
-            # Handle the case that the insertion request is not granted.
-            if insertion.is_failure:
-                # Send an exception chain in the result.
-                return ComputationResult.failure(
-                    PawnOffsetterException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=PawnOffsetterException.MSG,
-                        err_code=PawnOffsetterException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                        ex=insertion.exception
-                    ),
-                )
-            cursor = VectorNode()
-            iterator = chain.iterator
+        pawn_node_tree = cast(VectorNodeTree, computation.payload)
+        for branch in pawn_node_tree.branches:
+            # --- Turn the pawn_chain into a singly linked list. ---#
+            cursor = branch.head
+            iterator = branch.iterator
             while iterator.has_next:
-                cursor = iterator.next
                 cursor.previous = None
-                cursor = cursor.next
-            
-            # --- Add the chain to any exiting branches. ---#
-            branches.append(chain)
+                cursor = iterator.next
         # --- Send the work product. ---#
-        tree = VectorNodeTree(root=root, branches=branches)
-        return ComputationResult.success(tree)
+        return ComputationResult.success(pawn_node_tree)

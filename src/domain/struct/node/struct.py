@@ -136,5 +136,6 @@ class Node(Struct[T], Generic[T]):
             rear_nodes = rear_nodes + 1
             tail_cursor = tail_cursor.previous
         total_nodes = rear_nodes + vanguard_nodes
+        return total_nodes
         
         

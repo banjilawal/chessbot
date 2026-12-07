@@ -10,11 +10,11 @@ version: 0.0.2
 from __future__ import annotations
 
 from collection import VectorBasis
-from domain import Offset, VectorNode
-from request import TopologyRequest
+from domain import Offset, Pawn, VectorNode
+from request import OffsetTopologyRequest
 
 
-class PawnTopologyRequest(TopologyRequest[Pawn]):
+class PawnTopologyRequest(OffsetTopologyRequest[Pawn]):
     """
      Role:
          -  Messaging
@@ -42,17 +42,7 @@ class PawnTopologyRequest(TopologyRequest[Pawn]):
             root: VectorNode
             offsets: VectorSet
         """
-        super().__init__(id=id)
-        self._root = root
-        self._offsets = offsets
-        
-    @property
-    def root(self) -> VectorNode:
-        return self._root
-    
-    @property
-    def offsets(self) -> VectorBasis:
-        return self._offsets
+        super().__init__(id=id, root=root, offsets=offsets,)
     
     @property
     def basis_name(self) -> str:
