@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== REQUEST.TRANSACTION.COMPUTATION.TOPOLOGY.OFFSET.PAWN PACKAGE ===========#
 
 # Packages
-from .developed import *
 from .table import *
 
 # Modules

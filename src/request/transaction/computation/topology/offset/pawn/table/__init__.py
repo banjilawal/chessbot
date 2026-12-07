@@ -9,9 +9,7 @@ version: 0.0.2
 
 # =========== REQUEST.TRANSACTION.COMPUTATION.TOPOLOGY.OFFSET.PAWN.OPENING PACKAGE ===========#
 
-# Packages
-from .attack import *
-from .maneuver import *
+# Packages*
 
 # Modules
-from .request import OpeningPawnTopologyRequest
+from .table import PawnBasisTable
