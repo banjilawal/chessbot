@@ -19,14 +19,12 @@ from err import VectorNullException
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
 from request import (
-    AddVectorNodeRequest, OffsetTopologyPermissionRequest, OffsetTopologyRequest, PermissionRequest,
-    VectorAdditionRequest
-)
+    AddVectorNodeRequest, OffsetTopologyPermissionRequest, OffsetTreeRequest, VectorAdditionRequest
 from transit import OffsetTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class OffsetTree(Computer[OffsetTopologyRequest]):
+class OffsetTree(Computer[OffsetTreeRequest]):
     """
     Role:
         -   Transaction Worker
@@ -40,7 +38,7 @@ class OffsetTree(Computer[OffsetTopologyRequest]):
         permitter: OffsetTopologyPermissionDispatcher
         
     Provides:
-        -   def execute(request: OffsetTopologyRequest) -> ComputationResult
+        -   def execute(request: OffsetTreeRequest) -> ComputationResult
 
     Super Class:
         Computer
@@ -77,7 +75,7 @@ class OffsetTree(Computer[OffsetTopologyRequest]):
         return cast(OffsetTopologyPermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: OffsetTopologyRequest) -> ComputationResult:
+    def execute(self, request: OffsetTreeRequest) -> ComputationResult:
         """
         Generate a VectorNodeTree.
 
@@ -92,7 +90,7 @@ class OffsetTree(Computer[OffsetTopologyRequest]):
             3.  Otherwise, append the current vector_node_chain into the branches.
             4.  After the iteration, send the solution in the success result.
         Args:
-             request: OffsetTopologyRequest
+             request: OffsetTreeRequest
         Returns:
             ComputationResult[VectorNodeTree]
         Raises:
@@ -120,7 +118,7 @@ class OffsetTree(Computer[OffsetTopologyRequest]):
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(OffsetTopologyRequest, decision.transaction_request)
+        transaction_request = cast(OffsetTreeRequest, decision.transaction_request)
         
         # --- Extract the transaction participants. ---#
         root = transaction_request.root

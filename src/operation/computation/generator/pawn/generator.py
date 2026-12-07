@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import List, Tuple
 
 from collection import VectorBasis
-from domain import Offset, Pawn, Vector, VectorNode
+from domain import Offset, Vector, VectorNode
 from operation import PawnBasisCategory, TreeRequestGenerator
 from request import OffsetTreeRequest
 from util import IdFactory

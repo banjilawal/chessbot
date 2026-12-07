@@ -9,16 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Generic, TypeVar, cast
+from typing import cast
 
-from request import AxisProjectionPermissionRequest, SouthAxisProjectionRequest
+from domain import AxisDelta, Vector, VectorNode
+from request import AxisProjectionPermissionRequest, AxisProjectionRequest, SouthAxisProjectionRequest
+from util import IdFactory
 
-T = TypeVar("T", bound="SouthAxisProjectionRequest")
 
-class SouthAxisProjectionPermissionRequest(
-    AxisProjectionPermissionRequest[T], ABC, Generic[T]
-):
+class SouthAxisProjectionPermissionRequest:
     """
      Role:
          -  Messaging
@@ -27,26 +25,29 @@ class SouthAxisProjectionPermissionRequest(
         1.  Provides ComputationAuthorizer with a job.
 
      Attributes:
-        id: int
-        authorization_applicant: T
 
      Provides:
+            -   def execute(
+                        origin: VectorNode,
+                        delta: Vector = AxisDelta.SOUTH.vector,
+                ) -> AxisProjectionPermissionRequest
 
      Super Class:
-        AxisProjectionPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
-        """
-        Args:
-            id: int
-            authorization_applicant: SouthAxisAxisProjectionRequest
-        """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+
+    def __init__(self,):
+        pass
+        
+
+    
+    @property
+    def authorization_applicant(self) -> SouthAxisProjectionRequest:
+        return cast(SouthAxisProjectionRequest, super().authorization_applicant)
 
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, SouthAxisProjectionPermissionRequest):
+        if isinstance(other, AxisProjectionPermissionRequest):
             return self.id == other.id
         return False

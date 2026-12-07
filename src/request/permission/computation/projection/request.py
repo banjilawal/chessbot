@@ -17,7 +17,10 @@ from request import ComputationPermissionRequest, ProjectionRequest
 
 T = TypeVar("T", bound="ProjectionRequest")
 
-class ProjectionPermissionRequest(ComputationPermissionRequest[T], ABC, Generic[T]):
+class ProjectionPermissionRequest(
+    ComputationPermissionRequest
+    [T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging

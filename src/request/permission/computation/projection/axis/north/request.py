@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import cast
 
-from request import AxisProjectionPermissionRequest, NorthAxisProjectionRequest
+from domain import AxisDelta, Vector, VectorNode
+from request import AxisProjectionPermissionRequest, AxisProjectionRequest, NorthAxisProjectionRequest
+from util import IdFactory
 
 
-class NorthAxisProjectionPermissionRequest(
-    AxisProjectionPermissionRequest[NorthAxisProjectionRequest]
-):
+class NorthAxisProjectionPermissionRequest:
     """
      Role:
          -  Messaging
@@ -25,22 +25,21 @@ class NorthAxisProjectionPermissionRequest(
         1.  Provides ComputationAuthorizer with a job.
 
      Attributes:
-        id: int
-        authorization_applicant: NorthAxisAxisProjectionRequest
 
      Provides:
+            -   def execute(
+                        origin: VectorNode,
+                        delta: Vector = AxisDelta.NORTH.vector,
+                ) -> AxisProjectionPermissionRequest
 
      Super Class:
-        AxisProjectionPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: NorthAxisProjectionRequest):
-        """
-        Args:
-            id: int
-            authorization_applicant: NorthAxisAxisProjectionRequest
-        """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+
+    def __init__(self,):
+        pass
+        
+
     
     @property
     def authorization_applicant(self) -> NorthAxisProjectionRequest:

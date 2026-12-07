@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import cast
 
-from request import AxisProjectionPermissionRequest, EastAxisProjectionRequest
+from domain import AxisDelta, Vector, VectorNode
+from request import AxisProjectionPermissionRequest, AxisProjectionRequest, EastAxisProjectionRequest
+from util import IdFactory
 
 
-class EastAxisProjectionPermissionRequest(
-    AxisProjectionPermissionRequest[EastAxisProjectionRequest]
-):
+class EastAxisProjectionPermissionRequest:
     """
      Role:
          -  Messaging
@@ -25,26 +25,29 @@ class EastAxisProjectionPermissionRequest(
         1.  Provides ComputationAuthorizer with a job.
 
      Attributes:
-        id: int
-        authorization_applicant: EastAxisAxisProjectionRequest
 
      Provides:
-
+            -   def execute(
+                        origin: VectorNode,
+                        delta: Vector = AxisDelta.EAST.vector,
+                ) -> AxisProjectionPermissionRequest
      Super Class:
-        AxisProjectionPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: EastAxisProjectionRequest):
-        """
-        Args:
-            id: int
-            authorization_applicant: EastAxisAxisProjectionRequest
-        """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+
+    def __init__(self,):
+        pass
+        
+    @classmethod
+    def execute
     
     @property
     def authorization_applicant(self) -> EastAxisProjectionRequest:
         return cast(EastAxisProjectionRequest, super().authorization_applicant)
+    
+    @classmethod
+    def east(cls) -> AxisProjectionPermissionRequest:
+        return cls.execute(origin=VectorNode())
 
     def __eq__(self, other):
         if other is self: return True
