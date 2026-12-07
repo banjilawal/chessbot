@@ -9,8 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Any, Generic, TypeVar
+from typing import Any, Optional
 
 from artifcat import OffsetTopologyDecision
 from authorization import OffsetTopologyPermitter
@@ -18,11 +17,8 @@ from request import OffsetTopologyPermissionRequest
 from transit import TopologyPermissionDispatcher
 from util import LoggingLevelRouter
 
-
-T = TypeVar("T", bound="OffsetTopologyPermissionRequest")
-
 class OffsetTopologyPermissionDispatcher(
-    TopologyPermissionDispatcher[T], ABC, Generic[T]
+    TopologyPermissionDispatcher[OffsetTopologyPermissionRequest]
 ):
     """
     Role
@@ -42,12 +38,15 @@ class OffsetTopologyPermissionDispatcher(
        TopologyPermissionDispatcher
     """
     
-    def __init__(self, permitter: OffsetTopologyPermitter[T]):
+    def __init__(
+            self,
+            permitter: Optional[OffsetTopologyPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[OffsetTopologyPermitter]
         """
-        super().__init__(permitter=permitter)
+        super().__init__(permitter=permitter or OffsetTopologyPermitter())
 
     
     @LoggingLevelRouter.monitor

@@ -11,18 +11,18 @@ from __future__ import annotations
 
 from typing import List, Optional, cast
 
-from artifcat import ComputationResult
+from artifcat import ComputationResult, MethodResultType
 from collection import VectorNodeChain, VectorNodeTree
 from controller import VectorComputationController
 from domain import Vector, VectorNode
-from fabrication import VectorBuilder
+from err import VectorNullException
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
 from request import (
-    AddVectorNodeRequest, AxisProjectionPermissionRequest, OffsetTopologyRequest, PermissionRequest,
+    AddVectorNodeRequest, OffsetTopologyPermissionRequest, OffsetTopologyRequest, PermissionRequest,
     VectorAdditionRequest
 )
-from transit import ComputationPermissionDispatcher
+from transit import OffsetTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -35,40 +35,34 @@ class Offsetter(Computer[OffsetTopologyRequest]):
         1.  Executes a ComputationRequest
 
     Attributes:
-        vector_builder: VectorBuilder
-        permitter: ComputationPermissionDispatcher
+        compute: VectorComputationController
+        vector_node_inserter: VectorNodeInsertionMicroservice
+        permitter: OffsetTopologyPermissionDispatcher
         
     Provides:
-        -   def execute(request: T) -> ComputationResult
+        -   def execute(request: OffsetTopologyRequest) -> ComputationResult
 
     Super Class:
-        TopologyComputer
+        Computer
     """
-    _vector_builder: VectorBuilder
     _compute: VectorComputationController
     _vector_node_inserter: VectorNodeInsertionMicroservice
     
     def __init__(
-            self, permitter: ComputationPermissionDispatcher,
-            vector_builder: Optional[VectorBuilder] | None = None,
+            self,
             compute: Optional[VectorComputationController] | None = None,
+            permitter: Optional[OffsetTopologyPermissionDispatcher] | None = None,
             vector_node_inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
     ):
         """
         Args:
-            permitter: ComputationPermissionDispatcher
-            vector_builder: Optional[VectorBuilder]
-            compute: Optional[VectorComputationController] 
-            vector_node_inserter: Optional[VectorNodeInsertionMicroservice] 
+            compute: Optional[VectorComputationController]
+            permitter: Optional[OffsetTopologyPermissionDispatcher]
+            vector_node_inserter: Optional[VectorNodeInsertionMicroservice]
         """
-        super().__init__(permitter=permitter)
-        self._vector_builder = vector_builder or VectorBuilder()
+        super().__init__(permitter=permitter or OffsetTopologyPermissionDispatcher())
         self._compute = compute or VectorComputationController()
         self._vector_node_inserter = vector_node_inserter or VectorNodeInsertionMicroservice()
-        
-    @property
-    def vector_builder(self) -> VectorBuilder:
-        return self._vector_builder
     
     @property
     def compute(self) -> VectorComputationController:
@@ -79,13 +73,13 @@ class Offsetter(Computer[OffsetTopologyRequest]):
         return self._vector_node_inserter
     
     @property
-    def permitter(self) -> ComputationPermissionDispatcher:
-        return cast(ComputationPermissionDispatcher, super().permitter)
+    def permitter(self) -> OffsetTopologyPermissionDispatcher:
+        return cast(OffsetTopologyPermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
     def execute(self, request: OffsetTopologyRequest) -> ComputationResult:
         """
-        Generate a VectorNodeTree..
+        Generate a VectorNodeTree.
 
         Action:
             1.  Send an exception chain in the ComputationResult if either the request
@@ -108,13 +102,14 @@ class Offsetter(Computer[OffsetTopologyRequest]):
         
         # --- Get work authorization. ---#
         decision = self.permitter.execute(
-            candidate=PermissionRequest(
+            candidate=OffsetTopologyPermissionRequest(
                 authorization_applicant=request,
                 id=IdFactory.next_id(class_name="Request")
             )
         )
         # Handle the case that the request is not authorized.
         if decision.request_is_denied:
+            # Send an exception chain in the result.
             return ComputationResult.failure(
                 OffsetterException(
                     cls_mthd=method,
@@ -133,7 +128,7 @@ class Offsetter(Computer[OffsetTopologyRequest]):
         branches: List[VectorNodeChain] = []
         u = root.content
         
-        # Handle the case that the root is empty
+        # Handle the case that the root_node does not contain a Vector.
         if u is None:
             # Send an exception chain in the result.
             return ComputationResult.failure(

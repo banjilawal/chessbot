@@ -9,15 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Generic, TypeVar
 
 from request import TopologyPermissionRequest, OffsetTopologyRequest
 
-T = TypeVar("T", bound="OffsetTopologyRequest")
-
 class OffsetTopologyPermissionRequest(
-    TopologyPermissionRequest[T], ABC, Generic[T]
+    TopologyPermissionRequest[OffsetTopologyRequest]
 ):
     """
      Role:
@@ -36,11 +32,15 @@ class OffsetTopologyPermissionRequest(
         TopologyPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: OffsetTopologyRequest,
+    ):
         """
         Args:
             id: int
-            authorization_applicant: T
+           authorization_applicant: OffsetTopologyRequest
         """
         super().__init__(id=id, authorization_applicant=authorization_applicant)
 
