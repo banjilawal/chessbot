@@ -9,15 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Generic, TypeVar
+from typing import cast
 
-from request import QuadrantProjectionRequest, ProjectionPermissionRequest
+from domain import QuadrantStepFunction, VectorNode
+from request import PermissionRequest, QuadrantProjectionRequest
+from util import IdFactory
 
-T = TypeVar("T", bound="QuadrantProjectionRequest")
 
 class QuadrantProjectionPermissionRequest(
-    ProjectionPermissionRequest[T], Generic[T]
+    PermissionRequest[QuadrantProjectionRequest]
 ):
     """
      Role:
@@ -28,7 +28,7 @@ class QuadrantProjectionPermissionRequest(
 
      Attributes:
         id: int
-        authorization_applicant: T
+        authorization_applicant: QuadrantProjectionRequest
 
      Provides:
 
@@ -36,13 +36,72 @@ class QuadrantProjectionPermissionRequest(
         ProjectionPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: QuadrantProjectionRequest,
+    ):
         """
         Args:
             id: int
-            authorization_applicant: T
+            authorization_applicant: QuadrantProjectionRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id,
+            authorization_applicant=authorization_applicant
+        )
+        
+    @property
+    def authorization_applicant(self) -> QuadrantProjectionRequest:
+        return cast(QuadrantProjectionRequest, super().authorization_applicant)
+    
+    @classmethod
+    def northeast(cls, origin: VectorNode) -> QuadrantProjectionPermissionRequest:
+        return QuadrantProjectionPermissionRequest(
+            id=IdFactory.next_id(class_name="PermissionRequest"),
+            authorization_applicant=QuadrantProjectionRequest(
+                origin=origin,
+                slope=QuadrantStepFunction.SOUTHEAST.slope,
+                x_step=QuadrantStepFunction.SOUTHEAST.x_step,
+                id=IdFactory.next_id(class_name="ProjectionRequest"),
+            )
+        )
+    
+    @classmethod
+    def northwest(cls, origin: VectorNode) -> QuadrantProjectionPermissionRequest:
+        return QuadrantProjectionPermissionRequest(
+            id=IdFactory.next_id(class_name="PermissionRequest"),
+            authorization_applicant=QuadrantProjectionRequest(
+                origin=origin,
+                slope=QuadrantStepFunction.NORTHWEST.slope,
+                x_step=QuadrantStepFunction.NORTHWEST.x_step,
+                id=IdFactory.next_id(class_name="ProjectionRequest"),
+            )
+        )
+        
+    @classmethod
+    def southeast(cls, origin: VectorNode) -> QuadrantProjectionPermissionRequest:
+        return QuadrantProjectionPermissionRequest(
+            id=IdFactory.next_id(class_name="PermissionRequest"),
+            authorization_applicant=QuadrantProjectionRequest(
+                origin=origin,
+                slope=QuadrantStepFunction.SOUTHEAST.slope,
+                x_step=QuadrantStepFunction.SOUTHEAST.x_step,
+                id=IdFactory.next_id(class_name="ProjectionRequest")
+            )
+        )
+        
+    @classmethod
+    def southwest(cls, origin: VectorNode) -> QuadrantProjectionPermissionRequest:
+        return QuadrantProjectionPermissionRequest(
+            id=IdFactory.next_id(class_name="PermissionRequest"),
+            authorization_applicant=QuadrantProjectionRequest(
+                origin=origin,
+                slope=QuadrantStepFunction.SOUTHWEST.slope,
+                x_step=QuadrantStepFunction.SOUTHWEST.x_step,
+                id=IdFactory.next_id(class_name="ProjectionRequest")
+            )
+        )
 
     def __eq__(self, other):
         if other is self: return True
