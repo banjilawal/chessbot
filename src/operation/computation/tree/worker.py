@@ -18,7 +18,7 @@ from request import TreeRequest
 from util import LoggingLevelRouter
 
 
-class TreeComputer:
+class Tree:
     """
     Role:
         -   Transaction Worker

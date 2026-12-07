@@ -26,7 +26,7 @@ from transit import OffsetTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class Offsetter(Computer[OffsetTopologyRequest]):
+class OffsetTree(Computer[OffsetTopologyRequest]):
     """
     Role:
         -   Transaction Worker

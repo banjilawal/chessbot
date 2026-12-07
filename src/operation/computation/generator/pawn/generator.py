@@ -13,7 +13,7 @@ from typing import List, Tuple
 
 from collection import VectorBasis
 from domain import Offset, Pawn, Vector, VectorNode
-from request import PawnTopologyRequest
+from request import PawnTopologyCategory, PawnTopologyRequest
 from util import IdFactory
 
 
@@ -37,39 +37,43 @@ class PawnTreeRequestGenerator([Pawn]):
         TreeRequestGenerator
      """
     _root: VectorNode
-    _basis_type: str
+    _category: PawnTopologyCategory
     
     def __init__(
             self,
             root: VectorNode,
-            basis_type: str ,
+            category: PawnTopologyCategory,
     ):
         """
         Args:
             root: VectorNode
-            step_function: Optional[QuadrantProjector]
+            category: PawnTopologyCategory
         """
         self._root = root
-        self._basis_type = basis_type
+        self._category = category
         
     @property
     def root(self) -> VectorNode:
         return self._root
     
     @property
-    def basis_type(self) -> str:
-        return self._basis_type
+    def category(self) -> PawnTopologyCategory:
+        return self._category
     
     @property
     def basis(self) -> VectorBasis:
-        vector_list: List[Vector] = []
-        if self.basis_type == "opening":
-            vector_list = Offset.OPENING_PAWN_MANEUVER.basis.to_list
-            vector_list.extend(Offset.OPENING_PAWN_ATTACK.basis.to_list)
-        if self.basis_type == "developed":
-            vector_list = Offset.DEVELOPED_PAWN_MANEUVER.basis.to_list
-            vector_list.extend(Offset.DEVELOPED_PAWN_ATTACK.basis.to_list)
-        return VectorBasis(Tuple(vector_list))
+        vectors: List[Vector] = []
+        
+        # Fill the list for a pawn which is opening.
+        if self.category == PawnTopologyCategory.OPENING:
+            vectors = Offset.OPENING_PAWN_MANEUVER.basis.to_list
+            vectors.extend(Offset.OPENING_PAWN_ATTACK.basis.to_list)
+        # Fill the list for a pawn which has already moved.
+        if self.category == PawnTopologyCategory.DEVELOPED:
+            vectors = Offset.DEVELOPED_PAWN_MANEUVER.basis.to_list
+            vectors.extend(Offset.DEVELOPED_PAWN_ATTACK.basis.to_list)
+        # Send the basis set.
+        return VectorBasis(Tuple(vectors))
         
     @property
     def pawn_topology_request(self) -> PawnTopologyRequest:

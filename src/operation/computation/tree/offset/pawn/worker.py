@@ -12,10 +12,9 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorNodeTree
-from controller import VectorComputationController
+from collection import VectorNodeTree
 from operation import Computer
-from operation.computation.offsetter import Offsetter
+from operation.computation.tree.offset import OffsetTree
 from request import OffsetTopologyPermissionRequest, PawnTopologyRequest
 from transit import OffsetTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
@@ -40,11 +39,11 @@ class PawnOffsetter(Computer[PawnTopologyRequest]):
     Super Class:
         Computer
     """
-    _offsetter: Offsetter
+    _offsetter: OffsetTree
     
     def __init__(
             self,
-            offsetter: Optional[Offsetter] | None = None,
+            offsetter: Optional[OffsetTree] | None = None,
     ):
         """
         Args:
@@ -52,10 +51,10 @@ class PawnOffsetter(Computer[PawnTopologyRequest]):
             permitter: Optional[OffsetTopologyPermissionDispatcher]
         """
         super().__init__(permitter=offsetter or OffsetTopologyPermissionDispatcher())
-        self._offsetter = offsetter or Offsetter()
+        self._offsetter = offsetter or OffsetTree()
     
     @property
-    def offsetter(self) -> Offsetter:
+    def offsetter(self) -> OffsetTree:
         return self._offsetter
 
     @property

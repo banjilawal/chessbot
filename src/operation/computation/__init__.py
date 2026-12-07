@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .generator import *
-from .offsetter import *
+from operation.computation.tree.offset import *
 from .projection import *
 from .sequencer import *
 from .topology import *

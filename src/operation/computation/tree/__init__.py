@@ -10,6 +10,6 @@ version: 0.0.2
 # =========== OPERATION.COMPUTATION.TREE PACKAGE ===========#
 
 # Packages
-
+from .offset import *
 # Modules
-from .worker import TreeComputer
+from .worker import Tree

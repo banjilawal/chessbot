@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
-from operation import TopologyComputer, TreeComputer
+from operation import TopologyComputer, Tree
 from request import TraversalTopologyRequest
 from transit import TraversalTopologyPermissionDispatcher
 from util import LoggingLevelRouter
@@ -39,12 +39,12 @@ class TraversalTopology(TopologyComputer[T], ABC, Generic[T]):
     Super Class:
         TopologyComputer
     """
-    _tree_computer: TreeComputer
+    _tree_computer: Tree
     
     def __init__(
             self,
             permitter: TraversalTopologyPermissionDispatcher,
-            tree_computer: Optional[TreeComputer] | None = None,
+            tree_computer: Optional[Tree] | None = None,
     ):
         """
         Args:
@@ -52,10 +52,10 @@ class TraversalTopology(TopologyComputer[T], ABC, Generic[T]):
             tree_computer: Optional[TreeComputer]
         """
         super().__init__(permitter=permitter)
-        self._tree_computer = tree_computer or TreeComputer()
+        self._tree_computer = tree_computer or Tree()
         
     @property
-    def tree_computer(self) -> TreeComputer:
+    def tree_computer(self) -> Tree:
         return self._tree_computer
     
     @property

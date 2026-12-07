@@ -11,6 +11,7 @@ version: 0.0.2
 
 # Packages
 from .bishop import *
+from .pawn import *
 from .queen import *
 from .rook import *
 
