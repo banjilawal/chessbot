@@ -9,13 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Optional, cast
 
 from artifcat import ComputationResult
 from domain import Vector, VectorBlueprint, VectorNode
 from err import VectorNullException
 from operation import SpaceProjector
-from request import QuadrantProjectionPermissionRequest, QuadrantProjectionRequest, VectorBuildRequest
+from request import (
+    QuadrantProjectionPermissionRequest, QuadrantProjectionRequest, VectorBuildRequest
+)
 from transit import VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
@@ -31,7 +33,7 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
             We want to find some invariant only in terms of x that gives us all the ys.
         2.`Let us consider x in non-negative integers, {0, 1, 2,3,.,n} we know that
                 x_i <= x_j < x_n.
-        3.`The start of the X sequence is
+        3.`The start of the X quadrantProjection is
                 X_0 = 0,
                 X_1 = 1,
                 x_2 = 2
@@ -57,6 +59,7 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
                 - V.y = U.x + delta.y
 
     Attributes:
+        permitter: QuadrantProjectionPermissionDispatcher
 
     Provides:
         def execute(request: QuadrantProjectionRequest) -> ComputationResult
@@ -65,11 +68,18 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
         SpaceProjector
     """
     
-    def __init__(self):
+    def __init__(
+            self,
+            permitter: Optional[QuadrantProjectionPermissionDispatcher] | None = None,
+    ):
         """
         Args:
         """
-        super().__init__()
+        super().__init__(permitter=permitter or QuadrantProjectionPermissionDispatcher())
+        
+    @property
+    def permitter(self) -> QuadrantProjectionPermissionDispatcher:
+        return cast(QuadrantProjectionPermissionDispatcher, super().permitter)
 
     @LoggingLevelRouter.monitor
     def execute(self, request: QuadrantProjectionRequest) -> ComputationResult:
@@ -111,8 +121,25 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(QuadrantProjectionRequest, decision.transaction_request)
+        transaction_request =  decision.transaction_request
         
+        # Handle the case that the transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return ComputationResult.failure(
+                exception=QuadrantProjectorException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=QuadrantProjectorException.MSG,
+                    err_code=QuadrantProjectorException.ERR_CODE,
+                    ex=QuadrantProjectionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=QuadrantProjectionRequestNullException.MSG,
+                        err_code=QuadrantProjectionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
         slope = transaction_request.slope
@@ -162,13 +189,13 @@ class QuadrantProjector(SpaceProjector[QuadrantProjectionRequest]):
             )
         v = cast(Vector, build.payload)
         node = VectorNode()
-        
-        # --- Set the precedence between node and origin ---#
+        # --- Set the order between node and origin. ---#
         if (v.x >= u.x and v.y >= u.y) or (v.x >= u.x and v.y < u.y):
             node = VectorNode(content=v, previous=origin)
             origin.next = node
         if (v.x < u.x and v.y < u.x) or (v.x < u.x and v.y >= u.y):
             node = VectorNode(content=v, next=origin)
             origin.previous = node
+            
         # --- Forward the work product to the caller. ---#
         return ComputationResult.success(node)

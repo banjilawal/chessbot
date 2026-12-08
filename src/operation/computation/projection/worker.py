@@ -32,6 +32,7 @@ class SpaceProjector(Computer[T], Generic[T]):
     Attributes:
         vector_builder: VectorBuilder
         compute: VectorComputationController
+        permitter: SpaceProjectionPermissionDispatcher
 
     Provides:
         def execute(request: T) -> ComputationResult
@@ -45,6 +46,7 @@ class SpaceProjector(Computer[T], Generic[T]):
     
     def __init__(
             self,
+            permitter: SpaceProjectionPermissionDispatcher,
             vector_builder: Optional[VectorBuilder] | None = None,
             compute: Optional[VectorComputationController] | None = None,
     ):
@@ -53,7 +55,7 @@ class SpaceProjector(Computer[T], Generic[T]):
             vector_builder: Optional[VectorBuilder]
             compute: Optional[VectorComputationController]
         """
-        super().__init__()
+        super().__init__(permitter=permitter)
         self._vector_builder = vector_builder or VectorBuilder()
         self._compute = compute or VectorComputationController()
         
