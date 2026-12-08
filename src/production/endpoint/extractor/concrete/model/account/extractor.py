@@ -25,7 +25,7 @@ class AccountExtractor(ModelExtractor[Account]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a concrete Account which a client can use directly.
+        1.  Delivers an Account which can be used directly.
 
     Attributes:
         dispatcher: AccountValidationDispatcher
@@ -47,12 +47,13 @@ class AccountExtractor(ModelExtractor[Account]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[Account]:
         """
-        Extract an Account safe to use.
-
+        Deliver a safe Account to a client.
+        
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the Account from the result then send it to the client.
+            1.  Send an exception chain in the ValidationResult if either:
+                    -   The dispatcher
+                    -   The object is null
+            2.  Otherwise, send the Account instance in the success result.
         Args:
             candidate: Any
         Result:
@@ -81,7 +82,7 @@ class AccountExtractor(ModelExtractor[Account]):
         carrier = cast(AccountCarrier, validation.payload)
         
         # Handle the case that the carrier does not have a concrete product.
-        if not carrier.has_model:
+        if not carrier.has_concrete_item:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountExtractorException(

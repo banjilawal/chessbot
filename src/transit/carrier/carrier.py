@@ -65,7 +65,7 @@ class EntityCarrier(ABC, Generic[T]):
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
                 self._model is not None and
                 self._blueprint is None

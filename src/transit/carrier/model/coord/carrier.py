@@ -56,12 +56,12 @@ class CoordCarrier(ModelCarrier[Coord]):
     def entity(self) -> Optional[Coord | CoordBlueprint]:
         if self.is_empty:
             return None
-        if self.has_model:
+        if self.has_concrete_item:
             return self._model
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
                 self._model is not None and
                 self._blueprint is None and
@@ -71,7 +71,7 @@ class CoordCarrier(ModelCarrier[Coord]):
     @property
     def has_blueprint(self) -> bool:
         return (
-                not self.has_model and
+                not self.has_concrete_item and
                 isinstance(self._blueprint, CoordBlueprint)
         )
  

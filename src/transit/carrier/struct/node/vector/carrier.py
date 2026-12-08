@@ -53,14 +53,14 @@ class VectorNodeCarrier(NodeCarrier[VectorNode]):
     
     @property
     def entity(self) -> Optional[VectorNode | VectorNodeBlueprint]:
-        if self.has_model:
+        if self.has_concrete_item:
             return self._model
         if self.has_blueprint:
             return self._blueprint
         return None
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
                 self._blueprint is None and
                 self._model is not None and
@@ -70,7 +70,7 @@ class VectorNodeCarrier(NodeCarrier[VectorNode]):
     @property
     def has_blueprint(self) -> bool:
         return (
-                not self.has_model and
+                not self.has_concrete_item and
                 self._blueprint is not None and
                 isinstance(self._blueprint, VectorNodeBlueprint)
         )
@@ -85,7 +85,7 @@ class VectorNodeCarrier(NodeCarrier[VectorNode]):
     
     @property
     def is_consistent(self) -> bool:
-        return self.size == 1 and self.has_model or self.has_blueprint
+        return self.size == 1 and self.has_concrete_item or self.has_blueprint
     
     @property
     def size(self) -> int:

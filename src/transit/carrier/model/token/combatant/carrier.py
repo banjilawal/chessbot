@@ -59,7 +59,7 @@ class CombatantTokenCarrier(TokenCarrier[CombatantToken]):
         return None
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return isinstance(self.entity, CombatantToken)
     
     @property

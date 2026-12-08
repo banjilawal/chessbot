@@ -102,7 +102,7 @@ class TokenBuildResponse(ModelBuildResponse[TokenBuildRequest]):
         if (
             carrier is None or
             carrier.is_empty or
-            not carrier.has_model
+            not carrier.has_concrete_item
         ):
             return None
         return carrier

@@ -92,7 +92,7 @@ class PlayerBinderInsertionResponse(
         ):
             return None
         # Handle the case that there is no binder in the carrier.
-        if not carrier.has_model:
+        if not carrier.has_concrete_item:
             return None
         # --- Extract the binder. ---#
         binder = cast(PlayerBinder, carrier.entity)

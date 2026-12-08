@@ -57,7 +57,7 @@ class ChartCarrier(StructCarrier[T], ABC, Generic[T]):
         entity = super().entity
         if entity is None:
             return None
-        if self.has_model:
+        if self.has_concrete_item:
             return cast(T, entity)
         return cast(ChartBlueprint[T], super().entity)
     

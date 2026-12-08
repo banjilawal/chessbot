@@ -101,7 +101,7 @@ class AccountValidationService(ValidationMicroservice[Account]):
         carrier = cast(AccountCarrier, result.payload)
         
         # Handle the case that the carrier has the wrong product.
-        if not carrier.has_model:
+        if not carrier.has_concrete_item:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountValidationServiceException(

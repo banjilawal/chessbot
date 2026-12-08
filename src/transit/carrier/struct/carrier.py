@@ -56,13 +56,13 @@ class StructCarrier(EntityCarrier[T], ABC, Generic[T]):
                 self.is_not_consistent
         ):
             return None
-        if self.has_model:
+        if self.has_concrete_item:
             return cast(T, super().entity)
         return cast(StructBlueprint[T], super().entity)
     
     @property
     @abstractmethod
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         pass
     
     @property

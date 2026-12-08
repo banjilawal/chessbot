@@ -217,7 +217,7 @@ class KingTokenEnvelopeConsumer(
         
         # --- Forward the appropriate work product to the caller. ---#
         # The client wants a safe KingToken.
-        if safe.prime_extract.reference.has_model:
+        if safe.prime_extract.reference.has_concrete_item:
             model = KingToken(
                 id=safe.id,
                 team=safe.team,

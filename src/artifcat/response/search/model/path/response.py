@@ -88,7 +88,7 @@ class PathSearchResponse(ModelSearchResponse[Path]):
         ):
             return None
         # Handle the case that there is no model in the carrier.
-        if not carrier.has_model:
+        if not carrier.has_concrete_item:
             return None
         # --- Extract the model. ---#
         model = cast(Path, carrier.entity)

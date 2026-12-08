@@ -52,12 +52,12 @@ class VectorCarrier(ModelCarrier[Vector]):
     
     @property
     def entity(self) -> Optional[Vector | VectorBlueprint]:
-        if self.has_model:
+        if self.has_concrete_item:
             return self._model
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
                 self._model is not None and
                 self._blueprint is None and
@@ -67,7 +67,7 @@ class VectorCarrier(ModelCarrier[Vector]):
     @property
     def has_blueprint(self) -> bool:
         return (
-                not self.has_model and
+                not self.has_concrete_item and
                 isinstance(self._blueprint, VectorBlueprint)
         )
      

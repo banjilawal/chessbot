@@ -136,7 +136,7 @@ class GamePlayerArchetypeBinderValidator:
                 )
             )
         game_carrier = cast(GameCarrier, game_validation.payload)
-        if not game_carrier.has_model:
+        if not game_carrier.has_concrete_item:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 GamePlayerArchetypeBinderValidatorException(
@@ -228,7 +228,7 @@ class GamePlayerArchetypeBinderValidator:
                     )
                 )
             player_carrier = cast(PlayerCarrier, player_validation.payload)
-            if not player_carrier.has_model:
+            if not player_carrier.has_concrete_item:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(
                     GamePlayerArchetypeBinderValidatorException(

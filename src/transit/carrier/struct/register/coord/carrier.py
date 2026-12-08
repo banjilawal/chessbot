@@ -52,21 +52,21 @@ class CoordRegisterCarrier(RegisterCarrier[CoordRegister]):
         entity = super().entity
         if entity is None:
             return None
-        if self.has_model:
+        if self.has_concrete_item:
             return cast(CoordRegister, entity)
         return cast(CoordRegister, entity)
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
-                super().has_model is None and
+                super().has_concrete_item is None and
                 isinstance(self.entity, CoordRegister)
         )
     
     @property
     def has_blueprint(self) -> bool:
         return (
-                not self.has_model and
+                not self.has_concrete_item and
                 isinstance(self.entity, CoordRegisterBlueprint)
         )
     

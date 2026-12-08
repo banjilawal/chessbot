@@ -92,7 +92,7 @@ class ParticipationInsertionResponse(
         ):
             return None
         # Handle the case that there is no chart in the carrier.
-        if not carrier.has_model:
+        if not carrier.has_concrete_item:
             return None
         # --- Extract the chart. ---#
         chart = cast(Participation, carrier.entity)

@@ -92,7 +92,7 @@ class VectorRegisterSearchResponse(
         ):
             return None
         # Handle the case that there is no register in the carrier.
-        if not carrier.has_model:
+        if not carrier.has_concrete_item:
             return None
         # --- Extract the register. ---#
         register = cast(VectorRegister, carrier.entity)

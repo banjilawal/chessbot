@@ -52,21 +52,21 @@ class SquareRegisterCarrier(RegisterCarrier[SquareRegister]):
         entity = super().entity
         if entity is None:
             return None
-        if self.has_model:
+        if self.has_concrete_item:
             return cast(SquareRegister, entity)
         return cast(SquareRegister, entity)
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
-                super().has_model is None and
+                super().has_concrete_item is None and
                 isinstance(self.entity, SquareRegister)
         )
     
     @property
     def has_blueprint(self) -> bool:
         return (
-                not self.has_model and
+                not self.has_concrete_item and
                 isinstance(self.entity, SquareRegisterBlueprint)
         )
     

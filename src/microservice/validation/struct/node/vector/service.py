@@ -98,7 +98,7 @@ class VectorNodeValidationService(
                 )
             )
         carrier = cast(VectorNodeCarrier, result.payload)
-        if not carrier.has_model:
+        if not carrier.has_concrete_item:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 VectorNodeValidationServiceException(

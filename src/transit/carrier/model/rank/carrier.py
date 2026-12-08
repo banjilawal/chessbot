@@ -58,12 +58,12 @@ class RankCarrier(ModelCarrier[T], Generic[T]):
     def entity(self) -> Optional[T | RankBlueprint[T]]:
         if self.is_empty:
             return None
-        if self.has_model:
+        if self.has_concrete_item:
             return self._model
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
                 self._model is not None and
                 self._blueprint is None
@@ -77,6 +77,6 @@ class RankCarrier(ModelCarrier[T], Generic[T]):
         )
     
     def extract_blueprint(self) -> Optional[RankBlueprint[T]]:
-        if self.is_empty or self.has_model:
+        if self.is_empty or self.has_concrete_item:
             return None
         return self._blueprint

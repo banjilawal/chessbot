@@ -56,12 +56,12 @@ class StalemateEncounterCarrier(EncounterCarrier[StalemateEncounter]):
     def entity(self) -> Optional[StalemateEncounter | StalemateEncounterBlueprint]:
         if self.is_empty:
             return None
-        if self.has_model:
+        if self.has_concrete_item:
             return self._model
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
                 self._model is not None and
                 self._blueprint is None and
@@ -71,7 +71,7 @@ class StalemateEncounterCarrier(EncounterCarrier[StalemateEncounter]):
     @property
     def has_blueprint(self) -> bool:
         return (
-                not self.has_model and
+                not self.has_concrete_item and
                 isinstance(self._blueprint, StalemateEncounterBlueprint)
         )
     

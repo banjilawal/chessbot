@@ -64,7 +64,7 @@ class PrimeExtract(ABC, Generic[T]):
     @property
     def recipient_wants_model(self) -> bool:
         return (
-                self._reference.has_model and
+                self._reference.has_concrete_item and
                 self.secure_blueprint_exists
         )
     
