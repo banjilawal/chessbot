@@ -9,14 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Optional, cast
 
+from artifcat import ComputationResult
 from domain import Vector, VectorNode
-from err import AxisProjectorException, VectorNullException
-
-from artifcat import ComputationResult, MethodResultType
 from operation import SpaceProjector
 from request import AxisProjectionPermissionRequest, AxisProjectionRequest, VectorAdditionRequest
+from transit import AxisProjectionPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -44,6 +43,7 @@ class AxisProjector(SpaceProjector[AxisProjectionRequest]):
                 - V.y = U.x + delta.y
 
     Attributes:
+        permitter: AxisProjectionPermissionDispatcher
 
     Provides:
         def execute(request: AxisProjectionRequest) -> ComputationResult
@@ -52,11 +52,19 @@ class AxisProjector(SpaceProjector[AxisProjectionRequest]):
         SpaceProjector
     """
     
-    def __init__(self):
+    def __init__(
+            self,
+            permitter: Optional[AxisProjectionPermissionDispatcher] | None = None,
+    ):
         """
         Args:
+            permitter: Optional[AxisProjectionPermissionDispatcher]
         """
-        super().__init__()
+        super().__init__(permitter=permitter or AxisProjectionPermissionDispatcher())
+        
+    @property
+    def permitter(self) -> AxisProjectionPermissionDispatcher:
+        return cast(AxisProjectionPermissionDispatcher, super().permitter)
 
     @LoggingLevelRouter.monitor
     def execute(self, request: AxisProjectionRequest) -> ComputationResult:
@@ -98,8 +106,25 @@ class AxisProjector(SpaceProjector[AxisProjectionRequest]):
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(AxisProjectionRequest, decision.transaction_request)
+        transaction_request = decision.transaction_request
         
+        # Handle the case that the transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return ComputationResult.failure(
+                exception=QuadrantProjectorException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=QuadrantProjectorException.MSG,
+                    err_code=QuadrantProjectorException.ERR_CODE,
+                    ex=QuadrantRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=QuadrantRequestNullException.MSG,
+                        err_code=QuadrantRequestNullException.ERR_CODE,
+                    )
+                )
+            )
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
         delta = transaction_request.delta
@@ -146,13 +171,13 @@ class AxisProjector(SpaceProjector[AxisProjectionRequest]):
             )
         v = cast(Vector, computation.payload)
         node = VectorNode()
-        
-        # --- Set the precedence between node and origin ---#
+        # --- Set the order between node and origin ---#
         if (delta.x >= 0 and delta.y == 0) or (delta.x == 0 and delta.y >= 0):
             node = VectorNode(content=v, previous=origin)
             origin.next = node
         if (delta.x < 0 and delta.y == 0 )or (delta.x == 0 and delta.y < 0):
             node = VectorNode(content=v, next=origin)
             origin.previous = node
+            
         # --- Forward the work product to the caller. ---#
         return ComputationResult.success(node)
