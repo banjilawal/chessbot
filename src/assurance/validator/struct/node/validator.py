@@ -1,7 +1,7 @@
-# src/assurance/validator/struct/chart/validator.py
+# src/assurance/validator/struct/node/validator.py
 
 """
-Module: assurance.validator.struct.chart.validator
+Module: assurance.validator.struct.node.validator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,15 +13,15 @@ from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar, cast
 
 from artifcat import ValidationResult
-from assurance import ChartValidationLoader, ChartLayerToolkit, StructValidator
-from domain import Chart
-from transit import ChartCarrier
+from assurance import NodeValidationLoader, NodeLayerToolkit, StructValidator
+from domain import Node
+from transit import NodeCarrier
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="Chart")
+T = TypeVar("T", bound="Node")
 
 
-class ChartValidator(StructValidator[T], ABC, Generic[T]):
+class NodeValidator(StructValidator[T], ABC, Generic[T]):
     """
     Role
         - Integrity Assurance Worker
@@ -31,7 +31,7 @@ class ChartValidator(StructValidator[T], ABC, Generic[T]):
         2.  Run safety checks on structs and blueprints inside an EntityCarrier's payload.
 
     Attributes:
-        loader: ChartLoader[T]
+        loader: NodeLoader[T]
 
     Provides:
         -   def execute(candidate: Any) -> ValidationResult[StructCarrier[T]]:
@@ -40,32 +40,28 @@ class ChartValidator(StructValidator[T], ABC, Generic[T]):
         StructValidator
     """
     
-    def __init__(self, loader: ChartValidationLoader[T]):
+    def __init__(self, loader: NodeValidationLoader[T]):
         """
         Args:
-            loader: ChartLoader[T]
+            loader: NodeLayerToolkit[T]
         """
         super().__init__(loader=loader)
     
     @property
-    def loader(self) -> ChartValidationLoader[T]:
-        return cast(ChartValidationLoader[T], super().loader)
-    
-    @property
-    def toolkit(self) -> ChartLayerToolkit[T]:
-        return self.loader.toolkit
+    def toolkit(self) -> NodeLayerToolkit[T]:
+        return cast(NodeLayerToolkit[T], super().toolkit)
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[ChartCarrier[T]]:
+    def execute(self, candidate: Any) -> ValidationResult[NodeCarrier[T]]:
         """
         Verify the candidate is an EntityCarrier whose payload is safe.
         Args:
             candidate: Any
         Returns:
-           ValidationResult[ChartCarrier[T]]
+           ValidationResult[NodeCarrier[T]]
         Raises:
-            ChartValidatorException
+            NodeValidatorException
         """
         pass
     

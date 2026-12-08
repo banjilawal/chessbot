@@ -12,16 +12,18 @@ from __future__ import annotations
 from typing import Any, List, Optional, cast
 
 from artifcat import VectorAdditionDecision
-from bootstrap import VectorComputationAuthorizationLoader
+from bootstrap import VectorAuthorizationLoader
 
 from domain import Vector
 from microservice import VectorValidationService
-from request import VectorAdditionPermissionRequest
+from request import VectorAdditionPermissionRequest, VectorAdditionRequest, VectorValidationRequest
 from transit import VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
 class VectorAdditionAuthorizationLoader(
-    VectorComputationAuthorizationLoader[VectorAdditionPermissionRequest]
+    VectorAuthorizationLoader[
+        VectorAdditionPermissionRequest
+    ]
 ):
     """
     Role:
@@ -38,18 +40,12 @@ class VectorAdditionAuthorizationLoader(
     Super Class:
         VectorComputationAuthorizationLoader
     """
-    _validation_service: VectorValidationService
     
-    def __init__(
-            self,
-            validation_service: Optional[VectorValidationService] | None = None,
-    ):
+    def __init__(self):
         """
         Args:
-            validation_service: Optional[VectorValidationService]
         """
         super().__init__()
-        self._validation_service = validation_service or VectorValidationService()
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> VectorAdditionDecision:
@@ -112,7 +108,7 @@ class VectorAdditionAuthorizationLoader(
             )
         # Handle the case that the applicant signature is wrong.
         applicant_signature = self.priming_validator.execute(
-            candidate=permission_form.authorization_applicant.vector_applicant,
+            candidate=permission_form.authorization_applicant,
             target_model=VectorAdditionRequest,
             null_exception=VectorAdditionRequestNullException()
         )
@@ -147,7 +143,7 @@ class VectorAdditionAuthorizationLoader(
         # --- PROCESS_THE_VECTTOR_CANDIDATE_ATTRIBUTE. ---#
         vectors: List[Vector] = []
         for candidate in [applicant.u, applicant.v]:
-            validation = self._validation_service.extract_model(
+            validation = self.vector_validation_service.extract_model(
                 request=VectorValidationRequest(
                     item=VectorCarrier(model=candidate),
                     id=IdFactory.next_id("ValidationRequest")

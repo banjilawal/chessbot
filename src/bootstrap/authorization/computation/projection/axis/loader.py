@@ -16,14 +16,16 @@ from bootstrap import ProjectionAuthorizationLoader
 from domain import Vector, VectorNode
 from microservice import VectorValidationService
 from request import (
-    AxisProjectionPermissionRequest, AxisProjectionRequest, VectorNodeValidationRequest
+    AxisProjectionPermissionRequest, AxisProjectionRequest, VectorNodeValidationRequest, VectorValidationRequest
 )
-from transit import VectorNodeCarrier
+from transit import VectorCarrier, VectorNodeCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
 class AxisProjectionAuthorizationLoader(
-    ProjectionAuthorizationLoader[AxisProjectionPermissionRequest]
+    ProjectionAuthorizationLoader[
+        AxisProjectionPermissionRequest
+    ]
 ):
     """
     Role:
@@ -121,7 +123,7 @@ class AxisProjectionAuthorizationLoader(
             )
         # Handle the case that the applicant signature is wrong.
         applicant_signature = self.priming_validator.execute(
-            candidate=permission_form.authorization_applicant.,
+            candidate=permission_form.authorization_applicant,
             target_model=AxisProjectionRequest,
             null_exception=AxisProjectionRequestNullException()
         )

@@ -15,11 +15,14 @@ from typing import Any, Generic, Optional, TypeVar
 from artifcat import ComputationDecision
 from assurance import NumberValidator
 from bootstrap import AuthorizationLoader
+from request import ComputationPermissionRequest
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="ComputationPermissionRequest")
 
-class ComputationAuthorizationLoader(AuthorizationLoader[T], ABC, Generic[T]):
+class ComputationAuthorizationLoader(
+    AuthorizationLoader[T], ABC, Generic[T]
+):
     """
     Role:
         -   Process Bootstrapper

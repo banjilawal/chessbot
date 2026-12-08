@@ -30,7 +30,7 @@ class AccountContextValidationDispatcher(ValidationDispatcher[AccountContext]):
         validator: AccountContextValidator
 
     Provides:
-        -   def execute(job: Any) -> ValidationResult[ValidatorCarrier]
+        -   def execute(candidate: Any) -> ValidationResult[ValidatorCarrier]
 
     Super Class:
         ValidationDispatcher
@@ -51,7 +51,7 @@ class AccountContextValidationDispatcher(ValidationDispatcher[AccountContext]):
         return cast(AccountContextValidator, super().validator)
     
     @LoggingLevelRouter.monitor
-    def execute(self, job: Any) -> ValidationResult[AccountContextCarrier]:
+    def execute(self, candidate: Any) -> ValidationResult[AccountContextCarrier]:
         """
         Send jobs to an AccountContextValidator then forward the results.
 
@@ -61,7 +61,7 @@ class AccountContextValidationDispatcher(ValidationDispatcher[AccountContext]):
             2.  Otherwise, cast the job payload into an AccountContextCarrier and
                 send in the success result.
         Args:
-            job: Any
+            candidate: Any
         Returns:
             ValidationResult[AccountContextCarrier]
         Raises:
@@ -70,7 +70,7 @@ class AccountContextValidationDispatcher(ValidationDispatcher[AccountContext]):
         method = f"{self.__class__.__name__}.execute"
         
         # --- Handoff to the validator ---#
-        validation = self.validator.execute(job)
+        validation = self.validator.execute(candidate)
         
         # Handle the case that the candidate is not safe.
         if validation.is_failure:

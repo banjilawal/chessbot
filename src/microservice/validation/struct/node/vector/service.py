@@ -12,7 +12,9 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import VectorNode
-from exchange import NodeValidationService
+from microservice import NodeValidationService
+from request import VectorNodeValidationRequest
+from transit import VectorNodeCarrier
 from util import LoggingLevelRouter
 
 
@@ -64,7 +66,7 @@ class VectorNodeValidationService(
     def extract_model(
             self, 
             request: VectorNodeValidationRequest,
-    ) -> ValidationResult[VectorNode]:
+    ) -> ValidationResult:
         """
         Extract a Vector safe to use.
 
@@ -95,8 +97,8 @@ class VectorNodeValidationService(
                     ex=result.exception,
                 )
             )
-        carrier = cast(VectorNodeValidationResponse, result)
-        if not response.valid_node:
+        carrier = cast(VectorNodeCarrier, result.payload)
+        if not carrier.has_model:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 VectorNodeValidationServiceException(

@@ -34,7 +34,7 @@ class BinderBlueprint(StructBlueprint[T], ABC, Generic[T]):
         domain_class: Type[T]
         domain_null_exception: ArchetypeBinderNullException
 
-     ProvideT:
+     Provides:
 
      Super class:
         StructBlueprint

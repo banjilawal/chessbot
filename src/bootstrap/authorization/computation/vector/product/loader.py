@@ -12,15 +12,18 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import ScalarProductDecision
-from bootstrap import VectorComputationAuthorizationLoader
+from bootstrap import VectorAuthorizationLoader
 from domain import Scalar, Vector
-from microservice import ScalarValidationService, VectorValidationService
-from request import ScalarProductPermissionRequest
+from microservice import ScalarValidationService
+from request import (
+    ScalarProductPermissionRequest, ScalarProductRequest, ScalarValidationRequest,
+    VectorValidationRequest
+)
 from transit import ScalarCarrier, VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
 class ScalarProductAuthorizationLoader(
-    VectorComputationAuthorizationLoader[ScalarProductPermissionRequest]
+    VectorAuthorizationLoader[ScalarProductPermissionRequest]
 ):
     """
     Role:
@@ -116,7 +119,7 @@ class ScalarProductAuthorizationLoader(
             )
         # Handle the case that the applicant signature is wrong.
         applicant_signature = self.priming_validator.execute(
-            candidate=permission_form.authorization_applicant.vector_applicant,
+            candidate=permission_form.authorization_applicant,
             target_model=ScalarProductRequest,
             null_exception=ScalarProductRequestNullException()
         )
@@ -151,8 +154,8 @@ class ScalarProductAuthorizationLoader(
         # --- PROCESS_THE_VECTTOR_CANDIDATE_ATTRIBUTE. ---#
         vector_validation = self._vector_validation_service.extract_model(
             request=VectorValidationRequest(
-                item=VectorCarrier(model=applicant.origin),
-                id=IdFactory.next_id("ValidationRequest")
+                item=VectorCarrier(model=applicant.vector),
+                id=IdFactory.next_id("Request")
             )
         )
         # Handle the case that the applicant is not Scalar.

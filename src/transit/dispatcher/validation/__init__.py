@@ -14,7 +14,6 @@ version: 0.0.2
 from .context import *
 from .model import *
 from .movement import *
-from .query import *
 from .space import *
 from .struct import *
 

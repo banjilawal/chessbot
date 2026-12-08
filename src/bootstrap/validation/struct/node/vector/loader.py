@@ -14,12 +14,12 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import VectorNodeLayerToolkit
 from bootstrap import NodeValidationLoader
-from domain import VectorNode
+from domain import VectorNode, VectorNodePrimeExtract
 from err import (
     EmptyVectorNodeCarrierException, VectorNodeLoaderException,
     VectorNodeValidationRequestNullException
 )
-from exchange import VectorNodeValidationRequest
+from request import VectorNodeValidationRequest
 from transit import VectorNodeCarrier
 
 from util import LoggingLevelRouter
@@ -58,7 +58,7 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         return cast(VectorNodeLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[VectorNode]:
+    def execute(self, candidate: Any) -> ValidationResult[VectorNodePrimeExtract]:
         """
         Model the VectorNodeBlueprint to validate the candidate.
 
@@ -76,7 +76,7 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         Args:
             candidate: Any
         Returns:
-            ValidationResult[VectorNode]
+            ValidationResult[VectorNodePrimeExtract]
         Raises:
             VectorNodeLoaderException
         """
@@ -100,12 +100,12 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
                 )
             )
         # --- Cast priming to request for additional tests. ---#
-        request = cast(Type[VectorNodeValidationRequest], priming.payload)
+        request = cast(VectorNodeValidationRequest, priming.payload)
         
         # Handle the case that request.item is the wrong carrier type.
         model_validation = self.toolkit.priming_validator.execute(
             candidate=request.item,
-            target_model=self.toolkit.types.model,
+            target_model=self.toolkit.types.carrier,
             null_exception=self.toolkit.nulls.model,
         )
         if model_validation.is_failure:
@@ -121,7 +121,7 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
             )
         # --- Cast model_validation payload to carrier then model blueprint. ---#
         carrier = cast(VectorNodeCarrier, model_validation.payload)
-        blueprint = carrier.model_blueprint()
+        blueprint = carrier.extract_blueprint()
         
         # Handle the case that the blueprint is null.
         if blueprint is None:
@@ -141,5 +141,5 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
                 )
             )
         # --- Send the work product. ---#
-        model = VectorNode(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(model)
+        extract = VectorNodePrimeExtract(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(extract)

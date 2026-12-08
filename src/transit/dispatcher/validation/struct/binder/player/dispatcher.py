@@ -31,7 +31,7 @@ class PlayerBinderValidationDispatcher(ValidationDispatcher[PlayerBinder]):
         validator: PlayerBinderValidator
 
     Provides:
-        -   def execute(job: Any) -> ValidationResult[ValidatorCarrier]
+        -   def execute(candidate: Any) -> ValidationResult[ValidatorCarrier]
 
     Super Class:
         ValidationDispatcher
@@ -52,7 +52,7 @@ class PlayerBinderValidationDispatcher(ValidationDispatcher[PlayerBinder]):
         return cast(PlayerBinderValidator, super().validator)
     
     @LoggingLevelRouter.monitor
-    def execute(self, job: Any) -> ValidationResult[PlayerBinderCarrier]:
+    def execute(self, candidate: Any) -> ValidationResult[PlayerBinderCarrier]:
         """
         Send jobs to a PlayerBinderValidator then forward the results.
 
@@ -62,7 +62,7 @@ class PlayerBinderValidationDispatcher(ValidationDispatcher[PlayerBinder]):
             2.  Otherwise, cast the job payload into a PlayerBinderCarrier and send in
                 the success result.
         Args:
-            job: Any
+            candidate: Any
         Returns:
             ValidationResult[PlayerBinderCarrier]
         Raises:
@@ -71,7 +71,7 @@ class PlayerBinderValidationDispatcher(ValidationDispatcher[PlayerBinder]):
         method = f"{self.__class__.__name__}.execute"
         
         # --- Handoff to the validator ---#
-        validation = self.validator.execute(job)
+        validation = self.validator.execute(candidate)
         
         # Handle the case that the candidate is not safe.
         if validation.is_failure:

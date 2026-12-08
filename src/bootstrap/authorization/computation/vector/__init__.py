@@ -15,4 +15,4 @@ from .distance import *
 from .product import *
 
 # Modules
-from .loader import VectorComputationAuthorizationLoader
+from .loader import VectorAuthorizationLoader

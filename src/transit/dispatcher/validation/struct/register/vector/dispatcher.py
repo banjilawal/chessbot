@@ -32,7 +32,7 @@ class VectorRegisterValidationDispatcher(ValidationDispatcher[VectorRegister]):
         validator: VectorRegisterValidator
 
     Provides:
-        -   def execute(job: Any) -> ValidationResult[ValidatorCarrier]
+        -   def execute(candidate: Any) -> ValidationResult[ValidatorCarrier]
 
     Super Class:
         ValidationDispatcher
@@ -53,7 +53,7 @@ class VectorRegisterValidationDispatcher(ValidationDispatcher[VectorRegister]):
         return cast(VectorRegisterValidator, super().validator)
     
     @LoggingLevelRouter.monitor
-    def execute(self, job: Any) -> ValidationResult[VectorRegisterCarrier]:
+    def execute(self, candidate: Any) -> ValidationResult[VectorRegisterCarrier]:
         """
         Send jobs to a VectorRegisterValidator then forward the results.
 
@@ -63,7 +63,7 @@ class VectorRegisterValidationDispatcher(ValidationDispatcher[VectorRegister]):
             2.  Otherwise, cast the job payload into a VectorRegisterCarrier and send in
                 the success result.
         Args:
-            job: Any
+            candidate: Any
         Returns:
             ValidationResult[VectorRegisterCarrier]
         Raises:
@@ -72,7 +72,7 @@ class VectorRegisterValidationDispatcher(ValidationDispatcher[VectorRegister]):
         method = f"{self.__class__.__name__}.execute"
         
         # --- Handoff to the validator ---#
-        validation = self.validator.execute(job)
+        validation = self.validator.execute(candidate)
         
         # Handle the case that the candidate is not safe.
         if validation.is_failure:

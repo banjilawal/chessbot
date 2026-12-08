@@ -29,7 +29,7 @@ class CoordRegisterBlueprint(RegisterBlueprint[CoordRegister, Coord]):
         domain_class: Optional[Type[CoordRegister]]
         domain_null_exception: Optional[CoordRegisterNullException]
 
-     ProvideT:
+     Provides:
 
      Super class:
         RegisterBlueprint

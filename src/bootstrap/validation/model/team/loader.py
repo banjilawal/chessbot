@@ -18,7 +18,7 @@ from domain import Team, TeamPrimeExtract
 from err import (
     TeamCarrierEmptyException, TeamValidationLoaderException, TeamValidationRequestNullException
 )
-from exchange import TeamValidationRequest
+from request import TeamValidationRequest
 from transit import TeamCarrier
 
 from util import LoggingLevelRouter

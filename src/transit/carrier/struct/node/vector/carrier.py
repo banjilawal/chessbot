@@ -34,6 +34,8 @@ class VectorNodeCarrier(NodeCarrier[VectorNode]):
     Super Class:
         NodeCarrier
     """
+    _model: Optional[VectorNode]
+    _blueprint: Optional[VectorNodeBlueprint]
     
     def __init__(
             self,
@@ -45,48 +47,68 @@ class VectorNodeCarrier(NodeCarrier[VectorNode]):
             model: Optional[VectorNode]
             blueprint: Optional[VectorNodeBlueprint]
         """
-        super().__init__(model=model, blueprint=blueprint)
+        super().__init__()
+        self._model = model
+        self._blueprint = blueprint
     
     @property
     def entity(self) -> Optional[VectorNode | VectorNodeBlueprint]:
-        entity = super().entity
-        if entity is None:
-            return None
         if self.has_model:
-            return cast(VectorNode, entity)
-        return cast(VectorNodeBlueprint, entity)
+            return self._model
+        if self.has_blueprint:
+            return self._blueprint
+        return None
     
     @property
     def has_model(self) -> bool:
         return (
-                super().has_model is None and
-                isinstance(self.entity, VectorNode)
+                self._blueprint is None and
+                self._model is not None and
+                isinstance(self._model, VectorNode)
         )
     
     @property
     def has_blueprint(self) -> bool:
         return (
                 not self.has_model and
-                isinstance(self.entity, VectorNodeBlueprint)
+                self._blueprint is not None and
+                isinstance(self._blueprint, VectorNodeBlueprint)
         )
     
+    @property
+    def is_empty(self) -> bool:
+        return self.size == 0
+    
+    @property
+    def is_over_capacity(self) -> bool:
+        return self.size > 1
+    
+    @property
+    def is_consistent(self) -> bool:
+        return self.size == 1 and self.has_model or self.has_blueprint
+    
+    @property
+    def size(self) -> int:
+        return len([self._model, self._blueprint])
+    
     def extract_blueprint(self) -> Optional[VectorNodeBlueprint]:
-        if self.is_empty: return None
+        if self.is_empty:
+            return None
         if self.has_blueprint:
-            blueprint = cast(VectorNodeBlueprint, self.entity)
-            return blueprint
+            return self._blueprint
         
         model = cast(VectorNode, self.entity)
-        next_node = VectorNode()
-        previous = VectorNode()
+        content = model.content
+        next_node = model.next
+        previous = model.previous
         
-        if model.next is not None:
-            next_node = model.next
-        if model.previous is not None:
-            previous = model.previous
         return VectorNodeBlueprint(
-            payload=model.content
+            content=content,
+            next=next_node,
+            previous=previous,
         )
+    
+    
 
 
     

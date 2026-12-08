@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, List, Optional, cast
 
 from artifcat import DistanceDecision
-from bootstrap import VectorComputationAuthorizationLoader
+from bootstrap import VectorAuthorizationLoader
 from domain import Vector
 
 from microservice import VectorValidationService
@@ -21,7 +21,9 @@ from transit import VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
 class DistanceAuthorizationLoader(
-    VectorComputationAuthorizationLoader[DistancePermissionRequest]
+    VectorAuthorizationLoader[
+        DistancePermissionRequest
+    ]
 ):
     """
     Role:

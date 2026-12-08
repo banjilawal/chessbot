@@ -9,20 +9,18 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-from typing import Any, Generic, Optional, TypeVar
+from typing import Any, Optional
 
-from artifcat import SequenceDecision
 from bootstrap import ComputationAuthorizationLoader
 from microservice import VectorNodeValidationService
 from request import SequencePermissionRequest
-
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="SequencePermissionRequest")
 
 class SequenceAuthorizationLoader(
-    ComputationAuthorizationLoader[T], ABC, Generic[T]
+    ComputationAuthorizationLoader[
+        SequencePermissionRequest
+    ]
 ):
     """
     Role:
@@ -57,7 +55,6 @@ class SequenceAuthorizationLoader(
     def node_validation_service(self) -> VectorNodeValidationService:
         return self._node_validation_service
     
-    @abstractmethod
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> SequenceDecision:
         """

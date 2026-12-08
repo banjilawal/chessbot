@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="VectorPermissionRequest")
 
-class VectorComputationAuthorizationLoader(
+class VectorAuthorizationLoader(
     ComputationAuthorizationLoader[T], ABC, Generic[T]
 ):
     """

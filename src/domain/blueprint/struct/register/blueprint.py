@@ -33,7 +33,7 @@ class RegisterBlueprint(StructBlueprint[T], ABC, Generic[T]):
         domain_class: Type[T]
         domain_null_exception: RegisterNullException
 
-     ProvideT:
+     Provides:
 
      Super class:
         StructBlueprint
