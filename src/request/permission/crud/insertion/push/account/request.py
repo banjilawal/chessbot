@@ -25,7 +25,6 @@ class AccountPushPermissionRequest(
         1.  Provides an AccountPushPermitter with job details.
 
      Attributes:
-         id: int
          authorization_applicant: : AccountPushRequest
 
      Provides:
@@ -44,7 +43,7 @@ class AccountPushPermissionRequest(
         
     @property
     def authorization_applicant(self) -> AccountPushRequest:
-        return cast(AccountPushRequest, super().authorization_applicant)
+        return super().authorization_applicant
         
     def __eq__(self, other):
         if other is self: return True

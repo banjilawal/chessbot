@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.CRUD.INSERTION.APPEND.VECTOR PACKAGE ===========#
 
 # Packages
-from .account import *
 
 # Modules
 from .request import AppendVectorNodePermissionRequest

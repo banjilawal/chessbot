@@ -13,7 +13,9 @@ from request import AccountSearchRequest, ModelSearchPermissionRequest
 
 
 class AccountSearchPermissionRequest(
-    ModelSearchPermissionRequest[AccountSearchRequest]
+    ModelSearchPermissionRequest[
+        AccountSearchRequest
+    ]
 ):
     """
      Role:
@@ -23,13 +25,12 @@ class AccountSearchPermissionRequest(
         1.  Provides an AccountSearchAuthorizer with a job.
 
      Attributes:
-         id: int
          authorization_applicant: : AccountSearchRequest
 
      Provides:
 
      Super Class:
-        SearchPermissionRequest
+        ModelSearchPermissionRequest
      """
     
     def __init__(self, id: int, authorization_applicant: AccountSearchRequest):

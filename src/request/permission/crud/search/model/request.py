@@ -43,10 +43,6 @@ class ModelSearchPermissionRequest(SearchPermissionRequest[T], ABC, Generic[T]):
         """
         super().__init__(id=id, authorization_applicant=authorization_applicant)
     
-    @property
-    def authorization_applicant(self) -> T:
-        return cast(T, super().authorization_applicant)
-    
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False

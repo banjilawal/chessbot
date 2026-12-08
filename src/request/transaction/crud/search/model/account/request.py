@@ -16,7 +16,9 @@ from domain import Account, AccountContext
 from request import ModelSearchRequest
 
 
-class AccountSearchRequest(ModelSearchRequest[Account]):
+class AccountSearchRequest(
+    ModelSearchRequest[Account]
+):
     """
      Role:
          -  Messaging

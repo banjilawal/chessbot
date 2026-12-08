@@ -14,7 +14,9 @@ from request import AppendNodePermissionRequest, AppendVectorNodeRequest
 
 
 class AppendVectorNodePermissionRequest(
-    AppendNodePermissionRequest[AppendVectorNodeRequest]
+    AppendNodePermissionRequest[
+        AppendVectorNodeRequest
+    ]
 ):
     """
      Role:

@@ -10,14 +10,16 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Generic, TypeVar, cast
+from typing import Generic, TypeVar
 
 from request import AppendNodeRequest, InsertionPermissionRequest
 
 T = TypeVar("T", bound="AppendNodeRequest")
 
 
-class AppendNodePermissionRequest(InsertionPermissionRequest[T], ABC, Generic[T]):
+class AppendNodePermissionRequest(
+    InsertionPermissionRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging

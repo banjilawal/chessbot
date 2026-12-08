@@ -17,7 +17,9 @@ from request import NodeSearchRequest, SearchPermissionRequest
 T = TypeVar("T", bound="NodeSearchRequest")
 
 
-class NodeSearchPermissionRequest(SearchPermissionRequest[T], ABC, Generic[T]):
+class NodeSearchPermissionRequest(
+    SearchPermissionRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging
@@ -42,10 +44,6 @@ class NodeSearchPermissionRequest(SearchPermissionRequest[T], ABC, Generic[T]):
             authorization_applicant: T
         """
         super().__init__(id=id, authorization_applicant=authorization_applicant)
-    
-    @property
-    def authorization_applicant(self) -> T:
-        return cast(T, super().authorization_applicant)
     
     def __eq__(self, other):
         if other is self: return True

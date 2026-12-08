@@ -9,9 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
-
-from exchange import SearchPermissionRequest, VectorNodeSearchRequest
+from request import SearchPermissionRequest, VectorNodeSearchRequest
 
 
 class VectorNodeSearchPermissionRequest(
@@ -25,7 +23,6 @@ class VectorNodeSearchPermissionRequest(
         1.  Provides a VectorNodeSearchPermitter with a job.
 
      Attributes:
-         id: int
          authorization_applicant: : VectorNodeSearchRequest
 
      Provides:
@@ -44,7 +41,7 @@ class VectorNodeSearchPermissionRequest(
     
     @property
     def authorization_applicant(self) -> VectorNodeSearchRequest:
-        return cast(VectorNodeSearchRequest, super().authorization_applicant)
+        return super().authorization_applicant
     
     def __eq__(self, other):
         if other is self: return True

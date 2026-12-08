@@ -48,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000207" />
-      <entry key="MS500" value="1.0031935409401915" />
-      <entry key="S2" value="1.4583372353680322" />
-      <entry key="S5" value="2.3722245501309143" />
-      <entry key="S10" value="3.016794821275358" />
-      <entry key="S30" value="3.6253701951739177" />
-      <entry key="S60" value="3.854856397899168" />
-      <entry key="M2" value="4.312033904115099" />
-      <entry key="M5" value="6.7713106617459" />
-      <entry key="M10" value="14.404252123616052" />
-      <entry key="M15" value="23.958923878530967" />
-      <entry key="M30" value="58.64717183627127" />
-      <entry key="H1" value="154.92329890706426" />
-      <entry key="H2" value="374.2084513115584" />
-      <entry key="H4" value="884.6813186199324" />
-      <entry key="D1" value="6777.796313988435" />
-      <entry key="W1" value="26719.229634631396" />
+      <entry key="MS100" value="1.37331312523018" />
+      <entry key="MS500" value="2.606063961018638" />
+      <entry key="S2" value="7.01837088758236" />
+      <entry key="S5" value="15.912590831083067" />
+      <entry key="S10" value="28.14715341911806" />
+      <entry key="S30" value="57.06085407248138" />
+      <entry key="S60" value="74.77529038992341" />
+      <entry key="M2" value="88.14807353678071" />
+      <entry key="M5" value="99.96307762611681" />
+      <entry key="M10" value="109.25314786598295" />
+      <entry key="M15" value="118.36091591652891" />
+      <entry key="M30" value="150.8764971310063" />
+      <entry key="H1" value="242.53590701491413" />
+      <entry key="H2" value="457.61407055386417" />
+      <entry key="H4" value="963.6134513906861" />
+      <entry key="D1" value="6848.693953612433" />
+      <entry key="W1" value="26805.864976445446" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="6.848768996600086E-176" />
-      <entry key="S5" value="8.594982706888303E-71" />
-      <entry key="S10" value="9.270913730487146E-36" />
-      <entry key="S30" value="2.1099257932267463E-12" />
-      <entry key="S60" value="1.5452324375607153E-6" />
-      <entry key="M2" value="0.0015218916359207072" />
-      <entry key="M5" value="0.1228597678749409" />
-      <entry key="M10" value="0.66902727037017" />
-      <entry key="M15" value="1.270785200499939" />
-      <entry key="M30" value="2.61473079200726" />
-      <entry key="H1" value="4.222592811052612" />
-      <entry key="H2" value="7.142722036898698" />
-      <entry key="H4" value="14.593588071070302" />
-      <entry key="D1" value="100.51554904734154" />
-      <entry key="W1" value="832.2159887499674" />
+      <entry key="S2" value="5.289583717845957E-276" />
+      <entry key="S5" value="7.751193844819953E-111" />
+      <entry key="S10" value="8.804087196905573E-56" />
+      <entry key="S30" value="4.468081776021123E-19" />
+      <entry key="S60" value="7.110837960514186E-10" />
+      <entry key="M2" value="3.264729572601863E-5" />
+      <entry key="M5" value="0.026423788444737265" />
+      <entry key="M10" value="0.3102676648481239" />
+      <entry key="M15" value="0.7613785067900405" />
+      <entry key="M30" value="2.0239100806025774" />
+      <entry key="H1" value="3.71502140229453" />
+      <entry key="H2" value="6.699691537592879" />
+      <entry key="H4" value="14.133756744257491" />
+      <entry key="D1" value="99.98062272766197" />
+      <entry key="W1" value="831.5818396146868" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8066417592221372" />
-      <entry key="MS500" value="0.959761003120174" />
-      <entry key="S2" value="1.3566356451138446" />
-      <entry key="S5" value="2.243967625839386" />
-      <entry key="S10" value="2.919850541991012" />
-      <entry key="S30" value="3.5824831763158143" />
-      <entry key="S60" value="3.831710719174405" />
-      <entry key="M2" value="4.300451665715635" />
-      <entry key="M5" value="6.883122935900372" />
-      <entry key="M10" value="15.057867085505633" />
-      <entry key="M15" value="25.21160466571639" />
-      <entry key="M30" value="61.24256796765101" />
-      <entry key="H1" value="159.1276535627771" />
-      <entry key="H2" value="381.3325157418514" />
-      <entry key="H4" value="899.2535243739295" />
-      <entry key="D1" value="6878.286868955901" />
-      <entry key="W1" value="27551.42693730508" />
+      <entry key="MS100" value="1.305605094234038" />
+      <entry key="MS500" value="2.5516635392258755" />
+      <entry key="S2" value="6.974820066326689" />
+      <entry key="S5" value="15.880342284948583" />
+      <entry key="S10" value="28.12078359821211" />
+      <entry key="S30" value="57.038953811490174" />
+      <entry key="S60" value="74.7543950061888" />
+      <entry key="M2" value="88.13078962067236" />
+      <entry key="M5" value="99.97731315672317" />
+      <entry key="M10" value="109.55065473122018" />
+      <entry key="M15" value="119.10752755429932" />
+      <entry key="M30" value="152.8833868872362" />
+      <entry key="H1" value="246.2338305087821" />
+      <entry key="H2" value="464.29572935766015" />
+      <entry key="H4" value="977.726231762833" />
+      <entry key="D1" value="6948.649670417374" />
+      <entry key="W1" value="27637.428137808973" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -160,11 +160,11 @@
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\computation" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\collection\traversable" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\collection\collectable" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\crud\trim" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\generator\pawn" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\computation\tree\offset" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\generator\traversal" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -982,7 +982,7 @@
       <workItem from="1793360739922" duration="298940000" />
       <workItem from="1794227184139" duration="423082000" />
       <workItem from="1795669432848" duration="14110000" />
-      <workItem from="1796666630451" duration="30277000" />
+      <workItem from="1796666630451" duration="31117000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -3101,7 +3101,7 @@
           <option name="timeStamp" value="714" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/collection/chain/__init__.py</url>
+          <url>file://$PROJECT_DIR$/src/collection/traversable/chain/__init__.py</url>
           <line>11</line>
           <option name="timeStamp" value="716" />
         </line-breakpoint>
@@ -3428,6 +3428,12 @@
           <url>file://$PROJECT_DIR$/src/collection/collection.py</url>
           <line>11</line>
           <option name="timeStamp" value="794" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="NONE" type="python-line">
+          <url>file://$PROJECT_DIR$/src/request/permission/crud/deletion/pop/request.py</url>
+          <line>11</line>
+          <placement>INTER_LINE</placement>
+          <option name="timeStamp" value="796" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
