@@ -12,12 +12,12 @@ from artifcat import InsertionResult
 from domain import Vector
 from err import VectorInsertionMicroserviceException
 from microservice import InsertionMicroservice
-from request import AddVectorNodeRequest
+from request import AppendVectorNodeRequest
 from transit import AddVectorNodeDispatcher
 from util import LoggingLevelRouter
 
 
-class VectorNodeInsertionMicroservice(InsertionMicroservice[AddVectorNodeRequest]):
+class VectorNodeInsertionMicroservice(InsertionMicroservice[AppendVectorNodeRequest]):
     """
     Role:
         -   API
@@ -57,7 +57,7 @@ class VectorNodeInsertionMicroservice(InsertionMicroservice[AddVectorNodeRequest
         return cast(AddVectorNodeDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: AddVectorNodeRequest) -> InsertionResult[Vector]:
+    def execute(self, request: AppendVectorNodeRequest) -> InsertionResult[Vector]:
         """
         Handles AddVectorNodeRequests.
 

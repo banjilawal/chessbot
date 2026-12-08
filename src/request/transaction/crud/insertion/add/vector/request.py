@@ -1,7 +1,7 @@
-# src/request/transaction/crud/insertion/add/vector/request.py
+# src/request/transaction/crud/insertion/append/vector/request.py
 
 """
-Module: request.transaction.crud.insertion.add.vector.request
+Module: request.transaction.crud.insertion.append.vector.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,16 +13,18 @@ from typing import Optional, cast
 
 from collection import VectorNodeChain
 from domain import VectorNode
-from request import AddNodeRequest
+from request import AppendNodeRequest
 
 
-class AddVectorNodeRequest(AddNodeRequest[VectorNode]):
+class AppendVectorNodeRequest(
+    AppendNodeRequest[VectorNode]
+):
     """
      Role:
          -  Messaging
 
      Responsibilities:
-         1. Provide job details to a VectorNodeAdder
+         1. Provide job details to a VectorNodeAppender
 
      Attributes:
          id: int
@@ -33,7 +35,7 @@ class AddVectorNodeRequest(AddNodeRequest[VectorNode]):
      Provides:
 
      Super Class:
-        AddNodeRequest
+        AppendNodeRequest
      """
     
     def __init__(
@@ -58,11 +60,11 @@ class AddVectorNodeRequest(AddNodeRequest[VectorNode]):
     
     @property
     def collection(self) -> VectorNodeChain:
-        return cast(VectorNodeChain, super().collection)
+        return super().collection
         
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, AddVectorNodeRequest):
+        if isinstance(other, AppendVectorNodeRequest):
             return self.id == other.id
         return False

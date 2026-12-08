@@ -48,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000000000065" />
-      <entry key="S5" value="1.000005311681232" />
-      <entry key="S10" value="1.002304716814852" />
-      <entry key="S30" value="1.135613441363225" />
-      <entry key="S60" value="1.4651581732524863" />
-      <entry key="M2" value="2.2272246234640276" />
-      <entry key="M5" value="4.589345782396545" />
-      <entry key="M10" value="9.926157524403976" />
-      <entry key="M15" value="16.71694558793793" />
-      <entry key="M30" value="47.44512187034867" />
-      <entry key="H1" value="134.8963560814212" />
-      <entry key="H2" value="336.0711919902991" />
-      <entry key="H4" value="876.1487120838653" />
-      <entry key="D1" value="6846.972936770888" />
-      <entry key="W1" value="26524.502517580877" />
+      <entry key="MS100" value="1.0000000000000207" />
+      <entry key="MS500" value="1.0031935409401915" />
+      <entry key="S2" value="1.4583372353680322" />
+      <entry key="S5" value="2.3722245501309143" />
+      <entry key="S10" value="3.016794821275358" />
+      <entry key="S30" value="3.6253701951739177" />
+      <entry key="S60" value="3.854856397899168" />
+      <entry key="M2" value="4.312033904115099" />
+      <entry key="M5" value="6.7713106617459" />
+      <entry key="M10" value="14.404252123616052" />
+      <entry key="M15" value="23.958923878530967" />
+      <entry key="M30" value="58.64717183627127" />
+      <entry key="H1" value="154.92329890706426" />
+      <entry key="H2" value="374.2084513115584" />
+      <entry key="H4" value="884.6813186199324" />
+      <entry key="D1" value="6777.796313988435" />
+      <entry key="W1" value="26719.229634631396" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="5.005767084781511E-140" />
-      <entry key="S10" value="2.5425614715214166E-70" />
-      <entry key="S30" value="9.254922619883344E-24" />
-      <entry key="S60" value="4.2500093491534465E-12" />
-      <entry key="M2" value="2.907067828967475E-6" />
-      <entry key="M5" value="0.009454904858160801" />
-      <entry key="M10" value="0.15062960419454194" />
-      <entry key="M15" value="0.39410851050359996" />
-      <entry key="M30" value="1.1356536929083392" />
-      <entry key="H1" value="2.7039571335802033" />
-      <entry key="H2" value="6.493061351932317" />
-      <entry key="H4" value="15.350603533111837" />
-      <entry key="D1" value="102.98244934900075" />
-      <entry key="W1" value="836.2768671264786" />
+      <entry key="S2" value="6.848768996600086E-176" />
+      <entry key="S5" value="8.594982706888303E-71" />
+      <entry key="S10" value="9.270913730487146E-36" />
+      <entry key="S30" value="2.1099257932267463E-12" />
+      <entry key="S60" value="1.5452324375607153E-6" />
+      <entry key="M2" value="0.0015218916359207072" />
+      <entry key="M5" value="0.1228597678749409" />
+      <entry key="M10" value="0.66902727037017" />
+      <entry key="M15" value="1.270785200499939" />
+      <entry key="M30" value="2.61473079200726" />
+      <entry key="H1" value="4.222592811052612" />
+      <entry key="H2" value="7.142722036898698" />
+      <entry key="H4" value="14.593588071070302" />
+      <entry key="D1" value="100.51554904734154" />
+      <entry key="W1" value="832.2159887499674" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8467453123625271" />
-      <entry key="MS500" value="0.9672763296139321" />
-      <entry key="S2" value="0.9917167307383135" />
-      <entry key="S5" value="0.996681756021163" />
-      <entry key="S10" value="1.0001637083207773" />
-      <entry key="S30" value="1.1251918711101807" />
-      <entry key="S60" value="1.451007533879625" />
-      <entry key="M2" value="2.214949120409084" />
-      <entry key="M5" value="4.588006300757822" />
-      <entry key="M10" value="10.059966976936895" />
-      <entry key="M15" value="17.089625973968435" />
-      <entry key="M30" value="48.55577193136959" />
-      <entry key="H1" value="137.57545319741442" />
-      <entry key="H2" value="342.5397024127442" />
-      <entry key="H4" value="891.4731646088272" />
-      <entry key="D1" value="6949.929348475833" />
-      <entry key="W1" value="27360.76062947562" />
+      <entry key="MS100" value="0.8066417592221372" />
+      <entry key="MS500" value="0.959761003120174" />
+      <entry key="S2" value="1.3566356451138446" />
+      <entry key="S5" value="2.243967625839386" />
+      <entry key="S10" value="2.919850541991012" />
+      <entry key="S30" value="3.5824831763158143" />
+      <entry key="S60" value="3.831710719174405" />
+      <entry key="M2" value="4.300451665715635" />
+      <entry key="M5" value="6.883122935900372" />
+      <entry key="M10" value="15.057867085505633" />
+      <entry key="M15" value="25.21160466571639" />
+      <entry key="M30" value="61.24256796765101" />
+      <entry key="H1" value="159.1276535627771" />
+      <entry key="H2" value="381.3325157418514" />
+      <entry key="H4" value="899.2535243739295" />
+      <entry key="D1" value="6878.286868955901" />
+      <entry key="W1" value="27551.42693730508" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -138,7 +138,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/artifcat/decision/computation",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/collection/interface/organic",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -153,18 +153,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\collection\interface\organic" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\collection\interface" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\collection\collectable" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\permission\crud\deletion\pop\account" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\computation" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\permission\maneuver\attack" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\permission\computation" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\permission\computation\projection\axis" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\computation\tree\sequence" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\collection\collectable" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\crud\trim" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\generator\pawn" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\computation\tree\offset" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\generator\traversal" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\operation\computation\tree" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -982,7 +982,7 @@
       <workItem from="1793360739922" duration="298940000" />
       <workItem from="1794227184139" duration="423082000" />
       <workItem from="1795669432848" duration="14110000" />
-      <workItem from="1796666630451" duration="22455000" />
+      <workItem from="1796666630451" duration="30277000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -1161,7 +1161,7 @@
           <option name="timeStamp" value="111" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/collection/stack/player/stack.py</url>
+          <url>file://$PROJECT_DIR$/src/collection/organic/stack/player/stack.py</url>
           <line>10</line>
           <option name="timeStamp" value="121" />
         </line-breakpoint>
@@ -2029,11 +2029,6 @@
           <url>file://$PROJECT_DIR$/src/domain/blueprint/model/__init__.py</url>
           <line>11</line>
           <option name="timeStamp" value="411" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/collection/stack/__init__.py</url>
-          <line>12</line>
-          <option name="timeStamp" value="413" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/domain/context/context.py</url>
@@ -3308,7 +3303,7 @@
           <option name="timeStamp" value="760" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/artifcat/decision/crud/insertion/add/vector/decision.py</url>
+          <url>file://$PROJECT_DIR$/src/artifcat/decision/crud/insertion/append/vector/decision.py</url>
           <line>11</line>
           <option name="timeStamp" value="761" />
         </line-breakpoint>
@@ -3402,6 +3397,37 @@
           <url>file://$PROJECT_DIR$/src/artifcat/decision/maneuver/attack/decision.py</url>
           <line>11</line>
           <option name="timeStamp" value="787" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="NONE" type="python-line">
+          <url>file://$PROJECT_DIR$/src/request/permission/computation/projection/quadrant/request.py</url>
+          <line>49</line>
+          <placement>INTER_LINE</placement>
+          <option name="timeStamp" value="788" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/artifcat/decision/crud/search/model/account/decision.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="789" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/artifcat/decision/crud/deletion/remove/__init__.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="790" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/request/permission/crud/deletion/remove/__init__.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="791" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/request/permission/crud/insertion/append/request.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="792" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/collection/collection.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="794" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

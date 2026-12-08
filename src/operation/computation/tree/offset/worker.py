@@ -19,7 +19,7 @@ from err import VectorNullException
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
 from request import (
-    AddVectorNodeRequest, OffsetTreePermissionRequest, OffsetTreeRequest, 
+    AppendVectorNodeRequest, OffsetTreePermissionRequest, OffsetTreeRequest,
     VectorAdditionRequest
 )
 from util import IdFactory, LoggingLevelRouter
@@ -190,7 +190,7 @@ class OffsetTree(Computer[OffsetTreeRequest]):
             # --- Create the VectorChain which will contains destination_node. ---#
             chain = VectorNodeChain()
             insertion = self.inserter.execute(
-                request=AddVectorNodeRequest(
+                request=AppendVectorNodeRequest(
                     item=node,
                     collection=chain,
                     id=IdFactory.next_id(class_name="Request")

@@ -10,8 +10,8 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.CRUD.DELETION PACKAGE ===========#
 
 # Packages
+from .pop import *
 from .remove import *
-from .push import *
 
 # Modules
 from .request import DeletionPermissionRequest

@@ -1,7 +1,7 @@
-# src/request/transaction/crud/insertion/add/request.py
+# src/request/transaction/crud/insertion/append/request.py
 
 """
-Module: request.transaction.crud.insertion.add.request
+Module: request.transaction.crud.insertion.append.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -19,18 +19,20 @@ from request import InsertionRequest
 
 T = TypeVar("T", bound="Node")
 
-class AddNodeRequest(InsertionRequest[T], ABC, Generic[T]):
+class AppendNodeRequest(
+    InsertionRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging
 
      Responsibilities:
-         1. Provide job details to a NodeAdder
+         1. Provide job details to a NodeAppender
 
      Attributes:
          id: int
          item: T
-         collection: Chain[T]
+         collection: NodeChain[T]
          offset: int
 
      Provides:
@@ -64,6 +66,6 @@ class AddNodeRequest(InsertionRequest[T], ABC, Generic[T]):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, AddNodeRequest):
+        if isinstance(other, AppendNodeRequest):
             return self.id == other.id
         return False

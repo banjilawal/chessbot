@@ -16,7 +16,7 @@ from collection import VectorNodeChain
 from domain import VectorNode
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
-from request import AddVectorNodeRequest, ProjectionRequest, SequencePermissionRequest, SequenceRequest
+from request import AppendVectorNodeRequest, ProjectionRequest, SequencePermissionRequest, SequenceRequest
 from transit import SequencePermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
@@ -152,7 +152,7 @@ class Sequencer(Computer[SequenceRequest]):
             # --- Append the new node to the chain. ---#
             node = cast(VectorNode, computation.payload)
             insertion = self.vector_node_inserter.execute(
-                request=AddVectorNodeRequest(
+                request=AppendVectorNodeRequest(
                     item=node,
                     collection=chain,
                     id=IdFactory.next_id(class_name="Request")

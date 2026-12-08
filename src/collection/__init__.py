@@ -10,11 +10,8 @@ version: 0.0.2
 # =========== COLLECTION PACKAGE ===========#
 
 # Packages
-from .basis import *
-from .chain import *
-from .stack import *
-from .tree import *
+from .organic import *
+from .traversable import *
 
 # Modules
 from .collection import DataStruct
-from .interface import Collectable

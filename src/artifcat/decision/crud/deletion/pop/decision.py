@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Generic, Optional, TypeVar
 
 from artifcat import DeletionDecision, Permission
+from request import PopRequest
 
 P = TypeVar("P", bound="PopPermissionRequest")
 T = TypeVar("T", bound="PopRequest")

@@ -10,6 +10,7 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.CRUD.DELETION.POP PACKAGE ===========#
 
 # Packages
+from .account import PopAccountPermissionRequest
 
 # Modules
 from .request import PopPermissionRequest

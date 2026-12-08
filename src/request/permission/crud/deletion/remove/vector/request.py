@@ -38,3 +38,7 @@ class RemoveVectorNodePermissionRequest(
             authorization_applicant: RemoveVectorNodeRequest
         """
         super().__init__(id=id, authorization_applicant=authorization_applicant)
+        
+    @property
+    def authorization_applicant(self) -> RemoveVectorNodeRequest:
+        return super().authorization_applicant

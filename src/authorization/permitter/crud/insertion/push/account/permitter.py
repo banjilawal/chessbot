@@ -107,7 +107,7 @@ class AccountPushPermitter(PushPermitter[AccountPushPermissionRequest]):
         
         # The simplest case that
         if item in collection.list:
-            return AccountPushDecision.do_nothing()
+            return AccountPushDecision.already_inserted()
         # Handle the case that the item will not be unique.
         report = self.collision_manager.execute(
             item=item,

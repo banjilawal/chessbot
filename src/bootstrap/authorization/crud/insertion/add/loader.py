@@ -14,10 +14,10 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import AddNodeDecision
 from bootstrap import InsertionAuthorizationLoader
-from request import AddNodePermissionRequest
+from request import AppendNodePermissionRequest
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="AddNodePermissionRequest")
+T = TypeVar("T", bound="AppendNodePermissionRequest")
 
 class AddNodeAuthorizationLoader(
     InsertionAuthorizationLoader[T], ABC, Generic[T]

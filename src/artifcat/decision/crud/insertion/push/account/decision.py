@@ -16,7 +16,10 @@ from request import AccountPushPermissionRequest, AccountPushRequest
 
 
 class AccountPushDecision(
-    PushDecision[AccountPushPermissionRequest, AccountPushRequest]
+    PushDecision[
+        AccountPushPermissionRequest,
+        AccountPushRequest
+    ]
 ):
     """
     Role:
@@ -26,8 +29,6 @@ class AccountPushDecision(
         1.  Report if an AccountPush transaction is permitted.
 
     Attributes:
-        permission: Permission,
-        exception: Optional[Exception]
         transaction_request: Optional[AccountPushRequest]
         permission_request: Optional[AccountPushPermissionRequest]
 
@@ -60,8 +61,8 @@ class AccountPushDecision(
     
     @property
     def transaction_request(self) -> Optional[AccountPushRequest]:
-        return cast(AccountPushRequest, super().transaction_request)
+        return super().transaction_request
     
     @property
     def permission_request(self) -> Optional[AccountPushPermissionRequest]:
-        return cast(AccountPushPermissionRequest, super().permission_request)
+        return super().permission_request

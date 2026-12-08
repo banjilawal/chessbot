@@ -16,7 +16,10 @@ from request import RemoveVectorNodePermissionRequest, RemoveVectorNodeRequest
 
 
 class RemoveVectorNodeDecision(
-    RemoveNodeDecision[RemoveVectorNodePermissionRequest, RemoveVectorNodeRequest]
+    RemoveNodeDecision[
+        RemoveVectorNodePermissionRequest,
+        RemoveVectorNodeRequest
+    ]
 ):
     """
     Role:
@@ -26,7 +29,8 @@ class RemoveVectorNodeDecision(
         1.  Report if a Crud transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[RemoveRequest]
+        transaction_request: Optional[RemoveVectorNodeRequest]
+        permission_request: Optional[RemoveVectorNodePermissionRequest]
 
     Provides:
 
@@ -44,21 +48,21 @@ class RemoveVectorNodeDecision(
         """
         Args:
             permission: Permission
+            exception: Optional[Exception]
             transaction_request: Optional[RemoveVectorNodeRequest]
             permission_request: Optional[RemoveVectorNodePermissionRequest]
-            exception: Optional[Exception]
         """
         super().__init__(
-            transaction_request=transaction_request,
             exception=exception,
             permission=permission,
             permission_request=permission_request,
+            transaction_request=transaction_request,
         )
     
     @property
     def transaction_request(self) -> Optional[RemoveVectorNodeRequest]:
-        return cast(RemoveVectorNodeRequest, super().transaction_request)
+        return super().transaction_request
     
     @property
     def permission_request(self) -> Optional[RemoveVectorNodePermissionRequest]:
-        return cast(RemoveVectorNodePermissionRequest, super().permission_request)
+        return super().permission_request

@@ -14,12 +14,12 @@ from typing import Optional, cast
 
 from artifcat import InsertionResult
 from operation import NodeAdder
-from request import AddVectorNodePermissionRequest, AddVectorNodeRequest
+from request import AppendVectorNodePermissionRequest, AppendVectorNodeRequest
 from transit import AddVectorNodePermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class VectorNodeAdder(NodeAdder[AddVectorNodeRequest]):
+class VectorNodeAdder(NodeAdder[AppendVectorNodeRequest]):
     """
     Role:
         -   Transaction Worker
@@ -52,7 +52,7 @@ class VectorNodeAdder(NodeAdder[AddVectorNodeRequest]):
         return cast(AddVectorNodePermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: AddVectorNodeRequest) -> InsertionResult:
+    def execute(self, request: AppendVectorNodeRequest) -> InsertionResult:
         """
         Add a new, unique vector to the collection.
         
@@ -73,7 +73,7 @@ class VectorNodeAdder(NodeAdder[AddVectorNodeRequest]):
         
         # Handle the case that the permission_permitter sends a denial.
         decision = self.permitter.execute(
-            candidate=AddVectorNodePermissionRequest(
+            candidate=AppendVectorNodePermissionRequest(
                 authorization_applicant=request,
                 id=IdFactory.next_id(class_name="AddVectorNodePermissionRequest"),
             )
@@ -90,7 +90,7 @@ class VectorNodeAdder(NodeAdder[AddVectorNodeRequest]):
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(AddVectorNodeRequest, decision.transaction_request)
+        transaction_request = cast(AppendVectorNodeRequest, decision.transaction_request)
         
         # --- Extract the transaction participants. ---#
         node = transaction_request.item

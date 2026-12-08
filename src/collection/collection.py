@@ -10,13 +10,11 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Generic, Iterator, TypeVar
-
-from collection import Collectable
+from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
-class DataStruct(Collectable, ABC, Generic[T]):
+class DataStruct(ABC, Generic[T]):
     """
     Role:
         -   Collection
@@ -55,7 +53,3 @@ class DataStruct(Collectable, ABC, Generic[T]):
     def is_not_empty(self) -> bool:
         pass
     
-    @property
-    @abstractmethod
-    def iterator(self) -> Iterator[T]:
-        pass

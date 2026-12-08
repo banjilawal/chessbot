@@ -11,14 +11,14 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import AddVectorNodeDecision
+from artifcat import AppendVectorNodeDecision
 from authorization import AddNodePermitter
 from bootstrap import AddVectorNodeAuthorizationLoader
-from request import AddVectorNodePermissionRequest, AddVectorNodeRequest
+from request import AppendVectorNodePermissionRequest, AppendVectorNodeRequest
 from util import LoggingLevelRouter
 
 
-class AddVectorNodePermitter(AddNodePermitter[AddVectorNodePermissionRequest]):
+class AddVectorNodePermitter(AddNodePermitter[AppendVectorNodePermissionRequest]):
     """
     Role:
         -   Permission Authorization
@@ -55,7 +55,7 @@ class AddVectorNodePermitter(AddNodePermitter[AddVectorNodePermissionRequest]):
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> AddVectorNodeDecision:
+    def execute(self, candidate: Any) -> AppendVectorNodeDecision:
         """
         Grant permission for a stack add.
         
@@ -77,7 +77,7 @@ class AddVectorNodePermitter(AddNodePermitter[AddVectorNodePermissionRequest]):
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
-            return AddVectorNodeDecision.denial(
+            return AppendVectorNodeDecision.denial(
                 exception=AddVectorNodePermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -87,8 +87,8 @@ class AddVectorNodePermitter(AddNodePermitter[AddVectorNodePermissionRequest]):
                 )
             )
         # --- Extract the transaction_request for processing. ---#
-        permission_form = cast(AddVectorNodePermissionRequest, bootstrap.permission_request)
-        applicant = cast(AddVectorNodeRequest, bootstrap.transaction_request)
+        permission_form = cast(AppendVectorNodePermissionRequest, bootstrap.permission_request)
+        applicant = cast(AppendVectorNodeRequest, bootstrap.transaction_request)
         
         # Get the ids
         form_id = permission_form.id
@@ -98,17 +98,17 @@ class AddVectorNodePermitter(AddNodePermitter[AddVectorNodePermissionRequest]):
         collection = applicant.collection
  
         # --- Otherwise prepare an approval of the transaction. ---#
-        transaction_request = AddVectorNodeRequest(
+        transaction_request = AppendVectorNodeRequest(
             id=applicant_id,
             item=item,
             collection=collection,
         )
-        permission_request = AddVectorNodePermissionRequest(
+        permission_request = AppendVectorNodePermissionRequest(
             id=form_id,
             authorization_applicant=transaction_request,
         )
         # --- Forward the approval. ---#
-        return AddVectorNodeDecision.grant(
+        return AppendVectorNodeDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
         )

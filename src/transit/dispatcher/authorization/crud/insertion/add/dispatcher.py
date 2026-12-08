@@ -14,11 +14,11 @@ from typing import Any, Generic, TypeVar, cast
 
 from artifcat import AddNodeDecision
 from authorization import AddNodePermitter
-from request import AddNodePermissionRequest
+from request import AppendNodePermissionRequest
 from transit import InsertionPermissionDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="AddNodePermissionRequest")
+T = TypeVar("T", bound="AppendNodePermissionRequest")
 
 class AddNodePermissionDispatcher(
     InsertionPermissionDispatcher[T], ABC, Generic[T]

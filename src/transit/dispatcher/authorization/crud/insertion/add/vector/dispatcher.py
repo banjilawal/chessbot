@@ -11,16 +11,16 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import AddVectorNodeDecision
+from artifcat import AppendVectorNodeDecision
 from authorization import AddVectorNodePermitter
 from err import AddVectorNodePermissionDispatcherException
-from request import AddVectorNodePermissionRequest, AddVectorNodeRequest
+from request import AppendVectorNodePermissionRequest, AppendVectorNodeRequest
 from transit import AddNodePermissionDispatcher
 from util import LoggingLevelRouter
 
 
 class AddVectorNodePermissionDispatcher(
-    AddNodePermissionDispatcher[AddVectorNodePermissionRequest]
+    AddNodePermissionDispatcher[AppendVectorNodePermissionRequest]
 ):
     """
     Role
@@ -52,7 +52,7 @@ class AddVectorNodePermissionDispatcher(
         return cast(AddVectorNodePermitter, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> AddVectorNodeDecision:
+    def execute(self, candidate: Any) -> AppendVectorNodeDecision:
         """
         Make a decision about an AddVectorNodeRequest.
         
@@ -76,7 +76,7 @@ class AddVectorNodePermissionDispatcher(
         decision = self.permitter.execute(candidate)
         if decision.request_is_denied:
             # Send the exception chain in the denial.
-            return AddVectorNodeDecision.denial(
+            return AppendVectorNodeDecision.denial(
                 exception=AddVectorNodePermissionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -86,11 +86,11 @@ class AddVectorNodePermissionDispatcher(
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        permission_request = cast(AddVectorNodePermissionRequest, decision.permission_request)
-        transaction_request = cast(AddVectorNodeRequest, decision.transaction_request)
+        permission_request = cast(AppendVectorNodePermissionRequest, decision.permission_request)
+        transaction_request = cast(AppendVectorNodeRequest, decision.transaction_request)
 
         # --- Prepare and forward the transaction approval. ---#
-        return AddVectorNodeDecision.grant(
+        return AppendVectorNodeDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
         )

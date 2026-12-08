@@ -10,7 +10,7 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.CRUD.INSERTION PACKAGE ===========#
 
 # Packages
-from .add import *
+from .append import *
 from .push import *
 
 # Modules

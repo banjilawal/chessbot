@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Generic, Optional, TypeVar, cast
+from typing import Generic, Optional, TypeVar
 
 from artifcat import CrudDecision, Permission
 from request import DeletionPermissionRequest, DeletionRequest
@@ -34,15 +34,6 @@ class DeletionDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         transaction_request: Optional[T]
 
     Provides:
-        -   def grant(
-                    transaction_request: DeletionRequest,
-                    permission_request: PermissionRequest,
-            ) -> DeletionDecision
-
-        -   def denial(
-                    permission_request: PermissionRequest,
-                    exception: Exception,
-            ) -> DeletionDecision
 
     Super Class:
         CrudDecision
