@@ -130,7 +130,7 @@ class KingTokenEnvelopeConsumer(
                         cls_name=self.__class__.__name__,
                         msg=TokenCarrierEmptyException.MSG,
                         err_code=TokenCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- START_THE_THREAT_LEVEL_VALIDATION_PROCESS ---#

@@ -112,7 +112,7 @@ class AccountValidationService(ValidationMicroservice[Account]):
                         cls_name=self.__class__.__name__,
                         msg=AccountCarrierEmptyException.MSG,
                         err_code=AccountCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -173,7 +173,7 @@ class AccountValidationService(ValidationMicroservice[Account]):
                         cls_name=self.__class__.__name__,
                         msg=AccountCarrierEmptyException.MSG,
                         err_code=AccountCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

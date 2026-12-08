@@ -113,7 +113,7 @@ class BoardValidator(ModelValidator[Board]):
                         cls_name=self.__class__.__name__,
                         msg=BoardCarrierEmptyException.MSG,
                         err_code=BoardCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that any id in the blueprint is flagged.
@@ -217,7 +217,7 @@ class BoardValidator(ModelValidator[Board]):
                         cls_name=self.__class__.__name__,
                         msg=TeamBinderConsistencyException.MSG,
                         err_code=TeamBinderConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that there is a board-arena inconsistency.
@@ -235,7 +235,7 @@ class BoardValidator(ModelValidator[Board]):
                         cls_name=self.__class__.__name__,
                         msg="Inconsistency between board and arena",
                         err_code=ArenaConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#

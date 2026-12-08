@@ -119,10 +119,9 @@ class AxisProjector(SpaceProjector[AxisProjectionRequest]):
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
                         msg=VectorNullException.MSG,
-                        err_code=VectorNullException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                    ),
-                ),
+                        err_code=VectorNullExceptionERR_CODE,
+                    )
+                )
             )
         # --- Perform transaction and state management work. ---#
         computation = self.compute.addition.execute(

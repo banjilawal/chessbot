@@ -111,7 +111,7 @@ class TokenEnvelopeProducer(EnvelopeProducer[Token]):
                         cls_name=self.__class__.__name__,
                         msg=TokenCarrierEmptyException.MSG,
                         err_code=TokenCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_ID_ATTRIBUTE. ---#
@@ -203,7 +203,7 @@ class TokenEnvelopeProducer(EnvelopeProducer[Token]):
                         cls_name=self.__class__.__name__,
                         msg=TokenDeploymentConsistencyException.MSG,
                         err_code=TokenDeploymentConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_FORMATION_ATTRIBUTE ---#

@@ -119,7 +119,7 @@ class Promoter(Worker[PromotionResult]):
                         cls_name=self.__class__.__name__,
                         msg=PromotionRouteCoverageException.MSG,
                         err_code=PromotionRouteCoverageException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         pawn_token.rank = promotion

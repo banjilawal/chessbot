@@ -137,7 +137,7 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
                         cls_name=self.__class__.__name__,
                         msg=TeamBinderCarrierEmptyException.MSG,
                         err_code=TeamBinderCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the blueprint has an inconsistency.
@@ -154,7 +154,7 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
                         cls_name=self.__class__.__name__,
                         msg=TeamBinderConsistencyException.MSG,
                         err_code=TeamBinderConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

@@ -134,7 +134,7 @@ class CoordValidationLoader(ModelValidationLoader[Coord]):
                         cls_name=self.__class__.__name__,
                         msg=CoordCarrierEmptyException.MSG,
                         err_code=CoordCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

@@ -101,7 +101,7 @@ class EastAxisRootChecker(AxisRootChecker[EastAxis]):
                         cls_name=self.__class__.__name__,
                         msg=EastAxisCarrierNullException.MSG,
                         err_code=EastAxisCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#

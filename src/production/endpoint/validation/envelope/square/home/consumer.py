@@ -123,7 +123,7 @@ class HomeSquareEnvelopeConsumer(RootEnvelopeConsumer[HomeSquare]):
                         cls_name=self.__class__.__name__,
                         msg=EmptyHomeSquareCarrierException.MSG,
                         err_code=EmptyHomeSquareCarrierException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_FORMATION_ATTRIBUTE. ---#

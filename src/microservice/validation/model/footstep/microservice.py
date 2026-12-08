@@ -112,7 +112,7 @@ class FootstepValidationService(ValidationMicroservice[Footstep]):
                         cls_name=self.__class__.__name__,
                         msg=FootstepCarrierEmptyException.MSG,
                         err_code=FootstepCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -173,7 +173,7 @@ class FootstepValidationService(ValidationMicroservice[Footstep]):
                         cls_name=self.__class__.__name__,
                         msg=FootstepCarrierEmptyException.MSG,
                         err_code=FootstepCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

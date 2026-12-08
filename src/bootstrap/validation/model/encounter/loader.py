@@ -136,7 +136,7 @@ class EncounterValidationLoader(ModelValidationLoader[Encounter]):
                         cls_name=self.__class__.__name__,
                         msg=EncounterCarrierEmptyException.MSG,
                         err_code=EncounterCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

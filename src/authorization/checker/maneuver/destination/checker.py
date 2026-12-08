@@ -86,7 +86,7 @@ class ManeuverTokenDestinationChecker(ManeuverPathChecker):
                         cls_name=self.__class__.__name__,
                         msg=PrematureArrivalException.MSG,
                         err_code=PrematureArrivalException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Extract the destination occupant for additional processing. ---#

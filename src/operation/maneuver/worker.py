@@ -75,21 +75,8 @@ class Mover(Worker[ManeuverResult]):
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        permission_request = decision.permission_request
         transaction_request = decision.transaction_request
         
-        # Handle the case that the permission_request is null.
-        if permission_request is None:
-            # Send the exception chain in the denial.
-            return ManeuverResult.failure(
-                exception=MoverException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=MoverException.MSG,
-                    err_code=MoverException.ERR_CODE,
-                    ex=ManeuverPermissionRequestNullException(),
-                )
-            )
         # Handle the case that the transaction_request is null.
         if transaction_request is None:
             # Send the exception chain in the denial.
@@ -137,7 +124,7 @@ class Mover(Worker[ManeuverResult]):
                         cls_name=self.__class__.__name__,
                         msg=ManeuverRouteException.MSG,
                         err_code=NoManeuverRouteException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         pawn_token.rank = maneuver

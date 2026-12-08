@@ -101,7 +101,7 @@ class FootstepValidator(ModelValidator[Footstep]):
                         cls_name=self.__class__.__name__,
                         msg=FootstepConsistencyException.MSG,
                         err_code=FootstepConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- VALIDATE_THE_FOOTSTEP_ENDPOINTS. ---#

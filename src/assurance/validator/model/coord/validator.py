@@ -110,7 +110,7 @@ class CoordValidator(ModelValidator[Coord]):
                         cls_name=self.__class__.__name__,
                         msg=CoordCarrierEmptyException.MSG,
                         err_code=CoordCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_BOARD_ATTRIBUTE. ---#

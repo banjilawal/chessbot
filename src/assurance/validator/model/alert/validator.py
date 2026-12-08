@@ -112,7 +112,7 @@ class AlertValidator(ModelValidator[Alert]):
                         cls_name=self.__class__.__name__,
                         msg=AlertCarrierEmptyException.MSG,
                         err_code=AlertCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_THREAT_ATTRIBUTE. ---#

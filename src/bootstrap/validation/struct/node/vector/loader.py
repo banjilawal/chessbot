@@ -137,7 +137,7 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
                         cls_name=self.__class__.__name__,
                         msg=EmptyVectorNodeCarrierException.MSG,
                         err_code=EmptyVectorNodeCarrierException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

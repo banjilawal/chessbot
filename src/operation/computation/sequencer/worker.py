@@ -103,8 +103,25 @@ class Sequencer(Computer[SequenceRequest]):
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(SequenceRequest, decision.transaction_request)
-
+        transaction_request = decision.transaction_request
+        
+        # Handle the case that the transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return ComputationResult.failure(
+                exception=SequencerException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=SequencerException.MSG,
+                    err_code=SequencerException.ERR_CODE,
+                    ex=SequenceRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=SequenceRequestNullException.MSG,
+                        err_code=SequenceRequestNullException.ERR_CODE,
+                    )
+                )
+            )
         # --- Extract the transaction participants. ---#
         terminus = transaction_request.terminus
         step_function = transaction_request.step_function
@@ -129,7 +146,6 @@ class Sequencer(Computer[SequenceRequest]):
                         cls_name=self.__class__.__name__,
                         msg=SequencerException.MSG,
                         err_code=SequencerException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                         ex=computation.exception,
                     ),
                 )
@@ -151,7 +167,6 @@ class Sequencer(Computer[SequenceRequest]):
                         cls_name=self.__class__.__name__,
                         msg=SequencerException.MSG,
                         err_code=SequencerException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                         ex=insertion.exception
                     ),
                 )

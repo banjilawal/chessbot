@@ -101,7 +101,7 @@ class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastQuadrant]):
                         cls_name=self.__class__.__name__,
                         msg=NortheastQuadrantCarrierNullException.MSG,
                         err_code=NortheastQuadrantCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#

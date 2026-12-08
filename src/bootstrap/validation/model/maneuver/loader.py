@@ -136,7 +136,7 @@ class ManeuverValidationLoader(ModelValidationLoader[Maneuver]):
                         cls_name=self.__class__.__name__,
                         msg=ManeuverCarrierEmptyException.MSG,
                         err_code=ManeuverCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

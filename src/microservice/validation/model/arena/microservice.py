@@ -112,7 +112,7 @@ class ArenaValidationService(ValidationMicroservice[Arena]):
                         cls_name=self.__class__.__name__,
                         msg=ArenaCarrierEmptyException.MSG,
                         err_code=ArenaCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -173,7 +173,7 @@ class ArenaValidationService(ValidationMicroservice[Arena]):
                         cls_name=self.__class__.__name__,
                         msg=ArenaCarrierEmptyException.MSG,
                         err_code=ArenaCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

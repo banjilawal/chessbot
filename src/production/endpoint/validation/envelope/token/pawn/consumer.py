@@ -226,7 +226,7 @@ class PawnTokenEnvelopeConsumer(
                         cls_name=self.__class__.__name__,
                         msg=PawnTokenPromotionConsistencyException.MSG,
                         err_code=PawnTokenPromotionConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#

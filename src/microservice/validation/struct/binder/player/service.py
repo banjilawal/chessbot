@@ -113,7 +113,7 @@ class PlayerBinderValidationService(
                         cls_name=self.__class__.__name__,
                         msg=PlayerCarrierEmptyException.MSG,
                         err_code=PlayerCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -169,7 +169,7 @@ class PlayerBinderValidationService(
                         cls_name=self.__class__.__name__,
                         msg=PlayerCarrierEmptyException.MSG,
                         err_code=PlayerCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

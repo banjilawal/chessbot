@@ -102,7 +102,7 @@ class ScalarValidator(ModelValidator[Scalar]):
                         cls_name=self.__class__.__name__,
                         msg=ScalarCarrierEmptyException.MSG,
                         err_code=ScalarCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the magnitude is out of bounds.

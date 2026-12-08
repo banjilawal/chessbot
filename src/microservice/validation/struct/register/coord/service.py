@@ -114,7 +114,7 @@ class CoordRegisterValidationService(ValidationMicroservice[CoordRegister]):
                         cls_name=self.__class__.__name__,
                         msg=CoordRegisterCarrierEmptyException.MSG,
                         err_code=CoordRegisterCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -175,7 +175,7 @@ class CoordRegisterValidationService(ValidationMicroservice[CoordRegister]):
                         cls_name=self.__class__.__name__,
                         msg=CoordRegisterCarrierEmptyException.MSG,
                         err_code=CoordRegisterCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

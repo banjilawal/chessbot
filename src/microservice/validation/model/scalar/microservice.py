@@ -112,7 +112,7 @@ class ScalarValidationService(ValidationMicroservice[Scalar]):
                         cls_name=self.__class__.__name__,
                         msg=ScalarCarrierEmptyException.MSG,
                         err_code=ScalarCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -173,7 +173,7 @@ class ScalarValidationService(ValidationMicroservice[Scalar]):
                         cls_name=self.__class__.__name__,
                         msg=ScalarCarrierEmptyException.MSG,
                         err_code=ScalarCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

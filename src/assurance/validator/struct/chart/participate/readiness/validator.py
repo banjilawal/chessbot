@@ -92,7 +92,7 @@ class ParticipantReadinessValidator:
                         cls_name=self.__class__.__name__,
                         msg=DisabledTokenException.MSG,
                         err_code=DisabledTokenException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

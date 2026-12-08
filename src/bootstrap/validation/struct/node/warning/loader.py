@@ -137,7 +137,7 @@ class EncounterWarningNodeLoader(NodeValidationLoader[EncounterWarningNode]):
                         cls_name=self.__class__.__name__,
                         msg=EncounterWarningNodeCarrierEmptyException.MSG,
                         err_code=EncounterWarningNodeCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

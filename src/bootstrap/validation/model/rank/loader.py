@@ -136,7 +136,7 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
                         cls_name=self.__class__.__name__,
                         msg=RankCarrierEmptyException.MSG,
                         err_code=RankCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

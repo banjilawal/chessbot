@@ -149,7 +149,7 @@ class GamePlayerArchetypeBinderValidator:
                         cls_name=self.__class__.__name__,
                         msg=GameCarrierEmptyException.MSG,
                         err_code=GameCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         if target.is_empty:
@@ -176,7 +176,7 @@ class GamePlayerArchetypeBinderValidator:
                         cls_name=self.__class__.__name__,
                         msg=GamePlayerArchetypeBinderOverCapacityException.MSG,
                         err_code=GamePlayerArchetypeBinderOverCapacityException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         color_dict = Dict[str, GameColor]

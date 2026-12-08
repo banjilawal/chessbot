@@ -100,7 +100,7 @@ class SouthAxisRootChecker(AxisRootChecker[SouthAxisBlueprint]):
                         cls_name=self.__class__.__name__,
                         msg=SouthAxisCarrierNullException.MSG,
                         err_code=SouthAxisCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#

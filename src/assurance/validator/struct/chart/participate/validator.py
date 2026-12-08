@@ -127,7 +127,7 @@ class ParticipationValidator(ChartValidator[Participation]):
                         cls_name=self.__class__.__name__,
                         msg=ParticipationCarrierEmptyException.MSG,
                         err_code=ParticipationCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         
@@ -168,7 +168,7 @@ class ParticipationValidator(ChartValidator[Participation]):
                         cls_name=self.__class__.__name__,
                         msg=TokenAttackingItselfException.MSG,
                         err_code=TokenAttackingItselfException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the victim and attacker are on the same team.
@@ -185,7 +185,7 @@ class ParticipationValidator(ChartValidator[Participation]):
                         cls_name=self.__class__.__name__,
                         msg=FriendlyFireAttackException.MSG,
                         err_code=FriendlyFireAttackException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that either token has never been deployed.

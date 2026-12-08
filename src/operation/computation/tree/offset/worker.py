@@ -1,7 +1,7 @@
-# src/operation/computation/topology/offset/worker.py
+# src/operation/computation/tree/offset/worker.py
 
 """
-Module: operation.computation.topology.offset.worker
+Module: operation.computation.tree.offset.worker
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import List, Optional, cast
 
-from artifcat import ComputationResult, MethodResultType
+from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorNodeTree
 from controller import VectorComputationController
 from domain import Vector, VectorNode
@@ -19,8 +19,9 @@ from err import VectorNullException
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
 from request import (
-    AddVectorNodeRequest, OffsetTopologyPermissionRequest, OffsetTreeRequest, VectorAdditionRequest
-from transit import OffsetTopologyPermissionDispatcher
+    AddVectorNodeRequest, OffsetTreePermissionRequest, OffsetTreeRequest, 
+    VectorAdditionRequest
+)
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -34,8 +35,8 @@ class OffsetTree(Computer[OffsetTreeRequest]):
 
     Attributes:
         compute: VectorComputationController
-        vector_node_inserter: VectorNodeInsertionMicroservice
-        permitter: OffsetTopologyPermissionDispatcher
+        inserter: VectorNodeInsertionMicroservice
+        permitter: OffsetTreePermissionDispatcher
         
     Provides:
         -   def execute(request: OffsetTreeRequest) -> ComputationResult
@@ -44,35 +45,35 @@ class OffsetTree(Computer[OffsetTreeRequest]):
         Computer
     """
     _compute: VectorComputationController
-    _vector_node_inserter: VectorNodeInsertionMicroservice
+    _inserter: VectorNodeInsertionMicroservice
     
     def __init__(
             self,
             compute: Optional[VectorComputationController] | None = None,
-            permitter: Optional[OffsetTopologyPermissionDispatcher] | None = None,
-            vector_node_inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
+            permitter: Optional[OffsetTreePermissionDispatcher] | None = None,
+            inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
     ):
         """
         Args:
             compute: Optional[VectorComputationController]
-            permitter: Optional[OffsetTopologyPermissionDispatcher]
-            vector_node_inserter: Optional[VectorNodeInsertionMicroservice]
+            permitter: Optional[OffsetTreePermissionDispatcher]
+            inserter: Optional[VectorNodeInsertionMicroservice]
         """
-        super().__init__(permitter=permitter or OffsetTopologyPermissionDispatcher())
+        super().__init__(permitter=permitter or OffsetTreePermissionDispatcher())
         self._compute = compute or VectorComputationController()
-        self._vector_node_inserter = vector_node_inserter or VectorNodeInsertionMicroservice()
+        self._inserter = inserter or VectorNodeInsertionMicroservice()
     
     @property
     def compute(self) -> VectorComputationController:
         return self._compute
     
     @property
-    def vector_node_inserter(self) -> VectorNodeInsertionMicroservice:
-        return self._vector_node_inserter
+    def inserter(self) -> VectorNodeInsertionMicroservice:
+        return self._inserter
     
     @property
-    def permitter(self) -> OffsetTopologyPermissionDispatcher:
-        return cast(OffsetTopologyPermissionDispatcher, super().permitter)
+    def permitter(self) -> OffsetTreePermissionDispatcher:
+        return cast(OffsetTreePermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
     def execute(self, request: OffsetTreeRequest) -> ComputationResult:
@@ -94,13 +95,13 @@ class OffsetTree(Computer[OffsetTreeRequest]):
         Returns:
             ComputationResult[VectorNodeTree]
         Raises:
-            OffsetterException
+            OffsetTreeException
         """
         method = f"{self.__class__.__name__}.execute"
         
         # --- Get work authorization. ---#
         decision = self.permitter.execute(
-            candidate=OffsetTopologyPermissionRequest(
+            candidate=OffsetTreePermissionRequest(
                 authorization_applicant=request,
                 id=IdFactory.next_id(class_name="Request")
             )
@@ -109,17 +110,34 @@ class OffsetTree(Computer[OffsetTreeRequest]):
         if decision.request_is_denied:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                OffsetterException(
+                OffsetTreeException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=OffsetterException.MSG,
-                    err_code=OffsetterException.ERR_CODE,
+                    msg=OffsetTreeException.MSG,
+                    err_code=OffsetTreeException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
         # --- Extract the requests for additional processing. ---#
-        transaction_request = cast(OffsetTreeRequest, decision.transaction_request)
+        transaction_request = decision.transaction_request
         
+        # Handle the case that the transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return ComputationResult.failure(
+                exception=TreeException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=TreeException.MSG,
+                    err_code=TreeException.ERR_CODE,
+                    ex=OffsetTreeRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=OffsetTreeRequestNullException.MSG,
+                        err_code=OffsetTreeRequestNullException.ERR_CODE,
+                    )
+                )
+            )
         # --- Extract the transaction participants. ---#
         root = transaction_request.root
         offsets = transaction_request.offsets
@@ -130,20 +148,19 @@ class OffsetTree(Computer[OffsetTreeRequest]):
         if u is None:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                OffsetterException(
+                OffsetTreeException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=OffsetterException.MSG,
-                    err_code=OffsetterException.ERR_CODE,
+                    msg=OffsetTreeException.MSG,
+                    err_code=OffsetTreeException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
                     ex=VectorNullException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
                         msg=VectorNullException.MSG,
                         err_code=VectorNullException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                    ),
-                ),
+                    )
+                )
             )
         # --- Perform transaction and state management work. ---#
         for offset in offsets.to_list:
@@ -159,12 +176,11 @@ class OffsetTree(Computer[OffsetTreeRequest]):
             if computation.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(
-                    OffsetterException(
+                    OffsetTreeException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=OffsetterException.MSG,
-                        err_code=OffsetterException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
+                        msg=OffsetTreeException.MSG,
+                        err_code=OffsetTreeException.ERR_CODE,
                         ex=computation.exception
                     ),
                 )
@@ -173,7 +189,7 @@ class OffsetTree(Computer[OffsetTreeRequest]):
             node = VectorNode(content=content)
             # --- Create the VectorChain which will contains destination_node. ---#
             chain = VectorNodeChain()
-            insertion = self.vector_node_inserter.execute(
+            insertion = self.inserter.execute(
                 request=AddVectorNodeRequest(
                     item=node,
                     collection=chain,
@@ -184,17 +200,17 @@ class OffsetTree(Computer[OffsetTreeRequest]):
             if insertion.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(
-                    OffsetterException(
+                    OffsetTreeException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=OffsetterException.MSG,
-                        err_code=OffsetterException.ERR_CODE,
-                        mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
+                        msg=OffsetTreeException.MSG,
+                        err_code=OffsetTreeException.ERR_CODE,
                         ex=insertion.exception
                     ),
                 )
             # --- Add the chain to any exiting branches. ---#
             branches.append(chain)
+            
         # --- Send the work product. ---#
         tree = VectorNodeTree(root=root, branches=branches)
         return ComputationResult.success(tree)

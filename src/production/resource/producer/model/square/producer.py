@@ -112,7 +112,7 @@ class SquareEnvelopeProducer(RootEnvelopeProducer[Square]):
                         cls_name=self.__class__.__name__,
                         msg=SquareCarrierEmptyException.MSG,
                         err_code=SquareCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the Square has an occupation inconsistency.

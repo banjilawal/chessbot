@@ -112,7 +112,7 @@ class VectorValidationService(ValidationMicroservice[Vector]):
                         cls_name=self.__class__.__name__,
                         msg=VectorCarrierEmptyException.MSG,
                         err_code=VectorCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -173,7 +173,7 @@ class VectorValidationService(ValidationMicroservice[Vector]):
                         cls_name=self.__class__.__name__,
                         msg=VectorCarrierEmptyException.MSG,
                         err_code=VectorCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

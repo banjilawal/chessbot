@@ -211,7 +211,7 @@ class AxisSequenceAuthorizationLoader(
                         cls_name=self.__class__.__name__,
                         msg=EmptyVectorNodeException.MSG,
                         err_code=EmptyVectorNodeException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Prepare a transaction approval. ---#

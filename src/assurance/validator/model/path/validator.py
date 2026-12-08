@@ -107,7 +107,7 @@ class PathValidator(ModelValidator[Path]):
                         cls_name=self.__class__.__name__,
                         msg=PathCarrierEmptyException.MSG,
                         err_code=PathCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_LABEL_ATTRIBUTE. ---#

@@ -135,7 +135,7 @@ class AccountContextValidationLoader(
                         cls_name=self.__class__.__name__,
                         msg=AccountContextCarrierEmptyException.MSG,
                         err_code=AccountContextCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the too many flags are enabled.
@@ -151,7 +151,7 @@ class AccountContextValidationLoader(
                         cls_name=self.__class__.__name__,
                         msg=AccountContextCapacityException.MSG,
                         err_code=AccountContextCapacityException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that no flags are enabled.
@@ -167,7 +167,7 @@ class AccountContextValidationLoader(
                         cls_name=self.__class__.__name__,
                         msg=AccountContextEmptyException.MSG,
                         err_code=AccountContextEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         blueprint.flag_state = FlagState.VALID_SIZE

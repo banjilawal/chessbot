@@ -110,7 +110,7 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
                         cls_name=self.__class__.__name__,
                         msg=VectorNodeRemovalContextException.MSG,
                         err_code=VectorNodeRemovalContextException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         if collection.is_empty:
@@ -126,7 +126,7 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
                         cls_name=self.__class__.__name__,
                         msg=PoppingEmptyVectorChainException.MSG,
                         err_code=PoppingEmptyVectorChainException.ERR_CODE,
-                    ),
+                    )
                 )
             )
  

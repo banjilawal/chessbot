@@ -111,7 +111,7 @@ class ParticipationValidationService(
                         cls_name=self.__class__.__name__,
                         msg=TokenCarrierEmptyException.MSG,
                         err_code=TokenCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -167,7 +167,7 @@ class ParticipationValidationService(
                         cls_name=self.__class__.__name__,
                         msg=TokenCarrierEmptyException.MSG,
                         err_code=TokenCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

@@ -190,7 +190,7 @@ class GameValidator(ModelValidator[Game]):
                         cls_name=self.__class__.__name__,
                         msg=PlayerBinderConsistencyException.MSG,
                         err_code=PlayerBinderConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#

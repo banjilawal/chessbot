@@ -109,7 +109,7 @@ class EncounterWarningNodeValidationService(
                         cls_name=self.__class__.__name__,
                         msg=EmptyWarningCarrierException.MSG,
                         err_code=EmptyWarningCarrierException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -165,7 +165,7 @@ class EncounterWarningNodeValidationService(
                         cls_name=self.__class__.__name__,
                         msg=EmptyWarningCarrierException.MSG,
                         err_code=EmptyWarningCarrierException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

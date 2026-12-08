@@ -112,7 +112,7 @@ class GameValidationService(ValidationMicroservice[Game]):
                         cls_name=self.__class__.__name__,
                         msg=GameCarrierEmptyException.MSG,
                         err_code=GameCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -173,7 +173,7 @@ class GameValidationService(ValidationMicroservice[Game]):
                         cls_name=self.__class__.__name__,
                         msg=GameCarrierEmptyException.MSG,
                         err_code=GameCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

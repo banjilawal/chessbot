@@ -113,7 +113,7 @@ class AccountContextValidationService(ValidationMicroservice[AccountContext]):
                         cls_name=self.__class__.__name__,
                         msg=AccountContextCarrierEmptyException.MSG,
                         err_code=AccountContextCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -174,7 +174,7 @@ class AccountContextValidationService(ValidationMicroservice[AccountContext]):
                         cls_name=self.__class__.__name__,
                         msg=AccountContextCarrierEmptyException.MSG,
                         err_code=AccountContextCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

@@ -128,7 +128,7 @@ class CombatantTokenEnvelopeConsumer(
                         cls_name=self.__class__.__name__,
                         msg=TokenCarrierEmptyException.MSG,
                         err_code=TokenCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- START_COMBATANT_TOKEN_READINESS_VALIDATION_PROCESS ---#

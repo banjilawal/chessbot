@@ -103,7 +103,7 @@ class VectorValidator(ModelValidator[Vector]):
                         cls_name=self.__class__.__name__,
                         msg=VectorCarrierEmptyException.MSG,
                         err_code=VectorCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         

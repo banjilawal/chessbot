@@ -110,7 +110,7 @@ class AccountEnvelopeProducer(ModelEnvelopeProducer[Account]):
                         cls_name=self.__class__.__name__,
                         msg=AccountCarrierEmptyException.MSG,
                         err_code=AccountCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_ID_ATTRIBUTE. ---#

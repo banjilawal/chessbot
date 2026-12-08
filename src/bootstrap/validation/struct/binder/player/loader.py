@@ -136,7 +136,7 @@ class PlayerBinderLoader(BinderValidationLoader[PlayerBinder]):
                         cls_name=self.__class__.__name__,
                         msg=PlayerBinderCarrierEmptyException.MSG,
                         err_code=PlayerBinderCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the blueprint has an inconsistency.
@@ -153,7 +153,7 @@ class PlayerBinderLoader(BinderValidationLoader[PlayerBinder]):
                         cls_name=self.__class__.__name__,
                         msg=PlayerBinderConsistencyException.MSG,
                         err_code=PlayerBinderConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

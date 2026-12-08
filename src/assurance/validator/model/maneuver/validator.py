@@ -109,7 +109,7 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                         cls_name=self.__class__.__name__,
                         msg=ManeuverCarrierEmptyException.MSG,
                         err_code=ManeuverCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_TRAVELER_ATTRIBUTE. ---#
@@ -182,7 +182,7 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                         cls_name=self.__class__.__name__,
                         msg="Maneuver origin should be empty.",
                         err_code=ManeuverConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the traveler is not at the destination.
@@ -199,7 +199,7 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                         cls_name=self.__class__.__name__,
                         msg="Maneuver traveler not at destination.",
                         err_code=ManeuverConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#

@@ -114,7 +114,7 @@ class SquareRegisterValidationService(ValidationMicroservice[SquareRegister]):
                         cls_name=self.__class__.__name__,
                         msg=SquareRegisterCarrierEmptyException.MSG,
                         err_code=SquareRegisterCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
@@ -175,7 +175,7 @@ class SquareRegisterValidationService(ValidationMicroservice[SquareRegister]):
                         cls_name=self.__class__.__name__,
                         msg=SquareRegisterCarrierEmptyException.MSG,
                         err_code=SquareRegisterCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

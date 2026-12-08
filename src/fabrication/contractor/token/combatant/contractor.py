@@ -90,7 +90,7 @@ class CombatantTokenSubcontractor(TokenSubcontractor[CombatantToken]):
                         cls_name=self.__class__.__name__,
                         msg=HomeSquareNullException.MSG,
                         err_code=HomeSquareNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product to the caller. ---#

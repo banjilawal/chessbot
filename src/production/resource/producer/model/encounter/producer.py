@@ -118,7 +118,7 @@ class EncounterEnvelopeProducer(RootEnvelopeProducer[Encounter]):
                         cls_name=self.__class__.__name__,
                         msg=EncounterCarrierEmptyException.MSG,
                         err_code=EncounterCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_ID_ATTRIBUTE. ---#
@@ -237,7 +237,7 @@ class EncounterEnvelopeProducer(RootEnvelopeProducer[Encounter]):
                         cls_name=self.__class__.__name__,
                         msg=TokenAttackingItselfException.MSG,
                         err_code=TokenAttackingItselfException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the attacker and victim belong to the same team.

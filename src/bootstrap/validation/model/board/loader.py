@@ -136,7 +136,7 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
                         cls_name=self.__class__.__name__,
                         msg=BoardCarrierEmptyException.MSG,
                         err_code=BoardCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#

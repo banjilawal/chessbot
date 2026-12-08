@@ -85,7 +85,7 @@ class ManeuverTokenOriginChecker(ManeuverPathChecker):
                         cls_name=self.__class__.__name__,
                         msg=TokenPathOriginConsistencyException.MSG,
                         err_code=TokenPathOriginConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Otherwise send an approval.

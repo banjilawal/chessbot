@@ -136,7 +136,7 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
                         cls_name=self.__class__.__name__,
                         msg=TeamCarrierEmptyException.MSG,
                         err_code=TeamCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
