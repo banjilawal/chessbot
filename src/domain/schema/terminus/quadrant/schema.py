@@ -15,7 +15,7 @@ import config
 from domain import Schema, Vector
 
 
-class QuadrantDestination(Schema, Enum):
+class QuadrantTerminus(Schema, Enum):
     """
     Role:
         -   Metadata

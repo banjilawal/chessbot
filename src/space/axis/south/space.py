@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import AxisDestination, Vector
+from domain import AxisTerminus, Vector
 from surface import Axis
 
 
@@ -39,7 +39,7 @@ class SouthAxis(Axis):
             origin=origin,
             destination=Vector(
                 x=0,
-                y=AxisDestination.SOUTH.vector.y
+                y=AxisTerminus.SOUTH.vector.y
             )
         )
     

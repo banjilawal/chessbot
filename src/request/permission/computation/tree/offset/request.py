@@ -11,8 +11,7 @@ from __future__ import annotations
 
 from collection import VectorBasis
 from domain import Offset, VectorNode
-from request import OffsetTreeRequest
-from request.permission.computation.tree import TreePermissionRequest
+from request import OffsetTreeRequest, TreePermissionRequest
 from util import IdFactory
 
 
@@ -71,7 +70,7 @@ class OffsetTreePermissionRequest(
     def knight(
             cls,
             root: VectorNode,
-            offsets: VectorBasis = Offset.KNIGH.basis,
+            offsets: VectorBasis = Offset.KNIGHT.basis,
     ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
@@ -86,7 +85,7 @@ class OffsetTreePermissionRequest(
     def developed_pawn(
             cls,
             root: VectorNode,
-            offsets: VectorBasis = Offset.DEVELOPED_PAWN.vector,
+            offsets: VectorBasis = Offset.developed_pawn_basis(),
     ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
@@ -101,7 +100,7 @@ class OffsetTreePermissionRequest(
     def opening_pawn(
             cls,
             root: VectorNode,
-            offsets: VectorBasis = Offset.OPENING_PAWN.vector,
+            offsets: VectorBasis = Offset.opening_pawn_basis(),
     ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(

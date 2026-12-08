@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Optional, Tuple, cast
 
-from domain import Bishop, QuadrantDestination, QuadrantStepFunction, VectorNode
+from domain import Bishop, QuadrantTerminus, QuadrantStepFunction, VectorNode
 from operation import QuadrantProjector, SequenceTreeRequestGenerator
 from request import QuadrantProjectionRequest, SequenceRequest
 from util import IdFactory
@@ -62,7 +62,7 @@ class BishopTreeRequestGenerator(
     def northeast_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self.step_function,
-            terminus=QuadrantDestination.NORTHEAST.vector,
+            terminus=QuadrantTerminus.NORTHEAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
@@ -76,7 +76,7 @@ class BishopTreeRequestGenerator(
     def northwest_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self.step_function,
-            terminus=QuadrantDestination.NORTHWEST.vector,
+            terminus=QuadrantTerminus.NORTHWEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
@@ -90,7 +90,7 @@ class BishopTreeRequestGenerator(
     def southeast_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self.step_function,
-            terminus=QuadrantDestination.SOUTHEAST.vector,
+            terminus=QuadrantTerminus.SOUTHEAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
@@ -104,7 +104,7 @@ class BishopTreeRequestGenerator(
     def southwest_sequence_request(self) -> SequenceRequest:
         return  SequenceRequest(
             step_function=self.step_function,
-            terminus=QuadrantDestination.SOUTHWEST.vector,
+            terminus=QuadrantTerminus.SOUTHWEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,

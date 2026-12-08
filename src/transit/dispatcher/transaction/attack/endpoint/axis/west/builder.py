@@ -15,7 +15,7 @@ from transit.dispatcher.transaction.attack.endpoint.axis import AxisEndpointAtta
 from domain.model import Vector
 from domain.struct.register import VectorRegister
 from artifcat import AttackResult, ComputationResult
-from domain.schema import AxisDestination
+from domain.schema import AxisTerminus
 from space import WestTraversalPattern
 from operation.toolkit import MathToolkit
 from util import LoggingLevelRouter
@@ -56,11 +56,11 @@ class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
         self._math_toolkit = math_toolkit
         self._vector_validator = vector_validator
         self._delta = Vector(
-            x=origin.x + AxisDestination.WEST.vector.x,
+            x=origin.x + AxisTerminus.WEST.vector.x,
             y=0,
         )
         self._destination =  Vector(
-            x=AxisDestination.WEST.vector.x,
+            x=AxisTerminus.WEST.vector.x,
             y=origin.y
         )
 
@@ -95,7 +95,7 @@ class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
                 )
             )
         delta = Vector(
-            x=origin.x + AxisDestination.WEST.vector.x,
+            x=origin.x + AxisTerminus.WEST.vector.x,
             y=0,
         )
         destination_request = self._math_toolkit.vector.attack.execute(

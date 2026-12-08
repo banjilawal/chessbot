@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import AxisDestination, Vector
+from domain import AxisTerminus, Vector
 from surface import Axis
 
 
@@ -38,7 +38,7 @@ class EastAxis(Axis):
         super().__init__(
             origin=origin,
             destination=Vector(
-                x=AxisDestination.EAST.vector.x,
+                x=AxisTerminus.EAST.vector.x,
                 y=origin.y
             )
         )

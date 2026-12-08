@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Optional, Tuple, cast
 
-from domain import AxisDelta, AxisDestination, QuadrantDestination, QuadrantStepFunction, Queen, VectorNode
+from domain import AxisDelta, AxisTerminus, QuadrantTerminus, QuadrantStepFunction, Queen, VectorNode
 from operation import AxisProjector, QuadrantProjector, SequenceTreeRequestGenerator
 from request import AxisProjectionRequest, QuadrantProjectionRequest, SequenceRequest
 from util import IdFactory
@@ -71,7 +71,7 @@ class QueenTreeRequestGenerator(
     def east_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self.axis_step_function,
-            terminus=AxisDestination.EAST.vector,
+            terminus=AxisTerminus.EAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
@@ -85,7 +85,7 @@ class QueenTreeRequestGenerator(
     def north_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self.axis_step_function,
-            terminus=AxisDestination.NORTH.vector,
+            terminus=AxisTerminus.NORTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
@@ -99,7 +99,7 @@ class QueenTreeRequestGenerator(
     def west_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self.axis_step_function,
-            terminus=AxisDestination.WEST.vector,
+            terminus=AxisTerminus.WEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
@@ -113,7 +113,7 @@ class QueenTreeRequestGenerator(
     def south_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self.axis_step_function,
-            terminus=AxisDestination.SOUTH.vector,
+            terminus=AxisTerminus.SOUTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
@@ -127,7 +127,7 @@ class QueenTreeRequestGenerator(
     def northeast_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self._quadrant_step_function,
-            terminus=QuadrantDestination.NORTHEAST.vector,
+            terminus=QuadrantTerminus.NORTHEAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
@@ -142,7 +142,7 @@ class QueenTreeRequestGenerator(
     def northwest_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self._quadrant_step_function,
-            terminus=QuadrantDestination.NORTHWEST.vector,
+            terminus=QuadrantTerminus.NORTHWEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
@@ -157,7 +157,7 @@ class QueenTreeRequestGenerator(
     def southeast_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self._quadrant_step_function,
-            terminus=QuadrantDestination.SOUTHEAST.vector,
+            terminus=QuadrantTerminus.SOUTHEAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
@@ -172,7 +172,7 @@ class QueenTreeRequestGenerator(
     def southwest_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=self._quadrant_step_function,
-            terminus=QuadrantDestination.SOUTHWEST.vector,
+            terminus=QuadrantTerminus.SOUTHWEST.vector,
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
                 x_step=QuadrantStepFunction.SOUTHWEST.x_step,

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Optional, Tuple, cast
 
-from domain import AxisDelta, Rook, AxisDestination, VectorNode
+from domain import AxisDelta, Rook, AxisTerminus, VectorNode
 from operation import AxisProjector, SequenceTreeRequestGenerator
 from request import AxisProjectionRequest, SequenceRequest
 from util import IdFactory
@@ -62,7 +62,7 @@ class RookTreeRequestGenerator(
     def east_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=AxisProjector(),
-            terminus=AxisDestination.EAST.vector,
+            terminus=AxisTerminus.EAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
@@ -76,7 +76,7 @@ class RookTreeRequestGenerator(
     def north_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=AxisProjector(),
-            terminus=AxisDestination.NORTH.vector,
+            terminus=AxisTerminus.NORTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
@@ -90,7 +90,7 @@ class RookTreeRequestGenerator(
     def west_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=AxisProjector(),
-            terminus=AxisDestination.WEST.vector,
+            terminus=AxisTerminus.WEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,
@@ -104,7 +104,7 @@ class RookTreeRequestGenerator(
     def south_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
             step_function=AxisProjector(),
-            terminus=AxisDestination.SOUTH.vector,
+            terminus=AxisTerminus.SOUTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
                 origin=self.root,

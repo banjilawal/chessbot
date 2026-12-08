@@ -10,8 +10,8 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.COMPUTATION.TREE PACKAGE ===========#
 
 # Packages
-from .axis import *
-from .quadrant import *
+from .offset import *
+from .sequence import *
 
 # Modules
 from .request import TreePermissionRequest

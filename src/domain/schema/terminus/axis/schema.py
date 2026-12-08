@@ -15,7 +15,7 @@ import config
 from domain import Schema, Vector
 
 
-class AxisDestination(Schema, Enum):
+class AxisTerminus(Schema, Enum):
     """
     Role:
         -   Metadata

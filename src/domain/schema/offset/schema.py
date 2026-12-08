@@ -10,8 +10,9 @@ version: 0.0.2
 from __future__ import annotations
 
 from enum import Enum
+from typing import List
 
-from collection import VectorBasis
+from collection import Basis, VectorBasis
 from domain import Schema, Vector
 
 
@@ -87,5 +88,19 @@ class Offset(Schema, Enum):
     @property
     def basis(self) -> VectorBasis:
         return self.basis
+    
+    @classmethod
+    def developed_pawn_basis(cls) -> VectorBasis:
+        vectors: List[Vector] = []
+        vectors.append(cls.DEVELOPED_PAWN_MANEUVER.basis.to_list)
+        vectors.extend(cls.DEVELOPED_PAWN_ATTACK.basis.to_list)
+        return VectorBasis(tuple(vectors))
+    
+    @classmethod
+    def opening_pawn_basis(cls) -> VectorBasis:
+        vectors: List[Vector] = []
+        vectors.append(cls.OPENING_PAWN_MANEUVER.basis.to_list)
+        vectors.extend(cls.OPENING_PAWN_ATTACK.basis.to_list)
+        return VectorBasis(tuple(vectors))
     
 

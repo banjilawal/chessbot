@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import QuadrantDestination, Vector
+from domain import QuadrantTerminus, Vector
 from surface import Quadrant
 
 
@@ -34,7 +34,7 @@ class NorthwestQuadrant(Quadrant):
     def __init__(
             self,
             origin: Vector,
-            destination: Vector = QuadrantDestination.NORTHWEST.vector,
+            destination: Vector = QuadrantTerminus.NORTHWEST.vector,
     ):
         """
         Args:
