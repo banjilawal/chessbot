@@ -14,4 +14,4 @@ from .concrete import *
 from .blueprint import *
 
 # Modules
-from .extractoror import Extractoror
+from .extractor import Extractor

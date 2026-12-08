@@ -10,6 +10,7 @@ version: 0.0.2
 # =========== PRODUCTION.ENDPOINT.EXTRACTOR.CONCRETE.MODEL PACKAGE ===========#
 
 # Packages
-from .model import *
+from .account import *
 
 # Modules
+from .extractor import ModelExtractor

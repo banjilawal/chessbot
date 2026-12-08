@@ -13,3 +13,4 @@ version: 0.0.2
 from .model import *
 
 # Modules
+from .extractor import ConcreteExtractor

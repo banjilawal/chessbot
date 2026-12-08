@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
@@ -19,7 +19,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T")
 
-class Extractor(ProductionEndpoint, Generic[T]):
+class Extractor(ProductionEndpoint, ABC, Generic[T]):
     """
     Role
         -   Extractor, Unwrapper
@@ -29,12 +29,13 @@ class Extractor(ProductionEndpoint, Generic[T]):
             a client can use directly.
 
     Attributes:
-        dispatcher: AccountValidationDispatcher
+        dispatcher: ValidationDispatcher[T]
 
     Provides:
         -   def execute(self, candidate) -> ValidationResult[T]
 
     Super Class:
+        ProductionEndpoint
     """
     
     _dispatcher: ValidationDispatcher[T]
