@@ -13,10 +13,9 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar
 
 from artifcat import Permission, SearchDecision
-from exchange import ModelSearchRequest, SearchPermissionRequest
+from request import ModelSearchPermissionRequest, ModelSearchRequest
 
-
-P = TypeVar("P", bound="SearchPermissionRequest")
+P = TypeVar("P", bound="ModelSearchPermissionRequest")
 T = TypeVar("T", bound="ModelSearchRequest")
 
 class ModelSearchDecision(SearchDecision[P, T], ABC, Generic[P, T]):

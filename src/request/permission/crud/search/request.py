@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Generic, TypeVar, cast
+from typing import Generic, TypeVar
 
 from request import CrudPermissionRequest, SearchRequest
 
@@ -42,10 +42,6 @@ class SearchPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
             authorization_applicant: T
         """
         super().__init__(id=id, authorization_applicant=authorization_applicant)
-    
-    @property
-    def authorization_applicant(self) -> T:
-        return cast(T, super().authorization_applicant)
     
     def __eq__(self, other):
         if other is self: return True

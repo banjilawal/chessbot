@@ -9,15 +9,19 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import Optional
 
 from artifcat import NodeSearchDecision, Permission
 from request import VectorNodeSearchPermissionRequest, VectorNodeSearchRequest
 
 
 class VectorNodeSearchDecision(
-    NodeSearchDecision[VectorNodeSearchPermissionRequest, VectorNodeSearchRequest]
+    NodeSearchDecision[
+        VectorNodeSearchPermissionRequest,
+        VectorNodeSearchRequest
+    ]
 ):
+    
     """
     Role:
         - Permission Reporting
@@ -58,11 +62,11 @@ class VectorNodeSearchDecision(
     
     @property
     def transaction_request(self) -> Optional[VectorNodeSearchRequest]:
-        return cast(VectorNodeSearchRequest, super().transaction_request)
+        return super().transaction_request
     
     @property
     def permission_request(self) -> Optional[VectorNodeSearchPermissionRequest]:
-        return cast(VectorNodeSearchPermissionRequest, super().permission_request)
+        return super().permission_request
 
 
     

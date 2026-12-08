@@ -12,11 +12,14 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ModelSearchDecision, Permission
-from exchange import AccountSearchPermissionRequest, AccountSearchRequest
+from request import AccountSearchPermissionRequest, AccountSearchRequest
 
 
 class AccountSearchDecision(
-    ModelSearchDecision[AccountSearchPermissionRequest, AccountSearchRequest]
+    ModelSearchDecision[
+        AccountSearchPermissionRequest,
+        AccountSearchRequest
+    ]
 ):
     """
     Role:
@@ -58,11 +61,11 @@ class AccountSearchDecision(
     
     @property
     def transaction_request(self) -> Optional[AccountSearchRequest]:
-        return cast(AccountSearchRequest, super().transaction_request)
+        return super().transaction_request
     
     @property
     def permission_request(self) -> Optional[AccountSearchPermissionRequest]:
-        return cast(AccountSearchPermissionRequest, super().permission_request)
+        return super().permission_request
 
 
     

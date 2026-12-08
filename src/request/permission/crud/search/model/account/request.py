@@ -9,12 +9,12 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
-
 from request import AccountSearchRequest, ModelSearchPermissionRequest
 
 
-class AccountSearchPermissionRequest(ModelSearchPermissionRequest[AccountSearchRequest]):
+class AccountSearchPermissionRequest(
+    ModelSearchPermissionRequest[AccountSearchRequest]
+):
     """
      Role:
          -  Messaging
@@ -42,7 +42,7 @@ class AccountSearchPermissionRequest(ModelSearchPermissionRequest[AccountSearchR
     
     @property
     def authorization_applicant(self) -> AccountSearchRequest:
-        return cast(AccountSearchRequest, super().authorization_applicant)
+        return super().authorization_applicant
     
     def __eq__(self, other):
         if other is self: return True
