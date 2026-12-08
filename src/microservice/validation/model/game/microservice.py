@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/game/service.py
+# src/microservice/validation/model/game/service.py
 
 """
-Module: exchange.service.validation.model.game.service
+Module: microservice.validation.model.game.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Game, GameBlueprint
 from err import GameCarrierEmptyException, GameValidationServiceException
 from exchange import GameValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import GameCarrier, GameValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class GameValidationService(ValidationMicroservice[Game]):
+class GameValidationService(ValidationService[Game]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class GameValidationService(ValidationMicroservice[Game]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: GameValidationRequest) -> ValidationResult[Game]:
+    def extract_concrete_item(self, request: GameValidationRequest) -> ValidationResult[Game]:
         """
         Extract an Game safe to use.
 

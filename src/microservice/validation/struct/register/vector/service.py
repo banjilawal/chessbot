@@ -1,7 +1,7 @@
-# src/exchange/service/validation/struct/register/vector/service.py
+# src/microservice/validation/struct/register/vector/service.py
 
 """
-Module: exchange.service.validation.struct.register.vector.service
+Module: microservice.validation.struct.register.vector.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -14,13 +14,13 @@ from typing import Optional, cast
 from artifcat import ValidationResult
 from domain import VectorRegister, VectorRegisterBlueprint
 from err import VectorRegisterValidationServiceException
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from request import VectorRegisterValidationRequest
 from transit import VectorRegisterCarrier, VectorRegisterValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class VectorRegisterValidationService(ValidationMicroservice[VectorRegister]):
+class VectorRegisterValidationService(ValidationService[VectorRegister]):
     """
     Role
         -   Service
@@ -62,7 +62,7 @@ class VectorRegisterValidationService(ValidationMicroservice[VectorRegister]):
         return cast(VectorRegisterValidationDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def extract_model(
+    def extract_concrete_item(
             self,
             request: VectorRegisterValidationRequest
     ) -> ValidationResult[VectorRegister]:

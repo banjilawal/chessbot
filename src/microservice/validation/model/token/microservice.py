@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/token/service.py
+# src/microservice/validation/model/token/service.py
 
 """
-Module: exchange.service.validation.model.token.service
+Module: microservice.validation.model.token.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Token, TokenBlueprint
 from err import TokenCarrierEmptyException, TokenValidationServiceException
 from exchange import TokenValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import TokenCarrier, TokenValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class TokenValidationService(ValidationMicroservice[Token]):
+class TokenValidationService(ValidationService[Token]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class TokenValidationService(ValidationMicroservice[Token]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: TokenValidationRequest) -> ValidationResult[Token]:
+    def extract_concrete_item(self, request: TokenValidationRequest) -> ValidationResult[Token]:
         """
         Extract an Token safe to use.
 

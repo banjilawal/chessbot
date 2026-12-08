@@ -1,7 +1,7 @@
-# src/exchange/service/validation/struct/register/square/service.py
+# src/microservice/validation/struct/register/square/service.py
 
 """
-Module: exchange.service.validation.struct.register.square.service
+Module: microservice.validation.struct.register.square.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import SquareRegister, SquareRegisterBlueprint
 from err import SquareRegisterCarrierEmptyException, SquareRegisterValidationServiceException
 from exchange import SquareRegisterValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import SquareRegisterCarrier, SquareRegisterValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class SquareRegisterValidationService(ValidationMicroservice[SquareRegister]):
+class SquareRegisterValidationService(ValidationService[SquareRegister]):
     """
     Role
         -   Service
@@ -62,7 +62,7 @@ class SquareRegisterValidationService(ValidationMicroservice[SquareRegister]):
         return cast(SquareRegisterValidationDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def extract_model(
+    def extract_concrete_item(
             self,
             request: SquareRegisterValidationRequest
     ) -> ValidationResult[SquareRegister]:

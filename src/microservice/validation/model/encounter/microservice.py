@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/encounter/service.py
+# src/microservice/validation/model/encounter/service.py
 
 """
-Module: exchange.service.validation.model.encounter.service
+Module: microservice.validation.model.encounter.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Encounter, EncounterBlueprint
 from err import EncounterCarrierEmptyException, EncounterValidationServiceException
 from exchange import EncounterValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import EncounterCarrier, EncounterValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class EncounterValidationService(ValidationMicroservice[Encounter]):
+class EncounterValidationService(ValidationService[Encounter]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class EncounterValidationService(ValidationMicroservice[Encounter]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: EncounterValidationRequest) -> ValidationResult[Encounter]:
+    def extract_concrete_item(self, request: EncounterValidationRequest) -> ValidationResult[Encounter]:
         """
         Extract an Encounter safe to use.
 

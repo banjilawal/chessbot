@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/vector/service.py
+# src/microservice/validation/model/vector/service.py
 
 """
-Module: exchange.service.validation.model.vector.service
+Module: microservice.validation.model.vector.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Vector, VectorBlueprint
 from err import VectorCarrierEmptyException, VectorValidationServiceException
 from exchange import VectorValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import VectorCarrier, VectorValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class VectorValidationService(ValidationMicroservice[Vector]):
+class VectorValidationService(ValidationService[Vector]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class VectorValidationService(ValidationMicroservice[Vector]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: VectorValidationRequest) -> ValidationResult[Vector]:
+    def extract_concrete_item(self, request: VectorValidationRequest) -> ValidationResult[Vector]:
         """
         Extract an Vector safe to use.
 

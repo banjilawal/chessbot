@@ -76,7 +76,7 @@ class ReadyTokenChecker:
         method = f"{self.__class__.__name__}.execute"
         
         # Handle the case that the candidate gets flagged.
-        validation = self._validation_service.extract_model(
+        validation = self._validation_service.extract_concrete_item(
             request=TokenValidationRequest(
                 item=TokenCarrier(model=candidate),
                 id=IdFactory.next_id("ValidationRequest"),

@@ -146,7 +146,7 @@ class DistanceAuthorizationLoader(
         # --- PROCESS_THE_VECTTOR_CANDIDATE_ATTRIBUTE. ---#
         vectors: List[Vector] = []
         for candidate in [applicant.u, applicant.v]:
-            validation = self._validation_service.extract_model(
+            validation = self._validation_service.extract_concrete_item(
                 request=VectorValidationRequest(
                     item=VectorCarrier(model=candidate),
                     id=IdFactory.next_id("Request")

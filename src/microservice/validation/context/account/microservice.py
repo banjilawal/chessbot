@@ -1,7 +1,7 @@
-# src/exchange/service/validation/context/account/service.py
+# src/microservice/validation/context/account/service.py
 
 """
-Module: exchange.service.validation.context.account.service
+Module: microservice.validation.context.account.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -14,12 +14,12 @@ from typing import Optional, cast
 from artifcat import ValidationResult
 from domain import AccountContext, AccountContextBlueprint
 from exchange import AccountContextValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import AccountContextCarrier, AccountContextValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class AccountContextValidationService(ValidationMicroservice[AccountContext]):
+class AccountContextValidationService(ValidationService[AccountContext]):
     """
     Role
         -   Service
@@ -61,7 +61,7 @@ class AccountContextValidationService(ValidationMicroservice[AccountContext]):
         return cast(AccountContextValidationDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def extract_model(
+    def extract_concrete_item(
             self,
             request: AccountContextValidationRequest
     ) -> ValidationResult[AccountContext]:

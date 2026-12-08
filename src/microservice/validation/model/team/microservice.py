@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/team/service.py
+# src/microservice/validation/model/team/service.py
 
 """
-Module: exchange.service.validation.model.team.service
+Module: microservice.validation.model.team.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Team, TeamBlueprint
 from err import TeamCarrierEmptyException, TeamValidationServiceException
 from exchange import TeamValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import TeamCarrier, TeamValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class TeamValidationService(ValidationMicroservice[Team]):
+class TeamValidationService(ValidationService[Team]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class TeamValidationService(ValidationMicroservice[Team]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: TeamValidationRequest) -> ValidationResult[Team]:
+    def extract_concrete_item(self, request: TeamValidationRequest) -> ValidationResult[Team]:
         """
         Extract an Team safe to use.
 

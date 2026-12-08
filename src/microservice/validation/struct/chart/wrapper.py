@@ -1,7 +1,7 @@
-# src/exchange/service/validation/struct/chart/service.py
+# src/microservice/validation/struct/chart/service.py
 
 """
-Module: exchange.service.validation.struct.chart.service
+Module: microservice.validation.struct.chart.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2

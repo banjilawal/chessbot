@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/maneuver/service.py
+# src/microservice/validation/model/maneuver/service.py
 
 """
-Module: exchange.service.validation.model.maneuver.service
+Module: microservice.validation.model.maneuver.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Maneuver, ManeuverBlueprint
 from err import ManeuverCarrierEmptyException, ManeuverValidationServiceException
 from exchange import ManeuverValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import ManeuverCarrier, ManeuverValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class ManeuverValidationService(ValidationMicroservice[Maneuver]):
+class ManeuverValidationService(ValidationService[Maneuver]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class ManeuverValidationService(ValidationMicroservice[Maneuver]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: ManeuverValidationRequest) -> ValidationResult[Maneuver]:
+    def extract_concrete_item(self, request: ManeuverValidationRequest) -> ValidationResult[Maneuver]:
         """
         Extract an Maneuver safe to use.
 

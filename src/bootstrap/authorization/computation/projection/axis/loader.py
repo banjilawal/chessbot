@@ -175,7 +175,7 @@ class AxisProjectionAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_DELTA_CANDIDATE_ATTRIBUTE. ---#
-        delta_validation = self.vector_validation_service.extract_model(
+        delta_validation = self.vector_validation_service.extract_concrete_item(
             request=VectorValidationRequest(
                 item=VectorCarrier(model=applicant.delta),
                 id=IdFactory.next_id(class_name="Request")

@@ -152,7 +152,7 @@ class ScalarProductAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_VECTTOR_CANDIDATE_ATTRIBUTE. ---#
-        vector_validation = self._vector_validation_service.extract_model(
+        vector_validation = self._vector_validation_service.extract_concrete_item(
             request=VectorValidationRequest(
                 item=VectorCarrier(model=applicant.vector),
                 id=IdFactory.next_id("Request")
@@ -171,7 +171,7 @@ class ScalarProductAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_SCALAR_CANDIDATE_ATTRIBUTE. ---#
-        scalar_validation = self._scalar_validation_service.extract_model(
+        scalar_validation = self._scalar_validation_service.extract_concrete_item(
             request=ScalarValidationRequest(
                 item=ScalarCarrier(model=applicant.scalar),
                 id=IdFactory.next_id("ValidationRequest")

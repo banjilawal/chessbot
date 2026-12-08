@@ -1,7 +1,7 @@
-# src/exchange/service/validation/struct/service.py
+# src/microservice/validation/struct/service.py
 
 """
-Module: exchange.service.validation.struct.service
+Module: microservice.validation.struct.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2

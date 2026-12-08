@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/alert/service.py
+# src/microservice/validation/model/alert/service.py
 
 """
-Module: exchange.service.validation.model.alert.service
+Module: microservice.validation.model.alert.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Alert, AlertBlueprint
 from err import AlertCarrierEmptyException, AlertValidationServiceException
 from exchange import AlertValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import AlertCarrier, AlertValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class AlertValidationService(ValidationMicroservice[Alert]):
+class AlertValidationService(ValidationService[Alert]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class AlertValidationService(ValidationMicroservice[Alert]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: AlertValidationRequest) -> ValidationResult[Alert]:
+    def extract_concrete_item(self, request: AlertValidationRequest) -> ValidationResult[Alert]:
         """
         Extract an Alert safe to use.
 

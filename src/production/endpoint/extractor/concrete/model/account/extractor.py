@@ -25,7 +25,7 @@ class AccountExtractor(ModelExtractor[Account]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers an Account which can be used directly.
+        1.  Delivers an Account which a client can directly use.
 
     Attributes:
         dispatcher: AccountValidationDispatcher
@@ -47,13 +47,13 @@ class AccountExtractor(ModelExtractor[Account]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[Account]:
         """
-        Deliver a safe Account to a client.
+        Deliver a safe Account instance which can be directly used.
         
         Action:
             1.  Send an exception chain in the ValidationResult if either:
                     -   The dispatcher
                     -   The object is null
-            2.  Otherwise, send the Account instance in the success result.
+            2.  Otherwise, send the Account object in the success result.
         Args:
             candidate: Any
         Result:

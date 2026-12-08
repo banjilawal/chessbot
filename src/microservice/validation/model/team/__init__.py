@@ -1,13 +1,13 @@
-# src/exchange/service/validation/model/team/__init__.py
+# src/microservice/validation/model/team/__init__.py
 
 """
-Module: exchange.service.validation.model.team.__init__
+Module: microservice.validation.model.team.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# ========== EXCHANGE.SERVICE.VALIDATION.MODEL.TEAM PACKAGE ===========#
+# ========== MICROSERVICE.VALIDATION.MODEL.TEAM PACKAGE ===========#
 
 # Packages
 

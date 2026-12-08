@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/account/service.py
+# src/microservice/validation/model/account/service.py
 
 """
-Module: exchange.service.validation.model.account.service
+Module: microservice.validation.model.account.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -14,7 +14,7 @@ from typing import Optional, cast
 from artifcat import ValidationResult
 from domain import Account, AccountBlueprint
 from err import AccountCarrierEmptyException, AccountNullException, AccountValidationServiceException
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from request import AccountValidationRequest
 from transit import AccountCarrier, AccountValidationDispatcher
 from util import LoggingLevelRouter
@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 f\
 
 
-class AccountValidationService(ValidationMicroservice[Account]):
+class AccountValidationService(ValidationService[Account]):
     """
     Role
         -   Service
@@ -65,7 +65,7 @@ class AccountValidationService(ValidationMicroservice[Account]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: AccountValidationRequest) -> ValidationResult[Account]:
+    def extract_concrete_item(self, request: AccountValidationRequest) -> ValidationResult[Account]:
         """
         Extract an Account safe to use.
 

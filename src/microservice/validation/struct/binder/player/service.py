@@ -1,7 +1,7 @@
-# src/exchange/service/validation/struct/binder/player/service.py
+# src/microservice/validation/struct/binder/player/service.py
 
 """
-Module: exchange.service.validation.struct.binder.player.service
+Module: microservice.validation.struct.binder.player.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2

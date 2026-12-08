@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/arena/service.py
+# src/microservice/validation/model/arena/service.py
 
 """
-Module: exchange.service.validation.model.arena.service
+Module: microservice.validation.model.arena.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Arena, ArenaBlueprint
 from err import ArenaCarrierEmptyException, ArenaValidationServiceException
 from exchange import ArenaValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import ArenaCarrier, ArenaValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class ArenaValidationService(ValidationMicroservice[Arena]):
+class ArenaValidationService(ValidationService[Arena]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class ArenaValidationService(ValidationMicroservice[Arena]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: ArenaValidationRequest) -> ValidationResult[Arena]:
+    def extract_concrete_item(self, request: ArenaValidationRequest) -> ValidationResult[Arena]:
         """
         Extract an Arena safe to use.
 

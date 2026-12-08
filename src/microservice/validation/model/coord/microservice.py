@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/coord/service.py
+# src/microservice/validation/model/coord/service.py
 
 """
-Module: exchange.service.validation.model.coord.service
+Module: microservice.validation.model.coord.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Coord, CoordBlueprint
 from err import CoordCarrierEmptyException, CoordValidationServiceException
 from exchange import CoordValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import CoordCarrier, CoordValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class CoordValidationService(ValidationMicroservice[Coord]):
+class CoordValidationService(ValidationService[Coord]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class CoordValidationService(ValidationMicroservice[Coord]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: CoordValidationRequest) -> ValidationResult[Coord]:
+    def extract_concrete_item(self, request: CoordValidationRequest) -> ValidationResult[Coord]:
         """
         Extract an Coord safe to use.
 

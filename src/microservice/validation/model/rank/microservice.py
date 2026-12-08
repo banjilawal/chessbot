@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/rank/service.py
+# src/microservice/validation/model/rank/service.py
 
 """
-Module: exchange.service.validation.model.rank.service
+Module: microservice.validation.model.rank.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Rank, RankBlueprint
 from err import RankCarrierEmptyException, RankValidationServiceException
 from exchange import RankValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import RankCarrier, RankValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class RankValidationService(ValidationMicroservice[Rank]):
+class RankValidationService(ValidationService[Rank]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class RankValidationService(ValidationMicroservice[Rank]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: RankValidationRequest) -> ValidationResult[Rank]:
+    def extract_concrete_item(self, request: RankValidationRequest) -> ValidationResult[Rank]:
         """
         Extract an Rank safe to use.
 

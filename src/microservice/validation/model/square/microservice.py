@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/square/service.py
+# src/microservice/validation/model/square/service.py
 
 """
-Module: exchange.service.validation.model.square.service
+Module: microservice.validation.model.square.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Square, SquareBlueprint
 from err import SquareCarrierEmptyException, SquareValidationServiceException
 from exchange import SquareValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import SquareCarrier, SquareValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class SquareValidationService(ValidationMicroservice[Square]):
+class SquareValidationService(ValidationService[Square]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class SquareValidationService(ValidationMicroservice[Square]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: SquareValidationRequest) -> ValidationResult[Square]:
+    def extract_concrete_item(self, request: SquareValidationRequest) -> ValidationResult[Square]:
         """
         Extract an Square safe to use.
 

@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/scalar/service.py
+# src/microservice/validation/model/scalar/service.py
 
 """
-Module: exchange.service.validation.model.scalar.service
+Module: microservice.validation.model.scalar.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Scalar, ScalarBlueprint
 from err import ScalarCarrierEmptyException, ScalarValidationServiceException
 from exchange import ScalarValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import ScalarCarrier, ScalarValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class ScalarValidationService(ValidationMicroservice[Scalar]):
+class ScalarValidationService(ValidationService[Scalar]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class ScalarValidationService(ValidationMicroservice[Scalar]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: ScalarValidationRequest) -> ValidationResult[Scalar]:
+    def extract_concrete_item(self, request: ScalarValidationRequest) -> ValidationResult[Scalar]:
         """
         Extract an Scalar safe to use.
 

@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/board/service.py
+# src/microservice/validation/model/board/service.py
 
 """
-Module: exchange.service.validation.model.board.service
+Module: microservice.validation.model.board.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Board, BoardBlueprint
 from err import BoardCarrierEmptyException, BoardValidationServiceException
 from exchange import BoardValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import BoardCarrier, BoardValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class BoardValidationService(ValidationMicroservice[Board]):
+class BoardValidationService(ValidationService[Board]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class BoardValidationService(ValidationMicroservice[Board]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: BoardValidationRequest) -> ValidationResult[Board]:
+    def extract_concrete_item(self, request: BoardValidationRequest) -> ValidationResult[Board]:
         """
         Extract an Board safe to use.
 

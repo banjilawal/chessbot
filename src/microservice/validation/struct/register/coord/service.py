@@ -1,7 +1,7 @@
-# src/exchange/service/validation/struct/register/coord/service.py
+# src/microservice/validation/struct/register/coord/service.py
 
 """
-Module: exchange.service.validation.struct.register.coord.service
+Module: microservice.validation.struct.register.coord.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import CoordRegister, CoordRegisterBlueprint
 from err import CoordRegisterCarrierEmptyException, CoordRegisterValidationServiceException
 from exchange import CoordRegisterValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import CoordRegisterCarrier, CoordRegisterValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class CoordRegisterValidationService(ValidationMicroservice[CoordRegister]):
+class CoordRegisterValidationService(ValidationService[CoordRegister]):
     """
     Role
         -   Service
@@ -62,7 +62,7 @@ class CoordRegisterValidationService(ValidationMicroservice[CoordRegister]):
         return cast(CoordRegisterValidationDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def extract_model(
+    def extract_concrete_item(
             self,
             request: CoordRegisterValidationRequest
     ) -> ValidationResult[CoordRegister]:

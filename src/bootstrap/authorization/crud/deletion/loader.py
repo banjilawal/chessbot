@@ -14,7 +14,7 @@ from typing import Any, Generic, TypeVar, cast
 
 from artifcat import Decision, DeletionDecision
 from bootstrap import CrudAuthorizationLoader
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from request import DeletionPermissionRequest
 
 from util import LoggingLevelRouter
@@ -41,7 +41,7 @@ class DeletionAuthorizationLoader(
         CrudAuthorizationLoader
     """
     
-    def __init__(self, validation_service: ValidationMicroservice):
+    def __init__(self, validation_service: ValidationService):
         """
         Args:
             validation_service: ValidationMicroservice

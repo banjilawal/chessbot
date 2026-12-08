@@ -153,7 +153,7 @@ class AccountSearchAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_ACCOUNT_CANDIDATE_ATTRIBUTE. ---#
-        context_validation = self._validation_service.extract_model(
+        context_validation = self._validation_service.extract_concrete_item(
             request=AccountContextValidationRequest(
                 item=AccountContextCarrier(model=applicant.context),
                 id=IdFactory.next_id("Request")

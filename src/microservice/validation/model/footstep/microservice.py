@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/footstep/service.py
+# src/microservice/validation/model/footstep/service.py
 
 """
-Module: exchange.service.validation.model.footstep.service
+Module: microservice.validation.model.footstep.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Footstep, FootstepBlueprint
 from err import FootstepCarrierEmptyException, FootstepValidationServiceException
 from exchange import FootstepValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import FootstepCarrier, FootstepValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class FootstepValidationService(ValidationMicroservice[Footstep]):
+class FootstepValidationService(ValidationService[Footstep]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class FootstepValidationService(ValidationMicroservice[Footstep]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: FootstepValidationRequest) -> ValidationResult[Footstep]:
+    def extract_concrete_item(self, request: FootstepValidationRequest) -> ValidationResult[Footstep]:
         """
         Extract an Footstep safe to use.
 

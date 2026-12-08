@@ -147,7 +147,7 @@ class AccountPushAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_ACCOUNT_PUSH_ITEM_ATTRIBUTE. ---#
-        item_validation = self._validation_service.extract_model(
+        item_validation = self._validation_service.extract_concrete_item(
             request=AccountValidationRequest(
                 item=AccountCarrier(model=applicant.item),
                 id=IdFactory.next_id("Request")

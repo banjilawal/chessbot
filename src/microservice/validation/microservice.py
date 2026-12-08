@@ -1,7 +1,7 @@
-# src/exchange/service/validation/service.py
+# src/microservice/validation/microservice.py
 
 """
-Module: exchange.service.validation.service
+Module: microservice.validation.microservice
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -10,59 +10,67 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar, cast
+from typing import Generic, TypeVar
 
 from artifcat import ValidationResult
 from domain import Blueprint
 from microservice import Microservice
+from production import ConcreteExtractor
 from request import ValidationRequest
-from transit import ValidationDispatcher
 from util import LoggingLevelRouter
 
 T = TypeVar("T")
 
-class ValidationMicroservice(Microservice[ValidationResult], ABC, Generic[T]):
+class ValidationService(Microservice[ValidationResult], ABC, Generic[T]):
     """
     Role
         -   Service
 
     Responsibilities:
-        1.  Extract the EntityCarrier from a ValidationResponse attribute
+        1.  Deliver either a safe DomainObject or Blueprint which can be used directly.
 
     Attributes:
-        dispatcher: ValidationService[T]
+        concrete_extractor: ConcreteExtractor[T]
+        blueprint_extractor: ConcreteExtractor[Blueprint[T]]
 
     Provides:
-        -   def extract_model(
-                    request: ValidationRequest[T]
-            ) -> ValidationResult[T]
-            
-            -   def extract_blueprint(
-                    request: ValidationRequest[T]
-            ) -> ValidationResult[Blueprint[T]]
+        -   def extract_concrete_item(request: ValidationRequest[T]) -> ValidationResult[T]
+        -   def extract_blueprint(request: ValidationRequest[T]) -> ValidationResult[Blueprint[T]]
 
     Super Class:
+        Microservice
     """
-    _dispatcher = ValidationDispatcher[T]
+    _concrete_extractor: ConcreteExtractor[T]
+    _blueprint_extractor: ConcreteExtractor[Blueprint[T]]
     
-    def __init__(self, dispatcher: ValidationDispatcher[T]):
+    def __init__(
+            self,
+            concrete_extractor: ConcreteExtractor[T],
+            blueprint_extractor: ConcreteExtractor[Blueprint[T]],
+    ):
         """
         Args:
-            dispatcher: ValidationDispatcher[T]
+            concrete_extractor: ConcreteExtractor[T]
+            blueprint_extractor: ConcreteExtractor[Blueprint[T]]
         """
         super().__init__()
-        self._dispatcher = dispatcher
+        self._concrete_extractor = concrete_extractor
+        self._blueprint_extractor = blueprint_extractor
         
     @property
-    def dispatcher(self) -> ValidationDispatcher[T]:
-        return self._dispatcher
+    def concrete_extractor(self) -> ConcreteExtractor[T]:
+        return self._concrete_extractor
     
+    @property
+    def blueprint_extractor(self) -> ConcreteExtractor[Blueprint[T]]:
+        return self._blueprint_extractor
+
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: ValidationRequest[T]) -> ValidationResult[T]:
+    def extract_concrete_item(self, request: ValidationRequest[T]) -> ValidationResult[T]:
         pass
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: ValidationRequest[T]) -> ValidationResult[Blueprint[T]]:
+    def extract_blueprint(self, request: ValidationRequest[T]) -> ValidationResult[Blueprint[T]]:
         pass

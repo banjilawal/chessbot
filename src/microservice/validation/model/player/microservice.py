@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/player/service.py
+# src/microservice/validation/model/player/service.py
 
 """
-Module: exchange.service.validation.model.player.service
+Module: microservice.validation.model.player.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Player, PlayerBlueprint
 from err import PlayerCarrierEmptyException, PlayerValidationServiceException
 from exchange import PlayerValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import PlayerCarrier, PlayerValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class PlayerValidationService(ValidationMicroservice[Player]):
+class PlayerValidationService(ValidationService[Player]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class PlayerValidationService(ValidationMicroservice[Player]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: PlayerValidationRequest) -> ValidationResult[Player]:
+    def extract_concrete_item(self, request: PlayerValidationRequest) -> ValidationResult[Player]:
         """
         Extract an Player safe to use.
 

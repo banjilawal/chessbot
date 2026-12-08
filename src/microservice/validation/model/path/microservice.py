@@ -1,7 +1,7 @@
-# src/exchange/service/validation/model/path/service.py
+# src/microservice/validation/model/path/service.py
 
 """
-Module: exchange.service.validation.model.path.service
+Module: microservice.validation.model.path.service
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ValidationResult
 from domain import Path, PathBlueprint
 from err import PathCarrierEmptyException, PathValidationServiceException
 from exchange import PathValidationRequest
-from microservice import ValidationMicroservice
+from microservice import ValidationService
 from transit import PathCarrier, PathValidationDispatcher
 from util import LoggingLevelRouter
 
 
-class PathValidationService(ValidationMicroservice[Path]):
+class PathValidationService(ValidationService[Path]):
     """
     Role
         -   Service
@@ -63,7 +63,7 @@ class PathValidationService(ValidationMicroservice[Path]):
     
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: PathValidationRequest) -> ValidationResult[Path]:
+    def extract_concrete_item(self, request: PathValidationRequest) -> ValidationResult[Path]:
         """
         Extract an Path safe to use.
 
