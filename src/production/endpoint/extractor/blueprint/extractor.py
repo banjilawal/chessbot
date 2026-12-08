@@ -26,7 +26,7 @@ class BlueprintExtractor(Extractor, ABC, Generic[T]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a validated Blueprint which a Fabricator can use directly.
+        1.  Delivers a validated Blueprint for a Builder.
 
     Attributes:
         dispatcher: ValidationDispatcher[T]

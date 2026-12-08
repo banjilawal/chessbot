@@ -36,8 +36,13 @@ class ModelValidationService(
         blueprint_extractor: ModelBlueprintExtractor[ModelBlueprint[T]]
 
     Provides:
-        -   def extract_concrete_item(request: ValidationRequest[T]) -> ValidationResult[T]
-        -   def extract_blueprint(request: ValidationRequest[T]) -> ValidationResult[ModelBlueprint[T]]
+        -   def extract_concrete_item(
+                    request: ValidationRequest[T]
+            ) -> ValidationResult[T]
+            
+        -   def extract_blueprint(
+                    request: ValidationRequest[T]
+            ) -> ValidationResult[ModelBlueprint[T]]
 
     Super Class:
         ValidationService

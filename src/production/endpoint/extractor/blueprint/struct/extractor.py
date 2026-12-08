@@ -26,7 +26,7 @@ class StructBlueprintExtractor(BlueprintExtractor, ABC, Generic[T]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a structBlueprint which a client can use directly.
+        1.  Deliver a safe StructBlueprint which a StructBuilder can use.
 
     Attributes:
         dispatcher: ValidationDispatcher[T]
@@ -45,7 +45,7 @@ class StructBlueprintExtractor(BlueprintExtractor, ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[T]:
         """
-        Extract an Vector safe to use.
+        Deliver a safe StructBlueprint which a StructBuilder can use.
 
         Args:
             candidate: Any

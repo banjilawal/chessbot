@@ -25,7 +25,7 @@ class ConcreteExtractor(Extractor, ABC, Generic[T]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a concrete validation product which a client can use directly.
+        1.  Delivers a validated concrete product which a client can use directly.
 
     Attributes:
         dispatcher: ValidationDispatcher[T]

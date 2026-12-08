@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
@@ -25,8 +25,7 @@ class Extractor(ProductionEndpoint, ABC, Generic[T]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers either a safe concrete or dehydrated validation product which
-            a client can use directly.
+        1.  Delivers either a safe concrete DomainObject  or Blueprint which can be used directly.
 
     Attributes:
         dispatcher: ValidationDispatcher[T]

@@ -26,7 +26,7 @@ class NodeBlueprintExtractor(StructBlueprintExtractor[T], ABC, Generic[T]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a blueprint Node which a client can use directly.
+        1.  Deliver a safe NodeBlueprint which a NodeBuilder can use.
 
     Attributes:
         dispatcher: ValidationDispatcher[T]
@@ -45,7 +45,7 @@ class NodeBlueprintExtractor(StructBlueprintExtractor[T], ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[T]:
         """
-        Extract an Node safe to use.
+        Deliver a safe NodeBlueprint which a NodeBuilder can use.
 
         Args:
             candidate: Any

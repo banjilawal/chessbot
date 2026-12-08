@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
 from domain import VectorNode
-from err import VectorNodeCarrierEmptyException
+from err import VectorNodeNullException
 from production import NodeExtractor
 from transit import VectorNodeCarrier, VectorNodeValidationDispatcher
 from util import LoggingLevelRouter
@@ -29,13 +29,13 @@ class VectorNodeExtractor(
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers an VectorNode which a client can directly use.
+        1.  Delivers a VectorNode which a client can directly use.
 
     Attributes:
         dispatcher: VectorNodeValidationDispatcher
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[VectorNode]
+        -   def execute(candidate) -> ValidationResult[VectorNode]
 
     Super Class:
         NodeExtractor
@@ -49,7 +49,7 @@ class VectorNodeExtractor(
         
     @property
     def dispatcher(self) -> VectorNodeValidationDispatcher:
-        return super().dispatcher
+        return cast(VectorNodeValidationDispatcher, super().dispatcher)
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[VectorNode]:
@@ -60,7 +60,7 @@ class VectorNodeExtractor(
             1.  Send an exception chain in the ValidationResult if either:
                     -   The dispatcher
                     -   The object is null
-            2.  Otherwise, send the VectorNode object in the success result.
+            2.  Otherwise, send the success result.
         Args:
             candidate: Any
         Result:
@@ -97,26 +97,6 @@ class VectorNodeExtractor(
                     cls_name=self.__class__.__name__,
                     msg=VectorNodeExtractorException.MSG,
                     err_code=VectorNodeExtractorException.ERR_CODE,
-                    ex=VectorNodeCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=VectorNodeCarrierEmptyException.MSG,
-                        err_code=VectorNodeCarrierEmptyException.ERR_CODE,
-                    )
-                )
-            )
-        # --- Cast carrier.entity for null testing. ---#
-        carried_item = cast(VectorNode, carrier.entity)
-        
-        # Handle the case that the concrete item is null.
-        if carried_item is None:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                VectorNodeExtractorException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=VectorNodeExtractorException.MSG,
-                    err_code=VectorNodeExtractorException.ERR_CODE,
                     ex=VectorNodeNullException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -125,5 +105,6 @@ class VectorNodeExtractor(
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- Send the work product ---#
+        carried_item = cast(VectorNode, carrier.entity)
         return ValidationResult.success(carried_item)

@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import ValidationResult
-from domain import NodeBlueprint
+from domain import Node, NodeBlueprint
 from microservice import StructValidationService
 from production import NodeBlueprintExtractor, NodeExtractor
 from request import ValidationRequest
@@ -33,11 +33,16 @@ class NodeValidationService(
 
     Attributes:
         concrete_extractor: NodeExtractor[T]
-        blueprint_extractor: NodeBlueprintExtractor[NodeBlueprint[T]]
+        blueprint_extractor: NodeBlueprintExtractor
 
     Provides:
-        -   def extract_concrete_item(request: ValidationRequest[T]) -> ValidationResult[T]
-        -   def extract_blueprint(request: ValidationRequest[T]) -> ValidationResult[NodeBlueprint[T]]
+        -   def extract_concrete_item(
+                    request: ValidationRequest[T]
+            ) -> ValidationResult[T]
+            
+        -   def extract_blueprint(
+                    request: ValidationRequest[T]
+            ) -> ValidationResult[NodeBlueprint[T]]
 
     Super Class:
         StructValidationService
