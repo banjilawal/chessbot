@@ -1,43 +1,41 @@
-# src/microservice/validation/model/account/service.py
+# src/microservice/validation/model/account/microservice.py
 
 """
-Module: microservice.validation.model.account.service
+Module: microservice.validation.model.account.microservice
 Author: Banji Lawal
-Created: 2026-03-30
+Created: 2026-04-03
 version: 0.0.2
 """
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import cast
 
 from artifcat import ValidationResult
 from domain import Account, AccountBlueprint
-from err import AccountCarrierEmptyException, AccountNullException, AccountValidationServiceException
-from microservice import ValidationService
+from err import AccountValidationServiceException
+from microservice import ModelValidationService
+from production import AccountBlueprintExtractor, AccountExtractor
 from request import AccountValidationRequest
-from transit import AccountCarrier, AccountValidationDispatcher
 from util import LoggingLevelRouter
 
-f\
 
-
-class AccountValidationService(ValidationService[Account]):
+class AccountValidationService(
+    ModelValidationService[Account]
+):
     """
     Role
         -   Service
 
     Responsibilities:
-        1.  Extract either safe:
-                -   Account
-                _   AccountBlueprint
-            products from AccountValidationService.
+        1.  Deliver either a safe Account or AccountBlueprint which can be used directly.
 
     Attributes:
-        dispatcher: AccountValidationDispatcher
-        
+        concrete_extractor: AccountExtractor
+        blueprint_extractor: AccountBlueprintExtractor
+
     Provides:
-        -   def extract_model(
+        -   def extract_concrete_item(
                     request: AccountValidationRequest
             ) -> ValidationResult[Account]
             
@@ -46,33 +44,43 @@ class AccountValidationService(ValidationService[Account]):
             ) -> ValidationResult[AccountBlueprint]
 
     Super Class:
-        ValidationService
+        ModelValidationService
     """
     
     def __init__(
             self,
-            dispatcher: Optional[AccountValidationDispatcher] | None = None,
+            concrete_extractor: Optional[AccountExtractor] | None = None,
+            blueprint_extractor: Optional[AccountBlueprintExtractor] | None = None,
     ):
         """
         Args:
-            dispatcher: Optional[AccountValidationDispatcher]
+            concrete_extractor: Optional[AccountExtractor]
+            blueprint_extractor: Optional[AccountBlueprintExtractor]
         """
-        super().__init__(dispatcher=dispatcher or AccountValidationDispatcher())
+        super().__init__(
+            concrete_extractor=concrete_extractor or AccountExtractor(),
+            blueprint_extractor=blueprint_extractor or AccountBlueprintExtractor(),
+        )
+        
+    @property
+    def concrete_extractor(self) -> AccountExtractor:
+        return super().concrete_extractor
     
     @property
-    def dispatcher(self) -> AccountValidationDispatcher:
-        return cast(AccountValidationDispatcher, super().dispatcher)
-    
+    def blueprint_extractor(self) -> AccountBlueprintExtractor:
+        return super().blueprint_extractor
 
     @LoggingLevelRouter.monitor
-    def extract_concrete_item(self, request: AccountValidationRequest) -> ValidationResult[Account]:
+    def extract_concrete_item(
+            self,
+            request: AccountValidationRequest,
+    ) -> ValidationResult[Account]:
         """
-        Extract an Account safe to use.
+        Extract an Account which can be used safely.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the Account from the result then send it to the client.
+            1.  Send an exception chain if AccountExtractor fails,
+            2.  Otherwise, send an Account in the success result.
         Args:
             request: AccountValidationRequest
         Result:
@@ -80,13 +88,13 @@ class AccountValidationService(ValidationService[Account]):
         Raises:
             AccountValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.concrete_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountValidationServiceException(
@@ -94,62 +102,24 @@ class AccountValidationService(ValidationService[Account]):
                     cls_name=self.__class__.__name__,
                     msg=AccountValidationServiceException.MSG,
                     err_code=AccountValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(AccountCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_concrete_item:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                AccountValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AccountValidationServiceException.MSG,
-                    err_code=AccountValidationServiceException.ERR_CODE,
-                    ex=AccountCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=AccountCarrierEmptyException.MSG,
-                        err_code=AccountCarrierEmptyException.ERR_CODE,
-                    )
-                )
-            )
-        # --- Cast carrier.entity for null testing. ---#
-        model = cast(Account, carrier.entity)
-        
-        # Handle the case that the carrier has the wrong product.
-        if model is None:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                AccountValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AccountValidationServiceException.MSG,
-                    err_code=AccountValidationServiceException.ERR_CODE,
-                    ex=AccountNullException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=AccountNullException.MSG,
-                        err_code=AccountNullException.ERR_CODE,
-                    )
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        return ValidationResult.success(model)
-    
+        concrete_item = cast(Account, validation.payload)
+        return ValidationResult.success(concrete_item)
+        
     @LoggingLevelRouter.monitor
-    def extract_blueprint(self, request: AccountValidationRequest) -> ValidationResult[AccountBlueprint]:
+    def extract_blueprint(
+            self,
+            request: AccountValidationRequest,
+    ) -> ValidationResult[AccountBlueprint]:
         """
-        Extract an AccountBlueprint safe to use.
+        Extract a safe AccountBlueprint which for AccountBuilder.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the AccountBlueprint from the result then send it
-                to the client.
+            1.  Send an exception chain if AccountBlueprintExtractor fails,
+            2.  Otherwise, send an AccountBlueprint in the success result.
         Args:
             request: AccountValidationRequest
         Result:
@@ -157,13 +127,13 @@ class AccountValidationService(ValidationService[Account]):
         Raises:
             AccountValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_blueprint"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.blueprint_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountValidationServiceException(
@@ -171,29 +141,9 @@ class AccountValidationService(ValidationService[Account]):
                     cls_name=self.__class__.__name__,
                     msg=AccountValidationServiceException.MSG,
                     err_code=AccountValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(AccountCarrier, result.payload)
-        blueprint = carrier.extract_blueprint()
-        
-        # Handle the case that the carrier has the wrong product.
-        if not blueprint is None:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                AccountValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AccountValidationServiceException.MSG,
-                    err_code=AccountValidationServiceException.ERR_CODE,
-                    ex=AccountCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=AccountCarrierEmptyException.MSG,
-                        err_code=AccountCarrierEmptyException.ERR_CODE,
-                    )
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
+        blueprint = cast(AccountBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

@@ -42,8 +42,6 @@ class ModelValidationService(
     Super Class:
         ValidationService
     """
-    _concrete_extractor: ModelExtractor[T]
-    _blueprint_extractor: ModelBlueprintExtractor[ModelBlueprint[T]]
     
     def __init__(
             self,
@@ -55,9 +53,10 @@ class ModelValidationService(
             concrete_extractor: ModelExtractor[T]
             blueprint_extractor: ModelBlueprintExtractor[ModelBlueprint[T]]
         """
-        super().__init__()
-        self._concrete_extractor = concrete_extractor
-        self._blueprint_extractor = blueprint_extractor
+        super().__init__(
+            concrete_extractor=concrete_extractor,
+            blueprint_extractor=blueprint_extractor,
+        )
 
     @abstractmethod
     @LoggingLevelRouter.monitor
