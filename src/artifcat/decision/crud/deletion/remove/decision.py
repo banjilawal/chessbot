@@ -46,8 +46,8 @@ class RemoveNodeDecision(DeletionDecision[P, T], Generic[P, T]):
         Args:
             permission: Permission
             exception: optional[Exception]
-            PERMISSION_request: optional[P]
-            TRANSACTION_request: Optional[T]
+            permission_request: optional[P]
+            transaction_request: Optional[T]
         """
         super().__init__(
             transaction_request=transaction_request,

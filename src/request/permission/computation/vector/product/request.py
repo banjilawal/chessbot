@@ -9,7 +9,6 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
 
 from request import ScalarProductRequest, VectorPermissionRequest
 
@@ -44,7 +43,7 @@ class ScalarProductPermissionRequest(
     
     @property
     def authorization_applicant(self) -> ScalarProductRequest:
-        return cast(ScalarProductRequest, super().authorization_applicant)
+        return super().authorization_applicant
     
     def __eq__(self, other):
         if other is self: return True

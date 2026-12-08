@@ -12,12 +12,12 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar, cast
 
-from request import TrimPermissionRequest, ChainTrimRequest
+from request import ChainTrimPermissionRequest, ChainTrimRequest
 
 T = TypeVar("T", bound="ChainTrimRequest")
 
 
-class ChainTrimPermissionRequest(TrimPermissionRequest[T], ABC, Generic[T]):
+class ChainTrimPermissionRequest(ChainTrimPermissionRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging

@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 from err import PermissionRequestNullException
 
 __all__ = [
-    # ======================# CRUD_PERMISSION_REQUEST_NULL_ERROR #======================#
+    # ======================# CRUD_permission_request_NULL_ERROR #======================#
     "CrudPermissionRequestNullException",
 ]
 
-# ======================# CRUD_PERMISSION_REQUEST_NULL_ERROR #======================#
+# ======================# CRUD_permission_request_NULL_ERROR #======================#
 class CrudPermissionRequestNullException(PermissionRequestNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class CrudPermissionRequestNullException(PermissionRequestNullException):
         PermissionRequestNullException
     """
     MSG = "CrudPermissionRequest cannot be null."
-    ERR_CODE = "CRUD_PERMISSION_REQUEST_NULL_ERROR"
+    ERR_CODE = "CRUD_permission_request_NULL_ERROR"
     
     def __init__(
             self,

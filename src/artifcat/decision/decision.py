@@ -61,8 +61,8 @@ class Decision(ABC, Generic[P, T]):
             permission_request: Optional[PermissionRequest]
             transaction_request: Optional[TransactionRequest]
         """
-        self._permission = permission
         self._exception = exception
+        self._permission = permission
         self._permission_request = permission_request
         self._transaction_request = transaction_request
     
@@ -93,7 +93,21 @@ class Decision(ABC, Generic[P, T]):
     
     @property
     def request_is_denied(self) -> bool:
-        return not self.request_is_granted
+        return (
+                self._exception is not None and
+                self._transaction_request is None and
+                self._permission_request is None and
+                self._permission == Permission.DENIED
+        )
+    
+    @property
+    def already_inserted(self) -> bool:
+        return (
+                self._exception is None and
+                self._transaction_request is None and
+                self._permission_request is None and
+                self._permission == Permission.ALREADY_INSERTED
+        )
     
     @classmethod
     def grant(cls, transaction_request: T, permission_request: P) -> Self:

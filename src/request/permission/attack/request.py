@@ -1,7 +1,7 @@
-# src/request/permission/encounter.request.py
+# src/request/permission/attack.request.py
 
 """
-Module: request.permission.encounter.request
+Module: request.permission.attack.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,13 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar, cast
+from typing import cast
 
 from request import AttackRequest, ManeuverPermissionRequest
 
-T = TypeVar("T", bound="AttackRequest")
 
-class AttackPermissionRequest(ManeuverPermissionRequest[T], Generic[T]):
+class AttackPermissionRequest(
+    ManeuverPermissionRequest
+):
     """
      Role:
          -  Messaging
@@ -31,18 +32,18 @@ class AttackPermissionRequest(ManeuverPermissionRequest[T], Generic[T]):
         PermissionRequest
      """
     
-    def __init__(self, id: int,  authorization_applicant: T):
+    def __init__(self, id: int,  authorization_applicant: AttackRequest):
         """
         Args:
             id: int
-            authorization_applicant: T
+            authorization_applicant: AttackRequest
         """
         super().__init__(id=id, authorization_applicant=authorization_applicant)
     
     
     @property
-    def authorization_applicant(self) -> T:
-        return cast(T, super().authorization_applicant)
+    def authorization_applicant(self) -> AttackRequest:
+        return cast(AttackRequest, super().authorization_applicant)
 
     def __eq__(self, other):
         if other is self: return True

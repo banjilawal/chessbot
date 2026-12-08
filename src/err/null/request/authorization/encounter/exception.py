@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 from err import PermissionRequestNullException
 
 __all__ = [
-    # ======================# ATTACK_PERMISSION_REQUEST_NULL_ERROR #======================#
+    # ======================# ATTACK_permission_request_NULL_ERROR #======================#
     "AttackPermissionRequestNullException",
 ]
 
-# ======================# ATTACK_PERMISSION_REQUEST_NULL_ERROR #======================#
+# ======================# ATTACK_permission_request_NULL_ERROR #======================#
 class AttackPermissionRequestNullException(PermissionRequestNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class AttackPermissionRequestNullException(PermissionRequestNullException):
         PermissionRequestNullException
     """
     MSG = "AttackPermissionRequest cannot be null."
-    ERR_CODE = "ATTACK_PERMISSION_REQUEST_NULL_ERROR"
+    ERR_CODE = "ATTACK_permission_request_NULL_ERROR"
     
     def __init__(
             self,

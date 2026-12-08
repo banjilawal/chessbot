@@ -23,8 +23,6 @@ class AttackDecision(ManeuverDecision):
         1.  Report if an Attack transaction is permitted.
 
     Attributes:
-        permission: Permission
-        exception: Optional[Exception]
         transaction_request: Optional[AttackRequest]
         permission_request: Optional[AttackPermissionRequest]
 

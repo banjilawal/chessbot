@@ -9,12 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
 
 from request import PermissionRequest, PromotionRequest
 
 
-class PromotionPermissionRequest(PermissionRequest[PromotionRequest]):
+class PromotionPermissionRequest(
+    PermissionRequest[PromotionRequest]
+):
     """
      Role:
          -  Messaging
@@ -32,7 +33,11 @@ class PromotionPermissionRequest(PermissionRequest[PromotionRequest]):
         PermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: PromotionRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: PromotionRequest,
+    ):
         """
         Args:
             id: int
@@ -41,8 +46,8 @@ class PromotionPermissionRequest(PermissionRequest[PromotionRequest]):
         super().__init__(id=id, authorization_applicant=authorization_applicant)
     
     @property
-    def authorization_applicant(self) -> PermissionRequest:
-        return cast(PromotionRequest, super().authorization_applicant)
+    def authorization_applicant(self) -> PromotionRequest:
+        return super().authorization_applicant
     
     def __eq__(self, other) -> bool:
         if other is self: return True

@@ -14,11 +14,11 @@ from typing import Generic, TypeVar
 
 from collection import NodeChain
 from domain import NodeContext
-from request import TrimRequest
+from request import ChainTrimRequest
 
 T = TypeVar("T", bound="NodeChain")
 
-class ChainTrimRequest(TrimRequest[T], ABC, Generic[T]):
+class ChainTrimRequest(ChainTrimRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging

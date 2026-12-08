@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import Optional
 
 from artifcat import ComputationDecision, Permission
 from request import SequencePermissionRequest, SequenceRequest
@@ -56,8 +56,8 @@ class SequenceComputationDecision(
     
     @property
     def transaction_request(self) -> Optional[SequenceRequest]:
-        return cast(SequenceRequest, super().transaction_request)
+        return super().transaction_request
     
     @property
     def permission_request(self) -> Optional[SequencePermissionRequest]:
-        return cast(SequencePermissionRequest, super().permission_request)
+        return super().permission_request

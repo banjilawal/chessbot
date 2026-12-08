@@ -12,12 +12,12 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar, cast
 
-from request import CrudPermissionRequest, TrimRequest
+from request import CrudPermissionRequest, ChainTrimRequest
 
-T = TypeVar("T", bound="TrimRequest")
+T = TypeVar("T", bound="ChainTrimRequest")
 
 
-class TrimPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
+class ChainTrimPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -50,6 +50,6 @@ class TrimPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, TrimPermissionRequest):
+        if isinstance(other, ChainTrimPermissionRequest):
             return self.id == other.id
         return False

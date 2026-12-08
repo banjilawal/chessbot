@@ -10,7 +10,7 @@ version: 0.0.2
 # =========== ARTIFACT.DECISION.CRUD.TRIM PACKAGE ===========#
 
 # Packages
-from .chain import *
+from .vector import *
 
 # Modules
-from .decision import TrimDecision
+from .decision import ChainTrimDecision

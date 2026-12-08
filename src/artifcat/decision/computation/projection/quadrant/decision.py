@@ -9,14 +9,17 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import Optional
 
 from artifcat import Permission, ProjectionDecision
 from request import QuadrantProjectionPermissionRequest, QuadrantProjectionRequest
 
 
 class QuadrantProjectionDecision(
-    ProjectionDecision[QuadrantProjectionPermissionRequest, QuadrantProjectionRequest]
+    ProjectionDecision[
+        QuadrantProjectionPermissionRequest,
+        QuadrantProjectionRequest
+    ]
 ):
     """
     Role:
@@ -39,15 +42,15 @@ class QuadrantProjectionDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            permission_request: Optional[QuadrantProjectionPermissionRequest] | None = None,
             transaction_request: Optional[QuadrantProjectionRequest] | None = None,
+            permission_request: Optional[QuadrantProjectionPermissionRequest] | None = None,
     ):
         """
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[QuadrantProjectionPermissionRequest]
             transaction_request: Optional[QuadrantProjectionRequest]
+            permission_request: Optional[QuadrantProjectionPermissionRequest]
         """
         super().__init__(
             exception=exception,
@@ -58,8 +61,8 @@ class QuadrantProjectionDecision(
     
     @property
     def transaction_request(self) -> Optional[QuadrantProjectionRequest]:
-        return cast(QuadrantProjectionRequest, super().transaction_request)
+        return super().transaction_request
     
     @property
     def permission_request(self) -> Optional[QuadrantProjectionPermissionRequest]:
-        return cast(QuadrantProjectionPermissionRequest, super().permission_request)
+        return super().permission_request

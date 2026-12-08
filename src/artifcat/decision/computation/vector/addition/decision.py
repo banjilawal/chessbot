@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/vector/add/decision.py
+# src/artifact/decision/computation/vector/addition/decision.py
 
 """
-Module: artfifact.decision.computation.vector.add.decision
+Module: artfifact.decision.computation.vector.addition.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,7 +16,9 @@ from request import VectorAdditionPermissionRequest, VectorAdditionRequest
 
 
 class VectorAdditionDecision(
-    VectorComputationDecision[VectorAdditionPermissionRequest, VectorAdditionRequest]
+    VectorComputationDecision[
+        VectorAdditionPermissionRequest, VectorAdditionRequest
+    ]
 ):
     """
     Role:
@@ -27,17 +29,9 @@ class VectorAdditionDecision(
 
     Attributes:
         transaction_request: Optional[VectorAdditionRequest]
+        permission_request: Optional[VectorAdditionPermissionRequest]
 
     Provides:
-        -   def grant(
-                    transaction_request: VectorAdditionRequest,
-                    permission_request: PermissionRequest,
-            ) -> AddDecision
-
-        -   def denial(
-                    permission_request: PermissionRequest,
-                    exception: Exception,
-            ) -> AddDecision
 
     Super Class:
         VectorComputationDecision
@@ -55,8 +49,8 @@ class VectorAdditionDecision(
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[P]
-            transaction_request: Optional[T]
+            transaction_request: Optional[VectorAdditionRequest]
+            permission_request: Optional[VectorAdditionPermissionRequest]
         """
         super().__init__(
             exception=exception,
@@ -67,8 +61,8 @@ class VectorAdditionDecision(
     
     @property
     def transaction_request(self) -> Optional[VectorAdditionRequest]:
-        return cast(VectorAdditionRequest, super().transaction_request)
+        return super().transaction_request
     
     @property
     def permission_request(self) -> Optional[VectorAdditionPermissionRequest]:
-        return cast(VectorAdditionPermissionRequest, super().permission_request)
+        return super().permission_request

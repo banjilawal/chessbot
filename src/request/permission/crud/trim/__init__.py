@@ -13,4 +13,4 @@ version: 0.0.2
 from .chain import *
 
 # Modules
-from .request import TrimPermissionRequest
+from .request import ChainTrimPermissionRequest

@@ -9,13 +9,16 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import Optional
 
 from artifcat import Decision, Permission
 from request import PromotionPermissionRequest, PromotionRequest
 
 
-class PromotionDecision(Decision[PromotionPermissionRequest, PromotionRequest]):
+class PromotionDecision(
+    Decision[PromotionPermissionRequest,
+    PromotionRequest]
+):
     """
     Role:
         - Permission Reporting
@@ -24,10 +27,8 @@ class PromotionDecision(Decision[PromotionPermissionRequest, PromotionRequest]):
         1.  Report if a Promotion transaction is permitted.
 
     Attributes:
-        permission: Permission
-        exception: Optional[Exception]
-        permission_request: Optional[PermissionRequest]
         transaction_request: Optional[PromotionRequest]
+        permission_request: Optional[PromotionPermissionRequest]
 
     Provides:
 
@@ -58,8 +59,8 @@ class PromotionDecision(Decision[PromotionPermissionRequest, PromotionRequest]):
     
     @property
     def transaction_request(self) -> Optional[PromotionRequest]:
-        return cast(PromotionRequest, super().transaction_request)
+        return super().transaction_request
     
     @property
     def permission_request(self) -> Optional[PromotionPermissionRequest]:
-        return cast(PromotionPermissionRequest, super().permission_request)
+        return super().permission_request

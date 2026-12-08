@@ -16,7 +16,9 @@ from request import ScalarProductPermissionRequest, ScalarProductRequest
 
 
 class ScalarProductDecision(
-    VectorComputationDecision[ScalarProductPermissionRequest, ScalarProductRequest]
+    VectorComputationDecision[
+        ScalarProductPermissionRequest, ScalarProductRequest
+    ]
 ):
     """
     Role:
@@ -37,15 +39,15 @@ class ScalarProductDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            permission_request: Optional[ScalarProductPermissionRequest] | None = None,
             transaction_request: Optional[ScalarProductRequest] | None = None,
+            permission_request: Optional[ScalarProductPermissionRequest] | None = None,
     ):
         """
         Args:
             permission: Permission
             exception: Optional[Exception]
-            permission_request: Optional[ScalarProductPermissionRequest]
             transaction_request: Optional[ScalarProductRequest]
+            permission_request: Optional[ScalarProductPermissionRequest]
         """
         super().__init__(
             exception=exception,
@@ -56,8 +58,8 @@ class ScalarProductDecision(
     
     @property
     def transaction_request(self) -> Optional[ScalarProductRequest]:
-        return cast(ScalarProductRequest, super().transaction_request)
+        return  super().transaction_request
     
     @property
     def permission_request(self) -> Optional[ScalarProductPermissionRequest]:
-        return cast(ScalarProductPermissionRequest, super().permission_request)
+        return super().permission_request

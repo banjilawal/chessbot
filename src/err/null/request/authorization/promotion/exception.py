@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 from err import PermissionRequestNullException
 
 __all__ = [
-    # ======================# PROMOTION_PERMISSION_REQUEST_NULL_ERROR #======================#
+    # ======================# PROMOTION_permission_request_NULL_ERROR #======================#
     "PromotionPermissionRequestNullException",
 ]
 
-# ======================# PROMOTION_PERMISSION_REQUEST_NULL_ERROR #======================#
+# ======================# PROMOTION_permission_request_NULL_ERROR #======================#
 class PromotionPermissionRequestNullException(PermissionRequestNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class PromotionPermissionRequestNullException(PermissionRequestNullException):
         PermissionRequestNullException
     """
     MSG = "PromotionPermissionRequest cannot be null."
-    ERR_CODE = "PROMOTION_PERMISSION_REQUEST_NULL_ERROR"
+    ERR_CODE = "PROMOTION_permission_request_NULL_ERROR"
     
     def __init__(
             self,

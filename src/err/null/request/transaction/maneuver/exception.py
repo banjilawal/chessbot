@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 from err import TransactionRequestNullException
 
 __all__ = [
-    # ======================# MANEUVER_TRANSACTION_REQUEST_NULL_ERROR #======================#
+    # ======================# MANEUVER_transaction_request_NULL_ERROR #======================#
     "ManeuverRequestNullException",
 ]
 
-# ======================# MANEUVER_TRANSACTION_REQUEST_NULL_ERROR #======================#
+# ======================# MANEUVER_transaction_request_NULL_ERROR #======================#
 class ManeuverRequestNullException(TransactionRequestNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class ManeuverRequestNullException(TransactionRequestNullException):
         TransactionRequestNullException
     """
     MSG = "ManeuverRequest cannot be null."
-    ERR_CODE = "MANEUVER_TRANSACTION_REQUEST_NULL_ERROR"
+    ERR_CODE = "MANEUVER_transaction_request_NULL_ERROR"
     
     def __init__(
             self,

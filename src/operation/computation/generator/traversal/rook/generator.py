@@ -71,7 +71,6 @@ class RookTreeRequestGenerator(
             ),
         )
 
-    
     @property
     def north_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
@@ -85,7 +84,6 @@ class RookTreeRequestGenerator(
             ),
         )
 
-    
     @property
     def west_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(
@@ -99,7 +97,6 @@ class RookTreeRequestGenerator(
             ),
         )
 
-    
     @property
     def south_sequence_request(self) -> SequenceRequest:
         return SequenceRequest(

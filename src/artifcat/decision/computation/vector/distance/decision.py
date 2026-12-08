@@ -16,7 +16,9 @@ from request import DistancePermissionRequest, DistanceRequest
 
 
 class DistanceDecision(
-    VectorComputationDecision[DistancePermissionRequest, DistanceRequest]
+    VectorComputationDecision[
+        DistancePermissionRequest, DistanceRequest
+    ]
 ):
     """
     Role:

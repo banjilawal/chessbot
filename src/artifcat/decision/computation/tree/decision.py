@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/topology/pawn/opening.decision.py
+# src/artifact/decision/computation/tree/decision.py
 
 """
-Module: artifact.decision.computation.topology.pawn.opening.decision
+Module: artfifact.decision.computation.tree.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,34 +9,30 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, Optional, TypeVar
+from abc import ABC
+from typing import Generic, Optional, Self, TypeVar
 
-from artifcat import PawnTopologyDecision, Permission
-from request import (
-    OpeningPawnTopologyRequest, OpeningTopologyPermissionRequest,
-)
+from artifcat import ComputationDecision, Permission
+from request import TreePermissionRequest, TreeRequest
 
-P = TypeVar("P", bound="OpeningTopologyPermissionRequest")
-T = TypeVar("T", bound="OpeningPawnTopologyRequest")
+P = TypeVar("P", bound="TreePermissionRequest")
+T = TypeVar("T", bound="TreeRequest")
 
-class OpeningPawnTopologyDecision(PawnTopologyDecision[P, T], Generic[P, T]):
+
+class TreeDecision(ComputationDecision[P, T], ABC, Generic[P, T]):
     """
     Role:
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if an OpeningPawnTopology transaction is permitted.
+        1.  Report if a Computation transaction is permitted.
 
     Attributes:
-        permission: Permission
-        exception: Optional[Exception]
-        permission_request: Optional[P]
-        transaction_request: Optional[T]
-        
+
     Provides:
 
     Super Class:
-        OffsetTopologyDecision
+        ComputationDecision
     """
     
     def __init__(

@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 
-from domain import Offsetable, Rank
+from domain import Offsetable, Persona, Rank
 
 
 class OffsetRank(Rank, Offsetable):
@@ -30,7 +30,7 @@ class OffsetRank(Rank, Offsetable):
         Rank
     """
     
-    def __init__(self, persona):
+    def __init__(self, persona: Persona):
         """
         Args:
             persona: Persona

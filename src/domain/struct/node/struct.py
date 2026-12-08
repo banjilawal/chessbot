@@ -9,7 +9,6 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
 from typing import Dict, Generic, Optional, TypeVar
 
 from domain import Struct
@@ -124,18 +123,20 @@ class Node(Struct[T], Generic[T]):
     @property
     def length(self) -> int:
         rear_nodes = 0
-        vanguard_nodes = 0
-        
+        forward_nodes = 0
+        # --- Setup the forward cursor and traverse. ---#
         head_cursor = self.next
         while head_cursor is not None:
-            vanguard_nodes = vanguard_nodes + 1
+            forward_nodes = forward_nodes + 1
             head_cursor = head_cursor.next
             
+        # --- Setup the reward cursor and traverse. ---#
         tail_cursor = self.previous
         while tail_cursor is not None:
             rear_nodes = rear_nodes + 1
             tail_cursor = tail_cursor.previous
-        total_nodes = rear_nodes + vanguard_nodes
+        # --- Return the number of nodes.. ---#
+        total_nodes = rear_nodes + forward_nodes
         return total_nodes
         
         

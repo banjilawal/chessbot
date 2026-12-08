@@ -9,14 +9,17 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import Optional
 
 from artifcat import Permission, ProjectionDecision
 from request import AxisProjectionPermissionRequest, AxisProjectionRequest
 
 
 class AxisProjectionDecision(
-    ProjectionDecision[AxisProjectionPermissionRequest, AxisProjectionRequest]
+    ProjectionDecision[
+        AxisProjectionPermissionRequest,
+        AxisProjectionRequest
+    ]
 ):
     """
     Role:
@@ -26,8 +29,6 @@ class AxisProjectionDecision(
         1.  Report if a Computation transaction is permitted.
 
     Attributes:
-        permission: Permission
-        exception: Optional[Exception]
         transaction_request: Optional[AxisProjectionRequest]
         permission_request: Optional[AxisProjectionPermissionRequest]
         
@@ -60,8 +61,8 @@ class AxisProjectionDecision(
     
     @property
     def transaction_request(self) -> Optional[AxisProjectionRequest]:
-        return cast(AxisProjectionRequest, super().transaction_request)
+        return super().transaction_request
     
     @property
     def permission_request(self) -> Optional[AxisProjectionPermissionRequest]:
-        return cast(AxisProjectionPermissionRequest, super().permission_request)
+        return super().permission_request

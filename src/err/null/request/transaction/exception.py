@@ -15,11 +15,11 @@ from artifcat import MethodResultType
 from err import RequestNullException
 
 __all__ = [
-    # ======================# TRANSACTION_REQUEST_NULL_ERROR #======================#
+    # ======================# transaction_request_NULL_ERROR #======================#
     "TransactionRequestNullException",
 ]
 
-# ======================# TRANSACTION_REQUEST_NULL_ERROR #======================#
+# ======================# transaction_request_NULL_ERROR #======================#
 class TransactionRequestNullException(RequestNullException):
     """
     Role:
@@ -44,7 +44,7 @@ class TransactionRequestNullException(RequestNullException):
         RequestNullException
     """
     MSG = "Request cannot be null."
-    ERR_CODE = "TRANSACTION_REQUEST_NULL_ERROR"
+    ERR_CODE = "transaction_request_NULL_ERROR"
     
     def __init__(
             self,

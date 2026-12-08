@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 from err import TransactionRequestNullException
 
 __all__ = [
-    # ======================# PROMOTION_TRANSACTION_REQUEST_NULL_ERROR #======================#
+    # ======================# PROMOTION_transaction_request_NULL_ERROR #======================#
     "PromotionRequestNullException",
 ]
 
-# ======================# PROMOTION_TRANSACTION_REQUEST_NULL_ERROR #======================#
+# ======================# PROMOTION_transaction_request_NULL_ERROR #======================#
 class PromotionRequestNullException(TransactionRequestNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class PromotionRequestNullException(TransactionRequestNullException):
         TransactionRequestNullException
     """
     MSG = "PromotionRequest cannot be null."
-    ERR_CODE = "PROMOTION_TRANSACTION_REQUEST_NULL_ERROR"
+    ERR_CODE = "PROMOTION_transaction_request_NULL_ERROR"
     
     def __init__(
             self,

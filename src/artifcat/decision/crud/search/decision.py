@@ -10,10 +10,9 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Generic, Optional, TypeVar, cast
+from typing import Generic, Optional, TypeVar
 
 from artifcat import CrudDecision, Permission
-from exchange import SearchPermissionRequest, SearchRequest
 
 P = TypeVar("P", bound="SearchPermissionRequest")
 T = TypeVar("T", bound="SearchRequest")

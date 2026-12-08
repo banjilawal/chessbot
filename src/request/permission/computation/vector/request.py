@@ -17,7 +17,9 @@ from request import ComputationPermissionRequest, VectorComputationRequest
 
 T = TypeVar("T", bound="VectorComputationRequest")
 
-class VectorPermissionRequest(ComputationPermissionRequest[T], ABC, Generic[T]):
+class VectorPermissionRequest(
+    ComputationPermissionRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging

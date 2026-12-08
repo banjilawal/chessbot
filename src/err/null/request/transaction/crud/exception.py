@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 from err import TransactionRequestNullException
 
 __all__ = [
-    # ======================# CRUD_TRANSACTION_REQUEST_NULL_ERROR #======================#
+    # ======================# CRUD_transaction_request_NULL_ERROR #======================#
     "CrudRequestNullException",
 ]
 
-# ======================# CRUD_TRANSACTION_REQUEST_NULL_ERROR #======================#
+# ======================# CRUD_transaction_request_NULL_ERROR #======================#
 class CrudRequestNullException(TransactionRequestNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class CrudRequestNullException(TransactionRequestNullException):
         TransactionRequestNullException
     """
     MSG = "CrudRequest cannot be null."
-    ERR_CODE = "CRUD_TRANSACTION_REQUEST_NULL_ERROR"
+    ERR_CODE = "CRUD_transaction_request_NULL_ERROR"
     
     def __init__(
             self,

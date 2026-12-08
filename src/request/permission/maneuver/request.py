@@ -9,12 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
 
 from request import ManeuverRequest, PermissionRequest
 
 
-class ManeuverPermissionRequest(PermissionRequest[ManeuverRequest]):
+class ManeuverPermissionRequest(
+    PermissionRequest[ManeuverRequest]
+):
     """
      Role:
          -  Messaging
@@ -32,7 +33,11 @@ class ManeuverPermissionRequest(PermissionRequest[ManeuverRequest]):
         PermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: ManeuverRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: ManeuverRequest,
+    ):
         """
         Args:
             id: int
@@ -42,7 +47,7 @@ class ManeuverPermissionRequest(PermissionRequest[ManeuverRequest]):
     
     @property
     def authorization_applicant(self) -> ManeuverRequest:
-        return cast(ManeuverRequest, super().authorization_applicant)
+        return super().authorization_applicant
 
     def __eq__(self, other):
         if other is self: return True

@@ -9,13 +9,18 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import Optional
 
 from artifcat import Decision, Permission
 from request import ManeuverPermissionRequest, ManeuverRequest
 
 
-class ManeuverDecision(Decision[ManeuverPermissionRequest, ManeuverRequest]):
+class ManeuverDecision(
+    Decision[
+        ManeuverPermissionRequest,
+        ManeuverRequest
+    ]
+):
     """
     Role:
         - Permission Reporting
@@ -24,8 +29,6 @@ class ManeuverDecision(Decision[ManeuverPermissionRequest, ManeuverRequest]):
         1.  Report if a Maneuver transaction is permitted.
 
     Attributes:
-        permission: Permission
-        exception: Optional[Exception]
         transaction_request: Optional[ManeuverRequest]
         permission_request: Optional[ManeuverPermissionRequest]
 
@@ -39,8 +42,8 @@ class ManeuverDecision(Decision[ManeuverPermissionRequest, ManeuverRequest]):
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            transaction_request: Optional[T] | None = None,
-            permission_request: Optional[P] | None = None,
+            transaction_request: Optional[ManeuverRequest] | None = None,
+            permission_request: Optional[ManeuverPermissionRequest] | None = None,
     ):
         """
         Args:
@@ -58,8 +61,8 @@ class ManeuverDecision(Decision[ManeuverPermissionRequest, ManeuverRequest]):
 
     @property
     def transaction_request(self) -> Optional[ManeuverRequest]:
-        return cast(ManeuverRequest, super().transaction_request)
+        return super().transaction_request
 
     @property
     def permission_request(self) -> Optional[ManeuverPermissionRequest]:
-        return cast(ManeuverPermissionRequest, super().permission_request)
+        return super().permission_request

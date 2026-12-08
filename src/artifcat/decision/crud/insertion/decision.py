@@ -63,4 +63,4 @@ class InsertionDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         
     @classmethod
     def do_nothing(cls) -> Self:
-        return cls(permission=Permission.DO_NOTHING)
+        return cls(permission=Permission.ALREADY_INSERTED)

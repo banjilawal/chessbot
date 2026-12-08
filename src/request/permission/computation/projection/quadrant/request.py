@@ -9,15 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
 
 from domain import QuadrantStepFunction, VectorNode
-from request import PermissionRequest, QuadrantProjectionRequest
+from request import ProjectionPermissionRequest, QuadrantProjectionRequest
 from util import IdFactory
 
 
 class QuadrantProjectionPermissionRequest(
-    PermissionRequest[QuadrantProjectionRequest]
+    ProjectionPermissionRequest[QuadrantProjectionRequest]
 ):
     """
      Role:

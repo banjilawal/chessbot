@@ -10,16 +10,13 @@ version: 0.0.2
 from __future__ import annotations
 
 
-from typing import Generic, TypeVar
 
 from artifcat import AttackResult
-from domain import Encounter, Square, Token
-from exchange import ManeuverRequest
+from domain import Square, Token
+from request import ManeuverRequest
 
-R = TypeVar("R", bound="AttackResult")
-T = TypeVar("T", bound="Encounter")
 
-class AttackRequest(ManeuverRequest[R,T], Generic[R, T]):
+class AttackRequest(ManeuverRequest[AttackResult]):
     """
      Role:
          -  Messaging

@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 from err import PermissionRequestNullException
 
 __all__ = [
-    # ======================# MANEUVER_PERMISSION_REQUEST_NULL_ERROR #======================#
+    # ======================# MANEUVER_permission_request_NULL_ERROR #======================#
     "ManeuverPermissionRequestNullException",
 ]
 
-# ======================# MANEUVER_PERMISSION_REQUEST_NULL_ERROR #======================#
+# ======================# MANEUVER_permission_request_NULL_ERROR #======================#
 class ManeuverPermissionRequestNullException(PermissionRequestNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class ManeuverPermissionRequestNullException(PermissionRequestNullException):
         PermissionRequestNullException
     """
     MSG = "ManeuverPermissionRequest cannot be null."
-    ERR_CODE = "MANEUVER_PERMISSION_REQUEST_NULL_ERROR"
+    ERR_CODE = "MANEUVER_permission_request_NULL_ERROR"
     
     def __init__(
             self,

@@ -13,13 +13,13 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar
 
 from artifcat import CrudDecision, Permission
-from request import TrimPermissionRequest, TrimRequest
+from request import ChainTrimPermissionRequest, ChainTrimRequest
 
-P = TypeVar("P", bound="TrimPermissionRequest")
-T = TypeVar("T", bound="TrimRequest")
+P = TypeVar("P", bound="ChainTrimPermissionRequest")
+T = TypeVar("T", bound="ChainTrimRequest")
 
 
-class TrimDecision(CrudDecision[P, T], ABC, Generic[P, T]):
+class ChainTrimDecision(CrudDecision[P, T], ABC, Generic[P, T]):
     """
     Role:
         - Permission Reporting
@@ -28,18 +28,10 @@ class TrimDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         1.  Report if a Crud transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[TrimRequest]
+        permission_request: Optional[P]
+        transaction_request: Optional[T]
 
     Provides:
-        -   def grant(
-                    transaction_request: TrimRequest,
-                    permission_request: PermissionRequest,
-            ) -> TrimDecision
-
-        -   def denial(
-                    permission_request: PermissionRequest,
-                    exception: Exception,
-            ) -> TrimDecision
 
     Super Class:
         CrudDecision
@@ -56,12 +48,12 @@ class TrimDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         Args:
             permission: Permission
             exception: optional[Exception]
-            PERMISSION_request: optional[P]
-            TRANSACTION_request: Optional[T]
+            permission_request: optional[P]
+            transaction_request: Optional[T]
         """
         super().__init__(
-            transaction_request=transaction_request,
             exception=exception,
             permission=permission,
             permission_request=permission_request,
+            transaction_request=transaction_request,
         )

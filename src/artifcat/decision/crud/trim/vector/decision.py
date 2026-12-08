@@ -1,7 +1,7 @@
-# src/artifact/decision/crud/trim/chain/vector/decision.py
+# src/artifact/decision/crud/trim/vector/decision.py
 
 """
-Module: artfifact.decision.crud.trim.chain.vector.decision
+Module: artfifact.decision.crud.trim.vector.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,7 +16,10 @@ from request import VectorChainTrimPermissionRequest, VectorChainTrimRequest
 
 
 class VectorChainTrimDecision(
-    ChainTrimDecision[VectorChainTrimPermissionRequest, VectorChainTrimRequest]
+    ChainTrimDecision[
+        VectorChainTrimPermissionRequest,
+        VectorChainTrimRequest
+    ]
 ):
     """
     Role:
@@ -26,7 +29,8 @@ class VectorChainTrimDecision(
         1.  Report if a Crud transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[ChainRequest]
+        transaction_request: Optional[VectorChainTrimRequest]
+        permission_request: Optional[VectorChainTrimPermissionRequest]
 
     Provides:
 
@@ -37,20 +41,28 @@ class VectorChainTrimDecision(
     def __init__(
             self,
             permission: Permission,
+            exception: Optional[Exception] | None = None,
             transaction_request: Optional[VectorChainTrimRequest] | None = None,
             permission_request: Optional[VectorChainTrimPermissionRequest] | None = None,
-            exception: Optional[Exception] | None = None,
     ):
         """
         Args:
             permission: Permission
+            exception: Optional[Exception]
             transaction_request: Optional[VectorChainTrimRequest]
             permission_request: Optional[VectorChainTrimPermissionRequest]
-            exception: Optional[Exception]
         """
         super().__init__(
-            transaction_request=transaction_request,
             exception=exception,
             permission=permission,
             permission_request=permission_request,
+            transaction_request=transaction_request,
         )
+        
+    @property
+    def transaction_request(self) -> Optional[VectorChainTrimRequest]:
+        return self._transaction_request
+    
+    @property
+    def permission_request(self) -> Optional[VectorChainTrimPermissionRequest]:
+        return self._permission_request
