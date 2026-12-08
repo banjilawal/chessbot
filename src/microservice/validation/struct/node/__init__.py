@@ -11,7 +11,6 @@ version: 0.0.2
 
 # Packages
 from .vector import *
-from .warning import *
 
 # Modules
-from .service import NodeValidationService
+from .microservice import NodeValidationService
