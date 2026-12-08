@@ -48,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0002325776362413" />
-      <entry key="MS500" value="1.1876348871892963" />
-      <entry key="S2" value="1.658155351831681" />
-      <entry key="S5" value="1.8468977477900053" />
-      <entry key="S10" value="1.9509458266918167" />
-      <entry key="S30" value="2.2890684603246347" />
-      <entry key="S60" value="2.652736457743494" />
-      <entry key="M2" value="3.8203823769974883" />
-      <entry key="M5" value="12.122492369423048" />
-      <entry key="M10" value="36.332527908215766" />
-      <entry key="M15" value="62.17372817353743" />
-      <entry key="M30" value="130.64278742715345" />
-      <entry key="H1" value="274.8803267082679" />
-      <entry key="H2" value="574.2061025518385" />
-      <entry key="H4" value="1081.7028131684865" />
-      <entry key="D1" value="6496.956473457587" />
-      <entry key="W1" value="27434.93533312768" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.000000047606425" />
+      <entry key="S60" value="1.0005327683248089" />
+      <entry key="M2" value="1.0707051053875687" />
+      <entry key="M5" value="2.437236789662465" />
+      <entry key="M10" value="5.225695152157211" />
+      <entry key="M15" value="8.465403440852612" />
+      <entry key="M30" value="28.616205586682458" />
+      <entry key="H1" value="111.37654190165702" />
+      <entry key="H2" value="353.38035602525366" />
+      <entry key="H4" value="846.9751096907225" />
+      <entry key="D1" value="6232.28557349746" />
+      <entry key="W1" value="27301.11123112127" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="8.443227943436813E-281" />
-      <entry key="S10" value="9.18870390433717E-141" />
-      <entry key="S30" value="2.095253324434806E-47" />
-      <entry key="S60" value="4.662160449629196E-24" />
-      <entry key="M2" value="2.431815149576191E-12" />
-      <entry key="M5" value="3.1177624986967645E-5" />
-      <entry key="M10" value="0.007779028529112338" />
-      <entry key="M15" value="0.05018160558595696" />
-      <entry key="M30" value="0.3603085821143131" />
-      <entry key="H1" value="1.3237311299345536" />
-      <entry key="H2" value="4.114327924218243" />
-      <entry key="H4" value="10.798146610993893" />
-      <entry key="D1" value="91.42369666540907" />
-      <entry key="W1" value="815.1629441617318" />
+      <entry key="S2" value="8.301382485146608E-116" />
+      <entry key="S5" value="1.176796828217027E-46" />
+      <entry key="S10" value="1.4696384251088173E-23" />
+      <entry key="S30" value="3.889299581659221E-8" />
+      <entry key="S60" value="2.9734130912884525E-4" />
+      <entry key="M2" value="0.028035745301041585" />
+      <entry key="M5" value="0.4534551240706176" />
+      <entry key="M10" value="1.1636353312930048" />
+      <entry key="M15" value="1.6073276808516694" />
+      <entry key="M30" value="2.333082089172651" />
+      <entry key="H1" value="3.276273851792034" />
+      <entry key="H2" value="5.534456073791438" />
+      <entry key="H4" value="11.500906806782622" />
+      <entry key="D1" value="90.62963018189942" />
+      <entry key="W1" value="812.9894417719527" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9140367472057808" />
-      <entry key="MS500" value="1.1651503072565945" />
-      <entry key="S2" value="1.649567022789996" />
-      <entry key="S5" value="1.8429865333317539" />
-      <entry key="S10" value="1.9488594193101592" />
-      <entry key="S30" value="2.288232164126477" />
-      <entry key="S60" value="2.6522081428585067" />
-      <entry key="M2" value="3.8193563671551596" />
-      <entry key="M5" value="12.118693024250087" />
-      <entry key="M10" value="36.33193749374519" />
-      <entry key="M15" value="62.21274212258955" />
-      <entry key="M30" value="130.98849627689697" />
-      <entry key="H1" value="276.1863419473863" />
-      <entry key="H2" value="578.2984692903572" />
-      <entry key="H4" value="1092.4756924104815" />
-      <entry key="D1" value="6588.353864293037" />
-      <entry key="W1" value="28250.07900881539" />
+      <entry key="MS100" value="2.2629463353044394E-25" />
+      <entry key="MS500" value="1.1774293327781169E-5" />
+      <entry key="S2" value="0.05857788846105755" />
+      <entry key="S5" value="0.3214352377302406" />
+      <entry key="S10" value="0.5669525886088188" />
+      <entry key="S30" value="0.8276542663032249" />
+      <entry key="S60" value="0.9105733579046027" />
+      <entry key="M2" value="1.051945170508659" />
+      <entry key="M5" value="2.867691971746061" />
+      <entry key="M10" value="6.374146290376706" />
+      <entry key="M15" value="10.060509036754098" />
+      <entry key="M30" value="30.93885896767648" />
+      <entry key="H1" value="114.64065064617951" />
+      <entry key="H2" value="358.89833125484495" />
+      <entry key="H4" value="858.4547579957613" />
+      <entry key="D1" value="6322.889699010748" />
+      <entry key="W1" value="28114.08146793956" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -138,7 +138,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/microservice/validation/struct/node/vector",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/production/endpoint/extractor/context/model",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -153,11 +153,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\endpoint\extractor\context\model" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\endpoint\extractor" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\microservice\validation\context" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\microservice\validation\struct\node\vector" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\microservice\validation\struct\node" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\microservice\validation\struct" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\endpoint\extractor\blueprint" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\endpoint\extractor\concrete\struct\node" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\endpoint\extractor\concrete\struct\node" />
@@ -982,7 +982,7 @@
       <workItem from="1793360739922" duration="298940000" />
       <workItem from="1794227184139" duration="423082000" />
       <workItem from="1795669432848" duration="14110000" />
-      <workItem from="1796666630451" duration="67700000" />
+      <workItem from="1796666630451" duration="71532000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
