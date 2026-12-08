@@ -99,10 +99,10 @@ class AccountExtractor(ModelExtractor[Account]):
                 )
             )
         # --- Cast carrier.entity for null testing. ---#
-        model = cast(Account, carrier.entity)
+        carried_item = cast(Account, carrier.entity)
         
-        # Handle the case that the carrier has the wrong product.
-        if model is None:
+        # Handle the case that the concrete item is null.
+        if carried_item is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountExtractorException(
@@ -119,4 +119,4 @@ class AccountExtractor(ModelExtractor[Account]):
                 )
             )
         # --- Send the work product. ---#
-        return ValidationResult.success(model)
+        return ValidationResult.success(carried_item)
