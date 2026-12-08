@@ -31,11 +31,16 @@ class ValidationService(Microservice[ValidationResult], ABC, Generic[T]):
 
     Attributes:
         concrete_extractor: ConcreteExtractor[T]
-        blueprint_extractor: ConcreteExtractor[Blueprint[T]]
+        blueprint_extractor: ConcreteExtractor[
 
     Provides:
-        -   def extract_concrete_item(request: ValidationRequest[T]) -> ValidationResult[T]
-        -   def extract_blueprint(request: ValidationRequest[T]) -> ValidationResult[Blueprint[T]]
+        -   def extract_concrete_item(
+                    request: ValidationRequest[T]
+            ) -> ValidationResult[T]
+            
+        -   def extract_blueprint(
+                    request: ValidationRequest[T]
+            ) -> ValidationResult[Blueprint[T]]
 
     Super Class:
         Microservice

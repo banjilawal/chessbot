@@ -64,11 +64,11 @@ class AccountValidationService(
         
     @property
     def concrete_extractor(self) -> AccountExtractor:
-        return super().concrete_extractor
+        return cast(AccountExtractor, super().concrete_extractor)
     
     @property
     def blueprint_extractor(self) -> AccountBlueprintExtractor:
-        return super().blueprint_extractor
+        return cast(AccountBlueprintExtractor, super().blueprint_extractor)
 
     @LoggingLevelRouter.monitor
     def extract_concrete_item(

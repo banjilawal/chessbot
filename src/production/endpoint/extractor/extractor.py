@@ -31,7 +31,7 @@ class Extractor(ProductionEndpoint, ABC, Generic[T]):
         dispatcher: ValidationDispatcher[T]
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[T]
+        -   def execute(candidate: Any) -> ValidationResult[T]
 
     Super Class:
         ProductionEndpoint
@@ -40,6 +40,10 @@ class Extractor(ProductionEndpoint, ABC, Generic[T]):
     _dispatcher: ValidationDispatcher[T]
     
     def __init__(self, dispatcher: ValidationDispatcher[T]):
+        """
+        Args:
+            dispatcher: ValidationDispatcher[T]
+        """
         self._dispatcher = dispatcher
         
     @property
@@ -50,7 +54,7 @@ class Extractor(ProductionEndpoint, ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[T]:
         """
-        Extract an Account safe to use.
+        Deliver either a blueprint or concrete product which is safe to use.
 
         Args:
             candidate: Any

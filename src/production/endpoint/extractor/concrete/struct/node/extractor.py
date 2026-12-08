@@ -26,26 +26,30 @@ class NodeExtractor(StructExtractor[T], ABC, Generic[T]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a concrete Node which a client can use directly.
+        1.  Delivers a safe Node which a client can use directly.
 
     Attributes:
         dispatcher: ValidationDispatcher[T]
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[T]
+        -   def execute(candidate: Any) -> ValidationResult[T]
 
     Super Class:
         StructExtractor
     """
     
     def __init__(self, dispatcher: ValidationDispatcher[T]):
+        """
+        Args:
+            dispatcher: ValidationDispatcher[T]
+        """
         super().__init__(dispatcher=dispatcher)
     
     @abstractmethod
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[T]:
         """
-        Extract an Node safe to use.
+        Deliver a safe Node to use.
 
         Args:
             candidate: Any

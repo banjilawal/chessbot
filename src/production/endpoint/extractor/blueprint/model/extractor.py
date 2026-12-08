@@ -26,13 +26,13 @@ class ModelBlueprintExtractor(BlueprintExtractor, ABC, Generic[T]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a validated Blueprint which a ModelBuilder can use directly.
+        1.  Deliver a safe ModelBlueprint which a ModelBuilder can use.
 
     Attributes:
         dispatcher: ValidationDispatcher[T]
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[T]
+        -   def execute(candidate: Any) -> ValidationResult[T]
 
     Super Class:
         BlueprintExtractor
@@ -45,7 +45,7 @@ class ModelBlueprintExtractor(BlueprintExtractor, ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[T]:
         """
-        Extract an Account safe to use.
+        Deliver a safe ModelBlueprint which a ModelBuilder can use.
 
         Args:
             candidate: Any

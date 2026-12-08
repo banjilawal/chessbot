@@ -32,7 +32,7 @@ class BlueprintExtractor(Extractor, ABC, Generic[T]):
         dispatcher: ValidationDispatcher[T]
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[T]
+        -   def execute(candidate: Any) -> ValidationResult[T]
 
     Super Class:
         Extractor

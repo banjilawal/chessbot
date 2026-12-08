@@ -32,13 +32,17 @@ class StructBlueprintExtractor(BlueprintExtractor, ABC, Generic[T]):
         dispatcher: ValidationDispatcher[T]
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[T]
+        -   def execute(candidate: Any) -> ValidationResult[T]
 
     Super Class:
         BlueprintExtractor
     """
     
     def __init__(self, dispatcher: ValidationDispatcher[T]):
+        """
+        Args:
+            dispatcher: ValidationDispatcher[T]
+        """
         super().__init__(dispatcher=dispatcher)
     
     @abstractmethod

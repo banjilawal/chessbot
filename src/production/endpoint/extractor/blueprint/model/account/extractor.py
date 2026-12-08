@@ -29,41 +29,52 @@ class AccountBlueprintExtractor(
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a validated AccountBlueprint which an AccountBuilder can use.
+        1.  Deliver a safe AccountBlueprint which an AccountBuilder can use.
 
     Attributes:
         dispatcher: AccountValidationDispatcher
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[AccountBlueprint]
+        -   def execute(candidate: Any) -> ValidationResult[AccountBlueprint]
 
     Super Class:
         ModelBlueprintExtractor
     """
     
-    def __init__(self, dispatcher: Optional[AccountValidationDispatcher] | None = None,):
-        super().__init__(dispatcher=dispatcher or AccountValidationDispatcher())
-        
+    def __init__(
+            self,
+            dispatcher: Optional[AccountValidationDispatcher] | None = None,
+    ):
+        """
+        Args:
+            dispatcher: Optional[AccountValidationDispatcher]
+        """
+        super().__init__(
+            dispatcher=dispatcher or AccountValidationDispatcher()
+        )
+    
     @property
     def dispatcher(self) -> AccountValidationDispatcher:
-        return cast(AccountValidationDispatcher, super().dispatcher)
-
+        return cast(
+            AccountValidationDispatcher, super().dispatcher
+        )
+    
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[AccountBlueprint]:
         """
-        Deliver a safe AccountBlueprint to an AccountBuilder.
+        Deliver a safe AccountBlueprint which a Builder can use.
 
         Action:
             1.  Send an exception chain in the ValidationResult if either:
                     -   The dispatcher
-                    -   The blueprint is null
-            2.  Otherwise, send the blueprint in the success result.
+                    -   The object is null
+            2.  Otherwise, send the AccountBlueprint object in the success result.
         Args:
             candidate: Any
         Result:
             ValidationResult[AccountBlueprint]
         Raises:
-            AccountBlueprintExtractorExceptionException
+            AccountBlueprintExtractorException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -74,27 +85,27 @@ class AccountBlueprintExtractor(
         if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                AccountBlueprintExtractorExceptionException(
+                AccountBlueprintExtractorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountBlueprintExtractorExceptionException.MSG,
-                    err_code=AccountBlueprintExtractorExceptionException.ERR_CODE,
+                    msg=AccountBlueprintExtractorException.MSG,
+                    err_code=AccountBlueprintExtractorException.ERR_CODE,
                     ex=validation.exception,
                 )
             )
-        # --- Cast the payload for additional processing. ---#
+        # --- Cast the validation payload for additional processing. ---#
         carrier = cast(AccountCarrier, validation.payload)
-        blueprint = carrier.extract_blueprint()
+        fingerprint = carrier.extract_blueprint()
         
-        # Handle the case that the carrier has the wrong product.
-        if not blueprint is None:
+        # Handle the case that the carrier did not produce a blueprint.
+        if not fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                AccountBlueprintExtractorExceptionException(
+                AccountBlueprintExtractorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountBlueprintExtractorExceptionException.MSG,
-                    err_code=AccountBlueprintExtractorExceptionException.ERR_CODE,
+                    msg=AccountBlueprintExtractorException.MSG,
+                    err_code=AccountBlueprintExtractorException.ERR_CODE,
                     ex=AccountBlueprintNullException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -103,5 +114,6 @@ class AccountBlueprintExtractor(
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- Else send the work product. ---#
+        blueprint = fingerprint
         return ValidationResult.success(blueprint)

@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar
+from typing import Generic, TypeVar, cast
 
 from artifcat import ValidationResult
 from domain import Model, ModelBlueprint
@@ -33,7 +33,7 @@ class ModelValidationService(
 
     Attributes:
         concrete_extractor: ModelExtractor[T]
-        blueprint_extractor: ModelBlueprintExtractor[ModelBlueprint[T]]
+        blueprint_extractor: ModelBlueprintExtractor
 
     Provides:
         -   def extract_concrete_item(

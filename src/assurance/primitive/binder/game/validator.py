@@ -40,7 +40,7 @@ class GamePlayerArchetypeBinderValidator:
     Attributes:
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[GamePlayerArchetypeBinder]
+        -   def execute(candidate: Any) -> ValidationResult[GamePlayerArchetypeBinder]
 
     Super Class:
     """

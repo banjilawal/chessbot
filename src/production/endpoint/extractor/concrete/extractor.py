@@ -25,13 +25,13 @@ class ConcreteExtractor(Extractor, ABC, Generic[T]):
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a validated concrete product which a client can use directly.
+        1.  Delivers a safe concrete product which a client can use directly.
 
     Attributes:
         dispatcher: ValidationDispatcher[T]
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[T]
+        -   def execute(candidate: Any) -> ValidationResult[T]
 
     Super Class:
         Extractor
@@ -44,7 +44,7 @@ class ConcreteExtractor(Extractor, ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[T]:
         """
-        Extract an Account safe to use.
+        Deliver a safe concrete product to use.
 
         Args:
             candidate: Any

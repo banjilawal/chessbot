@@ -29,7 +29,7 @@ class VectorNodeExtractor(
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a VectorNode which a client can directly use.
+        1.  Delivers a safe VectorNode which a client can use directly.
 
     Attributes:
         dispatcher: VectorNodeValidationDispatcher
@@ -45,16 +45,24 @@ class VectorNodeExtractor(
             self, 
             dispatcher: Optional[VectorNodeValidationDispatcher] | None = None,
     ):
-        super().__init__(dispatcher=dispatcher or VectorNodeValidationDispatcher())
+        """
+        Args:
+            dispatcher: Optional[VectorNodeValidationDispatcher]
+        """
+        super().__init__(
+            dispatcher=dispatcher or VectorNodeValidationDispatcher()
+        )
         
     @property
     def dispatcher(self) -> VectorNodeValidationDispatcher:
-        return cast(VectorNodeValidationDispatcher, super().dispatcher)
+        return cast(
+            VectorNodeValidationDispatcher, super().dispatcher
+        )
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[VectorNode]:
         """
-        Deliver a safe VectorNode instance which can be directly used.
+        Deliver a safe VectorNode to use.
         
         Action:
             1.  Send an exception chain in the ValidationResult if either:

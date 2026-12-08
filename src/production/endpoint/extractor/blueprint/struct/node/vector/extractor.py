@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
-from domain import VectorNode, VectorNodeBlueprint
+from domain import VectorNodeBlueprint
 from production import NodeBlueprintExtractor
 from transit import VectorNodeCarrier, VectorNodeValidationDispatcher
 from util import LoggingLevelRouter
@@ -20,7 +20,7 @@ from util import LoggingLevelRouter
 
 class VectorNodeBlueprintExtractor(
     NodeBlueprintExtractor[
-        VectorNode
+        VectorNodeBlueprint
     ]
 ):
     """
@@ -34,7 +34,7 @@ class VectorNodeBlueprintExtractor(
         dispatcher: VectorNodeValidationDispatcher
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[VectorNodeBlueprint]
+        -   def execute(candidate: Any) -> ValidationResult[VectorNodeBlueprint]
 
     Super Class:
         NodeBlueprintExtractor
@@ -44,6 +44,10 @@ class VectorNodeBlueprintExtractor(
             self, 
             dispatcher: Optional[VectorNodeValidationDispatcher] | None = None,
     ):
+        """
+        Args:
+            dispatcher: Optional[VectorNodeValidationDispatcher]
+        """
         super().__init__(
             dispatcher=dispatcher or VectorNodeValidationDispatcher()
         )

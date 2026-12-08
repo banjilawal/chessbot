@@ -1,7 +1,7 @@
-# src/production/endpoint/extractor/concrete/model/extractor.py
+# src/production/endpoint/extractor/concrete/Model/extractor.py
 
 """
-Module: production.endpoint.extractor.concrete.model.extractor
+Module: production.endpoint.extractor.concrete.Model.extractor
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -20,32 +20,37 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
 
+
 class ModelExtractor(ConcreteExtractor, ABC, Generic[T]):
     """
     Role
         -   Extractor, Unwrapper
 
     Responsibilities:
-        1.  Delivers a concrete Model which a client can use directly.
+        1.  Delivers a safe Model which a client can use directly.
 
     Attributes:
         dispatcher: ValidationDispatcher[T]
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[T]
+        -   def execute(candidate: Any) -> ValidationResult[T]
 
     Super Class:
         ConcreteExtractor
     """
     
     def __init__(self, dispatcher: ValidationDispatcher[T]):
+        """
+        Args:
+            dispatcher: ValidationDispatcher[T]
+        """
         super().__init__(dispatcher=dispatcher)
     
     @abstractmethod
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[T]:
         """
-        Extract an Account safe to use.
+        Deliver a safe Model to use.
 
         Args:
             candidate: Any
@@ -55,4 +60,3 @@ class ModelExtractor(ConcreteExtractor, ABC, Generic[T]):
             ModelExtractorException
         """
         pass
-    
