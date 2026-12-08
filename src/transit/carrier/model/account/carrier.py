@@ -9,9 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, Optional, TypeVar
+from typing import Generic, Optional, TypeVar, cast
 
-from domain import Account, AccountBlueprint
+from domain import (
+    Account, AccountBlueprint, HumanAccount, HumanAccountBlueprint, MachineAccount,
+    MachineAccountBlueprint
+)
+from production.endpoint.validation.context.model.account import firstname
 from transit import ModelCarrier
 
 T = TypeVar("T", bound="Account")
@@ -65,17 +69,44 @@ class AccountCarrier(ModelCarrier[T], Generic[T]):
     def has_model(self) -> bool:
         return (
                 self._model is not None and
-                self._blueprint is None
+                self._blueprint is None and
+                isinstance(self._model, Account)
         )
     
     @property
     def has_blueprint(self) -> bool:
         return (
                 self._model is None and
-                self._blueprint is not None
+                self._blueprint is not None and
+                isinstance(self._blueprint, AccountBlueprint)
         )
     
     def extract_blueprint(self) -> Optional[AccountBlueprint[T]]:
-        if self.is_empty or self.has_model:
+        if self.is_empty:
             return None
-        return self._blueprint
+        if self.has_blueprint:
+            return self._blueprint
+        model = cast(Account, self._model)
+        return self._blueprint_subcontractor(model)
+        
+    def _blueprint_subcontractor(self, model: T) -> AccountBlueprint:
+        id = model.id
+        
+        blueprint = self._blueprint
+        if isinstance(model, MachineAccount):
+            machine_name = model.name
+            blueprint = MachineAccountBlueprint(
+                id=id,
+                name=machine_name,
+            )
+        if isinstance(model, HumanAccount):
+            email = model.email
+            firstname = model.firstname
+            lastname = model.lastname
+            blueprint = HumanAccountBlueprint(
+                id=id,
+                firstname=firstname,
+                lastname=lastname,
+                email=email,
+            )
+        return cast(AccountBlueprint, blueprint)

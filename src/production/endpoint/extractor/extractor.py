@@ -1,0 +1,63 @@
+# src/production/endpoint/extractor/__init__.py
+
+"""
+Module: production.endpoint.extractor.__init__
+Author: Banji Lawal
+Created: 2026-04-03
+version: 0.0.2
+"""
+
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from typing import Any, Generic, TypeVar
+
+from artifcat import ValidationResult
+from production import ProductionEndpoint
+from transit import ValidationDispatcher
+from util import LoggingLevelRouter
+
+T = TypeVar("T")
+
+class Extractor(ProductionEndpoint, Generic[T]):
+    """
+    Role
+        -   Extractor, Unwrapper
+
+    Responsibilities:
+        1.  Delivers either a safe concrete or dehydrated validation product which
+            a client can use directly.
+
+    Attributes:
+        dispatcher: AccountValidationDispatcher
+
+    Provides:
+        -   def execute(self, candidate) -> ValidationResult[T]
+
+    Super Class:
+    """
+    
+    _dispatcher: ValidationDispatcher[T]
+    
+    def __init__(self, dispatcher: ValidationDispatcher[T]):
+        self._dispatcher = dispatcher
+        
+    @property
+    def dispatcher(self) -> ValidationDispatcher[T]:
+        return self._dispatcher
+    
+    @abstractmethod
+    @LoggingLevelRouter.monitor
+    def execute(self, candidate: Any) -> ValidationResult[T]:
+        """
+        Extract an Account safe to use.
+
+        Args:
+            candidate: Any
+        Result:
+            ValidationResult[T]
+        Raises:
+            ExtractorException
+        """
+        pass
+    

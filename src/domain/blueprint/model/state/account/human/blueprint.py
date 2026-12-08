@@ -37,10 +37,12 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
     """
     _firstname: str
     _lastname: str
+    _email: str
     
     def __init__(self,
             firstname: str,
             lastname: str,
+            email: str,
             domain_class: Optional[Type[HumanAccount]] | None = None,
             domain_null_exception: Optional[HumanAccountNullException] | None = None,
             id: Optional[int] | None = None,
@@ -49,6 +51,7 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
         Args:
             firstname: str
             lastname: str
+            email: str
             domain_class: Optional[Type[HumanAccount]]
             domain_null_exception: Optional[HumanAccountNullException]
             id: Optional[int]
@@ -60,6 +63,7 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
         )
         self._firstname = firstname
         self._lastname = lastname
+        self._email = email
         
     @property
     def firstname(self) -> str:
@@ -70,8 +74,16 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
         return self._lastname
     
     @property
+    def email(self) -> str:
+        return self._email
+    
+    @property
     def names_dict(self) -> Dict[str, str]:
-        return {"firstname": self._firstname, "lastname": self._lastname}
+        return {
+            "firstname": self._firstname,
+            "lastname": self._lastname,
+            "email": self._email,
+        }
 
     @property
     def domain_class(self) -> Type[HumanAccount]:

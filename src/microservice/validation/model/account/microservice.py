@@ -13,11 +13,13 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from domain import Account, AccountBlueprint
-from err import AccountCarrierEmptyException, AccountValidationServiceException
-from exchange import AccountValidationRequest
+from err import AccountCarrierEmptyException, AccountNullException, AccountValidationServiceException
 from microservice import ValidationMicroservice
+from request import AccountValidationRequest
 from transit import AccountCarrier, AccountValidationDispatcher
 from util import LoggingLevelRouter
+
+f\
 
 
 class AccountValidationService(ValidationMicroservice[Account]):
@@ -115,15 +117,31 @@ class AccountValidationService(ValidationMicroservice[Account]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- Cast carrier.entity for null testing. ---#
         model = cast(Account, carrier.entity)
+        
+        # Handle the case that the carrier has the wrong product.
+        if model is None:
+            # Send the exception chain on failure.
+            return ValidationResult.failure(
+                AccountValidationServiceException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=AccountValidationServiceException.MSG,
+                    err_code=AccountValidationServiceException.ERR_CODE,
+                    ex=AccountNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=AccountNullException.MSG,
+                        err_code=AccountNullException.ERR_CODE,
+                    )
+                )
+            )
+        # --- Send the work product. ---#
         return ValidationResult.success(model)
     
     @LoggingLevelRouter.monitor
-    def extract_blueprint(
-            self,
-            request: AccountValidationRequest,
-    ) -> ValidationResult[AccountBlueprint]:
+    def extract_blueprint(self, request: AccountValidationRequest) -> ValidationResult[AccountBlueprint]:
         """
         Extract an AccountBlueprint safe to use.
 
@@ -139,7 +157,7 @@ class AccountValidationService(ValidationMicroservice[Account]):
         Raises:
             AccountValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_blueprint"
         
         # --- Handoff the request for assignment to a worker. ---#
         result = self.dispatcher.execute(request)
@@ -158,9 +176,10 @@ class AccountValidationService(ValidationMicroservice[Account]):
             )
         # --- Cast the payload for additional processing. ---#
         carrier = cast(AccountCarrier, result.payload)
+        blueprint = carrier.extract_blueprint()
         
         # Handle the case that the carrier has the wrong product.
-        if not carrier.has_blueprint:
+        if not blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountValidationServiceException(
@@ -177,5 +196,4 @@ class AccountValidationService(ValidationMicroservice[Account]):
                 )
             )
         # --- Send the work product. ---#
-        blueprint = cast(AccountBlueprint, carrier.entity)
         return ValidationResult.success(blueprint)

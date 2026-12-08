@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
+from assurance import VectorNodeValidator
 from domain import VectorNode
 from err import VectorNodeValidationDispatcherException
 from transit import ValidationDispatcher, VectorNodeCarrier
