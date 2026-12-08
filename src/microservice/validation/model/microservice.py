@@ -46,17 +46,25 @@ class ModelValidationService(
     def __init__(
             self,
             concrete_extractor: ModelExtractor[T],
-            blueprint_extractor: ModelBlueprintExtractor[ModelBlueprint[T]],
+            blueprint_extractor: ModelBlueprintExtractor
     ):
         """
         Args:
             concrete_extractor: ModelExtractor[T]
-            blueprint_extractor: ModelBlueprintExtractor[ModelBlueprint[T]]
+            blueprint_extractor: ModelBlueprintExtractor
         """
         super().__init__(
             concrete_extractor=concrete_extractor,
             blueprint_extractor=blueprint_extractor,
         )
+        
+    @property
+    def concrete_extractor(self) -> ModelExtractor[T]:
+        return super().concrete_extractor
+
+    @property
+    def blueprint_extractor(self) -> ModelBlueprintExtractor:
+        return super().blueprint_extractor
 
     @abstractmethod
     @LoggingLevelRouter.monitor

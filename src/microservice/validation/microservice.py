@@ -15,7 +15,7 @@ from typing import Generic, TypeVar
 from artifcat import ValidationResult
 from domain import Blueprint
 from microservice import Microservice
-from production import ConcreteExtractor
+from production import BlueprintExtractor, ConcreteExtractor
 from request import ValidationRequest
 from util import LoggingLevelRouter
 
@@ -41,17 +41,17 @@ class ValidationService(Microservice[ValidationResult], ABC, Generic[T]):
         Microservice
     """
     _concrete_extractor: ConcreteExtractor[T]
-    _blueprint_extractor: ConcreteExtractor[Blueprint[T]]
+    _blueprint_extractor: BlueprintExtractor
     
     def __init__(
             self,
             concrete_extractor: ConcreteExtractor[T],
-            blueprint_extractor: ConcreteExtractor[Blueprint[T]],
+            blueprint_extractor: BlueprintExtractor,
     ):
         """
         Args:
             concrete_extractor: ConcreteExtractor[T]
-            blueprint_extractor: ConcreteExtractor[Blueprint[T]]
+            blueprint_extractor: BlueprintExtractor
         """
         super().__init__()
         self._concrete_extractor = concrete_extractor
@@ -62,7 +62,7 @@ class ValidationService(Microservice[ValidationResult], ABC, Generic[T]):
         return self._concrete_extractor
     
     @property
-    def blueprint_extractor(self) -> ConcreteExtractor[Blueprint[T]]:
+    def blueprint_extractor(self) -> BlueprintExtractor[Blueprint[T]]:
         return self._blueprint_extractor
 
     @abstractmethod

@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Generic, Type, TypeVar, cast
+from typing import Generic, Type, TypeVar
 
 from domain import Blueprint, Model
 from err import ModelNullException
@@ -28,7 +28,7 @@ class ModelBlueprint(Blueprint[T], ABC, Generic[T]):
 
      Attributes:
          domain_class: Type[T]
-         domain_null_exception: StructNullException
+         domain_null_exception: ModelNullException
 
      Provides:
 
@@ -53,10 +53,10 @@ class ModelBlueprint(Blueprint[T], ABC, Generic[T]):
     
     @property
     def domain_class(self) -> Type[T]:
-        return cast(Type[T], super().domain_class)
+        return super().domain_class
     
     @property
     def domain_null_exception(self) -> ModelNullException:
-        return cast(ModelNullException, super().domain_null_exception)
+        return super().domain_null_exception
     
     

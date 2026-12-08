@@ -12,12 +12,12 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, Optional, Type, TypeVar, cast
 
-from domain import Account, StateModelBlueprint
+from domain import Account, ModelBlueprint
 from err import AccountNullException
 
 T = TypeVar("T", bound="Account")
 
-class AccountBlueprint(StateModelBlueprint[T], ABC, Generic[T]):
+class AccountBlueprint(ModelBlueprint[T], ABC, Generic[T]):
     """
      Role:
         1.  Metadata

@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Optional, cast
 
 from artifcat import ValidationResult
 from domain import Account, AccountBlueprint
@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 
 
 class AccountValidationService(
-    ModelValidationService[Account]
+    ModelValidationService[AccountValidationRequest]
 ):
     """
     Role
