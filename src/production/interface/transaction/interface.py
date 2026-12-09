@@ -13,11 +13,11 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from artifcat import TransactionResult
-from production import Factory
+from production import ProductionFactory
 
 T = TypeVar("T", bound="TransactionResult")
 
-class TransactionFactory(Factory[T], ABC, Generic[T]):
+class TransactionFactory(ProductionFactory[T], ABC, Generic[T]):
     """
     Role
         - Transaction, Consistency Maintenance

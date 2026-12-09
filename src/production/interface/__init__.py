@@ -15,4 +15,4 @@ from .integrity import *
 from .transaction import *
 
 # Modules
-from .interface import Factory
+from .interface import ProductionFactory

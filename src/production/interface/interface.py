@@ -15,7 +15,7 @@ from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
-class Factory(ABC, Generic[T]):
+class ProductionFactory(ABC, Generic[T]):
     """
     Role
         - Integrity, Consistency Maintenance

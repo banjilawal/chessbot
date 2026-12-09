@@ -13,11 +13,11 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from artifcat import Result
-from production import Factory
+from production import ProductionFactory
 
 T = TypeVar("T", bound="Result")
 
-class IntegrityFactory(Factory[T], ABC, Generic[T]):
+class IntegrityFactory(ProductionFactory[T], ABC, Generic[T]):
     """
     Role
         - Integrity, Consistency Maintenance
