@@ -1,7 +1,7 @@
-# src/fabrication/builder/builder.py
+# src/production/coordinator/fabrication/coordinator.py
 
 """
-Module: fabrication.builder.builder
+Module: production.coordinator.fabrication.coordinator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,14 +13,16 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import BuildResult
-from domain import Model
+from bootstrap import BuildLoader
 from production import ProductionCoordinator
+from request import BuildRequest
+from transit import BuildRouter
+from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="Model")
+T = TypeVar("T", bound="BuildResult")
 
 
-
-class BuildCoordinator(ProductionCoordinator[BuildResult], ABC, Generic[T]):
+class BuildCoordinator(ProductionCoordinator[T], ABC, Generic[T]):
     """
     Role
         - Builder

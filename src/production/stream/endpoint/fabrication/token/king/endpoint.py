@@ -18,7 +18,11 @@ from production.stream.endpoint.fabrication import TokenBuildEndpoint
 from util import IdFactory, LoggingLevelRouter
 
 
-class KingTokenBuildEndpoint(TokenBuildEndpoint[KingToken]):
+class KingTokenBuildEndpoint(
+    TokenBuildEndpoint[
+        KingToken
+    ]
+):
     """
     Role
         -   Builder

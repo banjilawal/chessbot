@@ -16,13 +16,13 @@ from assurance import EncounterLayerToolkit
 from bootstrap import EncounterValidationLoader
 from config import NumericSetting
 from domain import Encounter, Maneuver, Square, Token
-from production import EncounterTrace, BaseSource, RootEncounterEnvelope
+from production import EncounterTrace, ValidationFactoryStarter, RootEncounterEnvelope
 from request import ManeuverValidationRequest, SquareValidationRequest, TokenValidationRequest
 from transit import ManeuverCarrier, SquareCarrier, TokenCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
-class EncounterBaseSource(BaseSource[Encounter]):
+class EncounterValidationFactoryStarter(ValidationFactoryStarter[Encounter]):
     """
     Role
         -   Integrity, Consistency Maintenance

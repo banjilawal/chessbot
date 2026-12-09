@@ -14,10 +14,14 @@ from typing import cast
 from artifcat import BuildResult
 from domain import PawnToken, PawnTokenBlueprint
 from err import HomeSquareNullException, TokenBlueprintNullException
-from fabrication import TokenBuildEndpoint
+from production import TokenBuildEndpoint
 from util import IdFactory, LoggingLevelRouter
 
-class PawnTokenBuildEndpoint(TokenBuildEndpoint[PawnToken]):
+class PawnTokenBuildEndpoint(
+    TokenBuildEndpoint[
+        PawnToken
+    ]
+):
     """
     Role
         -   Builder
@@ -31,7 +35,7 @@ class PawnTokenBuildEndpoint(TokenBuildEndpoint[PawnToken]):
             -   def execute(blueprint: PawnTokenBlueprint) -> BuildResult[PawnToken]
 
     Super Class:
-        ModelBuildContractor
+        TokenBuildEndpoint
     """
     
     def __init__(self):

@@ -18,7 +18,11 @@ from production import TokenBuildEndpoint
 from util import IdFactory, LoggingLevelRouter
 
 
-class CombatantTokenBuildEndpoint(TokenBuildEndpoint[CombatantToken]):
+class CombatantTokenBuildEndpoint(
+    TokenBuildEndpoint[
+        CombatantToken
+    ]
+):
     """
     Role
         -   Builder

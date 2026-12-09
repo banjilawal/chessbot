@@ -15,14 +15,14 @@ from artifcat import ValidationResult
 from bootstrap import TokenValidationLoader
 from domain import Footstep, Formation, HomeSquare, Team, Token, TokenDeployment
 from err import FormationNullException, TokenDeploymentNullException
-from production import BaseSource, TokenTraceAnalysis, TokenTrace
+from production import ValidationFactoryStarter, TokenTraceAnalysis, TokenTrace
 from request import FootstepValidationRequest, TeamValidationRequest
 from transit import FootstepCarrier, TeamCarrier
 
 from util import IdFactory, LoggingLevelRouter
 
 
-class TokenBaseSource(BaseSource[Token]):
+class TokenValidationFactoryStarter(ValidationFactoryStarter[Token]):
     """
     Role
         -   Integrity, Consistency Maintenance

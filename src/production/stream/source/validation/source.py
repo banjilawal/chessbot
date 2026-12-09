@@ -20,7 +20,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
 
-class BaseSource(Source[T], ABC, Generic[T]):
+class ValidationFactoryStarter(Source[T], ABC, Generic[T]):
     """
     Role
         -   Integrity, Consistency Maintenance
