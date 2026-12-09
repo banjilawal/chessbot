@@ -13,11 +13,11 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from artifcat import ValidationResult
-from production import Coordinator
+from production import ProductionCoordinator
 
 T = TypeVar("T", bound="ValidationResult")
 
-class ValidationCoordinator(Coordinator[T], ABC, Generic[T]):
+class ValidationCoordinator(ProductionCoordinator[T], ABC, Generic[T]):
     """
     Role
         -   Coordinator

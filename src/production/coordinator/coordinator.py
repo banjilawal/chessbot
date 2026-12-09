@@ -17,7 +17,7 @@ from transit import Router
 
 T = TypeVar("T", bound="Result")
 
-class Coordinator(ABC, Generic[T]):
+class ProductionCoordinator(ABC, Generic[T]):
     """
     Role
         -   Coordinator

@@ -16,4 +16,4 @@ from .search import *
 from .validation import *
 
 # Modules
-from .coordinator import Coordinator
+from .coordinator import ProductionCoordinator

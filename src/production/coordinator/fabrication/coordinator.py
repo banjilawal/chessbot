@@ -13,17 +13,14 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import BuildResult
-from bootstrap import BuildLoader
-from exchange import BuildRequest
-from production import Factory
-from transit import BuildRouter
-from util import LoggingLevelRouter
+from domain import Model
+from production import ProductionCoordinator
 
-T = TypeVar("T", bound="BuildResult")
+T = TypeVar("T", bound="Model")
 
 
 
-class BuildFactory(Factory[T], ABC, Generic[T]):
+class BuildCoordinator(ProductionCoordinator[BuildResult], ABC, Generic[T]):
     """
     Role
         - Builder
