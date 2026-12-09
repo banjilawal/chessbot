@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/vector/loader.py
 
 """
-Module: bootstrap.validation.context.vector.loader
+Module: bootstrap.validation.model.vector.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,16 +15,18 @@ from artifcat import ValidationResult
 from assurance import VectorLayerToolkit
 from bootstrap import ModelValidationLoader
 from domain import Vector, VectorPrimeExtract
-from err import (
-    VectorCarrierEmptyException, VectorValidationLoaderException, VectorValidationRequestNullException
-)
-from exchange import VectorValidationRequest
+from err import VectorCarrierEmptyException, VectorValidationLoaderException
+from err.null.request import VectorValidationRequestNullException
+from request import VectorValidationRequest
 from transit import VectorCarrier
-
 from util import LoggingLevelRouter
 
 
-class VectorValidationLoader(ModelValidationLoader[Vector]):
+class VectorValidationLoader(
+    ModelValidationLoader[
+        Vector
+    ]
+):
     """
     Role
         -   Process Bootstrapper
@@ -140,5 +142,8 @@ class VectorValidationLoader(ModelValidationLoader[Vector]):
                 )
             )
         # --- Send the work product. ---#
-        extract = VectorPrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = VectorPrimeExtract(
+            reference=carrier,
+            blueprint=blueprint,
+        )
         return ValidationResult.success(extract)

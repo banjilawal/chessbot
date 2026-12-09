@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/loader.py
 
 """
-Module: bootstrap.validation.context.loader
+Module: bootstrap.validation.model.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -46,10 +46,6 @@ class ModelValidationLoader(ValidationLoader[T], ABC, Generic[T]):
             toolkit: ModelLayerToolkit[T]
         """
         super().__init__(toolkit=toolkit)
-    
-    @property
-    def toolkit(self) -> LayerToolkit:
-        return cast(ModelLayerToolkit, super().toolkit)
     
     @abstractmethod
     @LoggingLevelRouter.monitor

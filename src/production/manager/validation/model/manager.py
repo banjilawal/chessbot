@@ -10,71 +10,66 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Generic, TypeVar, cast
+from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
+from bootstrap import ModelValidationLoader, ValidationLoader
 from domain import Model
-from production import ColliderManager, ModelColliderProducer
-from transit import ModelCarrier, ModelColliderRouter
+from production import ValidationManager
+from transit import ModelCarrier, ValidationRouter
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
 
-
-class ModelColliderManager(ColliderManager[T], ABC, Generic[T]):
+class ModelValidationManager(ValidationManager[T], ABC, Generic[T]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Manager
 
     Responsibilities:
-        1.  Run integrity checks on an object or its blueprint encapsulated inside their
-            EntityCarrier.
-        2.  Makes sure objects or their blueprints are safe before they are used.
-        3.  Pluggable validation module.
-
+        1.  Run different validation lines for each of an Object's subclasses.
+        
     Attributes:
-        router: ModelColliderRouter[T]
-        producer: ModelColliderProducer[T]
+        loader: ValidationLoader[T]
+        router: ValidationRouter[T]
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ModelCarrier[T]]
-    
-    Super
-        ColliderManager
+
+    Super Class:
     """
     
-    def __init__(
-            self, 
-            producer: ModelColliderProducer[T],
-            router: ModelColliderRouter[T],
-    ):
+    def __init__(self, loader: ModelValidationLoader[T], router: ValidationRouter[T]):
         """
         Args:
-            producer: ModelColliderProducer[T]
-            router: ModelColliderRouter[T]
+            loader: ModelValidationLoader[T
+            router: ValidationRouter[T]
         """
-        super().__init__(producer=producer, router=router)
-     
+        super().__init__(loader=loader, router=router)
+    
     @property
-    def producer(self) -> ModelColliderProducer[T]:
-        return cast(ModelColliderProducer[T], super().producer)
-        
+    def loader(self) -> ModelValidationLoader:
+        return super().loader
+    
     @property
-    def router(self) -> ModelColliderRouter[T]:
-        return cast(ModelColliderRouter[T], super().router)
+    def router(self) -> ValidationRouter:
+        return super().router
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, item: Any) -> ValidationResult[ModelCarrier[T]]:
+    def execute(self, candidate: Any) -> ValidationResult[ModelCarrier[T]]:
         """
-        Verify the item is an EntityCarrier whose payload is safe.
+        Assure a candidate is a safe ModelCarrier.
+
         Args:
-            item: Any
+            candidate: Any
         Returns:
-           ValidationResult[T]
+            ValidationResult[MOdelCarrier[T]]
         Raises:
-            ValidatorException
+            ModelValidationManagerException
         """
         pass
-    
+
+
+
+
     

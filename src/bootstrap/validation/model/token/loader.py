@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/token/loader.py
 
 """
-Module: bootstrap.validation.context.token.loader
+Module: bootstrap.validation.model.token.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

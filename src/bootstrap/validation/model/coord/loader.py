@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/coord/loader.py
 
 """
-Module: bootstrap.validation.context.coord.loader
+Module: bootstrap.validation.model.coord.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

@@ -16,3 +16,4 @@ from .search import *
 from .validation import *
 
 # Modules
+from .manager import ProductionManager

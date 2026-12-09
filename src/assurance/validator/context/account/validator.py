@@ -21,7 +21,9 @@ from util import LoggingLevelRouter
 
 
 class AccountContextValidator(
-    ContextValidator[AccountContext]
+    ContextValidator[
+        AccountContext
+    ]
 ):
     """
     Role

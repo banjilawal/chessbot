@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/rank/loader.py
 
 """
-Module: bootstrap.validation.context.rank.loader
+Module: bootstrap.validation.model.rank.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

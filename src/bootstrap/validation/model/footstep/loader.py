@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/footstep/loader.py
 
 """
-Module: bootstrap.validation.context.footstep.loader
+Module: bootstrap.validation.model.footstep.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

@@ -106,11 +106,10 @@ class VectorValidator(ModelValidator[Vector]):
                     )
                 )
             )
-        
         # Handle the case that any vector component in the blueprint is flagged.
         components = []
         for value in [blueprint.x, blueprint.y]:
-            validation = self.loader.number_validator.execute(value)
+            validation = self.loader.toolkit.number_validator.execute(value)
             if validation.is_failure:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(

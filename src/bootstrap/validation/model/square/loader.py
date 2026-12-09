@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/square/loader.py
 
 """
-Module: bootstrap.validation.context.square.loader
+Module: bootstrap.validation.model.square.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

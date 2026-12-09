@@ -1,31 +1,23 @@
-# src/assurance/validator/context/account/validator.py
+# src/production/manager/validation/context/account/manager.py
 
 """
-Module: assurance.validator.context.account.validator
+Module: production.manager.validation.context.account.manager
 Author: Banji Lawal
 Created: 2026-04-03
-version: 1.0.2
+version: 0.0.2
 """
 
 from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import Result, ValidationResult
-from assurance import ContextValidator
-from bootstrap import AccountContextValidationLoader
-from domain import AccountContext, AccountContextBlueprint, AccountContextPrimeExtract, ArenaContextNullWarningSet
-from err import (
-    AccountContextValidatorException, ArenaContextNullException, CapacityException,
-    ValidationRouterException
-)
-from fabrication.contractor.account import machine
-from transit import AccountContextCarrier, AccountContextValidationRouter
-from util import LoggingLevelRouter
+from domain import AccountContext
 
 
 class AccountContextValidationManager(
-    ContextValidationManager[AccountContext]
+    ContextValidationManager[
+        AccountContext
+    ]
 ):
     """
     Role

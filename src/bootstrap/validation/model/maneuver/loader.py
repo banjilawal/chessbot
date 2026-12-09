@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/maneuver/loader.py
 
 """
-Module: bootstrap.validation.context.maneuver.loader
+Module: bootstrap.validation.model.maneuver.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

@@ -13,69 +13,66 @@ from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
-from production import ColliderProducer
-from transit import EntityCarrier, ColliderRouter
+from bootstrap import ValidationLoader
+from production import ProductionManager
+from transit import EntityCarrier, ValidationRouter
 from util import LoggingLevelRouter
 
-T = TypeVar("T")
+T = TypeVar("T", bound="ValidationResult")
 
-
-class ColliderManager(ABC, Generic[T]):
+class ValidationManager(ProductionManager[T], ABC, Generic[T]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Manager
 
     Responsibilities:
-        1.  Run integrity checks on an object or its blueprint encapsulated inside their
-            EntityCarrier.
-        2.  Makes sure objects or their blueprints are safe before they are used.
-        3.  Pluggable validation module.
-
+        1.  Run different validation lines for each of an Object's subclasses.
+        
     Attributes:
-        producer: ColliderProducer[T]
-        router: ColliderRouter[T]
+        loader: ValidationLoader[T]
+        router: ValidationRouter[T]
 
     Provides:
-        -   def execute(candidate: Any) -> ValidationResult[EntityCarrier[T]]:
-    Super
+
+    Super Class:
     """
-    _producer: ColliderProducer[T]
-    _router: ColliderRouter[T]
+    _loader: ValidationLoader[T]
+    _router: ValidationRouter[T]
     
-    def __init__(
-            self,
-            producer: ColliderProducer[T],
-            router: ColliderRouter[T],
-    ):
+    def __init__(self, loader: ValidationLoader[T], router: ValidationRouter[T]):
         """
         Args:
-            producer: ColliderProducer[T]
+            loader: ValidationLoader[T]
             router: ValidationRouter[T]
         """
-        super().__init__()
-        self._producer = producer
+        super().__init__(loader=loader, router=router)
+        self._loader = loader
         self._router = router
-     
+    
     @property
-    def producer(self) -> ColliderProducer[T]:
-        return self._producer
-        
+    def loader(self) -> ValidationLoader:
+        return self._loader
+    
     @property
-    def router(self) -> ColliderRouter[T]:
+    def router(self) -> ValidationRouter:
         return self._router
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, item: Any) -> ValidationResult[EntityCarrier[T]]:
+    def execute(self, candidate: Any) -> ValidationResult[EntityCarrier[T]]:
         """
-        Verify the candidate is an EntityCarrier whose payload is safe.
+        Assure a candidate is a safe Carrier.
+
         Args:
-            item: Any
+            candidate: Any
         Returns:
-           ValidationResult[T]
+            ValidationResult[Carrier[T]]
         Raises:
-            ValidatorException
+            ValidationManagerException
         """
         pass
-    
+
+
+
+
     
