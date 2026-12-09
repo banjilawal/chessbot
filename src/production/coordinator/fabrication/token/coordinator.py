@@ -9,27 +9,29 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-from typing import Generic, Optional, TypeVar
+
+from typing import Optional, cast
 
 from artifcat import BuildResult
 from bootstrap import TokenBuildLoader
-from domain import Token
+from domain import Token, TokenBlueprint
 from production import BuildCoordinator
 from request import TokenBuildRequest
 from transit import TokenBuildRouter
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="Token")
 
-
-class TokenBuildCoordinator(BuildCoordinator[T], ABC, Generic[T]):
+class TokenBuildCoordinator(
+    BuildCoordinator[
+        Token
+    ]
+):
     """
     Role
-        - Builder
+        -   Coordinator
 
     Responsibilities:
-        1.  Create an object from the safe blueprint.
+        1.  Coordinates a multistage, production cycle using factories and routers.
 
     Attributes:
        loader: TokenBuildLoader
@@ -41,8 +43,6 @@ class TokenBuildCoordinator(BuildCoordinator[T], ABC, Generic[T]):
     Super Class:
         BuildCoordinator
     """
-    _loader: TokenBuildLoader
-    _router: TokenBuildRouter
     
     def __init__(
             self,
@@ -61,23 +61,58 @@ class TokenBuildCoordinator(BuildCoordinator[T], ABC, Generic[T]):
     
     @property
     def loader(self) -> TokenBuildLoader:
-        return super().loader
+        return cast(TokenBuildLoader, super().loader)
     
     @property
     def router(self) -> TokenBuildRouter:
-        return super().router
+        return cast(TokenBuildRouter, super().router)
     
-    @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, request: TokenBuildRequest) ->BuildResult:
+    def execute(self, request: TokenBuildRequest) -> BuildResult:
         """
-        Assemble an Object from the Blueprint's contents.
-
+        Assemble a Token from the Blueprint's contents.
+        Action:
+            1.  Send an exception chain in the BuildResult if either:
+                -   the loader does not produce a blueprint.
+                -   the router does not return a product from the blueprint.
+            2.  Otherwise, send the product in the success result.
         Args:
             request: TokenBuildRequest
         Returns:
-           BuildResult
+            BuildResult[Token]
         Raises:
             TokenBuildCoordinatorException
         """
-        pass
+        method = f"{self.__class__.__name__}.execute"
+        
+        # Handle the case that loader does not bootstrap the process.
+        bootstrap = self.loader.execute(request=request)
+        if bootstrap.is_failure:
+            # Send the exception chain on failure.
+            return BuildResult.failure(
+                TokenBuildCoordinatorException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=TokenBuildCoordinatorException.MSG,
+                    err_code=TokenBuildCoordinatorException.ERR_CODE,
+                    ex=bootstrap.exception,
+                )
+            )
+        # --- Cast result payload for the product assembly. ---#
+        blueprint = cast(TokenBlueprint, bootstrap.payload)
+        result = self.router.execute(blueprint)
+        
+        # Handle the case that a product is not routed back.
+        if result.is_failure:
+            # Send the exception chain on failure.
+            return BuildResult.failure(
+                TokenBuildCoordinatorException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=TokenBuildCoordinatorException.MSG,
+                    err_code=TokenBuildCoordinatorException.ERR_CODE,
+                    ex=bootstrap.exception,
+                )
+            )
+        # --- Send the work product. ---#
+        return BuildResult.success(cast(Token, result.payload))

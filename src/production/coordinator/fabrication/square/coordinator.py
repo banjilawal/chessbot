@@ -1,55 +1,118 @@
-# src/production/stream/coordinator/fabrication/square/contractor.py
+# src/production/coordinator/fabrication/square/coordinator.py
 
 """
-Module: production.stream.coordinator.fabrication.square.coordinator
+Module: production.coordinator.fabrication.square.coordinator
 Author: Banji Lawal
-Created: 2026-03-30
+Created: 2026-04-03
 version: 0.0.2
 """
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Generic, TypeVar
 
-from domain import Square
+from typing import Optional, cast
+
+from artifcat import BuildResult
+from bootstrap import SquareBuildLoader
+from domain import Square, SquareBlueprint
 from production import BuildCoordinator
+from request import SquareBuildRequest
+from transit import SquareBuildRouter
+from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="Square")
 
-class SquareBuildCoordinator(BuildCoordinator[T], ABC, Generic[T]):
+class SquareBuildCoordinator(
+    BuildCoordinator[
+        Square
+    ]
+):
     """
     Role
-        -   Builder
-        
+        -   Coordinator
+
     Responsibilities:
-        1.  Instantiate a concrete Square.
+        1.  Coordinates a multistage, production cycle using factories and routers.
 
     Attributes:
+       loader: SquareBuildLoader
+       router: SquareBuildRouter
 
     Provides:
-            -   def execute(blueprint: SquareBlueprint[T]) -> BuildResult[T]
+        -   def execute(request: SquareBuildRequest) -> BuildResult
 
     Super Class:
-        ModelBuildContractor
+        BuildCoordinator
     """
     
-    def __init__(self):
+    def __init__(
+            self,
+            loader: Optional[SquareBuildLoader] | None = None,,
+            router: Optional[SquareBuildRouter] | None = None,
+    ):
         """
         Args:
+            loader: Optional[SquareBuildLoader]
+            router: Optional[SquareBuildRouter]
         """
-        super().__init__()
+        super().__init__(
+            loader=loader or SquareBuildLoader(),
+            router=router or SquareBuildRouter(),
+        )
+    
+    @property
+    def loader(self) -> SquareBuildLoader:
+        return cast(SquareBuildLoader, super().loader)
+    
+    @property
+    def router(self) -> SquareBuildRouter:
+        return cast(SquareBuildRouter, super().router)
     
     @LoggingLevelRouter.monitor
-    def execute(self, blueprint: SquareBlueprint[T]) -> BuildResult[T]:
+    def execute(self, request: SquareBuildRequest) -> BuildResult:
         """
-        Routes a SquareBlueprint subclass to its corresponding SubBuilder.
-
+        Assemble a Square from the Blueprint's contents.
+        Action:
+            1.  Send an exception chain in the BuildResult if either:
+                -   the loader does not produce a blueprint.
+                -   the router does not return a product from the blueprint.
+            2.  Otherwise, send the product in the success result.
         Args:
-             blueprint: SquareBlueprint[T]
+            request: SquareBuildRequest
         Returns:
-            BuildResult[T]
+            BuildResult[Square]
         Raises:
             SquareBuildCoordinatorException
         """
-        pass
+        method = f"{self.__class__.__name__}.execute"
+        
+        # Handle the case that loader does not bootstrap the process.
+        bootstrap = self.loader.execute(request=request)
+        if bootstrap.is_failure:
+            # Send the exception chain on failure.
+            return BuildResult.failure(
+                SquareBuildCoordinatorException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=SquareBuildCoordinatorException.MSG,
+                    err_code=SquareBuildCoordinatorException.ERR_CODE,
+                    ex=bootstrap.exception,
+                )
+            )
+        # --- Cast result payload for the product assembly. ---#
+        blueprint = cast(SquareBlueprint, bootstrap.payload)
+        result = self.router.execute(blueprint)
+        
+        # Handle the case that a product is not routed back.
+        if result.is_failure:
+            # Send the exception chain on failure.
+            return BuildResult.failure(
+                SquareBuildCoordinatorException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=SquareBuildCoordinatorException.MSG,
+                    err_code=SquareBuildCoordinatorException.ERR_CODE,
+                    ex=bootstrap.exception,
+                )
+            )
+        # --- Send the work product. ---#
+        return BuildResult.success(cast(Square, result.payload))

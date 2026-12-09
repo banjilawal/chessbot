@@ -10,9 +10,6 @@ version: 0.0.2
 # =========== PRODUCTION.STREAM.COORDINATOR.FABRICATION.TOKEN PACKAGE ===========#
 
 # Packages
-from .combatant import *
-from .king import *
-from .pawn import *
 
 # Modules
 from .coordinator import TokenBuildCoordinator
