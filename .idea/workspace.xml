@@ -4,7 +4,53 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="" />
+    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/production/interface/integrity/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/interface/integrity/fabrication/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/interface/integrity/fabrication/interface.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/interface/integrity/interface.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/interface/integrity/validation/interface.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/fabrication/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/fabrication/account/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/account/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/checkmate/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/checkmate/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/kill/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/kill/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/stalemate/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/stalemate/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/warning/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/encounter/warning/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/fabrication/square/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/square/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/square/home/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/square/home/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/square/plain/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/square/plain/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/combatant/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/combatant/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/king/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/king/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/pawn/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/pawn/endpoint.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/interface/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/athorization/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/interface/athorization/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/athorization/factory.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/interface/athorization/interface.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/factory.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/interface/interface.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/operation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/interface/operation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/operation/search/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/interface/operation/search/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/validation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/interface/integrity/validation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/validation/context/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/validation/factory.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/validation/model/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/factory/validation/model/factory.py" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -48,61 +94,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000003343985448" />
-      <entry key="MS500" value="1.0803253971927365" />
-      <entry key="S2" value="1.5400670086369765" />
-      <entry key="S5" value="1.9869408914136102" />
-      <entry key="S10" value="2.5473904092547857" />
-      <entry key="S30" value="3.9657641820118887" />
-      <entry key="S60" value="5.420364183860532" />
-      <entry key="M2" value="7.977405936011586" />
-      <entry key="M5" value="24.157506534233967" />
-      <entry key="M10" value="50.8967323586923" />
-      <entry key="M15" value="71.01618722230002" />
-      <entry key="M30" value="112.51002774990054" />
-      <entry key="H1" value="162.68496729696557" />
-      <entry key="H2" value="238.56031985168323" />
-      <entry key="H4" value="446.3514584141121" />
-      <entry key="D1" value="4923.121216717894" />
-      <entry key="W1" value="26911.96069873532" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000050380067" />
+      <entry key="S5" value="1.000480460591575" />
+      <entry key="S10" value="1.022873655307381" />
+      <entry key="S30" value="1.507921354275078" />
+      <entry key="S60" value="2.989602993507331" />
+      <entry key="M2" value="6.528904317639076" />
+      <entry key="M5" value="16.473929776339844" />
+      <entry key="M10" value="30.522207721821133" />
+      <entry key="M15" value="45.19680414551723" />
+      <entry key="M30" value="92.29896021180974" />
+      <entry key="H1" value="167.70923196735333" />
+      <entry key="H2" value="270.7617149370138" />
+      <entry key="H4" value="487.030660900743" />
+      <entry key="D1" value="4905.230396630693" />
+      <entry key="W1" value="26924.409139440988" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="3.494996248770856E-129" />
-      <entry key="S60" value="5.911849328919528E-65" />
-      <entry key="M2" value="7.688873470369802E-33" />
-      <entry key="M5" value="1.442206498081704E-13" />
-      <entry key="M10" value="4.4578073061165865E-7" />
-      <entry key="M15" value="7.629025888892137E-5" />
-      <entry key="M30" value="0.015721465186795108" />
-      <entry key="H1" value="0.24737683144372596" />
-      <entry key="H2" value="1.1069986411167454" />
-      <entry key="H4" value="3.2836236582797436" />
-      <entry key="D1" value="62.16124245090017" />
-      <entry key="W1" value="765.4598011005088" />
+      <entry key="MS500" value="1.8385653163729022E-131" />
+      <entry key="S2" value="2.07071231224164E-33" />
+      <entry key="S5" value="8.442049733470587E-14" />
+      <entry key="S10" value="2.905536916544428E-7" />
+      <entry key="S30" value="0.006741122979473653" />
+      <entry key="S60" value="0.09223815825339154" />
+      <entry key="M2" value="0.3895414096860219" />
+      <entry key="M5" value="1.0329647122457513" />
+      <entry key="M10" value="1.5652308455473518" />
+      <entry key="M15" value="1.869173711762628" />
+      <entry key="M30" value="2.3163255085889505" />
+      <entry key="H1" value="2.7417898140805037" />
+      <entry key="H2" value="3.585533217826948" />
+      <entry key="H4" value="5.667322541065292" />
+      <entry key="D1" value="63.41361293114501" />
+      <entry key="W1" value="765.3774764817595" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.7621909392832643E-6" />
-      <entry key="MS500" value="0.08875599411619516" />
-      <entry key="S2" value="0.823196529785436" />
-      <entry key="S5" value="1.5427577545559419" />
-      <entry key="S10" value="2.2456272636008308" />
-      <entry key="S30" value="3.813387898265903" />
-      <entry key="S60" value="5.320950800757146" />
-      <entry key="M2" value="7.916243356198753" />
-      <entry key="M5" value="24.126581389154474" />
-      <entry key="M10" value="50.87440755256895" />
-      <entry key="M15" value="70.99574160316048" />
-      <entry key="M30" value="112.5069915951289" />
-      <entry key="H1" value="162.9163828463112" />
-      <entry key="H2" value="239.65471126309427" />
-      <entry key="H4" value="449.62444066510983" />
-      <entry key="D1" value="4985.263716727068" />
-      <entry key="W1" value="27677.40204931583" />
+      <entry key="MS100" value="0.9395227492140118" />
+      <entry key="MS500" value="0.9876008614453725" />
+      <entry key="S2" value="0.996885699452401" />
+      <entry key="S5" value="0.999100249689904" />
+      <entry key="S10" value="1.0189407404825968" />
+      <entry key="S30" value="1.492208125691606" />
+      <entry key="S60" value="3.0371149299539986" />
+      <entry key="M2" value="6.858095150059104" />
+      <entry key="M5" value="17.449993566170868" />
+      <entry key="M10" value="32.04365923330359" />
+      <entry key="M15" value="47.03015845643533" />
+      <entry key="M30" value="94.58941029552305" />
+      <entry key="H1" value="170.43115542123667" />
+      <entry key="H2" value="274.3320251259669" />
+      <entry key="H4" value="492.6857842557408" />
+      <entry key="D1" value="4968.625238689928" />
+      <entry key="W1" value="27689.768160717344" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -138,7 +184,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/production/stream/endpoint/fabrication",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/production/interface/integrity",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -153,18 +199,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\interface\integrity" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\interface" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\coordinator\fabrication" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\stream\endpoint\fabrication" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\resource\consumable" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\resource\target" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\manager\validation\model" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\manager" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\interface\integrity" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\coordinator\fabrication" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\stream" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\stream\source\validation" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\stream\source\validation\model" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\resource\consumable" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -205,10 +251,10 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <module name="" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -982,7 +1028,8 @@
       <workItem from="1793360739922" duration="298940000" />
       <workItem from="1794227184139" duration="423082000" />
       <workItem from="1795669432848" duration="14110000" />
-      <workItem from="1796666630451" duration="111840000" />
+      <workItem from="1796666630451" duration="113771000" />
+      <workItem from="1796837372724" duration="1718000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -2829,7 +2876,7 @@
           <option name="timeStamp" value="642" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/factory/validation/model/factory.py</url>
+          <url>file://$PROJECT_DIR$/src/production/interface/integrity/validation/model/interface.py</url>
           <line>11</line>
           <option name="timeStamp" value="643" />
         </line-breakpoint>

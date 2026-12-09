@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== PRODUCTION.COORDINATOR.FABRICATION PACKAGE ===========#
 
 # Packages
-from .model import *
 
 # Modules
-from .factory import BuildFactory
+from .coordinator import BuildCoordinator

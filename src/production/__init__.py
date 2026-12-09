@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .coordinator import *
-from .factory import *
+from .interface import *
 from .stream import *
 
 # Modules
