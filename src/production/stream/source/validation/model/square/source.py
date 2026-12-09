@@ -15,11 +15,11 @@ from artifcat import ValidationResult
 from assurance import SquareLayerToolkit
 from bootstrap import SquareValidationLoader
 from domain import Square
-from production import EnvelopeSource
+from production import BaseSource
 from util import LoggingLevelRouter
 
 
-class SquareEnvelopeSource(EnvelopeSource[Square]):
+class SquareBaseSource(BaseSource[Square]):
     """
     Role
         -   Integrity, Consistency Maintenance

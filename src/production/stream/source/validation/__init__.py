@@ -14,4 +14,4 @@ from .context import *
 from .model import *
 
 # Modules
-from .source import EnvelopeSource
+from .source import BaseSource

@@ -15,11 +15,11 @@ from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
 from bootstrap import AccountValidationLoader
 from domain import Account
-from production import AccountTraceAnalysis, AccountTrace, EnvelopeSource
+from production import AccountTraceAnalysis, AccountTrace, BaseSource
 from util import LoggingLevelRouter
 
 
-class AccountEnvelopeSource(EnvelopeSource[Account]):
+class AccountBaseSource(BaseSource[Account]):
     """
     Role
         -   Integrity, Consistency Maintenance

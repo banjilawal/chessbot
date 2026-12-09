@@ -13,13 +13,14 @@ from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
-from production import EnvelopeManager
+from assurance import Validator
+from production import ValidationFactory
 from transit import EntityCarrier
 from util import LoggingLevelRouter
 
 T = TypeVar("T")
 
-class ValidationFactory(ABC, ABC, Generic[T]):
+class ValidationFactory(Validator[T],  Generic[T]):
     """
     Role
         - Integrity, Consistency Maintenance

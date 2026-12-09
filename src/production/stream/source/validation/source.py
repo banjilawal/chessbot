@@ -20,7 +20,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
 
-class EnvelopeSource(Source[T], ABC, Generic[T]):
+class BaseSource(Source[T], ABC, Generic[T]):
     """
     Role
         -   Integrity, Consistency Maintenance

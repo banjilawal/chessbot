@@ -1,7 +1,7 @@
-# src/production/factory/authorization/interface.py
+# src/production/interface/authorization/interface.py
 
 """
-Module: production.factory.authorization.interface
+Module: production.interface.authorization.interface
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

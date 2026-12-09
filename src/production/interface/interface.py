@@ -1,7 +1,7 @@
-# src/production/factory/interface.py
+# src/production/interface/interface.py
 
 """
-Module: production.fatory.interface
+Module: production.interface.interface
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

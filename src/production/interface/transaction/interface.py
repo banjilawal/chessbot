@@ -1,7 +1,7 @@
 # src/production/interface/transaction/interface.py
 
 """
-Module: production.fatory.interface/transaction.interface
+Module: production.interface.interface/transaction.interface
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

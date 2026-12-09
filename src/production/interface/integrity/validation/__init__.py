@@ -1,4 +1,4 @@
-# src/production/interface/integrity/validation.__init__.py
+# src/production/interface/integrity/validation/__init__.py
 
 """
 Module: production.interface.integrity.validation.__init__

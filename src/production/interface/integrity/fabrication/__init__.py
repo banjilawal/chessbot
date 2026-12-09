@@ -1,4 +1,4 @@
-# src/production/interface/integrity/fabrication.__init__.py
+# src/production/interface/integrity/fabrication/__init__.py
 
 """
 Module: production.interface.integrity.fabrication.__init__
