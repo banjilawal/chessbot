@@ -15,7 +15,6 @@ from domain import (
     Account, AccountBlueprint, HumanAccount, HumanAccountBlueprint, MachineAccount,
     MachineAccountBlueprint
 )
-from production.endpoint.validation.context.model.account import firstname
 from transit import ModelCarrier
 
 T = TypeVar("T", bound="Account")

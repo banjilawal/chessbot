@@ -15,7 +15,7 @@ from typing import Any, Generic, TypeVar, cast
 from artifcat import ValidationResult
 from bootstrap import ModelValidationLoader
 from domain import Model
-from production import Envelope, Source
+from production import TraceAnalysis, Source
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
@@ -55,7 +55,7 @@ class EnvelopeSource(Source[T], ABC, Generic[T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[Envelope[T]]:
+    def execute(self, candidate: Any) -> ValidationResult[TraceAnalysis[T]]:
         pass
 
     

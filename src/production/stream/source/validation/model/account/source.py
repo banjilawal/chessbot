@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
 from bootstrap import AccountValidationLoader
 from domain import Account
-from production import AccountEnvelope, AccountTrace, EnvelopeSource
+from production import AccountTraceAnalysis, AccountTrace, EnvelopeSource
 from util import LoggingLevelRouter
 
 
@@ -57,7 +57,7 @@ class AccountEnvelopeSource(EnvelopeSource[Account]):
         return self.loader.toolkit
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[AccountEnvelope]:
+    def execute(self, candidate: Any) -> ValidationResult[AccountTraceAnalysis]:
         """
         Assure a candidate's properties are reference for a Account
 
@@ -135,7 +135,7 @@ class AccountEnvelopeSource(EnvelopeSource[Account]):
         id = cast(int, id_validation.payload)
         
         # --- SEND_THE_WORK_PRODUCT. ---#
-        envelope = AccountEnvelope(
+        envelope = AccountTraceAnalysis(
             id=id,
             prime_extract=prime_extract,
         )

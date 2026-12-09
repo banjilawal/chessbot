@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from bootstrap import TokenValidationLoader
 from domain import Footstep, Formation, HomeSquare, Team, Token, TokenDeployment
 from err import FormationNullException, TokenDeploymentNullException
-from production import EnvelopeSource, TokenEnvelope, TokenTrace
+from production import EnvelopeSource, TokenTraceAnalysis, TokenTrace
 from request import FootstepValidationRequest, TeamValidationRequest
 from transit import FootstepCarrier, TeamCarrier
 
@@ -56,7 +56,7 @@ class TokenEnvelopeSource(EnvelopeSource[Token]):
         return cast(TokenValidationLoader, super().loader)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[TokenEnvelope]:
+    def execute(self, candidate: Any) -> ValidationResult[TokenTraceAnalysis]:
         """
         Assure a candidate's properties are reference for a Token
 
@@ -246,7 +246,7 @@ class TokenEnvelopeSource(EnvelopeSource[Token]):
         deployment = cast(TokenDeployment, deployment_validation.payload)
         
         # --- SEND_THE_WORK_PRODUCT. ---#
-        envelope = TokenEnvelope(
+        envelope = TokenTraceAnalysis(
             id=id,
             team=team,
             footstep=footstep,
