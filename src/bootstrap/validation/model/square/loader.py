@@ -13,7 +13,7 @@ from typing import Any, Optional, Type, cast
 
 from artifcat import ValidationResult
 from assurance import SquareLayerToolkit
-from domain import Square, SquarePrimeExtract
+from domain import Square, SquareConsumable
 from err import (
     SquareCarrierEmptyException, SquareValidationLoaderException, SquareValidationRequestNullException
 )
@@ -35,7 +35,7 @@ class SquareValidationLoader(ModelValidationLoader[Square]):
         toolkit: SquareLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[SquarePrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[SquareConsumable[T]
 
     Super Class:
         ModelLoader
@@ -56,7 +56,7 @@ class SquareValidationLoader(ModelValidationLoader[Square]):
         return cast(SquareLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[SquarePrimeExtract]:
+    def execute(self, candidate: Any) -> ValidationResult[SquareConsumable]:
         """
         Extract the SquareBlueprint to validate the candidate.
 
@@ -69,12 +69,12 @@ class SquareValidationLoader(ModelValidationLoader[Square]):
                         -   Not a SquareCarrier
                         -   An empty SquareCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a SquarePrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a SquareConsumable
                 for the success result.
         Args:
             candidate: Any
         Returns:
-            ValidationResult[SquarePrimeExtract]
+            ValidationResult[SquareConsumable]
         Raises:
             SquareLoaderException
         """
@@ -139,5 +139,5 @@ class SquareValidationLoader(ModelValidationLoader[Square]):
                 )
             )
         # --- Send the work product. ---#
-        extract = SquarePrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = SquareConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

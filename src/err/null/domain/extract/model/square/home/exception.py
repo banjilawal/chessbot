@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import SquarePrimeExtractNullException
+from err import SquareConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# HOME_SQUARE_PRIME_EXTRACT_NULL_ERROR #======================#
-    "HomeSquarePrimeExtractNullException",
+    "HomeSquareConsumableNullException",
 ]
 
 # ======================# HOME_SQUARE_PRIME_EXTRACT_NULL_ERROR #======================#
-class HomeSquarePrimeExtractNullException(SquarePrimeExtractNullException):
+class HomeSquareConsumableNullException(SquareConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required HomeSquarePrimeExtract is null.
+        1.  Indicating a required HomeSquareConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class HomeSquarePrimeExtractNullException(SquarePrimeExtractNullException):
     Provides:
 
     Super Class:
-        SquarePrimeExtractNullException
+        SquareConsumableNullException
     """
-    MSG = "HomeSquarePrimeExtract cannot be null"
+    MSG = "HomeSquareConsumable cannot be null"
     ERR_CODE = "HOME_SQUARE_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

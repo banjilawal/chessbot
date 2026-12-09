@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from assurance import BinderValidator, TeamBinderLoader, TeamBinderLayerToolkit
 from domain import (
     Archetype, Team, TeamBinder, TeamBinderBlueprint,
-    TeamBinderPrimeExtract
+    TeamBinderConsumable
 )
 from err import TeamBinderCarrierEmptyException, TeamBinderValidatorException
 from exchange import TeamValidationRequest
@@ -99,8 +99,8 @@ class TeamBinderValidator(BinderValidator[TeamBinder]):
                     ex=loader.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(TeamBinderPrimeExtract, loader.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(TeamBinderConsumable, loader.authorization_applicant)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         

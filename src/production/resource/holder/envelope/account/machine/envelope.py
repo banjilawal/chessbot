@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import cast
 
-from domain import MachineAccount, MachineAccountPrimeExtract
+from domain import MachineAccount, MachineAccountConsumable
 from transit import AccountEnvelope
 
 
@@ -38,20 +38,20 @@ class MachineAccountEnvelope(AccountEnvelope[MachineAccount]):
             self,
             id: int,
             name: str,
-            prime_extract: MachineAccountPrimeExtract,
+            prime_extract: MachineAccountConsumable,
     ):
         """
         Args:
             id: int
             name: str
-            prime_extract: MachineAccountPrimeExtract
+            prime_extract: MachineAccountConsumable
         """
         super().__init__(id=id, prime_extract=prime_extract)
         self._name = name
     
     @property
-    def prime_extract(self) -> MachineAccountPrimeExtract:
-        return cast(MachineAccountPrimeExtract, super().prime_extract)
+    def prime_extract(self) -> MachineAccountConsumable:
+        return cast(MachineAccountConsumable, super().prime_extract)
     
     @property
     def name(self) -> str:

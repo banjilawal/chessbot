@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
 from bootstrap import ContextValidationLoader
-from domain import AccountContext, AccountContextPrimeExtract, FlagState
+from domain import AccountContext, AccountContextConsumable, FlagState
 from err import AccountContextValidationLoaderException
 from exchange import AccountContextValidationRequest
 from transit import AccountContextCarrier
@@ -35,7 +35,7 @@ class AccountContextValidationLoader(
         toolkit: AccountLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[AccountContextPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[AccountContextConsumable[T]
 
     Super Class:
         ContextValidationLoader
@@ -56,7 +56,7 @@ class AccountContextValidationLoader(
         return cast(AccountLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[AccountContextPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[AccountContextConsumable]:
         """
         Extract the AccountBlueprint to validate the candidate.
 
@@ -70,11 +70,11 @@ class AccountContextValidationLoader(
                         -   An empty AccountContextCarrier.
                 -   A blueprint cannot be extracted from the carrier.
             2.  Otherwise, pack the original carrier and the blueprint in an
-                AccountContextPrimeExtract for the success result.
+                AccountContextConsumable for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[AccountContextPrimeExtract]
+            ValidationResult[AccountContextConsumable]
         Raises:
             AccountContextValidationLoaderException
         """
@@ -172,5 +172,5 @@ class AccountContextValidationLoader(
             )
         blueprint.flag_state = FlagState.VALID_SIZE
         # --- Send the work product. ---#
-        extract = AccountContextPrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = AccountContextConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

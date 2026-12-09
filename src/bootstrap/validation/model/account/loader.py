@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Account, AccountPrimeExtract
+from domain import Account, AccountConsumable
 from err import (
     AccountCarrierEmptyException, AccountValidationLoaderException, AccountValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
         toolkit: AccountLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[AccountPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[AccountConsumable[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
         return cast(AccountLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[AccountPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[AccountConsumable]:
         """
         Extract the AccountBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
                         -   Not an AccountCarrier
                         -   An empty AccountCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a AccountPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a AccountConsumable
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[AccountPrimeExtract]
+            ValidationResult[AccountConsumable]
         Raises:
             AccountLoaderException
         """
@@ -140,5 +140,5 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
                 )
             )
         # --- Send the work product. ---#
-        extract = AccountPrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = AccountConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

@@ -14,7 +14,7 @@ from typing import Any, List, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import CoordValidationLoader
-from domain import Board, Coord, CoordBlueprint, CoordPrimeExtract
+from domain import Board, Coord, CoordBlueprint, CoordConsumable
 from err import CoordCarrierEmptyException, CoordValidatorException
 from exchange import BoardValidationRequest
 from transit import BoardCarrier, CoordCarrier
@@ -92,8 +92,8 @@ class CoordValidator(ModelValidator[Coord]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(CoordPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(CoordConsumable, bootstrap.payload)
         reference = extract.reference
         fingerprint = reference.extract_blueprint()
         # Handle the case that the blueprint is null.

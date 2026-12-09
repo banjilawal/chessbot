@@ -13,9 +13,9 @@ from typing import Optional, cast
 
 from domain import (
     CombatantReadiness, Footstep, Formation, HomeSquare, Team, Token,
-    TokenDeployment, TokenPrimeExtract
+    TokenDeployment
 )
-from transit import TokenEnvelope
+from production import TokenEnvelope
 
 
 class CombatantTokenEnvelope(TokenEnvelope):
@@ -53,7 +53,7 @@ class CombatantTokenEnvelope(TokenEnvelope):
             home_square: HomeSquare,
             deployment: TokenDeployment,
             readiness: CombatantReadiness,
-            prime_extract: TokenPrimeExtract,
+            prime_extract: TokenConsumable,
             captor: Optional[Token] | None = None,
     ):
         """
@@ -65,7 +65,7 @@ class CombatantTokenEnvelope(TokenEnvelope):
             home_square: HomeSquare
             deployment: TokenDeployment
             readiness: CombatantReadiness
-            prime_extract: TokenPrimeExtract
+            prime_extract: TokenConsumable
             captor: Optional[Token]
         """
         super().__init__(
@@ -81,8 +81,8 @@ class CombatantTokenEnvelope(TokenEnvelope):
         self._readiness = readiness
     
     @property
-    def prime_extract(self) -> TokenPrimeExtract:
-        return cast(TokenPrimeExtract, super().prime_extract)
+    def prime_extract(self) -> TokenConsumable:
+        return cast(TokenConsumable, super().prime_extract)
     
     @property
     def captor(self) -> Optional[Token]:

@@ -16,17 +16,17 @@ from err import NullException
 
 __all__ = [
     # ======================# PRIME_EXTRACT_NULL_ERROR #======================#
-    "PrimeExtractNullException",
+    "ConsumableNullException",
 ]
 
 # ======================# PRIME_EXTRACT_NULL_ERROR #======================#
-class PrimeExtractNullException(NullException):
+class ConsumableNullException(NullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required PrimeExtract is null.
+        1.  Indicating a required Consumable is null.
 
     Attributes:
             msg: Optional[str]
@@ -43,7 +43,7 @@ class PrimeExtractNullException(NullException):
     Super Class:
         NullException
     """
-    MSG = "PrimeExtract cannot be null"
+    MSG = "Consumable cannot be null"
     ERR_CODE = "PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

@@ -11,13 +11,12 @@ from __future__ import annotations
 
 from typing import Generic, TypeVar, cast
 
-from domain import Account, AccountPrimeExtract
-from transit import MachineAccountCarrier, HumanAccountCarrier, ProductEnvelope
+
 
 
 T = TypeVar("T", bound="Account")
 
-class AccountEnvelope(ProductEnvelope[T], Generic[T]):
+class AccountEnvelope(Envelope[T], Generic[T]):
     """
     Role
         -   Data Transfer
@@ -27,31 +26,31 @@ class AccountEnvelope(ProductEnvelope[T], Generic[T]):
 
     Attributes:
         id: int
-        prime_extract: AccountPrimeExtract[T]
+        prime_extract: AccountConsumable[T]
 
     Provides:
 
     Super Class:
-        ProductEnvelope
+        Envelope
     """
     _id: int
 
     def __init__(
             self,
             id: int,
-            prime_extract: AccountPrimeExtract[T],
+            prime_extract: AccountConsumable[T],
     ):
         """
         Args:
             id: int
-            prime_extract: AccountPrimeExtract[T]
+            prime_extract: AccountConsumable[T]
         """
         super().__init__(prime_extract=prime_extract)
         self._id = id
     
     @property
-    def prime_extract(self) -> AccountPrimeExtract[T]:
-        return cast(AccountPrimeExtract[T], super().prime_extract)
+    def prime_extract(self) -> AccountConsumable[T]:
+        return cast(AccountConsumable[T], super().prime_extract)
     
     @property
     def id(self) -> int:

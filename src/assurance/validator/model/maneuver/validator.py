@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import ManeuverValidationLoader
-from domain import Maneuver, ManeuverBlueprint, ManeuverPrimeExtract, Path, Token
+from domain import Maneuver, ManeuverBlueprint, ManeuverConsumable, Path, Token
 from err import ManeuverCarrierEmptyException, ManeuverConsistencyException, ManeuverValidatorException
 from exchange import PathValidationRequest, TokenValidationRequest
 from transit import ManeuverCarrier, PathCarrier, TokenCarrier
@@ -91,8 +91,8 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(ManeuverPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(ManeuverConsumable, bootstrap.payload)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         # Handle the case that the blueprint is null.

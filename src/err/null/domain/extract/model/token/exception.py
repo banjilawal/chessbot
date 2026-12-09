@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
-    "TokenPrimeExtractNullException",
+    "TokenConsumableNullException",
 ]
 
 # ======================# TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
-class TokenPrimeExtractNullException(ModelPrimeExtractNullException):
+class TokenConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required TokenPrimeExtract is null.
+        1.  Indicating a required TokenConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class TokenPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "TokenPrimeExtract cannot be null"
+    MSG = "TokenConsumable cannot be null"
     ERR_CODE = "TOKEN_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

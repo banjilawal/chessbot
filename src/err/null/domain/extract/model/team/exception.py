@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# TEAM_PRIME_EXTRACT_NULL_ERROR #======================#
-    "TeamPrimeExtractNullException",
+    "TeamConsumableNullException",
 ]
 
 # ======================# TEAM_PRIME_EXTRACT_NULL_ERROR #======================#
-class TeamPrimeExtractNullException(ModelPrimeExtractNullException):
+class TeamConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required TeamPrimeExtract is null.
+        1.  Indicating a required TeamConsumable is null.
 
     Attributes:
             msg: Optional[str]
@@ -42,9 +42,9 @@ class TeamPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "TeamPrimeExtract cannot be null"
+    MSG = "TeamConsumable cannot be null"
     ERR_CODE = "TEAM_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

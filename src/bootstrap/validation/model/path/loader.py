@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import PathLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Path, PathPrimeExtract
+from domain import Path, PathConsumable
 from err import (
     PathCarrierEmptyException, PathValidationLoaderException, PathValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class PathValidationLoader(ModelValidationLoader[Path]):
         toolkit: PathLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[PathPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[PathConsumable[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class PathValidationLoader(ModelValidationLoader[Path]):
         return cast(PathLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[PathPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[PathConsumable]:
         """
         Extract the PathBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class PathValidationLoader(ModelValidationLoader[Path]):
                         -   Not a PathCarrier
                         -   An empty PathCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a PathPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a PathConsumable
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[PathPrimeExtract]
+            ValidationResult[PathConsumable]
         Raises:
             PathLoaderException
         """
@@ -140,5 +140,5 @@ class PathValidationLoader(ModelValidationLoader[Path]):
                 )
             )
         # --- Send the work product. ---#
-        extract = PathPrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = PathConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

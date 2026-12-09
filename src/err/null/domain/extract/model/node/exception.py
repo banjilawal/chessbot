@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# NODE_PRIME_EXTRACT_NULL_ERROR #======================#
-    "NodePrimeExtractNullException",
+    "NodeConsumableNullException",
 ]
 
 # ======================# NODE_PRIME_EXTRACT_NULL_ERROR #======================#
-class NodePrimeExtractNullException(ModelPrimeExtractNullException):
+class NodeConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required NodePrimeExtract is null.
+        1.  Indicating a required NodeConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class NodePrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "NodePrimeExtract cannot be null"
+    MSG = "NodeConsumable cannot be null"
     ERR_CODE = "NODE_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

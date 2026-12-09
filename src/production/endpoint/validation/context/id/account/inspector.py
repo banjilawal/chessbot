@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, List, cast
 
 from artifcat import ValidationResult
-from domain import AccountContext, AccountContextBlueprint, AccountContextPrimeExtract
+from domain import AccountContext, AccountContextBlueprint, AccountContextConsumable
 from err import IdentifierNullException
 from production import IdContextInspector
 from transit import AccountContextCarrier
@@ -33,7 +33,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
     Provides:
         -   def execute(
                     candidate: Any,
-                    prime_extract: AccountContextPrimeExtract,
+                    prime_extract: AccountContextConsumable,
             ) -> ValidationResult[AccountContextCarrier]
 
     Super Class:
@@ -47,7 +47,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: AccountContextPrimeExtract,
+            prime_extract: AccountContextConsumable,
     ) -> ValidationResult[AccountContextCarrier]:
         """
         Assure a candidate is a safe Account-Id-Context to use or build.
@@ -62,7 +62,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
             2.  Otherwise, encapsulate the requested product in the success result.
         Args:
             candidate: Any
-            prime_extract: AccountContextPrimeExtract
+            prime_extract: AccountContextConsumable
         Returns:
             ValidationResult[AccountContextCarrier]
         Raises:

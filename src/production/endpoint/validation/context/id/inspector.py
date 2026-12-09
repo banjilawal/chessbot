@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Generic, Optional, TypeVar
 
 from artifcat import ValidationResult
-from domain import Context, ContextPrimeExtract
+from domain import Context, ContextConsumable
 from microservice import IdentityService
 from transit import ContextCarrier
 from util import LoggingLevelRouter
@@ -34,7 +34,7 @@ class IdContextInspector(ABC, Generic[T]):
     Provides:
         -   def execute(
                     candidate: Any,
-                    prime_extract: AccountContextPrimeExtract,
+                    prime_extract: AccountContextConsumable,
             ) -> ValidationResult[AccountContextCarrier]
 
     Super Class:
@@ -58,14 +58,14 @@ class IdContextInspector(ABC, Generic[T]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: ContextPrimeExtract[T],
+            prime_extract: ContextConsumable[T],
     ) -> ValidationResult[ContextCarrier[T]]:
         """
         Assure a candidate is a safe Id-Context to use or build.
 
         Args:
             candidate: Any
-            prime_extract: AccountContextPrimeExtract
+            prime_extract: AccountContextConsumable
         Returns:
             ValidationResult[ContextCarrier[T]]
         Raises:

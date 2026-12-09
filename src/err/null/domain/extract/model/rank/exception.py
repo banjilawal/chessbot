@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# RANK_PRIME_EXTRACT_NULL_ERROR #======================#
-    "RankPrimeExtractNullException",
+    "RankConsumableNullException",
 ]
 
 # ======================# RANK_PRIME_EXTRACT_NULL_ERROR #======================#
-class RankPrimeExtractNullException(ModelPrimeExtractNullException):
+class RankConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required RankPrimeExtract is null.
+        1.  Indicating a required RankConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class RankPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "RankPrimeExtract cannot be null"
+    MSG = "RankConsumable cannot be null"
     ERR_CODE = "RANK_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

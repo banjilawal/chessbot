@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
 from envelope import RootEnvelopeProducer, SquareValidationLoader, SquareLayerToolkit
-from domain import Board, Coord, Square, SquarePrimeExtract, SquareState, Token
+from domain import Board, Coord, Square, SquareConsumable, SquareState, Token
 from err import (
     SquareCarrierEmptyException, SquareOccupantConsistencyException,
     SquareEnvelopeProducerException, SquareStateNullException
@@ -93,8 +93,8 @@ class SquareEnvelopeProducer(RootEnvelopeProducer[Square]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        prime_extract = cast(SquarePrimeExtract, bootstrap.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        prime_extract = cast(SquareConsumable, bootstrap.authorization_applicant)
         carrier = prime_extract.reference
         blueprint = carrier.extract_blueprint()
         

@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
 from bootstrap import AccountContextValidationLoader
-from domain import Account, AccountContext, AccountContextPrimeExtract, AccountPrimeExtract
+from domain import Account, AccountContext, AccountContextConsumable, AccountConsumable
 from err import AccountCarrierEmptyException, AccountEnvelopeProducerException
 from production import ContextEnvelopeProducer
 
@@ -88,8 +88,8 @@ class AccountEnvelopeProducer(ContextEnvelopeProducer[AccountContext]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(AccountContextPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(AccountContextConsumable, bootstrap.payload)
         reference = extract.reference
         blueprint = reference.extract_blueprint()
         

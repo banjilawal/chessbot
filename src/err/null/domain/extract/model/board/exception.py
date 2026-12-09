@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# BOARD_PRIME_EXTRACT_NULL_ERROR #======================#
-    "BoardPrimeExtractNullException",
+    "BoardConsumableNullException",
 ]
 
 # ======================# BOARD_PRIME_EXTRACT_NULL_ERROR #======================#
-class BoardPrimeExtractNullException(ModelPrimeExtractNullException):
+class BoardConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required BoardPrimeExtract is null.
+        1.  Indicating a required BoardConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class BoardPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "BoardPrimeExtract cannot be null"
+    MSG = "BoardConsumable cannot be null"
     ERR_CODE = "BOARD_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

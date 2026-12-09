@@ -29,7 +29,7 @@ class NullAttackVictimException(NullException):
     Responsibilities:
         1.  Indicating a required Attack victim is null.
 
-   PrimeExtract cannot be nulls:
+   Consumable cannot be nulls:
             msg: Optional[str]
             var: Optional[str]
             val: Optional[Any]

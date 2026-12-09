@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, List, cast
 
 from artifcat import ValidationResult
-from domain import AccountContext, AccountContextBlueprint, AccountContextPrimeExtract
+from domain import AccountContext, AccountContextBlueprint, AccountContextConsumable
 from err import NameNullException
 from production import AccountContextInspector
 from transit import AccountContextCarrier
@@ -32,7 +32,7 @@ class AccountFirstnameContextInspector(AccountContextInspector[str]):
     Provides:
         -   def execute(
                     candidate: Any,
-                    prime_extract: AccountContextPrimeExtract,
+                    prime_extract: AccountContextConsumable,
             ) -> ValidationResult[AccountContextCarrier]
 
     Super Class:
@@ -45,7 +45,7 @@ class AccountFirstnameContextInspector(AccountContextInspector[str]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: AccountContextPrimeExtract,
+            prime_extract: AccountContextConsumable,
     ) -> ValidationResult[AccountContextCarrier]:
         """
         Assure a candidate is a safe Account-firstname-Context to use or build.
@@ -60,7 +60,7 @@ class AccountFirstnameContextInspector(AccountContextInspector[str]):
             2.  Otherwise, encapsulate the requested product in the success result.
         Args:
             candidate: Any
-            prime_extract: AccountContextPrimeExtract
+            prime_extract: AccountContextConsumable
         Returns:
             ValidationResult[AccountContextCarrier]
         Raises:
@@ -68,7 +68,7 @@ class AccountFirstnameContextInspector(AccountContextInspector[str]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
+        # --- Get the Consumable and Blueprint for additional processing. ---#
         fingerprint = prime_extract.reference.extract_blueprint()
         
         # Handle the case that a blueprint cannot be created.

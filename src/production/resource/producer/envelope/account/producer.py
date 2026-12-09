@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
-from domain import Account, AccountPrimeExtract
+from domain import Account, AccountConsumable
 from err import AccountCarrierEmptyException, AccountEnvelopeProducerException
 from production import EnvelopeProducer
 
@@ -91,8 +91,8 @@ class AccountEnvelopeProducer(EnvelopeProducer[Account]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        prime_extract = cast(AccountPrimeExtract, bootstrap.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        prime_extract = cast(AccountConsumable, bootstrap.authorization_applicant)
         reference = prime_extract.reference
         blueprint = reference.extract_blueprint()
         

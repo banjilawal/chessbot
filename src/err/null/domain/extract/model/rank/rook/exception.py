@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import RankPrimeExtractNullException
+from err import RankConsumableNullException
 from artifcat import MethodResultType
 
 
@@ -21,7 +21,7 @@ __all__ = [
 ]
 
 # ======================# ROOK_PRIME_EXTRACT_NULL_ERROR #======================#
-class RookrimeExtractNullException(RankPrimeExtractNullException):
+class RookrimeExtractNullException(RankConsumableNullException):
     """
     Role:
         - Error Tracing
@@ -42,7 +42,7 @@ class RookrimeExtractNullException(RankPrimeExtractNullException):
     Provides:
 
     Super Class:
-        RankPrimeExtractNullException
+        RankConsumableNullException
     """
     MSG = "RookrimeExtract cannot be null"
     ERR_CODE = "ROOK_PRIME_EXTRACT_NULL_ERROR"

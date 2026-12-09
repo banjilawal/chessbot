@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import lertLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Alert, AlertPrimeExtract
+from domain import Alert, AlertConsumable
 from err import (
     AlertCarrierEmptyException, AlertValidationLoaderException, AlertValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class AlertValidationLoader(ModelValidationLoader[Alert]):
         toolkit: AlertLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[AlertPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[AlertConsumable[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class AlertValidationLoader(ModelValidationLoader[Alert]):
         return cast(AlertLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[AlertPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[AlertConsumable]:
         """
         Extract the AlertBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class AlertValidationLoader(ModelValidationLoader[Alert]):
                         -   Not an AlertCarrier
                         -   An empty AlertCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a AlertPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a AlertConsumable
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[AlertPrimeExtract]
+            ValidationResult[AlertConsumable]
         Raises:
             AlertLoaderException
         """
@@ -140,5 +140,5 @@ class AlertValidationLoader(ModelValidationLoader[Alert]):
                 )
             )
         # --- Send the work product. ---#
-        extract = AlertPrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = AlertConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

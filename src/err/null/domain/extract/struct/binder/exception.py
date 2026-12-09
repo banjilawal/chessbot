@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import StructPrimeExtractNullException
+from err import StructConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
-    "BinderPrimeExtractNullException",
+    "BinderConsumableNullException",
 ]
 
 # ======================# BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
-class BinderPrimeExtractNullException(StructPrimeExtractNullException):
+class BinderConsumableNullException(StructConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required BinderPrimeExtract is null.
+        1.  Indicating a required BinderConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class BinderPrimeExtractNullException(StructPrimeExtractNullException):
     Provides:
 
     Super Class:
-        StructPrimeExtractNullException
+        StructConsumableNullException
     """
-    MSG = "BinderPrimeExtract cannot be null"
+    MSG = "BinderConsumable cannot be null"
     ERR_CODE = "BINDER_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

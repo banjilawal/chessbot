@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import VectorValidationLoader
-from domain import Vector, VectorBlueprint, VectorPrimeExtract
+from domain import Vector, VectorBlueprint, VectorConsumable
 from err import VectorCarrierEmptyException, VectorValidatorException
 from transit import VectorCarrier
 from util import LoggingLevelRouter
@@ -85,8 +85,8 @@ class VectorValidator(ModelValidator[Vector]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(VectorPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(VectorConsumable, bootstrap.payload)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         

@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import cast
 
-from domain import Persona, Rank, RankPrimeExtract
-from transit import BishopCarrier, KingCarrier, KnightCarrier, PawnCarrier, ProductEnvelope, QueenCarrier, RankCarrier
+from domain import Persona, Rank
+from transit import BishopCarrier, KingCarrier, KnightCarrier, PawnCarrier, QueenCarrier, RankCarrier
 
 
-class RootRankEnvelope(ProductEnvelope[Rank]):
+class RootRankEnvelope(Envelope[Rank]):
     """
     Role
         -   Data Transfer
@@ -25,7 +25,7 @@ class RootRankEnvelope(ProductEnvelope[Rank]):
 
     Attributes:
         persona: Persona
-        prime_extract: RankPrimeExtract
+        prime_extract: RankConsumable
 
     Provides:
         for_bishop_consumer: bool
@@ -36,7 +36,7 @@ class RootRankEnvelope(ProductEnvelope[Rank]):
         for_rook_consumer: bool
 
     Super Class:
-        ProductEnvelope
+        Envelope
     """
     
     _persona: Persona
@@ -44,11 +44,11 @@ class RootRankEnvelope(ProductEnvelope[Rank]):
     def __init__(
             self,
             persona: Persona,
-            prime_extract: RankPrimeExtract,
+            prime_extract: RankConsumable,
     ):
         """
             persona: Persona
-            prime_extract: RankPrimeExtract
+            prime_extract: RankConsumable
         """
         super().__init__(prime_extract=prime_extract)
         self._persona = persona
@@ -58,8 +58,8 @@ class RootRankEnvelope(ProductEnvelope[Rank]):
         return self._persona
         
     @property
-    def prime_extract(self) -> RankPrimeExtract:
-        return cast(RankPrimeExtract, super().prime_extract)
+    def prime_extract(self) -> RankConsumable:
+        return cast(RankConsumable, super().prime_extract)
     
     @property
     def for_bishop_consumer(self) -> bool:

@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import RankPrimeExtractNullException
+from err import RankConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# PAWN_PRIME_EXTRACT_NULL_ERROR #======================#
-    "PawnPrimeExtractNullException",
+    "PawnConsumableNullException",
 ]
 
 # ======================# PAWN_PRIME_EXTRACT_NULL_ERROR #======================#
-class PawnPrimeExtractNullException(RankPrimeExtractNullException):
+class PawnConsumableNullException(RankConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required PawnPrimeExtract is null.
+        1.  Indicating a required PawnConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class PawnPrimeExtractNullException(RankPrimeExtractNullException):
     Provides:
 
     Super Class:
-        RankPrimeExtractNullException
+        RankConsumableNullException
     """
-    MSG = "PawnPrimeExtract cannot be null"
+    MSG = "PawnConsumable cannot be null"
     ERR_CODE = "PAWN_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

@@ -14,7 +14,7 @@ from typing import Any, Dict, Optional, cast
 from artifcat import ValidationResult
 from assurance import NodeValidator, VectorNodeLayerToolkit
 from bootstrap import VectorNodeLoader
-from domain import Vector, VectorNode, VectorNodeBlueprint, VectorNodePrimeExtract
+from domain import Vector, VectorNode, VectorNodeBlueprint, VectorNodeConsumable
 from err import VectorNodeValidatorException
 from request import VectorValidationRequest
 from transit import VectorCarrier, VectorNodeCarrier
@@ -97,8 +97,8 @@ class VectorNodeValidator(NodeValidator[VectorNode]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(VectorNodePrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(VectorNodeConsumable, bootstrap.payload)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         

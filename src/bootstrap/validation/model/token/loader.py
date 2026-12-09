@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import TokenLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Token, TokenPrimeExtract
+from domain import Token, TokenConsumable
 from err import (
     TokenCarrierEmptyException, TokenValidationLoaderException, TokenValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class TokenValidationLoader(ModelValidationLoader[Token]):
         toolkit: TokenLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[TokenPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[TokenConsumable[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class TokenValidationLoader(ModelValidationLoader[Token]):
         return cast(TokenLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[TokenPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[TokenConsumable]:
         """
         Extract the TokenBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class TokenValidationLoader(ModelValidationLoader[Token]):
                         -   Not a TokenCarrier
                         -   An empty TokenCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a TokenPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a TokenConsumable
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[TokenPrimeExtract]
+            ValidationResult[TokenConsumable]
         Raises:
             TokenLoaderException
         """
@@ -140,5 +140,5 @@ class TokenValidationLoader(ModelValidationLoader[Token]):
                 )
             )
         # --- Send the work product. ---#
-        extract = TokenPrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = TokenConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

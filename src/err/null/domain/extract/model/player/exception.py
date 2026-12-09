@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# PLAYER_PRIME_EXTRACT_NULL_ERROR #======================#
-    "PlayerPrimeExtractNullException",
+    "PlayerConsumableNullException",
 ]
 
 # ======================# PLAYER_PRIME_EXTRACT_NULL_ERROR #======================#
-class PlayerPrimeExtractNullException(ModelPrimeExtractNullException):
+class PlayerConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required PlayerPrimeExtract is null.
+        1.  Indicating a required PlayerConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class PlayerPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "PlayerPrimeExtract cannot be null"
+    MSG = "PlayerConsumable cannot be null"
     ERR_CODE = "PLAYER_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

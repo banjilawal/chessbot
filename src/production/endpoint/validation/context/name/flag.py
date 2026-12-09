@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Generic, Optional, TypeVar
 
 from artifcat import ValidationResult
-from domain import Context, ContextPrimeExtract
+from domain import Context, ContextConsumable
 from microservice import IdentityService
 from transit import ContextCarrier
 from util import LoggingLevelRouter
@@ -36,6 +36,6 @@ class NameContextInspector(ABC, Generic[T]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: ContextPrimeExtract[T],
+            prime_extract: ContextConsumable[T],
     ) -> ValidationResult[ContextCarrier[T]]:
         pass

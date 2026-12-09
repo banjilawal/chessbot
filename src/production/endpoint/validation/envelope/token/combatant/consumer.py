@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import cast
 
 from artifcat import ValidationResult
-from domain import CombatantReadiness, CombatantToken, CombatantTokenBlueprint, Token, TokenPrimeExtract
+from domain import CombatantReadiness, CombatantToken, CombatantTokenBlueprint, Token, TokenConsumable
 from err import (
     CombatantReadinessNullException, CombatantTokenEnvelopeConsumerException, TokenEnvelopeNullException,
     TokenCarrierEmptyException,

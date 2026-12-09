@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from typing import Generic, TypeVar
 
-from domain import Model, PrimeExtract
-from production import ResourceHolder
+from domain import Model
+from production import Consumable, ResourceHolder
 
 T = TypeVar("T", bound="Model")
 
@@ -26,23 +26,23 @@ class Envelope(ResourceHolder, Generic[T]):
             validation process.
             
     Attributes:
-        prime_extract: PrimeExtract[T]
+        prime_extract: Consumable[T]
 
     Provides:
 
     Super Class:
     """
-    _prime_extract: PrimeExtract[T]
+    _prime_extract: Consumable[T]
     
-    def __init__(self, prime_extract: PrimeExtract[T]):
+    def __init__(self, prime_extract: Consumable[T]):
         """
         Args:
-            prime_extract: PrimeExtract[T]
+            prime_extract: Consumable[T]
         """
         self._prime_extract = prime_extract
         
     @property
-    def prime_extract(self) -> PrimeExtract[T]:
+    def prime_extract(self) -> Consumable[T]:
         return self._prime_extract
 
     

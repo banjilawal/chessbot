@@ -11,11 +11,10 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from domain import Board, Coord, SquareState, Square, SquarePrimeExtract, Token
-from transit import HomeSquareCarrier, ProductEnvelope
+from domain import Square
 
 
-class RootSquareEnvelope(ProductEnvelope[Square]):
+class RootSquareEnvelope(Envelope[Square]):
     """
     Role
         -   Data Transfer
@@ -29,14 +28,14 @@ class RootSquareEnvelope(ProductEnvelope[Square]):
         board: Board
         coord: Coord
         state: SquareState
-        prime_extract: SquarePrimeExtract
+        prime_extract: SquareConsumable
 
     Provides:
         for_home_square_consumer: bool
         for_public_square_consumer: bool
 
     Super Class:
-        ProductEnvelope
+        Envelope
     """
     _id: int
     _name: str
@@ -50,7 +49,7 @@ class RootSquareEnvelope(ProductEnvelope[Square]):
             name: str,
             coord: Coord,
             state: SquareState,
-            prime_extract: SquarePrimeExtract,
+            prime_extract: SquareConsumable,
             occupant: Optional[Token] | None = None,
             
     ):
@@ -61,7 +60,7 @@ class RootSquareEnvelope(ProductEnvelope[Square]):
             coord: Coord
             state: SquareState
             occupant: Optional[Token]
-            prime_extract: SquarePrimeExtract
+            prime_extract: SquareConsumable
         """
         super().__init__(prime_extract=prime_extract)
         self._id = id
@@ -71,8 +70,8 @@ class RootSquareEnvelope(ProductEnvelope[Square]):
         self._occupant = occupant
     
     @property
-    def prime_extract(self) -> SquarePrimeExtract:
-        return cast(SquarePrimeExtract, super().prime_extract)
+    def prime_extract(self) -> SquareConsumable:
+        return cast(SquareConsumable, super().prime_extract)
     
     @property
     def id(self) -> int:

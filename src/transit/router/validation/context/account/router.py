@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
 from bootstrap import AccountContextValidationLoader
-from domain import AccountContext, AccountContextPrimeExtract
+from domain import AccountContext, AccountContextConsumable
 from err import MissingValidationRouteException
 from production import (
     AccountCategoryContextInspector, AccountEmailContextInspector, AccountFirstnameContextInspector,
@@ -30,7 +30,7 @@ class AccountContextValidationRouter(
         -   Execution Routing
         
     Responsibilities:
-        1.  Routes a ContextPrimeExtract to the right attribute validator.
+        1.  Routes a ContextConsumable to the right attribute validator.
 
     Attributes:
         loader: AccountContextValidationLoader
@@ -117,7 +117,7 @@ class AccountContextValidationRouter(
                     ex=bootstrap.exception,
                 )
             )
-        prime_extract = cast(AccountContextPrimeExtract, bootstrap.payload)
+        prime_extract = cast(AccountContextConsumable, bootstrap.payload)
         fingerprint = prime_extract.reference.extract_blueprint()
         
         if fingerprint is None:

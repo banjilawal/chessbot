@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import BoardValidationLoader
-from domain import Arena, Board, BoardBlueprint, BoardPrimeExtract, BoardState, TeamBinder
+from domain import Arena, Board, BoardBlueprint, BoardConsumable, BoardState, TeamBinder
 from err import (
     ArenaConsistencyException, ArenaNullException, BoardCarrierEmptyException, BoardStateNullException,
     BoardValidatorException,
@@ -95,8 +95,8 @@ class BoardValidator(ModelValidator[Board]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(BoardPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(BoardConsumable, bootstrap.payload)
         reference = extract.reference
         fingerprint = reference.extract_blueprint()
         # Handle the case that the blueprint is null.

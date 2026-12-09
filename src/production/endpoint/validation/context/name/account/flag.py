@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, cast
 
 from artifcat import ValidationResult
-from domain import AccountContext, AccountContextBlueprint, AccountContextPrimeExtract
+from domain import AccountContext, AccountContextBlueprint, AccountContextConsumable
 from production import IdContextInspector
 from transit import AccountContextCarrier
 from util import LoggingLevelRouter
@@ -27,7 +27,7 @@ class AccountIdContextFlag(IdContextInspector[AccountContext]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: AccountContextPrimeExtract,
+            prime_extract: AccountContextConsumable,
     ) -> ValidationResult[AccountContextCarrier]:
         method = f"{self.__class__.__name__}.execute"
         

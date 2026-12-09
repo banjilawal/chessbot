@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import BinderPrimeExtractNullException
+from err import BinderConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# PLAYER_BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
-    "PlayerBinderPrimeExtractNullException",
+    "PlayerBinderConsumableNullException",
 ]
 
 # ======================# PLAYER_BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
-class PlayerBinderPrimeExtractNullException(
-    BinderPrimeExtractNullException
+class PlayerBinderConsumableNullException(
+    BinderConsumableNullException
 ):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required PlayerBinderPrimeExtract is null.
+        1.  Indicating a required PlayerBinderConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -44,9 +44,9 @@ class PlayerBinderPrimeExtractNullException(
     Provides:
 
     Super Class:
-        BinderPrimeExtractNullException
+        BinderConsumableNullException
     """
-    MSG = "PlayerBinderPrimeExtract cannot be null"
+    MSG = "PlayerBinderConsumable cannot be null"
     ERR_CODE = "PLAYER_BINDER_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

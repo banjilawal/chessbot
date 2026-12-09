@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import BinderPrimeExtractNullException
+from err import BinderConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# TEAM_BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
-    "TeamBinderPrimeExtractNullException",
+    "TeamBinderConsumableNullException",
 ]
 
 # ======================# TEAM_BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
-class TeamBinderPrimeExtractNullException(
-    BinderPrimeExtractNullException
+class TeamBinderConsumableNullException(
+    BinderConsumableNullException
 ):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required TeamBinderPrimeExtract is null.
+        1.  Indicating a required TeamBinderConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -44,9 +44,9 @@ class TeamBinderPrimeExtractNullException(
     Provides:
 
     Super Class:
-        BinderPrimeExtractNullException
+        BinderConsumableNullException
     """
-    MSG = "TeamBinderPrimeExtract cannot be null"
+    MSG = "TeamBinderConsumable cannot be null"
     ERR_CODE = "TEAM_BINDER_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

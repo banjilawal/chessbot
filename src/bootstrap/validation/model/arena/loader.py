@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import ArenaLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Arena, ArenaPrimeExtract
+from domain import Arena, ArenaConsumable
 from err import (
     ArenaCarrierEmptyException, ArenaValidationLoaderException, ArenaValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class ArenaValidationLoader(ModelValidationLoader[Arena]):
         toolkit: ArenaLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ArenaPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[ArenaConsumable[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class ArenaValidationLoader(ModelValidationLoader[Arena]):
         return cast(ArenaLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[ArenaPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[ArenaConsumable]:
         """
         Extract the ArenaBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class ArenaValidationLoader(ModelValidationLoader[Arena]):
                         -   Not a ArenaCarrier
                         -   An empty ArenaCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a ArenaPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a ArenaConsumable
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[ArenaPrimeExtract]
+            ValidationResult[ArenaConsumable]
         Raises:
             ArenaLoaderException
         """
@@ -140,5 +140,5 @@ class ArenaValidationLoader(ModelValidationLoader[Arena]):
                 )
             )
         # --- Send the work product. ---#
-        extract = ArenaPrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = ArenaConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

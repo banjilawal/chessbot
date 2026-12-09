@@ -14,7 +14,7 @@ from typing import Any, Dict, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import FootstepValidationLoader
-from domain import Coord, Footstep, FootstepBlueprint, FootstepPrimeExtract
+from domain import Coord, Footstep, FootstepBlueprint, FootstepConsumable
 from err import FootstepConsistencyException, FootstepValidatorException
 from exchange import CoordValidationRequest
 from transit import CoordCarrier, FootstepCarrier
@@ -83,8 +83,8 @@ class FootstepValidator(ModelValidator[Footstep]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(FootstepPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(FootstepConsumable, bootstrap.payload)
         fingerprint = cast(FootstepBlueprint, extract.blueprint)
         
         # Handle the case that the footstep has an inconsistency.

@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# SCALAR_PRIME_EXTRACT_NULL_ERROR #======================#
-    "ScalarPrimeExtractNullException",
+    "ScalarConsumableNullException",
 ]
 
 # ======================# SCALAR_PRIME_EXTRACT_NULL_ERROR #======================#
-class ScalarPrimeExtractNullException(ModelPrimeExtractNullException):
+class ScalarConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required ScalarPrimeExtract is null.
+        1.  Indicating a required ScalarConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class ScalarPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "ScalarPrimeExtract cannot be null"
+    MSG = "ScalarConsumable cannot be null"
     ERR_CODE = "SCALAR_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

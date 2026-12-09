@@ -14,7 +14,7 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
 from assurance import LayerToolkit
-from domain import Context, ContextPrimeExtract
+from domain import Context, ContextConsumable
 from transit import ContextCarrier
 from util import LoggingLevelRouter
 
@@ -34,7 +34,7 @@ class ContextInspector(ABC, Generic[T]):
     Provides:
         -   def execute(
                     candidate: Any,
-                    prime_extract: ContextPrimeExtract,
+                    prime_extract: ContextConsumable,
             ) -> ValidationResult[ContextCarrier[T]]
 
     Super Class:
@@ -54,14 +54,14 @@ class ContextInspector(ABC, Generic[T]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: ContextPrimeExtract[T],
+            prime_extract: ContextConsumable[T],
     ) -> ValidationResult[ContextCarrier[T]]:
         """
         Assure a candidate is a safe Context to use or build.
 
         Args:
             candidate: Any
-            prime_extract: AccountContextPrimeExtract
+            prime_extract: AccountContextConsumable
         Returns:
             ValidationResult[ContextCarrier[T]]
         Raises:

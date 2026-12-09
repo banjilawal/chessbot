@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# EDGE_PRIME_EXTRACT_NULL_ERROR #======================#
-    "EdgePrimeExtractNullException",
+    "EdgeConsumableNullException",
 ]
 
 # ======================# EDGE_PRIME_EXTRACT_NULL_ERROR #======================#
-class EdgePrimeExtractNullException(ModelPrimeExtractNullException):
+class EdgeConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required EdgePrimeExtract is null.
+        1.  Indicating a required EdgeConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class EdgePrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "EdgePrimeExtract cannot be null"
+    MSG = "EdgeConsumable cannot be null"
     ERR_CODE = "EDGE_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

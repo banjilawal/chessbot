@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import RankLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Rank, RankPrimeExtract
+from domain import Rank, RankConsumable
 from err import (
     RankCarrierEmptyException, RankValidationLoaderException, RankValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
         toolkit: RankLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[RankPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[RankConsumable[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
         return cast(RankLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[RankPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[RankConsumable]:
         """
         Extract the RankBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
                         -   Not a RankCarrier
                         -   An empty RankCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a RankPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a RankConsumable
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[RankPrimeExtract]
+            ValidationResult[RankConsumable]
         Raises:
             RankLoaderException
         """
@@ -140,5 +140,5 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
                 )
             )
         # --- Send the work product. ---#
-        extract = RankPrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = RankConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

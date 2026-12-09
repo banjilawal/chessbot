@@ -13,12 +13,13 @@ from typing import cast
 
 from domain import (
     Footstep, Formation, HomeSquare, Team, Token, TokenDeployment,
-    TokenPrimeExtract
+
 )
-from transit import CombatantTokenCarrier, KingTokenCarrier, PawnTokenCarrier, ProductEnvelope
+from production import Envelope
+from transit import CombatantTokenCarrier, KingTokenCarrier, PawnTokenCarrier
 
 
-class TokenEnvelope(ProductEnvelope[Token]):
+class TokenEnvelope(Envelope[Token]):
     """
     Role
         -   Data Transfer
@@ -33,12 +34,12 @@ class TokenEnvelope(ProductEnvelope[Token]):
         formation: Formation
         home_square: HomeSquare
         deployment: TokenDeployment
-        prime_extract: TokenPrimeExtract
+        prime_extract: TokenConsumable
 
     Provides:
 
     Super Class:
-        ProductEnvelope
+        Envelope
     """
     _id: int
     _team: Team
@@ -55,7 +56,7 @@ class TokenEnvelope(ProductEnvelope[Token]):
             formation: Formation,
             home_square: HomeSquare,
             deployment: TokenDeployment,
-            prime_extract: TokenPrimeExtract,
+            prime_extract: TokenConsumable,
     ):
         """
         Args:
@@ -65,7 +66,7 @@ class TokenEnvelope(ProductEnvelope[Token]):
             formation: Formation
             home_square: HomeSquare
             deployment: TokenDeployment
-            prime_extract: TokenPrimeExtract
+            prime_extract: TokenConsumable
         """
         super().__init__(prime_extract=prime_extract)
         self._id = id
@@ -76,8 +77,8 @@ class TokenEnvelope(ProductEnvelope[Token]):
         self._deployment = deployment
     
     @property
-    def prime_extract(self) -> TokenPrimeExtract:
-        return cast(TokenPrimeExtract, super().prime_extract)
+    def prime_extract(self) -> TokenConsumable:
+        return cast(TokenConsumable, super().prime_extract)
     
     @property
     def id(self) -> int:

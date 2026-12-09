@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from envelope import EncounterValidationLoader, EncounterLayerToolkit, RootEnvelopeProducer
 from config import NumericSetting
 from domain import (
-    Encounter, EncounterPrimeExtract, Maneuver, Square, Token
+    Encounter, EncounterConsumable, Maneuver, Square, Token
 )
 from err import (
     EncounterCarrierEmptyException, EncounterEnvelopeProducerException,
@@ -99,8 +99,8 @@ class EncounterEnvelopeProducer(RootEnvelopeProducer[Encounter]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        prime_extract = cast(EncounterPrimeExtract, bootstrap.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        prime_extract = cast(EncounterConsumable, bootstrap.authorization_applicant)
         reference = prime_extract.reference
         blueprint = reference.extract_blueprint()
         

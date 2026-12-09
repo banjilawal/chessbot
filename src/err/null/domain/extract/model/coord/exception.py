@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# COORD_PRIME_EXTRACT_NULL_ERROR #======================#
-    "CoordPrimeExtractNullException",
+    "CoordConsumableNullException",
 ]
 
 # ======================# COORD_PRIME_EXTRACT_NULL_ERROR #======================#
-class CoordPrimeExtractNullException(ModelPrimeExtractNullException):
+class CoordConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required CoordPrimeExtract is null.
+        1.  Indicating a required CoordConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class CoordPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "CoordPrimeExtract cannot be null"
+    MSG = "CoordConsumable cannot be null"
     ERR_CODE = "COORD_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

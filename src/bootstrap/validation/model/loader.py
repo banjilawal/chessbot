@@ -15,7 +15,7 @@ from typing import Any, Generic, TypeVar, cast
 from artifcat import ValidationResult
 from assurance import LayerToolkit, ModelLayerToolkit
 from bootstrap import ValidationLoader
-from domain import Model, ModelPrimeExtract
+from domain import Model, ModelConsumable
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
@@ -34,7 +34,7 @@ class ModelValidationLoader(ValidationLoader[T], ABC, Generic[T]):
     Attributes:
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ModelPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[ModelConsumable[T]
 
     Super Class:
         ValidationLoader
@@ -49,7 +49,7 @@ class ModelValidationLoader(ValidationLoader[T], ABC, Generic[T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[ModelPrimeExtract[T]]:
+    def execute(self, bootstrap: Any) -> ValidationResult[ModelConsumable[T]]:
         """
         Extract a safe ModelBlueprint from the candidate.
         Args:

@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AttackPrimeExtractNullException
+from err import AttackConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# MATE_ENEMY_KING_PRIME_EXTRACT_NULL_ERROR #======================#
-    "CheckmateAttackPrimeExtractNullException",
+    "CheckmateAttackConsumableNullException",
 ]
 
 # ======================# MATE_ENEMY_KING_PRIME_EXTRACT_NULL_ERROR #======================#
-class CheckmateAttackPrimeExtractNullException(AttackPrimeExtractNullException):
+class CheckmateAttackConsumableNullException(AttackConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required MateEnemyKing AttackPrimeExtract is null.
+        1.  Indicating a required MateEnemyKing AttackConsumable is null.
 
-   PrimeExtract cannot be nulls:
+   Consumable cannot be nulls:
             msg: Optional[str]
             var: Optional[str]
             val: Optional[Any]
@@ -42,9 +42,9 @@ class CheckmateAttackPrimeExtractNullException(AttackPrimeExtractNullException):
     Provides:
 
     Super Class:
-        AttackPrimeExtractNullException
+        AttackConsumableNullException
     """
-    MSG = "MateEnemyKingPrimeExtract cannot be null"
+    MSG = "MateEnemyKingConsumable cannot be null"
     ERR_CODE = "MATE_ENEMY_KING_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

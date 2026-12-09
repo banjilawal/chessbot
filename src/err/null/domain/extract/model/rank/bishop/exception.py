@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import RankPrimeExtractNullException
+from err import RankConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# BISHOP_PRIME_EXTRACT_NULL_ERROR #======================#
-    "BishopPrimeExtractNullException",
+    "BishopConsumableNullException",
 ]
 
 # ======================# BISHOP_PRIME_EXTRACT_NULL_ERROR #======================#
-class BishopPrimeExtractNullException(RankPrimeExtractNullException):
+class BishopConsumableNullException(RankConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required BishopPrimeExtract is null.
+        1.  Indicating a required BishopConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class BishopPrimeExtractNullException(RankPrimeExtractNullException):
     Provides:
 
     Super Class:
-        RankPrimeExtractNullException
+        RankConsumableNullException
     """
-    MSG = "BishopPrimeExtract cannot be null"
+    MSG = "BishopConsumable cannot be null"
     ERR_CODE = "BISHOP_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

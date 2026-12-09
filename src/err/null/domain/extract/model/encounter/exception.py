@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# ATTACK_PRIME_EXTRACT_NULL_ERROR #======================#
-    "AttackPrimeExtractNullException",
+    "AttackConsumableNullException",
 ]
 
 # ======================# ATTACK_PRIME_EXTRACT_NULL_ERROR #======================#
-class AttackPrimeExtractNullException(ModelPrimeExtractNullException):
+class AttackConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required AttackPrimeExtract is null.
+        1.  Indicating a required AttackConsumable is null.
 
-   PrimeExtract cannot be nulls:
+   Consumable cannot be nulls:
             msg: Optional[str]
             var: Optional[str]
             val: Optional[Any]
@@ -42,9 +42,9 @@ class AttackPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "AttackPrimeExtract cannot be null"
+    MSG = "AttackConsumable cannot be null"
     ERR_CODE = "ATTACK_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

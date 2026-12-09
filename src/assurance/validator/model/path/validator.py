@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import PathValidationLoader
-from domain import Path, PathBlueprint, PathPrimeExtract, SquareRegister
+from domain import Path, PathBlueprint, PathConsumable, SquareRegister
 from err import PathCarrierEmptyException, PathValidatorException
 from exchange import SquareRegisterValidationRequest
 from transit import PathCarrier, SquareRegisterCarrier
@@ -89,8 +89,8 @@ class PathValidator(ModelValidator[Path]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(PathPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(PathConsumable, bootstrap.payload)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         # Handle the case that the blueprint is null.

@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
 from assurance import ModelValidator, RankValidationLoader, RankLayerToolkit
-from domain import Arena, Persona, Rank, RankBlueprint, RankPrimeExtract, PlayerPersona
+from domain import Arena, Persona, Rank, RankBlueprint, RankConsumable, PlayerPersona
 from err import RankCarrierEmptyException, RankValidatorException
 from exchange import (
     ArenaValidationRequest, PlayerPersonaValidationRequest
@@ -88,8 +88,8 @@ class RankValidator(ModelValidator[Rank]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(RankPrimeExtract, bootstrap.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(RankConsumable, bootstrap.authorization_applicant)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         

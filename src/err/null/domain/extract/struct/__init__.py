@@ -14,4 +14,4 @@ from .binder import *
 from .register import *
 
 # Modules
-from .exception import StructPrimeExtractNullException
+from .exception import StructConsumableNullException

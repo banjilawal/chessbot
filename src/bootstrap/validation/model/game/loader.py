@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import GameLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Game, GamePrimeExtract
+from domain import Game, GameConsumable
 from err import (
     GameCarrierEmptyException, GameValidationLoaderException, GameValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class GameValidationLoader(ModelValidationLoader[Game]):
         toolkit: GameLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[GamePrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[GameConsumable[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class GameValidationLoader(ModelValidationLoader[Game]):
         return cast(GameLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[GamePrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[GameConsumable]:
         """
         Extract the GameBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class GameValidationLoader(ModelValidationLoader[Game]):
                         -   Not a GameCarrier
                         -   An empty GameCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a GamePrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a GameConsumable
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[GamePrimeExtract]
+            ValidationResult[GameConsumable]
         Raises:
             GameLoaderException
         """
@@ -140,5 +140,5 @@ class GameValidationLoader(ModelValidationLoader[Game]):
                 )
             )
         # --- Send the work product. ---#
-        extract = GamePrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = GameConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

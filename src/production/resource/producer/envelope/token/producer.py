@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
 from bootstrap import TokenValidationLoader
-from domain import Footstep, Formation, HomeSquare, Team, Token, TokenDeployment, TokenPrimeExtract
+from domain import Footstep, Formation, HomeSquare, Team, Token, TokenDeployment, TokenConsumable
 from err import (
     FormationNullException, TokenCarrierEmptyException, TokenDeploymentConsistencyException,
     TokenDeploymentNullException,
@@ -92,8 +92,8 @@ class TokenEnvelopeProducer(EnvelopeProducer[Token]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(TokenPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(TokenConsumable, bootstrap.payload)
         reference = extract.reference
         fingerprint = reference.extract_blueprint()
         

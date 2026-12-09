@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import TeamValidationLoader
-from domain import Archetype, Board, Player, Team, TeamBlueprint, TeamPrimeExtract
+from domain import Archetype, Board, Player, Team, TeamBlueprint, TeamConsumable
 from err import TeamCarrierEmptyException, TeamValidatorException
 from exchange import BoardValidationRequest, PlayerValidationRequest
 from transit import BoardCarrier, PlayerCarrier, TeamCarrier
@@ -83,8 +83,8 @@ class TeamValidator(ModelValidator[Team]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(TeamPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(TeamConsumable, bootstrap.payload)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         

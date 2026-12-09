@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import VectorLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Vector, VectorPrimeExtract
+from domain import Vector, VectorConsumable
 from err import VectorCarrierEmptyException, VectorValidationLoaderException
 from err.null.request import VectorValidationRequestNullException
 from request import VectorValidationRequest
@@ -38,7 +38,7 @@ class VectorValidationLoader(
         toolkit: VectorLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[VectorPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[VectorConsumable[T]
 
     Super Class:
         ModelLoader
@@ -59,7 +59,7 @@ class VectorValidationLoader(
         return cast(VectorLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[VectorPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[VectorConsumable]:
         """
         Extract the VectorBlueprint to validate the candidate.
 
@@ -72,12 +72,12 @@ class VectorValidationLoader(
                         -   Not a VectorCarrier
                         -   An empty VectorCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a VectorPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a VectorConsumable
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[VectorPrimeExtract]
+            ValidationResult[VectorConsumable]
         Raises:
             VectorLoaderException
         """
@@ -142,7 +142,7 @@ class VectorValidationLoader(
                 )
             )
         # --- Send the work product. ---#
-        extract = VectorPrimeExtract(
+        extract = VectorConsumable(
             reference=carrier,
             blueprint=blueprint,
         )

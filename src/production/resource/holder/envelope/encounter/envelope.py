@@ -11,14 +11,10 @@ from __future__ import annotations
 
 from typing import cast
 
-from domain import CombatantToken, Encounter, EncounterPrimeExtract, KingToken, Maneuver, Square, Participation, Token
-from transit import (
-    CheckmateEncounterCarrier, EncounterWarningCarrier, KillEncounterCarrier, ProductEnvelope,
-    StalemateEncounterCarrier
-)
+from domain import Encounter
 
 
-class RootEncounterEnvelope(ProductEnvelope[Encounter]):
+class RootEncounterEnvelope(Envelope[Encounter]):
     """
     Role
         -   Data Transfer
@@ -32,7 +28,7 @@ class RootEncounterEnvelope(ProductEnvelope[Encounter]):
         location: Square
         attacker_reward: int
         attacker_maneuver: Maneuver
-        prime_extract: EncounterPrimeExtract
+        prime_extract: EncounterConsumable
 
     Provides:
         for_kill_encounter_consumer: bool
@@ -41,7 +37,7 @@ class RootEncounterEnvelope(ProductEnvelope[Encounter]):
         for_stalemate_encounter_consumer: bool
 
     Super Class:
-        ProductEnvelope
+        Envelope
     """
     
     _id: int
@@ -57,7 +53,7 @@ class RootEncounterEnvelope(ProductEnvelope[Encounter]):
             location: Square,
             attacker_reward: int,
             attacker_maneuver: Maneuver,
-            prime_extract: EncounterPrimeExtract,
+            prime_extract: EncounterConsumable,
     ):
         """
             id: int
@@ -65,7 +61,7 @@ class RootEncounterEnvelope(ProductEnvelope[Encounter]):
             location: Square
             attacker_reward: int
             attacker_maneuver: Maneuver
-            prime_extract: EncounterPrimeExtract
+            prime_extract: EncounterConsumable
         """
         super().__init__(prime_extract=prime_extract)
         self._id = id
@@ -95,8 +91,8 @@ class RootEncounterEnvelope(ProductEnvelope[Encounter]):
         return self._attacker_maneuver
         
     @property
-    def prime_extract(self) -> EncounterPrimeExtract:
-        return cast(EncounterPrimeExtract, super().prime_extract)
+    def prime_extract(self) -> EncounterConsumable:
+        return cast(EncounterConsumable, super().prime_extract)
     
     @property
     def victim_is_combatant(self) -> bool:

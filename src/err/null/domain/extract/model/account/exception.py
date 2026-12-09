@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 
 
 __all__ = [
     # ======================# ACCOUNT_PRIME_EXTRACT_NULL_ERROR #======================#
-    "AccountPrimeExtractNullException",
+    "AccountConsumableNullException",
 ]
 
 # ======================# ACCOUNT_PRIME_EXTRACT_NULL_ERROR #======================#
-class AccountPrimeExtractNullException(ModelPrimeExtractNullException):
+class AccountConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required AccountPrimeExtract is null.
+        1.  Indicating a required AccountConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -41,9 +41,9 @@ class AccountPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "AccountPrimeExtract cannot be null"
+    MSG = "AccountConsumable cannot be null"
     ERR_CODE = "ACCOUNT_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

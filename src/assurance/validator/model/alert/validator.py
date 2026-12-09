@@ -13,7 +13,7 @@ from typing import Any, List, Optional, cast
 
 from artifcat import ValidationResult
 from assurance import AlertValidationLoader, AlertLayerToolkit, ModelValidator
-from domain import CheckmateEncounter, Encounter, Alert, AlertBlueprint, AlertPrimeExtract, EncounterWarning
+from domain import CheckmateEncounter, Encounter, Alert, AlertBlueprint, AlertConsumable, EncounterWarning
 from err import AlertCarrierEmptyException, AlertValidatorException
 from exchange import EncounterValidationRequest
 from transit import CheckmateEncounterCarrier, EncounterCarrier, AlertCarrier, EncounterWarningCarrier
@@ -94,8 +94,8 @@ class AlertValidator(ModelValidator[Alert]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(AlertPrimeExtract, bootstrap.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(AlertConsumable, bootstrap.authorization_applicant)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         # Handle the case that the blueprint is null.

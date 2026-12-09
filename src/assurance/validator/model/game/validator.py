@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import GameValidationLoader
-from domain import Arena, Game, GameBlueprint, GamePrimeExtract, Persona, PlayerBinder
+from domain import Arena, Game, GameBlueprint, GameConsumable, Persona, PlayerBinder
 from err import (
     ArenaNullException, EmptyItemException, GameCarrierEmptyException, GameValidatorException,
     PlayerBinderConsistencyException, PlayerBinderNullException
@@ -85,8 +85,8 @@ class GameValidator(ModelValidator[Game]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(GamePrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(GameConsumable, bootstrap.payload)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         

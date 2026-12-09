@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# PATH_PRIME_EXTRACT_NULL_ERROR #======================#
-    "PathPrimeExtractNullException",
+    "PathConsumableNullException",
 ]
 
 # ======================# PATH_PRIME_EXTRACT_NULL_ERROR #======================#
-class PathPrimeExtractNullException(ModelPrimeExtractNullException):
+class PathConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required PathPrimeExtract is null.
+        1.  Indicating a required PathConsumable is null.
 
-   PrimeExtract cannot be nulls:
+   Consumable cannot be nulls:
             msg: Optional[str]
             var: Optional[str]
             val: Optional[Any]
@@ -42,9 +42,9 @@ class PathPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "PathPrimeExtract cannot be null"
+    MSG = "PathConsumable cannot be null"
     ERR_CODE = "PATH_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

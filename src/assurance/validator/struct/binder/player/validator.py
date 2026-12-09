@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from assurance import BinderValidator, PlayerBinderLoader, PlayerBinderLayerToolkit
 from domain import (
     Archetype, Player, PlayerBinder, PlayerBinderBlueprint,
-    PlayerBinderPrimeExtract
+    PlayerBinderConsumable
 )
 from err import PlayerBinderCarrierEmptyException, PlayerBinderValidatorException
 from exchange import PlayerValidationRequest
@@ -99,8 +99,8 @@ class PlayerBinderValidator(BinderValidator[PlayerBinder]):
                     ex=loader.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(PlayerBinderPrimeExtract, loader.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(PlayerBinderConsumable, loader.authorization_applicant)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         

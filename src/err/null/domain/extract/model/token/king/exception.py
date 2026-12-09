@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import TokenPrimeExtractNullException
+from err import TokenConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# KING_TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
-    "KingTokenPrimeExtractNullException",
+    "KingTokenConsumableNullException",
 ]
 
 # ======================# KING_TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
-class KingTokenPrimeExtractNullException(TokenPrimeExtractNullException):
+class KingTokenConsumableNullException(TokenConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required KingTokenPrimeExtract is null.
+        1.  Indicating a required KingTokenConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,9 +42,9 @@ class KingTokenPrimeExtractNullException(TokenPrimeExtractNullException):
     Provides:
 
     Super Class:
-        TokenPrimeExtractNullException
+        TokenConsumableNullException
     """
-    MSG = "KingTokenPrimeExtract cannot be null"
+    MSG = "KingTokenConsumable cannot be null"
     ERR_CODE = "KING_TOKEN_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

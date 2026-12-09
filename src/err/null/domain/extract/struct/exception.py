@@ -12,21 +12,21 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from artifcat import MethodResultType
-from err import PrimeExtractNullException
+from err import ConsumableNullException
 
 __all__ = [
     # ======================# STRUCT_PRIME_EXTRACT_NULL_ERROR #======================#
-    "StructPrimeExtractNullException",
+    "StructConsumableNullException",
 ]
 
 # ======================# STRUCT_PRIME_EXTRACT_NULL_ERROR #======================#
-class StructPrimeExtractNullException(PrimeExtractNullException):
+class StructConsumableNullException(ConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required StructPrimeExtract is null.
+        1.  Indicating a required StructConsumable is null.
 
     Attributes:
             msg: Optional[str]
@@ -41,9 +41,9 @@ class StructPrimeExtractNullException(PrimeExtractNullException):
     Provides:
 
     Super Class:
-        PrimeExtractNullException
+        ConsumableNullException
     """
-    MSG = "StructPrimeExtract cannot be null"
+    MSG = "StructConsumable cannot be null"
     ERR_CODE = "STRUCT_PRIME_EXTRACT_NULL_ERROR"
     
     def __init__(

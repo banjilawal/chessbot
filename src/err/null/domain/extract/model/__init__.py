@@ -28,4 +28,4 @@ from .token import *
 from .vector import *
 
 # Modules
-from .exception import ModelPrimeExtractNullException
+from .exception import ModelConsumableNullException

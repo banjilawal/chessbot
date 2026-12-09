@@ -14,7 +14,7 @@ from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
-class Consumable(ABC, Generic[T]):
+class AbstractResource(ABC, Generic[T]):
     """
     Role
         -   Production Consumable Carrier

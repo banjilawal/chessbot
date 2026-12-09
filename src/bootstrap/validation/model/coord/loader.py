@@ -13,7 +13,7 @@ from typing import Any, Optional, Type, cast
 
 from artifcat import ValidationResult
 from assurance import CoordLayerToolkit
-from domain import Coord, CoordPrimeExtract
+from domain import Coord, CoordConsumable
 from err import (
     CoordCarrierEmptyException, CoordValidationLoaderException, CoordValidationRequestNullException
 )
@@ -34,7 +34,7 @@ class CoordValidationLoader(ModelValidationLoader[Coord]):
         toolkit: CoordLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[CoordPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[CoordConsumable[T]
 
     Super Class:
         ModelLoader
@@ -55,7 +55,7 @@ class CoordValidationLoader(ModelValidationLoader[Coord]):
         return cast(CoordLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[CoordPrimeExtract]:
+    def execute(self, candidate: Any) -> ValidationResult[CoordConsumable]:
         """
         Extract the CoordBlueprint to validate the candidate.
 
@@ -68,12 +68,12 @@ class CoordValidationLoader(ModelValidationLoader[Coord]):
                         -   Not a CoordCarrier
                         -   An empty CoordCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a CoordPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a CoordConsumable
                 for the success result.
         Args:
             candidate: Any
         Returns:
-            ValidationResult[CoordPrimeExtract]
+            ValidationResult[CoordConsumable]
         Raises:
             CoordLoaderException
         """
@@ -138,5 +138,5 @@ class CoordValidationLoader(ModelValidationLoader[Coord]):
                 )
             )
         # --- Send the work product. ---#
-        extract = CoordPrimeExtract(reference=carrier, blueprint=blueprint)
+        extract = CoordConsumable(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(extract)

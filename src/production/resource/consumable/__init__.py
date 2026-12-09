@@ -10,5 +10,7 @@ version: 0.0.2
 # =========== PRODUCTION.RESOURCE.CONSUMABLE PACKAGE ===========#
 
 # Packages
+from .root import *
 
 # Modules
+from .resource import AbstractResource

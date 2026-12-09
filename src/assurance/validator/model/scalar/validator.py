@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import ScalarValidationLoader
 from config import BoardSetting
-from domain import Scalar, ScalarBlueprint, ScalarPrimeExtract
+from domain import Scalar, ScalarBlueprint, ScalarConsumable
 from err import ScalarCarrierEmptyException, ScalarValidatorException
 from transit import ScalarCarrier
 from util import LoggingLevelRouter
@@ -84,8 +84,8 @@ class ScalarValidator(ModelValidator[Scalar]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(ScalarPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(ScalarConsumable, bootstrap.payload)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         

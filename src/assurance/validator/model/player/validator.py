@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import PlayerValidationLoader
-from domain import Account, Archetype, Game, Player, PlayerBlueprint, PlayerPrimeExtract
+from domain import Account, Archetype, Game, Player, PlayerBlueprint, PlayerConsumable
 from err import (
     ArchetypeNullException, GameNullException, PlayerCarrierEmptyException, PlayerNotFoundException,
     PlayerValidatorException
@@ -86,8 +86,8 @@ class PlayerValidator(ModelValidator[Player]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(PlayerPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(PlayerConsumable, bootstrap.payload)
         fingerprint = extract.reference.extract_blueprint()
         
         # Handle the case that the blueprint is null.
