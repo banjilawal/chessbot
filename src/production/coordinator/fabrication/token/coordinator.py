@@ -1,56 +1,82 @@
-# src/production/stream/coordinator/fabrication/token/contractor.py
+# src/production/coordinator/fabrication/token/coordinator.py
 
 """
-Module: production.stream.coordinator.fabrication.token.coordinator
+Module: production.coordinator.fabrication.token.coordinator
 Author: Banji Lawal
-Created: 2026-03-30
+Created: 2026-04-03
 version: 0.0.2
 """
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Generic, TypeVar
+from abc import ABC, abstractmethod
+from typing import Generic, Optional, TypeVar
 
 from artifcat import BuildResult
-from domain import Token, TokenBlueprint
+from bootstrap import TokenBuildLoader
+from domain import Token
 from production import BuildCoordinator
+from request import TokenBuildRequest
+from transit import TokenBuildRouter
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Token")
 
+
 class TokenBuildCoordinator(BuildCoordinator[T], ABC, Generic[T]):
     """
     Role
-        -   Builder
-        
+        - Builder
+
     Responsibilities:
-        1.  Instantiate a concrete Token.
+        1.  Create an object from the safe blueprint.
 
     Attributes:
+       loader: TokenBuildLoader
+       router: TokenBuildRouter
 
     Provides:
-            -   def execute(blueprint: TokenBlueprint[T]) -> BuildResult[T]
+        -   def execute(request: TokenBuildRequest) -> BuildResult
 
     Super Class:
-        ModelBuildContractor
+        BuildCoordinator
     """
+    _loader: TokenBuildLoader
+    _router: TokenBuildRouter
     
-    def __init__(self):
+    def __init__(
+            self,
+            loader: Optional[TokenBuildLoader] | None = None,,
+            router: Optional[TokenBuildRouter] | None = None,
+    ):
         """
         Args:
+            loader: Optional[TokenBuildLoader]
+            router: Optional[TokenBuildRouter]
         """
-        super().__init__()
+        super().__init__(
+            loader=loader or TokenBuildLoader(),
+            router=router or TokenBuildRouter(),
+        )
     
+    @property
+    def loader(self) -> TokenBuildLoader:
+        return super().loader
+    
+    @property
+    def router(self) -> TokenBuildRouter:
+        return super().router
+    
+    @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, blueprint: TokenBlueprint[T]) -> BuildResult[T]:
+    def execute(self, request: TokenBuildRequest) ->BuildResult:
         """
-        Routes a TokenBlueprint subclass to its corresponding SubBuilder.
+        Assemble an Object from the Blueprint's contents.
 
         Args:
-             blueprint: TokenBlueprint[T]
+            request: TokenBuildRequest
         Returns:
-            BuildResult[T]
+           BuildResult
         Raises:
             TokenBuildCoordinatorException
         """

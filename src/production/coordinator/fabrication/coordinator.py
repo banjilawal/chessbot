@@ -14,15 +14,16 @@ from typing import Generic, TypeVar
 
 from artifcat import BuildResult
 from bootstrap import BuildLoader
+from domain import Model
 from production import ProductionCoordinator
 from request import BuildRequest
 from transit import BuildRouter
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="BuildResult")
+T = TypeVar("T", bound="Model")
 
 
-class BuildCoordinator(ProductionCoordinator[T], ABC, Generic[T]):
+class BuildCoordinator(ProductionCoordinator[BuildResult], ABC, Generic[T]):
     """
     Role
         - Builder
@@ -74,6 +75,6 @@ class BuildCoordinator(ProductionCoordinator[T], ABC, Generic[T]):
         Returns:
             BuildResult[T]
         Raises:
-            BuilderException
+            BuildCoordinatorException
         """
         pass
