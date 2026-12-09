@@ -51,58 +51,58 @@
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000003066" />
-      <entry key="S30" value="1.0001712512763254" />
-      <entry key="S60" value="1.0324153705774626" />
-      <entry key="M2" value="1.5688722522689873" />
-      <entry key="M5" value="5.240287312225587" />
-      <entry key="M10" value="13.211848242249257" />
-      <entry key="M15" value="25.200150124196075" />
-      <entry key="M30" value="71.36430787315533" />
-      <entry key="H1" value="152.951314655348" />
-      <entry key="H2" value="308.7372322193991" />
-      <entry key="H4" value="692.1828890759427" />
-      <entry key="D1" value="5803.897287311745" />
-      <entry key="W1" value="27424.05925125597" />
+      <entry key="S5" value="1.0000000000000002" />
+      <entry key="S10" value="1.0000000114376737" />
+      <entry key="S30" value="1.0029208782769587" />
+      <entry key="S60" value="1.1207642038852081" />
+      <entry key="M2" value="2.173726621205094" />
+      <entry key="M5" value="6.958944025905944" />
+      <entry key="M10" value="13.183527097891755" />
+      <entry key="M15" value="18.091891588446558" />
+      <entry key="M30" value="29.52255636156347" />
+      <entry key="H1" value="50.493776882452266" />
+      <entry key="H2" value="126.28964901599173" />
+      <entry key="H4" value="392.53504807899765" />
+      <entry key="D1" value="5159.084151121359" />
+      <entry key="W1" value="27028.239102524407" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="2.5042076374571005E-276" />
-      <entry key="S10" value="1.5824688424917228E-138" />
-      <entry key="S30" value="1.1653196130430392E-46" />
-      <entry key="S60" value="1.0795003640499445E-23" />
-      <entry key="M2" value="3.2894538486079553E-12" />
-      <entry key="M5" value="2.8638635758232432E-5" />
-      <entry key="M10" value="0.008076535177962396" />
-      <entry key="M15" value="0.05951739579172706" />
-      <entry key="M30" value="0.47166007422906653" />
-      <entry key="H1" value="1.3853683851941154" />
-      <entry key="H2" value="2.767599947574359" />
-      <entry key="H4" value="6.168393153847936" />
-      <entry key="D1" value="75.94042274999397" />
-      <entry key="W1" value="790.24695777855" />
+      <entry key="S5" value="3.52156661022093E-131" />
+      <entry key="S10" value="8.054877461137499E-66" />
+      <entry key="S30" value="3.406670100502725E-22" />
+      <entry key="S60" value="3.015197450999049E-11" />
+      <entry key="M2" value="9.334265084566024E-6" />
+      <entry key="M5" value="0.018712195521793568" />
+      <entry key="M10" value="0.23672398629639615" />
+      <entry key="M15" value="0.5518014034342723" />
+      <entry key="M30" value="1.2867802051944819" />
+      <entry key="H1" value="1.9984488181391133" />
+      <entry key="H2" value="2.8608263159672256" />
+      <entry key="H4" value="5.139056964701909" />
+      <entry key="D1" value="68.01346778481324" />
+      <entry key="W1" value="775.9832921143372" />
     </decayedSelected>
     <decayedShown>
       <entry key="MS100" value="0.9659363289248456" />
       <entry key="MS500" value="0.9930924954370359" />
       <entry key="S2" value="0.9982686325973925" />
-      <entry key="S5" value="0.9993070929904525" />
-      <entry key="S10" value="0.999653486459711" />
-      <entry key="S30" value="1.0000552124031035" />
-      <entry key="S60" value="1.0323223401584145" />
-      <entry key="M2" value="1.5685847916307727" />
-      <entry key="M5" value="5.238562960869375" />
-      <entry key="M10" value="13.216083379301029" />
-      <entry key="M15" value="25.25463274322709" />
-      <entry key="M30" value="71.8292306127327" />
-      <entry key="H1" value="154.32920036661397" />
-      <entry key="H2" value="311.4963403764166" />
-      <entry key="H4" value="698.3398428836308" />
-      <entry key="D1" value="5879.81583531841" />
-      <entry key="W1" value="28214.287355238983" />
+      <entry key="S5" value="0.9993070929904527" />
+      <entry key="S10" value="0.9996534978931151" />
+      <entry key="S30" value="1.0028046139215085" />
+      <entry key="S60" value="1.120592305359375" />
+      <entry key="M2" value="2.1723373991216595" />
+      <entry key="M5" value="6.971593536514162" />
+      <entry key="M10" value="13.408014350363855" />
+      <entry key="M15" value="18.62857541598215" />
+      <entry key="M30" value="30.793927499242184" />
+      <entry key="H1" value="52.48051212894203" />
+      <entry key="H2" value="129.14196164910763" />
+      <entry key="H4" value="397.6655391762386" />
+      <entry key="D1" value="5227.078129544047" />
+      <entry key="W1" value="27804.203843828487" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -982,7 +982,7 @@
       <workItem from="1793360739922" duration="298940000" />
       <workItem from="1794227184139" duration="423082000" />
       <workItem from="1795669432848" duration="14110000" />
-      <workItem from="1796666630451" duration="94684000" />
+      <workItem from="1796666630451" duration="103762000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -1971,7 +1971,7 @@
           <option name="timeStamp" value="397" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/manager/validation/model/square/validator.py</url>
+          <url>file://$PROJECT_DIR$/src/production/producer/validation/model/square/validator.py</url>
           <line>11</line>
           <option name="timeStamp" value="398" />
         </line-breakpoint>
@@ -2131,7 +2131,7 @@
           <option name="timeStamp" value="446" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/manager/validation/model/token/king/king.py</url>
+          <url>file://$PROJECT_DIR$/src/production/producer/validation/model/token/king/king.py</url>
           <line>11</line>
           <option name="timeStamp" value="448" />
         </line-breakpoint>
@@ -2268,7 +2268,7 @@
           <option name="timeStamp" value="486" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/consumable/root/__init__.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/consumable/trace/__init__.py</url>
           <line>13</line>
           <option name="timeStamp" value="488" />
         </line-breakpoint>
@@ -2308,7 +2308,7 @@
           <option name="timeStamp" value="500" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/producer/structure/property/__init__.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/source/structure/property/__init__.py</url>
           <line>12</line>
           <option name="timeStamp" value="503" />
         </line-breakpoint>
@@ -2333,17 +2333,17 @@
           <option name="timeStamp" value="509" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/consumable/root/model/vector/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/consumable/trace/model/vector/resource.py</url>
           <line>11</line>
           <option name="timeStamp" value="511" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/consumable/root/model/token/combatant/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/consumable/trace/model/token/combatant/resource.py</url>
           <line>11</line>
           <option name="timeStamp" value="512" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/consumable/root/model/game/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/consumable/trace/model/game/resource.py</url>
           <line>11</line>
           <option name="timeStamp" value="513" />
         </line-breakpoint>
@@ -2812,11 +2812,6 @@
           <url>file://$PROJECT_DIR$/src/assurance/validator/model/maneuver/validator.py</url>
           <line>11</line>
           <option name="timeStamp" value="637" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/producer/envelope/token/producer.py</url>
-          <line>11</line>
-          <option name="timeStamp" value="638" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/assurance/validator/model/__init__.py</url>
@@ -3482,33 +3477,33 @@
           <option name="timeStamp" value="811" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/consumable/root/model/account/machine/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/consumable/trace/model/account/machine/resource.py</url>
           <line>11</line>
           <option name="timeStamp" value="815" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/consumable/root/struct/register/vector/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/consumable/trace/struct/register/vector/resource.py</url>
           <line>11</line>
           <option name="timeStamp" value="816" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/consumable/root/model/rank/king/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/consumable/trace/model/rank/king/resource.py</url>
           <line>11</line>
           <option name="timeStamp" value="818" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/holder/envelope/token/combatant/envelope.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/holder/envelope/token/combatant/envelope.py</url>
           <line>11</line>
           <option name="timeStamp" value="820" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="NONE" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/holder/envelope/square/envelope.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/holder/envelope/square/envelope.py</url>
           <line>11</line>
           <placement>INTER_LINE</placement>
           <option name="timeStamp" value="821" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/resource/holder/envelope/account/human/envelope.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/holder/envelope/account/human/envelope.py</url>
           <line>11</line>
           <option name="timeStamp" value="822" />
         </line-breakpoint>
