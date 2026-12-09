@@ -11,6 +11,8 @@ version: 0.0.2
 
 # Packages
 from .account import *
+from .vector import *
+
 
 # Modules
-from .microservice import AccountContextValidationService
+from .microservice import ContextValidationService

@@ -1,7 +1,7 @@
-# src/microservice/validation/struct/node/microservice.py
+# src/microservice/validation/node/microservice.py
 
 """
-Module: microservice.validation.struct.node.microservice
+Module: microservice.validation.node.microservice
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,15 +14,15 @@ from typing import Generic, TypeVar
 
 from artifcat import ValidationResult
 from domain import Node, NodeBlueprint
-from microservice import StructValidationService
+from microservice import NodeValidationService
 from production import NodeBlueprintExtractor, NodeExtractor
-from request import ValidationRequest
+from request import NodeValidationRequest
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Node")
 
 class NodeValidationService(
-    StructValidationService[T], ABC, Generic[T]
+    NodeValidationService[T], ABC, Generic[T]
 ):
     """
     Role
@@ -37,15 +37,15 @@ class NodeValidationService(
 
     Provides:
         -   def extract_concrete_item(
-                    request: ValidationRequest[T]
+                    request: NodeValidationRequest[T]
             ) -> ValidationResult[T]
             
         -   def extract_blueprint(
-                    request: ValidationRequest[T]
+                    request: NodeValidationRequest[T]
             ) -> ValidationResult[NodeBlueprint[T]]
 
     Super Class:
-        StructValidationService
+        NodeValidationService
     """
     
     def __init__(
@@ -73,10 +73,10 @@ class NodeValidationService(
 
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def extract_concrete_item(self, request: ValidationRequest[T]) -> ValidationResult[T]:
+    def extract_concrete_item(self, request: NodeValidationRequest[T]) -> ValidationResult[T]:
         pass
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def extract_blueprint(self, request: ValidationRequest[T]) -> ValidationResult[NodeBlueprint[T]]:
+    def extract_blueprint(self, request: NodeValidationRequest[T]) -> ValidationResult[NodeBlueprint[T]]:
         pass

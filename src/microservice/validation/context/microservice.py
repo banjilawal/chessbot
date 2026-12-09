@@ -1,7 +1,7 @@
-# src/microservice/validation/Context/context/microservice.py
+# src/microservice/validation/context/microservice.py
 
 """
-Module: microservice.validation.Context.context.microservice
+Module: microservice.validation.context.microservice
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -10,19 +10,19 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar, cast
+from typing import Generic, TypeVar
 
 from artifcat import ValidationResult
 from domain import Context, ContextBlueprint
-from microservice import ValidationService
+from microservice import ContextValidationService
 from production import ContextBlueprintExtractor, ContextExtractor
-from request import ValidationRequest
+from request import ContextValidationRequest
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Context")
 
 class ContextValidationService(
-    ValidationService[T], ABC, Generic[T]
+    ContextValidationService[T], ABC, Generic[T]
 ):
     """
     Role
@@ -37,15 +37,15 @@ class ContextValidationService(
 
     Provides:
         -   def extract_concrete_item(
-                    request: ValidationRequest[T]
+                    request: ContextValidationRequest[T]
             ) -> ValidationResult[T]
             
         -   def extract_blueprint(
-                    request: ValidationRequest[T]
+                    request: ContextValidationRequest[T]
             ) -> ValidationResult[ContextBlueprint[T]]
 
     Super Class:
-        ValidationService
+        ContextValidationService
     """
     
     def __init__(
@@ -73,10 +73,10 @@ class ContextValidationService(
 
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def extract_concrete_item(self, request: ValidationRequest[T]) -> ValidationResult[T]:
+    def extract_concrete_item(self, request: ContextValidationRequest[T]) -> ValidationResult[T]:
         pass
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def extract_blueprint(self, request: ValidationRequest[T]) -> ValidationResult[ContextBlueprint[T]]:
+    def extract_blueprint(self, request: ContextValidationRequest[T]) -> ValidationResult[ContextBlueprint[T]]:
         pass

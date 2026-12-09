@@ -1,9 +1,9 @@
-# src/microservice/validation/context/account/service.py
+# src/microservice/validation/context/account/microservice.py
 
 """
-Module: microservice.validation.context.account.service
+Module: microservice.validation.context.account.microservice
 Author: Banji Lawal
-Created: 2026-03-30
+Created: 2026-04-03
 version: 0.0.2
 """
 
@@ -13,65 +13,76 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from domain import AccountContext, AccountContextBlueprint
-from exchange import AccountContextValidationRequest
-from microservice import ValidationService
-from transit import AccountContextCarrier, AccountContextValidationDispatcher
+from err import AccountContextValidationServiceException
+from microservice import ContextValidationService
+from production import AccountContextBlueprintExtractor, AccountContextExtractor
+from request import AccountContextValidationRequest
 from util import LoggingLevelRouter
 
 
-class AccountContextValidationService(ValidationService[AccountContext]):
+class AccountContextValidationService(
+    ContextValidationService[
+        AccountContext
+    ]
+):
     """
     Role
         -   Service
 
     Responsibilities:
-        1.  Extract either safe:
-                -   AccountContext
-                _   AccountContextBlueprint
-            products from AccountContextValidationService.
+        1.  Deliver either a safe AccountContext or AccountContextBlueprint which can be used directly.
 
     Attributes:
-        dispatcher: AccountContextValidationDispatcher
+        concrete_extractor: AccountContextExtractor
+        blueprint_extractor: AccountContextBlueprintExtractor
 
     Provides:
-        -   def extract_model(
+        -   def extract_concrete_item(
                     request: AccountContextValidationRequest
             ) -> ValidationResult[AccountContext]
-
+            
         -   def extract_blueprint(
                     request: AccountContextValidationRequest
             ) -> ValidationResult[AccountContextBlueprint]
 
     Super Class:
-        ValidationService
+        ContextValidationService
     """
     
     def __init__(
             self,
-            dispatcher: Optional[AccountContextValidationDispatcher] | None = None,
+            concrete_extractor: Optional[AccountContextExtractor] | None = None,
+            blueprint_extractor: Optional[AccountContextBlueprintExtractor] | None = None,
     ):
         """
         Args:
-            dispatcher: Optional[AccountContextValidationDispatcher]
+            concrete_extractor: Optional[AccountContextExtractor]
+            blueprint_extractor: Optional[AccountContextBlueprintExtractor]
         """
-        super().__init__(dispatcher=dispatcher or AccountContextValidationDispatcher())
+        super().__init__(
+            concrete_extractor=concrete_extractor or AccountContextExtractor(),
+            blueprint_extractor=blueprint_extractor or AccountContextBlueprintExtractor(),
+        )
+        
+    @property
+    def concrete_extractor(self) -> AccountContextExtractor:
+        return cast(AccountContextExtractor, super().concrete_extractor)
     
     @property
-    def dispatcher(self) -> AccountContextValidationDispatcher:
-        return cast(AccountContextValidationDispatcher, super().dispatcher)
-    
+    def blueprint_extractor(self) -> AccountContextBlueprintExtractor:
+        return cast(AccountContextBlueprintExtractor, super().blueprint_extractor)
+
     @LoggingLevelRouter.monitor
     def extract_concrete_item(
             self,
-            request: AccountContextValidationRequest
+            request: AccountContextValidationRequest,
     ) -> ValidationResult[AccountContext]:
         """
-        Extract an AccountContext safe to use.
+        Extract a safe AccountContext which a client directly uses.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the AccountContext from the result then send it to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a product in the success result.
         Args:
             request: AccountContextValidationRequest
         Result:
@@ -79,13 +90,13 @@ class AccountContextValidationService(ValidationService[AccountContext]):
         Raises:
             AccountContextValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the ContextExtractor. ---#
+        validation = self.concrete_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountContextValidationServiceException(
@@ -93,46 +104,24 @@ class AccountContextValidationService(ValidationService[AccountContext]):
                     cls_name=self.__class__.__name__,
                     msg=AccountContextValidationServiceException.MSG,
                     err_code=AccountContextValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(AccountContextCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_concrete_item:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                AccountContextValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AccountContextValidationServiceException.MSG,
-                    err_code=AccountContextValidationServiceException.ERR_CODE,
-                    ex=AccountContextCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=AccountContextCarrierEmptyException.MSG,
-                        err_code=AccountContextCarrierEmptyException.ERR_CODE,
-                    )
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        model = cast(AccountContext, carrier.entity)
-        return ValidationResult.success(model)
-    
+        concrete_item = cast(AccountContext, validation.payload)
+        return ValidationResult.success(concrete_item)
+        
     @LoggingLevelRouter.monitor
     def extract_blueprint(
             self,
             request: AccountContextValidationRequest,
     ) -> ValidationResult[AccountContextBlueprint]:
         """
-        Extract an AccountContextBlueprint safe to use.
+        Extract a safe AccountContextBlueprint for a Builder.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the AccountContextBlueprint from the result then send it
-                to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a blueprint in the success result.
         Args:
             request: AccountContextValidationRequest
         Result:
@@ -140,13 +129,13 @@ class AccountContextValidationService(ValidationService[AccountContext]):
         Raises:
             AccountContextValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_blueprint"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the ContextExtractor. ---#
+        validation = self.blueprint_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountContextValidationServiceException(
@@ -154,29 +143,9 @@ class AccountContextValidationService(ValidationService[AccountContext]):
                     cls_name=self.__class__.__name__,
                     msg=AccountContextValidationServiceException.MSG,
                     err_code=AccountContextValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(AccountContextCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_blueprint:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                AccountContextValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AccountContextValidationServiceException.MSG,
-                    err_code=AccountContextValidationServiceException.ERR_CODE,
-                    ex=AccountContextCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=AccountContextCarrierEmptyException.MSG,
-                        err_code=AccountContextCarrierEmptyException.ERR_CODE,
-                    )
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        blueprint = cast(AccountContextBlueprint, carrier.entity)
+        blueprint = cast(AccountContextBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

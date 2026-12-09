@@ -21,7 +21,9 @@ from util import LoggingLevelRouter
 
 
 class AccountValidationService(
-    ModelValidationService[AccountValidationRequest]
+    ModelValidationService[
+        Account
+    ]
 ):
     """
     Role
@@ -76,11 +78,11 @@ class AccountValidationService(
             request: AccountValidationRequest,
     ) -> ValidationResult[Account]:
         """
-        Extract an Account which can be used safely.
+        Extract a safe Account which a client directly uses.
 
         Action:
-            1.  Send an exception chain if AccountExtractor fails,
-            2.  Otherwise, send an Account in the success result.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a product in the success result.
         Args:
             request: AccountValidationRequest
         Result:
@@ -115,11 +117,11 @@ class AccountValidationService(
             request: AccountValidationRequest,
     ) -> ValidationResult[AccountBlueprint]:
         """
-        Extract a safe AccountBlueprint which for AccountBuilder.
+        Extract a safe AccountBlueprint for a Builder.
 
         Action:
-            1.  Send an exception chain if AccountBlueprintExtractor fails,
-            2.  Otherwise, send an AccountBlueprint in the success result.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a blueprint in the success result.
         Args:
             request: AccountValidationRequest
         Result:
