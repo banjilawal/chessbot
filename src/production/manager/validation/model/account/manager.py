@@ -14,12 +14,14 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from domain import Account
 from err import AccountValidatorException
-from production import AccountColliderProducer, ModelColliderManager
-from transit import AccountCarrier, AccountCollider, AccountColliderRouter
+from production import AccountValidationProducer, ModelValidationManager
+from transit import AccountCarrier, AccountValidation, AccountValidationRouter
 from util import LoggingLevelRouter
 
 
-class AccountColliderManager(ModelColliderManager[Account]):
+class AccountValidationManager(
+    ModelValidationManager[Account]
+):
     """
     Role
         - Integrity, Consistency Maintenance
@@ -29,37 +31,37 @@ class AccountColliderManager(ModelColliderManager[Account]):
 
     Attributes:
         router: Optional[AccountValidationRouter]
-        producer: Optional[AccountColliderProducer]
+        producer: Optional[AccountValidationProducer]
 
     Provides:
         -   def execute(candidate: Any) -> ValidationResult[AccountCarrier]:
 
     Super Class:
-        ModelColliderManager
+        ModelValidationManager
     """
     
     def __init__(
             self,
-            router: Optional[AccountColliderRouter] | None = None,
-            producer: Optional[AccountColliderProducer] | None = None,
+            router: Optional[AccountValidationRouter] | None = None,
+            producer: Optional[AccountValidationProducer] | None = None,
     ):
         """
         Args:
             router: Optional[AccountValidationRouter]
-            producer: Optional[AccountColliderProducer]
+            producer: Optional[AccountValidationProducer]
         """
         super().__init__(
-            router=router or AccountColliderRouter(),
-            producer=producer or AccountColliderProducer(),
+            router=router or AccountValidationRouter(),
+            producer=producer or AccountValidationProducer(),
         )
     
     @property
-    def router(self) -> AccountColliderRouter:
-        return cast(AccountColliderRouter, super().router)
+    def router(self) -> AccountValidationRouter:
+        return super().router
     
     @property
-    def producer(self) -> AccountColliderProducer:
-        return cast(AccountColliderProducer, super().producer)
+    def producer(self) -> AccountValidationProducer:
+        return cast(AccountValidationProducer, super().producer)
     
     @LoggingLevelRouter.monitor
     def execute(self, item: Any) -> ValidationResult[AccountCarrier]:
@@ -93,9 +95,9 @@ class AccountColliderManager(ModelColliderManager[Account]):
                     ex=product.exception,
                 )
             )
-        collider = cast(AccountCollider, product.content)
+        validation = cast(AccountValidation, product.content)
         
-        validation = self.router.execute(collider=collider)
+        validation = self.router.execute(validation=validation)
         if validation.is_failure:
             return ValidationResult.failure(
                 AccountValidatorException(

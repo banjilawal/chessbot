@@ -18,7 +18,7 @@ from transit import EncounterCarrier
 class CheckmateEncounterCarrier(EncounterCarrier[CheckmateEncounter]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated CheckmateEncounter or its Blueprint.

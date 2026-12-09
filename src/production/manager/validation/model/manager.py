@@ -15,8 +15,8 @@ from typing import Any, Generic, TypeVar
 from artifcat import ValidationResult
 from bootstrap import ModelValidationLoader, ValidationLoader
 from domain import Model
-from production import ValidationManager
-from transit import ModelCarrier, ValidationRouter
+from production import EnvelopeProducer, ValidationManager
+from transit import EnvelopeRouter, ModelCarrier, ValidationRouter
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
@@ -31,28 +31,24 @@ class ModelValidationManager(ValidationManager[T], ABC, Generic[T]):
         
     Attributes:
         loader: ValidationLoader[T]
-        router: ValidationRouter[T]
+        router: EnvelopeRouter[T]
 
     Provides:
 
     Super Class:
     """
+    _router: EnvelopeRouter[T]
+    _producer: EnvelopeProducer[T]
     
-    def __init__(self, loader: ModelValidationLoader[T], router: ValidationRouter[T]):
+    def __init__(self,  router: EnvelopeRouter[T], producer: EnvelopeProducer[T]):
         """
         Args:
-            loader: ModelValidationLoader[T
-            router: ValidationRouter[T]
+            router: EnvelopeRouter[T]
+            producer: EnvelopeProducer[T]
         """
-        super().__init__(loader=loader, router=router)
+        super().__init__(router=router)
+        self._producer = producer
     
-    @property
-    def loader(self) -> ModelValidationLoader:
-        return super().loader
-    
-    @property
-    def router(self) -> ValidationRouter:
-        return super().router
     
     @abstractmethod
     @LoggingLevelRouter.monitor

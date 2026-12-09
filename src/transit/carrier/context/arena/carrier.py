@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class ArenaContextCarrier(ContextCarrier[ArenaContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated ArenaContext or its Blueprint.

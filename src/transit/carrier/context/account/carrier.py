@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class AccountContextCarrier(ContextCarrier[AccountContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated AccountContext or its Blueprint.

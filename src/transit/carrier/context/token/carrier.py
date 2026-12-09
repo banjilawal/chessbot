@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class TokenContextCarrier(ContextCarrier[TokenContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated TokenContext or its Blueprint.

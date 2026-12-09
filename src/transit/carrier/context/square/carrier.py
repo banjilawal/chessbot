@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class SquareContextCarrier(ContextCarrier[SquareContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated SquareContext or its Blueprint.

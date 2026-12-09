@@ -18,7 +18,7 @@ from transit import ChartCarrier
 class ParticipationCarrier(ChartCarrier[Participation]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Participation its Blueprint.

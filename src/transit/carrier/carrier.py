@@ -21,7 +21,7 @@ T = TypeVar("T")
 class EntityCarrier(ABC, Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Object or its Blueprint.

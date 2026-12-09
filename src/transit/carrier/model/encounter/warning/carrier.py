@@ -18,7 +18,7 @@ from transit import EncounterCarrier
 class EncounterWarningCarrier(EncounterCarrier[EncounterWarning]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated EncounterWarning or its Blueprint.

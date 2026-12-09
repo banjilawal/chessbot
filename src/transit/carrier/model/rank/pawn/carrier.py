@@ -18,7 +18,7 @@ from transit import RankCarrier
 class PawnCarrier(RankCarrier[Pawn]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Pawn or its Blueprint.

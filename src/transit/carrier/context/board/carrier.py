@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class BoardContextCarrier(ContextCarrier[BoardContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated BoardContext or its Blueprint.

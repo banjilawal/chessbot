@@ -24,7 +24,7 @@ T = TypeVar("T", bound="Account")
 class AccountCarrier(ModelCarrier[T], Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Account or its Blueprint.

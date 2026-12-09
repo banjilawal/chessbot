@@ -18,7 +18,7 @@ from transit import RankCarrier
 class QueenCarrier(RankCarrier[Queen]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Queen or its Blueprint.

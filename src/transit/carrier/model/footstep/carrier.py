@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class FootstepCarrier(ModelCarrier[Footstep]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Footstep its Blueprint.

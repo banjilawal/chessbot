@@ -10,6 +10,8 @@ version: 0.0.2
 # =========== PRODUCTION.RESOURCE PACKAGE ===========#
 
 # Packages
+from .consumable import *
+from .holder import *
 from .producer import *
 
 # Modules

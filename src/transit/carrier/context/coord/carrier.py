@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class CoordContextCarrier(ContextCarrier[CoordContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated CoordContext or its Blueprint.

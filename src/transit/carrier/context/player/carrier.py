@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class PlayerContextCarrier(ContextCarrier[PlayerContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated PlayerContext or its Blueprint.

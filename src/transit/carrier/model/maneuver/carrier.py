@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class ManeuverCarrier(ModelCarrier[Maneuver]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Maneuver or its Blueprint.

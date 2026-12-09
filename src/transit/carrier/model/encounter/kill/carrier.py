@@ -18,7 +18,7 @@ from transit import EncounterCarrier
 class KillEncounterCarrier(EncounterCarrier[KillEncounter]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated KillEncounter or its Blueprint.

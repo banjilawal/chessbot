@@ -18,7 +18,7 @@ from transit import TokenCarrier
 class KingTokenCarrier(TokenCarrier[KingToken]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated KingToken or its Blueprint.

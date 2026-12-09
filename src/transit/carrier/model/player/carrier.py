@@ -19,7 +19,7 @@ from transit import ModelCarrier
 class PlayerCarrier(ModelCarrier[Player]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Player or its Blueprint.

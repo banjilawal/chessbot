@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class ScalarCarrier(ModelCarrier[Scalar]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Scalar or its Blueprint.

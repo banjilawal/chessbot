@@ -21,7 +21,7 @@ T = TypeVar("T", bound="Struct")
 class StructCarrier(EntityCarrier[T], ABC, Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Struct or its Blueprint.

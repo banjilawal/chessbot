@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class PathCarrier(ModelCarrier[Path]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Path or its Blueprint.

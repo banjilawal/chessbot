@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class TeamCarrier(ModelCarrier[Team]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Team or its Blueprint.

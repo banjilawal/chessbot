@@ -23,7 +23,7 @@ T = TypeVar("T", bound="Encounter")
 class EncounterCarrier(ModelCarrier[T], Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Encounter or its Blueprint.

@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class PathContextCarrier(ContextCarrier[PathContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated PathContext or its Blueprint.

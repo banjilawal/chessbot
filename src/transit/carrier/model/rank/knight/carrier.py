@@ -18,7 +18,7 @@ from transit import RankCarrier
 class KnightCarrier(RankCarrier[Knight]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Knight or its Blueprint.

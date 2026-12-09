@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class CoordCarrier(ModelCarrier[Coord]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Coord or its Blueprint.

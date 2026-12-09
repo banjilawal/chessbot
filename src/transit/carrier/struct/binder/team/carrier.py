@@ -18,7 +18,7 @@ from transit import BinderCarrier
 class TeamBinderCarrier(BinderCarrier[TeamBinder]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated TeamBinder its Blueprint.

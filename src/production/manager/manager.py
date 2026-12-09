@@ -13,6 +13,7 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from artifcat import Result
+from transit import Router
 
 T = TypeVar("T", bound="Result")
 
@@ -31,6 +32,14 @@ class ProductionManager(ABC, Generic[T]):
     Super Class:
     """
     pass
+    _router: Router[T]
+    
+    def __init__(self, router: Router[T]):
+        self._router = router
+        
+    @property
+    def router(self) -> Router[T]:
+        return self._router
 
 
 

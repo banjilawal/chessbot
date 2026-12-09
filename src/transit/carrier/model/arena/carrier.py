@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class ArenaCarrier(ModelCarrier[Arena]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Arena or its Blueprint.

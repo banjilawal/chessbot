@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class ManeuverContextCarrier(ContextCarrier[ManeuverContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated ManeuverContext or its Blueprint.

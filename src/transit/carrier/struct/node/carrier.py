@@ -21,7 +21,7 @@ T = TypeVar("T", bound="Node")
 class NodeCarrier(StructCarrier[T], ABC, Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Node its Blueprint.

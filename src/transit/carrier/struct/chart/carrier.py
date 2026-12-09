@@ -22,7 +22,7 @@ T = TypeVar("T", bound="Chart")
 class ChartCarrier(StructCarrier[T], ABC, Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Chart its Blueprint.

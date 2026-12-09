@@ -18,7 +18,7 @@ from transit import NodeCarrier
 class VectorNodeCarrier(NodeCarrier[VectorNode]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated VectorNode its Blueprint.

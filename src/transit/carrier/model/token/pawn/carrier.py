@@ -18,7 +18,7 @@ from transit import TokenCarrier
 class PawnTokenCarrier(TokenCarrier[PawnToken]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated PawnToken or its Blueprint.

@@ -18,7 +18,7 @@ from transit import RankCarrier
 class KingCarrier(RankCarrier[King]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated King or its Blueprint.

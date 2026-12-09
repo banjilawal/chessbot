@@ -18,7 +18,7 @@ from transit import BinderCarrier
 class PlayerBinderCarrier(BinderCarrier[PlayerBinder]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated PlayerBinder its Blueprint.

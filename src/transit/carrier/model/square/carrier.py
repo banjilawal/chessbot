@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class SquareCarrier(ModelCarrier[Square]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Square or its Blueprint.

@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class TeamContextCarrier(ContextCarrier[TeamContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated TeamContext or its Blueprint.

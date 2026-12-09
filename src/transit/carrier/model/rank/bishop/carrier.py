@@ -18,7 +18,7 @@ from transit import RankCarrier
 class BishopCarrier(RankCarrier[Bishop]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Bishop or its Blueprint.

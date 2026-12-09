@@ -18,7 +18,7 @@ from transit import ContextCarrier
 class VectorContextCarrier(ContextCarrier[VectorContext]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated VectorContext or its Blueprint.

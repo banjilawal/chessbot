@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class GameCarrier(ModelCarrier[Game]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Game or its Blueprint.

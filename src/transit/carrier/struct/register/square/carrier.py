@@ -18,7 +18,7 @@ from transit import RegisterCarrier
 class SquareRegisterCarrier(RegisterCarrier[SquareRegister]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated SquareRegister its Blueprint.

@@ -21,7 +21,7 @@ T = TypeVar("T", bound="Rank")
 class RankCarrier(ModelCarrier[T], Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Rank or its Blueprint.

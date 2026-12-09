@@ -18,7 +18,7 @@ from transit import TokenCarrier
 class CombatantTokenCarrier(TokenCarrier[CombatantToken]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated CombatantToken or its Blueprint.

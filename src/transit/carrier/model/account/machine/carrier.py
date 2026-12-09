@@ -18,7 +18,7 @@ from transit import AccountCarrier
 class MachineAccountCarrier(AccountCarrier[MachineAccount]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated MachineAccount or its Blueprint.

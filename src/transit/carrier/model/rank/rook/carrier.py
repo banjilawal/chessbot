@@ -18,7 +18,7 @@ from transit import RankCarrier
 class RookCarrier(RankCarrier[Rook]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Rook or its Blueprint.

@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class AlertCarrier(ModelCarrier[Alert]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Alert or its Blueprint.

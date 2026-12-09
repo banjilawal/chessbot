@@ -18,7 +18,7 @@ from transit import EncounterCarrier
 class StalemateEncounterCarrier(EncounterCarrier[StalemateEncounter]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated StalemateEncounter or its Blueprint.

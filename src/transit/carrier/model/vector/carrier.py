@@ -17,7 +17,7 @@ from transit import ModelCarrier
 class VectorCarrier(ModelCarrier[Vector]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Vector or its Blueprint.

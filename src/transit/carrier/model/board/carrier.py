@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class BoardCarrier(ModelCarrier[Board]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Board or its Blueprint.
