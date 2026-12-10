@@ -56,7 +56,7 @@ class AccountTraceConsumer(TraceConsumer[T], ABC, Generic[T]):
 
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, trace_analysis: AccountTraceAnalysis[T]) -> ValidationResult:
+    def execute(self, trace_analysis: AccountTraceAnalysis) -> ValidationResult:
         """
         Assure the subclass properties can assemble a safe subclass Carrier.
 

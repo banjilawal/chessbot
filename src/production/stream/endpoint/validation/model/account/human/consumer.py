@@ -105,15 +105,51 @@ class HumanAccountTraceConsumer(
                     )
                 )
             )
-        # --- Extract the downstream trace elements for validation. ---#
-        firstname = analysis.firstname
-        lastname = analysis.lastname
-        email = analysis.email
+        trace = analysis.validation_trace
         
-        properties = []
-        for item in [firstname, lastname, email]:
+        # Handle the case that the reference is faulty
+        reference_validation = priming = self._toolkit.priming_validator.execute(
+            candidate=trace.reference,
+            target_model=HumanAccountCarrier,
+            null_exception=HumanAccountCarrierNullException(),
+        )
+        if reference_validation.is_failure:
+            # Send the exception chain on failure.
+            return ValidationResult.failure(
+                HumanAccountTraceConsumerException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=HumanAccountTraceConsumerException.MSG,
+                    err_code=HumanAccountTraceConsumerException.ERR_CODE,
+                    ex=reference_validation.exception
+                )
+            )
+        reference = cast(HumanAccountCarrier, reference_validation.payload)
+        fingerprint = reference.extract_blueprint()
+
+        # Handle the case that the fingerprint is null.
+        if fingerprint is None:
+            # Send the exception chain on failure.
+            return ValidationResult.failure(
+                HumanAccountTraceConsumerException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=HumanAccountTraceConsumerException.MSG,
+                    err_code=HumanAccountTraceConsumerException.ERR_CODE,
+                    ex=AccountCarrierEmptyException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=AccountCarrierEmptyException.MSG,
+                        err_code=AccountCarrierEmptyException.ERR_CODE,
+                    )
+                )
+            )
+        # --- Extract the downstream trace elements for validation. ---#
+        safe_value: Dict[str, str] = {}
+        candidate_table = fingerprint.string_property_dict
+        for key in candidate_table.keys():
             validation = self.toolkit.identity_service.validate_name(
-                candidate=item
+                candidate=candidate_table[key]
             )
             if validation.is_failure:
                 # Send the exception chain on failure.
@@ -126,15 +162,16 @@ class HumanAccountTraceConsumer(
                         ex=validation.exception,
                     )
                 )
-            properties.append(cast(str, validation.payload))
+            safe_value[key] = cast(str, validation.payload)
+            
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        id = analysis.id
-        firstname = properties[0]
-        lastname = properties[1]
-        email = properties[2]
+        id = analysis.verified_fields["id"]
+        firstname = safe_value["firstname"]
+        lastname = safe_value["lastname"]
+        email = safe_value["email"]
         
         # --- Forward the appropriate work product to the caller. ---#
-        if analysis.recipient_wants_concrete:
+        if trace.recipient_wants_concrete:
             concrete = HumanAccount(
                 id=id,
                 firstname=firstname,

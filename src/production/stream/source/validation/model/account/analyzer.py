@@ -17,8 +17,8 @@ from bootstrap import AccountValidationLoader
 from domain import Account
 from err.null.transit.carrier.model.player import AccountCarrierNullException
 from production import ModelValidationTracer
-from trace import AccountTrace
-from transit import AccountCarrier
+from trace import AccountTrace, TokenTrace
+from transit import AccountCarrier, HumanAccountCarrier
 from util import LoggingLevelRouter
 
 
@@ -158,14 +158,11 @@ class AccountTracer(
             )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         id = cast(int, id_validation.payload)
-        trace = AccountTrace(reference=reference)
         
         # --- SEND_THE_WORK_PRODUCT. ---#
-        trace_analysis
-        trace_analysis = AccountTraceAnalysis(
-            id=id,
-            validation_trace=trace,
-        )
+        
+        trace = AccountTrace(reference=reference, blueprint=fingerprint)
+        trace_analysis = AccountTraceAnalysis(id=id, validation_trace=trace)
         return ValidationResult.success(trace_analysis)
 
     

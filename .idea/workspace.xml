@@ -4,56 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/artifcat/report/trace/square/home/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/artifcat/report/trace/square/home/analysis.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/artifcat/report/trace/token/king/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/artifcat/report/trace/token/king/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/account/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/account/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/account/human/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/account/human/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/account/machine/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/account/machine/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/encounter/envelope.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/encounter/envelope.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/square/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/square/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/token/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/token/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/token/combatant/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/token/combatant/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/human/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/human/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/human/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/human/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/machine/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/machine/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/machine/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/account/machine/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/checkmate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/checkmate/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/checkmate/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/checkmate/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/kill/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/kill/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/kill/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/kill/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/warning/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/warning/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/warning/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/warning/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/square/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/square/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/square/home/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/square/home/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/square/home/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/square/home/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/combatant/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/combatant/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/combatant/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/combatant/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/king/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/king/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/king/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/king/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/pawn/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/pawn/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/pawn/consumer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/account/analyzer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/account/analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/model/encounter/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/encounter/router.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/model/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/router.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/model/square/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/square/router.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/model/token/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/token/router.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/router.py" afterDir="false" />
-    </list>
+    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -97,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000000007" />
-      <entry key="S2" value="1.000189734878933" />
-      <entry key="S5" value="1.0541095631824764" />
-      <entry key="S10" value="1.523458063827375" />
-      <entry key="S30" value="4.865212883886833" />
-      <entry key="S60" value="9.684208165329903" />
-      <entry key="M2" value="19.05906587494964" />
-      <entry key="M5" value="40.36515209213689" />
-      <entry key="M10" value="58.000571865589706" />
-      <entry key="M15" value="66.54702732105055" />
-      <entry key="M30" value="77.90567494277089" />
-      <entry key="H1" value="99.01783928849837" />
-      <entry key="H2" value="180.6910118406245" />
-      <entry key="H4" value="387.64640148426196" />
-      <entry key="D1" value="3780.787460580919" />
-      <entry key="W1" value="26233.84856818098" />
+      <entry key="MS100" value="1.2581720743035651" />
+      <entry key="MS500" value="3.4249732711837786" />
+      <entry key="S2" value="7.490276181481743" />
+      <entry key="S5" value="17.441783166145683" />
+      <entry key="S10" value="33.48107371065742" />
+      <entry key="S30" value="74.26295526769312" />
+      <entry key="S60" value="104.87408662091089" />
+      <entry key="M2" value="131.96276658796575" />
+      <entry key="M5" value="165.7748384613328" />
+      <entry key="M10" value="209.97242914504878" />
+      <entry key="M15" value="247.14057242671223" />
+      <entry key="M30" value="325.57539068450353" />
+      <entry key="H1" value="413.36415987727986" />
+      <entry key="H2" value="529.652627067764" />
+      <entry key="H4" value="747.2330785479634" />
+      <entry key="D1" value="4091.1679503897776" />
+      <entry key="W1" value="26547.13406766053" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.7343999497660268E-133" />
-      <entry key="S2" value="6.453381151381788E-34" />
-      <entry key="S5" value="5.298745727443482E-14" />
-      <entry key="S10" value="2.3700278380665979E-7" />
-      <entry key="S30" value="0.009426961710601322" />
-      <entry key="S60" value="0.17814137111190256" />
-      <entry key="M2" value="0.9107800751512501" />
-      <entry key="M5" value="2.9489680126784554" />
-      <entry key="M10" value="4.715656261658085" />
-      <entry key="M15" value="5.584307500882031" />
-      <entry key="M30" value="6.698739852033024" />
-      <entry key="H1" value="7.920707510644083" />
-      <entry key="H2" value="11.105201815022532" />
-      <entry key="H4" value="18.267123805480892" />
-      <entry key="D1" value="72.80554564287021" />
-      <entry key="W1" value="742.2078324587079" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="8.208426162725757E-228" />
+      <entry key="S5" value="1.464549174505809E-91" />
+      <entry key="S10" value="3.826942871935543E-46" />
+      <entry key="S30" value="7.260248532508209E-16" />
+      <entry key="S60" value="2.698334708432042E-8" />
+      <entry key="M2" value="1.7156201682504613E-4" />
+      <entry key="M5" value="0.046823240476189326" />
+      <entry key="M10" value="0.49508074278771097" />
+      <entry key="M15" value="1.3228630891476256" />
+      <entry key="M30" value="4.306734612647113" />
+      <entry key="H1" value="8.85757175894598" />
+      <entry key="H2" value="14.68830350721416" />
+      <entry key="H4" value="23.447551691172038" />
+      <entry key="D1" value="80.33850002630734" />
+      <entry key="W1" value="748.4181804680857" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8645372313078652" />
-      <entry key="MS500" value="0.971307495541634" />
-      <entry key="S2" value="0.9929361654199347" />
-      <entry key="S5" value="1.051007814213912" />
-      <entry key="S10" value="1.5211837219183804" />
-      <entry key="S30" value="4.869619270018766" />
-      <entry key="S60" value="9.835912379889315" />
-      <entry key="M2" value="19.90587230216348" />
-      <entry key="M5" value="43.22639404269144" />
-      <entry key="M10" value="62.6427970453427" />
-      <entry key="M15" value="72.07228324114634" />
-      <entry key="M30" value="84.5678577424458" />
-      <entry key="H1" value="106.91374883328571" />
-      <entry key="H2" value="191.77313413682228" />
-      <entry key="H4" value="405.8903404876793" />
-      <entry key="D1" value="3853.5733314243985" />
-      <entry key="W1" value="26976.037830685633" />
+      <entry key="MS100" value="1.1475975411611237" />
+      <entry key="MS500" value="3.3169001081884835" />
+      <entry key="S2" value="7.435766277537392" />
+      <entry key="S5" value="17.404228597181223" />
+      <entry key="S10" value="33.450501714477845" />
+      <entry key="S30" value="74.24246152074217" />
+      <entry key="S60" value="104.85527860965558" />
+      <entry key="M2" value="131.93716891331175" />
+      <entry key="M5" value="165.7863209451072" />
+      <entry key="M10" value="210.4263948073697" />
+      <entry key="M15" value="248.41717405295097" />
+      <entry key="M30" value="329.83070561589744" />
+      <entry key="H1" value="422.17582018302863" />
+      <entry key="H2" value="544.3032614682529" />
+      <entry key="H4" value="770.6490824215635" />
+      <entry key="D1" value="4171.485052382428" />
+      <entry key="W1" value="27295.533419865646" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -1033,7 +984,7 @@
       <workItem from="1795669432848" duration="14110000" />
       <workItem from="1796666630451" duration="113771000" />
       <workItem from="1796837372724" duration="40695000" />
-      <workItem from="1796913606436" duration="10897000" />
+      <workItem from="1796913606436" duration="16989000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
