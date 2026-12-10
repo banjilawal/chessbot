@@ -1,7 +1,7 @@
-# src/production/stream/analysis/validation/token/combatant/envelope.py
+# src/artifact/report/trace/token/combatant/envelope.py
 
 """
-Module: production.stream.analysis.validation.token.combatant.analysis
+Module: artifact.report.trace.token.combatant.analysis
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

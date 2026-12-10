@@ -1,4 +1,4 @@
-# src/production/stream/source/model/encounter/source.py
+# src/production/stream/source/model/encounter/analyzer.py
 
 """
 Module: production.stream.source.model.encounter.source
@@ -16,13 +16,13 @@ from assurance import EncounterLayerToolkit
 from bootstrap import EncounterValidationLoader
 from config import NumericSetting
 from domain import Encounter, Maneuver, Square, Token
-from production import EncounterTrace, ValidationFactoryStarter, RootEncounterEnvelope
+from production import EncounterTrace, ModelValidationTraceAnalyzer, RootEncounterEnvelope
 from request import ManeuverValidationRequest, SquareValidationRequest, TokenValidationRequest
 from transit import ManeuverCarrier, SquareCarrier, TokenCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
-class EncounterValidationFactoryStarter(ValidationFactoryStarter[Encounter]):
+class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encounter]):
     """
     Role
         -   Integrity, Consistency Maintenance

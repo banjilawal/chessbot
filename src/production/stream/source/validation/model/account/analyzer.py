@@ -1,4 +1,4 @@
-# src/production/stream/source/model/account/source.py
+# src/production/stream/source/model/account/analyzer.py
 
 """
 Module: production.stream.source.model.account.source
@@ -15,11 +15,15 @@ from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
 from bootstrap import AccountValidationLoader
 from domain import Account
-from production import AccountTraceAnalysis, AccountTrace, ValidationFactoryStarter
+from production import AccountTraceAnalysis, AccountTrace, ValidationTraceAnalyzer
 from util import LoggingLevelRouter
 
 
-class AccountValidationFactoryStarter(ValidationFactoryStarter[Account]):
+class AccountValidationTraceAnalyzer(
+    ValidationTraceAnalyzer[
+        Account
+    ]
+):
     """
     Role
         -   Integrity, Consistency Maintenance

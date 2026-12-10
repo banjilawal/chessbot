@@ -1,4 +1,4 @@
-# src/production/stream/source/model/token/source.py
+# src/production/stream/source/model/token/analyzer.py
 
 """
 Module: production.stream.source.model.token.source
@@ -15,14 +15,14 @@ from artifcat import ValidationResult
 from bootstrap import TokenValidationLoader
 from domain import Footstep, Formation, HomeSquare, Team, Token, TokenDeployment
 from err import FormationNullException, TokenDeploymentNullException
-from production import ValidationFactoryStarter, TokenTraceAnalysis, TokenTrace
+from production import ModelValidationTraceAnalyzer, TokenTraceAnalysis, TokenTrace
 from request import FootstepValidationRequest, TeamValidationRequest
 from transit import FootstepCarrier, TeamCarrier
 
 from util import IdFactory, LoggingLevelRouter
 
 
-class TokenValidationFactoryStarter(ValidationFactoryStarter[Token]):
+class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
     """
     Role
         -   Integrity, Consistency Maintenance

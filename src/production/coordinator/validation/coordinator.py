@@ -15,7 +15,7 @@ from typing import Any, Generic, TypeVar
 from artifcat import ValidationResult
 from assurance import LayerToolkit
 from bootstrap import ValidationLoader
-from production import ProductionCoordinator
+from production import ProductionCoordinator, ValidationTraceAnalyzer
 from transit import ValidationRouter
 
 T = TypeVar("T")
@@ -32,35 +32,31 @@ class ValidationCoordinator(
         
     Attributes:
         router: ValidationRouter[T]
-        loader: ValidationLoader[T]
+        trace_analyzer: ValidationTraceAnalyzer[T]
     
     Provides:
 
     Super Class:
         ProductionCoordinator
     """
-    _loader: ValidationLoader[T]
+    _trace_analyzer: ValidationTraceAnalyzer[T]
     
     def __init__(
             self,
             router: ValidationRouter[T],
-            loader: ValidationLoader[T],
+            trace_analyzer: ValidationTraceAnalyzer[T]
     ):
         """
         Args:
             router: ValidationRouter[T]
-            loader: ValidationLoader[T]
+            trace_analyzer: ValidationTraceAnalyzer[T]
         """
         super().__init__(router=router)
-        self._loader = loader
-        
-    @property
-    def loader(self) -> ValidationLoader[T]:
-        return self._loader
+        self._trace_analyzer = trace_analyzer
     
     @property
-    def toolkit(self) -> LayerToolkit[T]:
-        return self.loader.toolkit
+    def trace_analyzer(self) -> ValidationTraceAnalyzer[T]:
+        return self._trace_analyzer
     
     def execute(self, candidate: Any)  -> ValidationResult:
         pass

@@ -1,7 +1,7 @@
-# src/production/stream/analysis/validation/token/envelope.py
+# src/artifact/report/trace/token/envelope.py
 
 """
-Module: production.stream.analysis.validation.token.analysis
+Module: artifact.report.trace.token.analysis
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

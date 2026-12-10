@@ -1,4 +1,4 @@
-# src/production/stream/source/model/square/source.py
+# src/production/stream/source/model/square/analyzer.py
 
 """
 Module: production.stream.source.model.square.source
@@ -15,11 +15,11 @@ from artifcat import ValidationResult
 from assurance import SquareLayerToolkit
 from bootstrap import SquareValidationLoader
 from domain import Square
-from production import ValidationFactoryStarter
+from production import ModelValidationTraceAnalyzer
 from util import LoggingLevelRouter
 
 
-class SquareValidationFactoryStarter(ValidationFactoryStarter[Square]):
+class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
     """
     Role
         -   Integrity, Consistency Maintenance

@@ -1,7 +1,7 @@
-# src/production/stream/analysis/validation/account/human/envelope.py
+# src/artifact/report/trace/account/human/envelope.py
 
 """
-Module: production.stream.analysis.validation.account.human.analysis
+Module: artifact.report.trace.account.human.analysis
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

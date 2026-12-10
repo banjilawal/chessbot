@@ -46,7 +46,7 @@ class AccountValidationCoordinator(
     def __init__(
             self,
             router: Optional[AccountValidationRouter] | None = None,
-            loader: Optional[AccountValidationLoader] | None = None,
+            trace_analyzer: Optional[AccountValidationTraceAnalyzer] | None = None,
     ):
         """
         Args:

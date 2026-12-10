@@ -1,7 +1,7 @@
-# src/production/stream/analysis/validation/encounter/envelope.py
+# src/artifact/report/trace/encounter/envelope.py
 
 """
-Module: production.stream.analysis.validation.encounter.analysis
+Module: artifact.report.trace.encounter.analysis
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

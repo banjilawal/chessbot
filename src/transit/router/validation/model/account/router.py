@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
 from domain import Account
 from err import AccountModelNullException, AccountValidationRouteMissingException, AccountValidationRouterException
-from production import HumanAccountModelConsumer, MachineAccountModelConsumer
+from production import AccountTrace, HumanAccountModelConsumer, MachineAccountModelConsumer
 from transit import AccountCarrier, AccountModel, ModelValidationRouter
 from util import LoggingLevelRouter
 
@@ -77,7 +77,7 @@ class AccountValidationRouter(ModelValidationRouter[Account]):
                     -   No consumption route exists
             2.  Otherwise, cast the payload and send in the success result.
         Args:
-            model: RootAccountModel
+            validation_trace: AccountTrace
         Returns:
             ValidationResult[AccountCarrier]
         Raises:

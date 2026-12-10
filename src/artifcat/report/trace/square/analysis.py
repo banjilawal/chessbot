@@ -1,7 +1,7 @@
-# src/production/stream/analysis/validation/square/envelope.py
+# src/artifact/report/trace/square/envelope.py
 
 """
-Module: production.stream.analysis.validation.square.analysis
+Module: artifact.report.trace.square.analysis
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

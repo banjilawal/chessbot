@@ -1,7 +1,7 @@
-# src/production/stream/analysis/validation/envelop.py
+# src/artifact/report/trace/envelop.py
 
 """
-Module: production.stream.analysis.validation.analysis
+Module: artifact.report.trace.analysis
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
