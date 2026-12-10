@@ -16,11 +16,9 @@ from domain import Account
 from trace import AccountTrace
 from transit import HumanAccountCarrier, MachineAccountCarrier
 
-T = TypeVar("T", bound="Account")
 
 class AccountTraceAnalysis(
-    ValidationTraceAnalysis[T],
-    Generic[T]
+    ValidationTraceAnalysis[Account]
 ):
     """
     Role
@@ -31,7 +29,7 @@ class AccountTraceAnalysis(
             validation process.
 
     Attributes:
-        id: int
+        verified_fields: Dict[str, Any]
         validation_trace: ValidationTrace[T]
 
     Provides:
@@ -56,10 +54,6 @@ class AccountTraceAnalysis(
         self._id = id
     
     @property
-    def id(self) -> int:
-        return self._id
-    
-    @property
     def validation_trace(self) ->   AccountTrace[T]:
         return cast(AccountTrace[T], super().validation_trace)
     
@@ -73,5 +67,7 @@ class AccountTraceAnalysis(
     
     @property
     def verified_fields(self) -> Dict[str, Any]:
-        return {"id": self._id}
+        return {
+            "id": self._id,
+        }
 

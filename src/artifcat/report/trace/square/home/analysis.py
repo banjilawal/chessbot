@@ -26,12 +26,10 @@ class HomeSquareTraceAnalysis(SquareTraceAnalysis):
         1.  Data from a SquareValidator forwarded to client validators.
 
     Attributes:
-        formation: Formation
+        verified_fields: Dict[str, Any]
         validation_trace: SquareTrace
 
     Provides:
-        for_home_square_consumer: bool
-        for_public_square_consumer: bool
 
     Super Class:
         SquareTraceAnalysis
@@ -71,26 +69,6 @@ class HomeSquareTraceAnalysis(SquareTraceAnalysis):
     @property
     def validation_trace(self) -> HomeSquareSquareTrace:
         return cast(HomeSquareTrace, super().validation_trace)
-    
-    @property
-    def id(self) -> int:
-        return self._id
-    
-    @property
-    def name(self) -> str:
-        return self._name
-    
-    @property
-    def coord(self) -> Coord:
-        return self._coord
-    
-    @property
-    def state(self) -> SquareState:
-        return self._state
-    
-    @property
-    def formation(self) -> Formation:
-        return self._formation
     
     @property
     def verified_fields(self) -> Dict[str, Any]:

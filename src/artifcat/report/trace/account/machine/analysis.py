@@ -9,18 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Any, Dict, cast
 
 from artifcat import AccountTraceAnalysis
-from domain import MachineAccount
 from trace import MachineAccountTrace
 
 
-class MachineAccountTraceAnalysis(
-    AccountTraceAnalysis[
-        MachineAccount
-    ]
-):
+class MachineAccountTraceAnalysis(AccountTraceAnalysis):
     """
     Role
         -   Data Transfer
@@ -29,14 +24,14 @@ class MachineAccountTraceAnalysis(
         1.  Data from a AccountValidator forwarded to client validators.
 
     Attributes:
-        name: str
+        verified_fields: Dict[str, Any]
+        validation_trace: MachineAccountTrace
 
     Provides:
 
     Super Class:
         AccountTraceAnalysis
     """
-    _id: int
     _name: str
 
     def __init__(
@@ -59,6 +54,11 @@ class MachineAccountTraceAnalysis(
         return cast(MachineAccountTrace, super().validation_trace)
     
     @property
-    def name(self) -> str:
-        return self._name
+    def verified_fields(self) -> Dict[str, Any]:
+        table = super().verified_fields
+        
+        # --- Append downstream properties. ---#
+        table["name"] = self._name,
+        return table
+
 

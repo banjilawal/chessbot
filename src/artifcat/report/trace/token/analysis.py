@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, Dict
+from typing import Any, Dict, cast
 
 from artifcat import ValidationTraceAnalysis
 from domain import (
@@ -81,6 +81,10 @@ class TokenTraceAnalysis(
         self._formation = formation
         self._home_square = home_square
         self._deployment = deployment
+    
+    @property
+    def validation_trace(self) -> TokenTrace:
+        return cast(TokenTrace, super().validation_trace)
 
     @property
     def verified_fields(self) -> Dict[str, Any]:
@@ -92,7 +96,7 @@ class TokenTraceAnalysis(
             "home_square": self._home_square,
             "deployment": self._deployment,
         }
-    
+
     @property
     def for_combatant_token_consumer(self) -> bool:
         return isinstance(self._validation_trace.reference, CombatantTokenCarrier)

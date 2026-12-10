@@ -73,6 +73,10 @@ class CombatantTokenTraceAnalysis(TokenTraceAnalysis):
         self._readiness = readiness
     
     @property
+    def validation_trace(self) -> CombatantTokenTrace:
+        return cast(CombatantTokenTrace, super().validation_trace)
+    
+    @property
     def verified_fields(self) -> Dict[str, Any]:
         table = super().verified_fields
         

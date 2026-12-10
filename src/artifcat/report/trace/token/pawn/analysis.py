@@ -16,7 +16,7 @@ from domain import (
     CombatantReadiness, Footstep, Formation, HomeSquare, Persona, PromotionState, Rank, Team,
     Token, TokenDeployment
 )
-from trace import TokenTrace
+from trace import PawnTokenTrace, TokenTrace
 
 
 class PawnTokenTraceTraceAnalysis(
@@ -87,6 +87,10 @@ class PawnTokenTraceTraceAnalysis(
         self._rank = rank
         self._promotion_persona = promotion_persona
         self._promotion_state = promotion_state
+    
+    @property
+    def validation_trace(self) -> PawnTokenTrace:
+        return cast(PawnTokenTrace, super().validation_trace)
     
     @property
     def verified_fields(self) -> Dict[str, Any]:

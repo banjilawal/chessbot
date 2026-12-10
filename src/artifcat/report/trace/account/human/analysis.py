@@ -16,7 +16,9 @@ from domain import HumanAccount
 from trace import HumanAccountTrace
 
 
-class HumanAccountTraceAnalysis(AccountTraceAnalysis[HumanAccount]):
+class HumanAccountTraceAnalysis(
+    AccountTraceAnalysis
+):
     """
     Role
         -   Data Transfer
@@ -25,9 +27,8 @@ class HumanAccountTraceAnalysis(AccountTraceAnalysis[HumanAccount]):
         1.  Data from an AccountValidator forwarded to client validators.
 
     Attributes:
-        firstname: str
-        lastname: str
-        email: str
+        verified_fields: Dict[str, Any]
+        validation_trace: HumanAccountTrace
 
     Provides:
 
@@ -64,18 +65,12 @@ class HumanAccountTraceAnalysis(AccountTraceAnalysis[HumanAccount]):
         return cast(HumanAccountTrace, super().validation_trace)
     
     @property
-    def firstname(self) -> str:
-        return self._firstname
-    
-    @property
-    def lastname(self) -> str:
-        return self._lastname
-    
-    @property
-    def email(self) -> str:
-        return self._email
-    
-    @property
     def verified_fields(self) -> Dict[str, Any]:
-        return {"id": self._id}
+        table = super().verified_fields
+        
+        # --- Append downstream properties. ---#
+        table["email"] = self._email,
+        table["firstname"] = self._firstname,
+        table["lastname"] = self._lastname,
+        return table
 

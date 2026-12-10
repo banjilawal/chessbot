@@ -9,11 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, Dict
+from typing import Any, Dict, cast
 
 from artifcat import TokenTraceAnalysis
 from domain import KingReadiness, Footstep, Formation, HomeSquare, Team, TokenDeployment
-from trace import TokenTrace
+from trace import KingTokenTrace, TokenTrace
 
 
 class KingTokenTraceAnalysis(TokenTraceAnalysis):
@@ -68,6 +68,10 @@ class KingTokenTraceAnalysis(TokenTraceAnalysis):
             validation_trace=validation_trace,
         )
         self._readiness = readiness
+    
+    @property
+    def validation_trace(self) -> KingTokenTrace:
+        return cast(KingTokenTrace, super().validation_trace)
     
     @property
     def verified_fields(self) -> Dict[str, Any]:

@@ -26,11 +26,7 @@ class SquareTraceAnalysis(ValidationTraceAnalysis[Square]):
         1.  Data from a SquareValidator forwarded to client validators.
 
     Attributes:
-        id: int
-        name: str
-        board: Board
-        coord: Coord
-        state: SquareState
+        verified_fields: Dict[str, Any]
         validation_trace: SquareTrace
 
     Provides:
@@ -54,7 +50,6 @@ class SquareTraceAnalysis(ValidationTraceAnalysis[Square]):
             state: SquareState,
             validation_trace: SquareTrace,
             occupant: Optional[Token] | None = None,
-            
     ):
         """
         Args:
@@ -75,26 +70,6 @@ class SquareTraceAnalysis(ValidationTraceAnalysis[Square]):
     @property
     def validation_trace(self) -> SquareTrace:
         return cast(SquareTrace, super().validation_trace)
-    
-    @property
-    def id(self) -> int:
-        return self._id
-    
-    @property
-    def name(self) -> str:
-        return self._name
-    
-    @property
-    def coord(self) -> Coord:
-        return self._coord
-    
-    @property
-    def state(self) -> SquareState:
-        return self._state
-    
-    @property
-    def occupant(self) -> Optional[Token]:
-        return self._occupant
     
     @property
     def for_home_square_consumer(self) -> bool:
