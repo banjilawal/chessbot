@@ -53,7 +53,7 @@ class CombatantTokenTraceAnalysis(TokenTraceAnalysis):
             home_square: HomeSquare,
             deployment: TokenDeployment,
             readiness: CombatantReadiness,
-            prime_extract: TokenConsumable,
+            validation_trace: TokenConsumable,
             captor: Optional[Token] | None = None,
     ):
         """
@@ -65,7 +65,7 @@ class CombatantTokenTraceAnalysis(TokenTraceAnalysis):
             home_square: HomeSquare
             deployment: TokenDeployment
             readiness: CombatantReadiness
-            prime_extract: TokenConsumable
+            validation_trace: TokenConsumable
             captor: Optional[Token]
         """
         super().__init__(
@@ -75,14 +75,14 @@ class CombatantTokenTraceAnalysis(TokenTraceAnalysis):
             formation=formation,
             home_square=home_square,
             deployment=deployment,
-            prime_extract=prime_extract,
+            validation_trace=validation_trace,
         )
         self._captor = captor
         self._readiness = readiness
     
     @property
-    def prime_extract(self) -> TokenConsumable:
-        return cast(TokenConsumable, super().prime_extract)
+    def validation_trace(self) -> TokenConsumable:
+        return cast(TokenConsumable, super().validation_trace)
     
     @property
     def captor(self) -> Optional[Token]:

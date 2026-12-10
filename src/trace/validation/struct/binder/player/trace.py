@@ -31,7 +31,7 @@ class PlayerBinderTrace(BinderValidationTrace[PlayerBinder]):
     Provides:
 
     Super Class:
-        BinderConsumable
+        BinderValidationTrace
     """
 
     def __init__(

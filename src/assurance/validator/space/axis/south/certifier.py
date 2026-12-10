@@ -24,7 +24,7 @@ from util import LoggingLevelRouter
 class SouthAxisRootChecker(AxisRootChecker[SouthAxisBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a SouthAxisBlueprint instance is certified safe, reliable, and consistent before use.

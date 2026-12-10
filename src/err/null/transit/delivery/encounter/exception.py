@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ProductEnvelopeNullException
+from err import ValidationTraceAnalysisNullException
 from artifcat import MethodResultType
 
 
@@ -21,7 +21,7 @@ __all__ = [
 ]
 
 # ======================# ROOT_ENCOUNTER_ENVELOPE_NULL_ERROR #======================#
-class RootEncounterEnvelopeNullException(ProductEnvelopeNullException):
+class RootEncounterEnvelopeNullException(ValidationTraceAnalysisNullException):
     """
     Role:
         - Error Tracing
@@ -42,7 +42,7 @@ class RootEncounterEnvelopeNullException(ProductEnvelopeNullException):
     Provides:
 
     Super Class:
-        ProductEnvelopeNullException
+        ValidationTraceAnalysisNullException
     """
     MSG = "RootEncounterEnvelope cannot be null."
     ERR_CODE = "ROOT_ENCOUNTER_ENVELOPE_NULL_ERROR"

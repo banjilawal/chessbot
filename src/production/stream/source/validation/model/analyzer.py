@@ -12,29 +12,30 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar, cast
 
-from artifcat import ValidationResult
+from artifcat import ValidationResult, ValidationTraceAnalysis
 from bootstrap import ModelValidationLoader
 from domain import Model
-from production import TraceAnalysis, ValidationTraceAnalyzer
+from production import ValidationTracer
+
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
 
-class ModelTraceAnalyzer(ValidationTraceAnalyzer[T], ABC, Generic[T]):
+class ModelValidationTracer(ValidationTracer[T], ABC, Generic[T]):
     """
     Role
         -   Integrity, Consistency Maintenance
 
     Responsibilities:
         1.  Runs safety checks on root (super) class properties.
-        2.  Send the ProductEnvelope containing verified super class properties
-            and the prime_extract for its client validators.
+        2.  Send the ProductValidation containing verified super class properties
+            and the validation_trace for its client validators.
 
     Attributes:
         loader: ValidationLoader[T]
 
     Provides:
-        -   def execute(candidate: Any) -> ValidationResult[Envelope]:
+        -   def execute(candidate: Any) -> ValidationResult[Validation]:
 
     Super Class:
         Source
@@ -55,7 +56,7 @@ class ModelTraceAnalyzer(ValidationTraceAnalyzer[T], ABC, Generic[T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[TraceAnalysis[T]]:
+    def execute(self, candidate: Any) -> ValidationResult[ValidationTraceAnalysis[T]]:
         pass
 
     

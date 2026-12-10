@@ -15,11 +15,11 @@ from err import ModelConsumableNullException
 
 
 __all__ = [
-    # ======================# ARENA_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# ARENA_VALIDATION_TRACE_NULL_ERROR #======================#
     "ArenaConsumableNullException",
 ]
 
-# ======================# ARENA_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# ARENA_VALIDATION_TRACE_NULL_ERROR #======================#
 class ArenaConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -44,7 +44,7 @@ class ArenaConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "ArenaConsumable cannot be null"
-    ERR_CODE = "ARENA_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "ARENA_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

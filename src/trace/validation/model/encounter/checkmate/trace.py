@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/encounter/checkmate/trace.py
+# src/trace/validation/model/encounter/checkmate/trace.py
 
 """
-Module: trace.validation.validation.model.encounter.checkmate.trace
+Module: trace.validation.model.encounter.checkmate.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -31,7 +31,7 @@ class CheckmateEncounterTrace(EncounterTrace[CheckmateEncounter]):
     Provides:
 
     Super Class:
-        EncounterConsumable
+        EncounterValidationTrace
     """
 
     def __init__(

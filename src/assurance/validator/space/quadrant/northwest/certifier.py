@@ -25,7 +25,7 @@ from util import LoggingLevelRouter
 class NorthwestQuadrantRootChecker(QuadrantRootChecker[NorthwestQuadrantBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a NorthwestQuadrantBlueprint instance is certified safe, reliable, and consistent before use.

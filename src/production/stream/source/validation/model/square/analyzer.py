@@ -15,27 +15,27 @@ from artifcat import ValidationResult
 from assurance import SquareLayerToolkit
 from bootstrap import SquareValidationLoader
 from domain import Square
-from production import ModelValidationTraceAnalyzer
+from production import ModelModelValidationTracer
 from util import LoggingLevelRouter
 
 
-class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
+class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
     """
     Role
         -   Integrity, Consistency Maintenance
 
     Responsibilities:
-        1.  Runs safety checks on Square super class, then send a RootSquareEnvelope
+        1.  Runs safety checks on Square super class, then send a RootSquareValidation
             for additional processing.
 
     Attributes:
         loader: SquareLoader
 
     Provides:
-        -   def execute(candidate: Any) -> ValidationResult[RootSquareEnvelope]
+        -   def execute(candidate: Any) -> ValidationResult[RootSquareValidation]
 
     Super Class:
-        EnvelopeSource
+        ValidationSource
     """
     
     def __init__(
@@ -57,7 +57,7 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
         return self.loader.toolkit
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[RootSquareEnvelope]:
+    def execute(self, candidate: Any) -> ValidationResult[RootSquareValidation]:
         """
         Assure a candidate's properties are reference for a Square
 
@@ -66,13 +66,13 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
                 occur
                     -   The Loader fails.
                     -   Coord, Name, State, id, HomeSquare or Board are flagged.
-            2.  Otherwise, send a SquareProductEnvelope in the success result.
+            2.  Otherwise, send a SquareProductValidation in the success result.
         Args:
             candidate: Any
         Returns:
-           ValidationResult[SquareProductEnvelope]
+           ValidationResult[SquareProductValidation]
         Raises:
-            SquareEnvelopeSourceException
+            SquareValidationSourceException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -81,28 +81,28 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
         if bootstrap.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                SquareEnvelopeSourceException(
+                SquareValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SquareEnvelopeSourceException.MSG,
-                    err_code=SquareEnvelopeSourceException.ERR_CODE,
+                    msg=SquareValidationSourceException.MSG,
+                    err_code=SquareValidationSourceException.ERR_CODE,
                     ex=bootstrap.exception,
                 )
             )
         # --- Get the Trace and Blueprint for additional processing. ---#
-        prime_extract = cast(SquareTrace, bootstrap.payload)
-        carrier = prime_extract.reference
+        validation_trace = cast(SquareTrace, bootstrap.payload)
+        carrier = validation_trace.reference
         blueprint = carrier.extract_blueprint()
         
         # Handle the case that the blueprint is null
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                SquareEnvelopeSourceException(
+                SquareValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SquareEnvelopeSourceException.MSG,
-                    err_code=SquareEnvelopeSourceException.ERR_CODE,
+                    msg=SquareValidationSourceException.MSG,
+                    err_code=SquareValidationSourceException.ERR_CODE,
                     ex=SquareCarrierEmptyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -115,11 +115,11 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
         if blueprint.is_not_consistent:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                SquareEnvelopeSourceException(
+                SquareValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SquareEnvelopeSourceException.MSG,
-                    err_code=SquareEnvelopeSourceException.ERR_CODE,
+                    msg=SquareValidationSourceException.MSG,
+                    err_code=SquareValidationSourceException.ERR_CODE,
                     ex=SquareOccupantConsistencyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -139,11 +139,11 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                SquareEnvelopeSourceException(
+                SquareValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SquareEnvelopeSourceException.MSG,
-                    err_code=SquareEnvelopeSourceException.ERR_CODE,
+                    msg=SquareValidationSourceException.MSG,
+                    err_code=SquareValidationSourceException.ERR_CODE,
                     ex=id_validation.exception,
                 )
             )
@@ -155,11 +155,11 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
         if name_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                SquareEnvelopeSourceException(
+                SquareValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SquareEnvelopeSourceException.MSG,
-                    err_code=SquareEnvelopeSourceException.ERR_CODE,
+                    msg=SquareValidationSourceException.MSG,
+                    err_code=SquareValidationSourceException.ERR_CODE,
                     ex=name_validation.exception,
                 )
             )
@@ -173,11 +173,11 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
         if state_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                SquareEnvelopeSourceException(
+                SquareValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SquareEnvelopeSourceException.MSG,
-                    err_code=SquareEnvelopeSourceException.ERR_CODE,
+                    msg=SquareValidationSourceException.MSG,
+                    err_code=SquareValidationSourceException.ERR_CODE,
                     ex=state_validation.exception,
                 )
             )
@@ -192,11 +192,11 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
         if coord_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                SquareEnvelopeSourceException(
+                SquareValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SquareEnvelopeSourceException.MSG,
-                    err_code=SquareEnvelopeSourceException.ERR_CODE,
+                    msg=SquareValidationSourceException.MSG,
+                    err_code=SquareValidationSourceException.ERR_CODE,
                     ex=coord_validation.exception,
                 )
             )
@@ -213,11 +213,11 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
             if occupant_validation.is_failure:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(
-                    SquareEnvelopeSourceException(
+                    SquareValidationSourceException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=SquareEnvelopeSourceException.MSG,
-                        err_code=SquareEnvelopeSourceException.ERR_CODE,
+                        msg=SquareValidationSourceException.MSG,
+                        err_code=SquareValidationSourceException.ERR_CODE,
                         ex=occupant_validation.exception,
                     )
                 )
@@ -231,15 +231,15 @@ class SquareValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Square]):
         state = cast(SquareState, state_validation.payload)
         
         # --- SEND_THE_WORK_PRODUCT. ---#
-        envelope = RootSquareEnvelope(
+        validation = RootSquareValidation(
             id=id,
             coord=coord,
             name=name,
             state=state,
             occupant=occupant,
-            prime_extract=prime_extract,
+            validation_trace=validation_trace,
         )
-        return ValidationResult.success(envelope)
+        return ValidationResult.success(validation)
     
     
 

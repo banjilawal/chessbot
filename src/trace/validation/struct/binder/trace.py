@@ -34,7 +34,7 @@ class BinderValidationTrace(StructValidationTrace[T], ABC, Generic[T]):
     Provides:
 
     Super Class:
-        StructConsumable
+        StructValidationTrace
     """
 
     def __init__(

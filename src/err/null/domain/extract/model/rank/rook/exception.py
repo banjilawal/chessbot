@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# ROOK_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# ROOK_VALIDATION_TRACE_NULL_ERROR #======================#
     "RookrimeExtractNullException",
 ]
 
-# ======================# ROOK_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# ROOK_VALIDATION_TRACE_NULL_ERROR #======================#
 class RookrimeExtractNullException(RankConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class RookrimeExtractNullException(RankConsumableNullException):
         RankConsumableNullException
     """
     MSG = "RookrimeExtract cannot be null"
-    ERR_CODE = "ROOK_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "ROOK_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

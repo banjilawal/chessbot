@@ -16,7 +16,6 @@ from artifcat import ValidationResult
 from assurance import ModelLayerToolkit
 from bootstrap import ValidationLoader
 from domain import Model
-from production import ValidationTrace
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")

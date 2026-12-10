@@ -20,7 +20,7 @@ T = TypeVar("T", bound="Decision")
 class AuthorizationFactory(ProductionFactory[Decision], ABC, Generic[T]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Run integrity checks on an object or its blueprint encapsulated inside their

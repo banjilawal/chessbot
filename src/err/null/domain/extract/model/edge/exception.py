@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# EDGE_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# EDGE_VALIDATION_TRACE_NULL_ERROR #======================#
     "EdgeConsumableNullException",
 ]
 
-# ======================# EDGE_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# EDGE_VALIDATION_TRACE_NULL_ERROR #======================#
 class EdgeConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class EdgeConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "EdgeConsumable cannot be null"
-    ERR_CODE = "EDGE_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "EDGE_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

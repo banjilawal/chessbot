@@ -30,7 +30,7 @@ class SquareTraceAnalysis(TraceAnalysis[Square]):
         board: Board
         coord: Coord
         state: SquareState
-        prime_extract: SquareTrace
+        validation_trace: SquareTrace
 
     Provides:
         for_home_square_consumer: bool
@@ -51,7 +51,7 @@ class SquareTraceAnalysis(TraceAnalysis[Square]):
             name: str,
             coord: Coord,
             state: SquareState,
-            prime_extract: SquareTrace,
+            validation_trace: SquareTrace,
             occupant: Optional[Token] | None = None,
             
     ):
@@ -62,9 +62,9 @@ class SquareTraceAnalysis(TraceAnalysis[Square]):
             coord: Coord
             state: SquareState
             occupant: Optional[Token]
-            prime_extract: SquareTrace
+            validation_trace: SquareTrace
         """
-        super().__init__(prime_extract=prime_extract)
+        super().__init__(validation_trace=validation_trace)
         self._id = id
         self._name = name
         self._coord = coord
@@ -72,8 +72,8 @@ class SquareTraceAnalysis(TraceAnalysis[Square]):
         self._occupant = occupant
     
     @property
-    def prime_extract(self) -> SquareTrace:
-        return cast(SquareTrace, super().prime_extract)
+    def validation_trace(self) -> SquareTrace:
+        return cast(SquareTrace, super().validation_trace)
     
     @property
     def id(self) -> int:
@@ -97,7 +97,7 @@ class SquareTraceAnalysis(TraceAnalysis[Square]):
     
     @property
     def for_home_square_consumer(self) -> bool:
-        return isinstance(self._prime_extract.reference, HomeSquareCarrier)
+        return isinstance(self._validation_trace.reference, HomeSquareCarrier)
     
     @property
     def for_public_square_consumer(self) -> bool:

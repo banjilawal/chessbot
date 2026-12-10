@@ -24,7 +24,7 @@ T = TypeVar("T", bound="ArchetypeBinder")
 class BinderValidator(StructValidator[T], ABC, Generic[T]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null EntityCarrier.

@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# COMBATANT_TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# COMBATANT_TOKEN_VALIDATION_TRACE_NULL_ERROR #======================#
     "CombatantTokenConsumableNullException",
 ]
 
-# ======================# COMBATANT_TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# COMBATANT_TOKEN_VALIDATION_TRACE_NULL_ERROR #======================#
 class CombatantTokenConsumableNullException(TokenConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class CombatantTokenConsumableNullException(TokenConsumableNullException):
         TokenConsumableNullException
     """
     MSG = "CombatantTokenConsumable cannot be null"
-    ERR_CODE = "COMBATANT_TOKEN_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "COMBATANT_TOKEN_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

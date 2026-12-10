@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/rank/bishop/trace.py
+# src/trace/validation/model/rank/bishop/trace.py
 
 """
-Module: trace.validation.validation.model.rank.bishop.trace
+Module: trace.validation.model.rank.bishop.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -31,7 +31,7 @@ class BishopTrace(RankTrace[Bishop]):
     Provides:
 
     Super Class:
-        RankConsumable
+        RankValidationTrace
     """
 
     def __init__(

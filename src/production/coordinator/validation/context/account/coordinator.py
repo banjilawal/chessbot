@@ -28,7 +28,7 @@ class AccountContextValidationCoordinator(
             safe to use.
 
     Attributes:
-        loader: AccountContextValidationLoader
+        source: AccountContextValidationSource
         router: AccountContextValidationRouter
 
     Provides:
@@ -40,22 +40,22 @@ class AccountContextValidationCoordinator(
     
     def __init__(
             self,
-            loader: Optional[AccountContextValidationLoader] | None = None,
+            source: Optional[AccountContextValidationSource] | None = None,
             router: Optional[AccountContextValidationRouter] | None = None,
     ):
         """
         Args:
-           loader: Optional[AccountContextValidationLoader]
+           source: Optional[AccountContextValidationSource]
            router: Optional[AccountContextValidationRouter]
         """
         super().__init__(
-            loader=loader or AccountContextValidationLoader(),
+            source=source or AccountContextValidationSource(),
             router=router or AccountContextValidationRouter(),
         )
     
     @property
-    def loader(self) -> AccountContextValidationLoader:
-        return cast(AccountContextValidationLoader, super().loader)
+    def source(self) -> AccountContextValidationSource:
+        return cast(AccountContextValidationSource, super().source)
     
     @property
     def router(self) -> AccountContextValidationRouter:
@@ -69,7 +69,7 @@ class AccountContextValidationCoordinator(
         Action:
             1.  Send an exception chain in the ValidationResult if any of the following
                 occur
-                    -   The loader cannot bootstrap the process.
+                    -   The source cannot bootstrap the process.
                     -   The chosen context is flagged.
                     -   There is no route to validate the choice.
             2.  Otherwise, send an AccountContextCarrier in the success result.

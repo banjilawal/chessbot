@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/coord/trace.py
+# src/trace/validation/model/coord/trace.py
 
 """
-Module: trace.validation.validation.model.coord.trace
+Module: trace.validation.model.coord.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,11 +12,11 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import Coord, CoordBlueprint
-from production import ModelValidationTrace
+from trace import ModelValidationTrace
 from transit import CoordCarrier
 
 
-class CoordConsumable(ModelValidationTrace[Coord]):
+class CoordTrace(ModelValidationTrace[Coord]):
     """
     Role
         - Data Holder
@@ -31,7 +31,7 @@ class CoordConsumable(ModelValidationTrace[Coord]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

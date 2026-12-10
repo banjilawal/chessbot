@@ -31,7 +31,7 @@ class EncounterContextTrace(ContextTrace[T], Generic[TContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

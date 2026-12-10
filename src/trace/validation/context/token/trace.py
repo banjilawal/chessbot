@@ -33,7 +33,7 @@ class TokenContextTrace(ContextTrace[T], Generic[Context]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
     
     def __init__(

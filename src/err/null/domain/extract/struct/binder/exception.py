@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# BINDER_VALIDATION_TRACE_NULL_ERROR #======================#
     "BinderConsumableNullException",
 ]
 
-# ======================# BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# BINDER_VALIDATION_TRACE_NULL_ERROR #======================#
 class BinderConsumableNullException(StructConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class BinderConsumableNullException(StructConsumableNullException):
         StructConsumableNullException
     """
     MSG = "BinderConsumable cannot be null"
-    ERR_CODE = "BINDER_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "BINDER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

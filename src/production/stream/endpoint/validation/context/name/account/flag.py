@@ -27,11 +27,11 @@ class AccountIdContextFlag(IdContextInspector[AccountContext]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: AccountContextConsumable,
+            validation_trace: AccountContextConsumable,
     ) -> ValidationResult[AccountContextCarrier]:
         method = f"{self.__class__.__name__}.execute"
         
-        fingerprint = prime_extract.reference.extract_blueprint()
+        fingerprint = validation_trace.reference.extract_blueprint()
         if fingerprint is None or fingerprint.id is None:
             return ValidationResult.failure(
                 AccountIdContextInspectorException(
@@ -60,7 +60,7 @@ class AccountIdContextFlag(IdContextInspector[AccountContext]):
             )
         id = cast(int, validation.payload)
         
-        if prime_extract.recipient_wants_model:
+        if validation_trace.recipient_wants_concrete:
             model = AccountContext(id=id)
             payload = AccountContextCarrier(model=model)
             return ValidationResult.success(payload)

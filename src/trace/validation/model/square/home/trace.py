@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/square/home/trace.py
+# src/trace/validation/model/square/home/trace.py
 
 """
-Module: trace.validation.validation.model.square.home.trace
+Module: trace.validation.model.square.home.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,7 +16,7 @@ from production import ModelValidationTrace
 from transit import HomeSquareCarrier
 
 
-class HomeSquareConsumable(ModelValidationTrace[HomeSquare]):
+class HomeSquareValidationTrace(ModelValidationTrace[HomeSquare]):
     """
     Role
         - Data Holder
@@ -31,7 +31,7 @@ class HomeSquareConsumable(ModelValidationTrace[HomeSquare]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

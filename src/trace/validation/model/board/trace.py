@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/board/trace.py
+# src/trace/validation/model/board/trace.py
 
 """
-Module: trace.validation.validation.model.board.trace
+Module: trace.validation.model.board.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,11 +12,11 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import Board, BoardBlueprint
-from production import ModelValidationTrace
+from trace import ModelValidationTrace
 from transit import BoardCarrier
 
 
-class BoardConsumable(ModelValidationTrace[Board]):
+class BoardTrace(ModelValidationTrace[Board]):
     """
     Role
         - Data Holder
@@ -31,7 +31,7 @@ class BoardConsumable(ModelValidationTrace[Board]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

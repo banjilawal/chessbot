@@ -15,11 +15,11 @@ from artifcat import MethodResultType
 from err import NullException
 
 __all__ = [
-    # ======================# PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# VALIDATION_TRACE_NULL_ERROR #======================#
     "ConsumableNullException",
 ]
 
-# ======================# PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# VALIDATION_TRACE_NULL_ERROR #======================#
 class ConsumableNullException(NullException):
     """
     Role:
@@ -44,7 +44,7 @@ class ConsumableNullException(NullException):
         NullException
     """
     MSG = "Consumable cannot be null"
-    ERR_CODE = "PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

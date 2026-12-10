@@ -23,7 +23,7 @@ from transit.dispatcher.fabrication import RegisterBuildDispatcher
 class CoordRegisterBuildDispatcher(RegisterBuildDispatcher[CoordRegister]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a CoordRegister instance is certified safe, reliable, and consistent before use.

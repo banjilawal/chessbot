@@ -15,11 +15,11 @@ from artifcat import MethodResultType
 from err import ConsumableNullException
 
 __all__ = [
-    # ======================# MODEL_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# MODEL_VALIDATION_TRACE_NULL_ERROR #======================#
     "ModelConsumableNullException",
 ]
 
-# ======================# MODEL_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# MODEL_VALIDATION_TRACE_NULL_ERROR #======================#
 class ModelConsumableNullException(ConsumableNullException):
     """
     Role:
@@ -44,7 +44,7 @@ class ModelConsumableNullException(ConsumableNullException):
         ConsumableNullException
     """
     MSG = "ModelConsumable cannot be null"
-    ERR_CODE = "MODEL_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "MODEL_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

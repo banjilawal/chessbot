@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class VectorNodeValidator(NodeValidator[VectorNode]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null Entity.
@@ -148,7 +148,7 @@ class VectorNodeValidator(NodeValidator[VectorNode]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe VectorNode.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = VectorNode(
                 content=content,
                 next=next_node,

@@ -24,7 +24,7 @@ T = TypeVar("T", bound="ModelContext")
 class StackContextBuilder(ContextBuilder[T], ABC, Generic[T]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a StackContext instance is safe before use.

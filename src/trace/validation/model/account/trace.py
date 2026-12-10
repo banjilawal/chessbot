@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/account/trace.py
+# src/trace/validation/model/account/trace.py
 
 """
-Module: trace.validation.validation.model.account.trace
+Module: trace.validation.model.account.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Generic, Optional, TypeVar, cast
 
 from domain import Account, AccountBlueprint
-from production import ModelValidationTrace
+from trace import ModelValidationTrace
 from transit import AccountCarrier
 
 T = TypeVar("T", bound="Account")
@@ -32,7 +32,7 @@ class AccountTrace(ModelValidationTrace[T], Generic[T]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

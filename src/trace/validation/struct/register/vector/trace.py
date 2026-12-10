@@ -31,7 +31,7 @@ class VectorRegisterTrace(RegisterValidationTrace[VectorRegister]):
     Provides:
 
     Super Class:
-        RegisterConsumable
+        RegisterValidationTrace
     """
 
     def __init__(

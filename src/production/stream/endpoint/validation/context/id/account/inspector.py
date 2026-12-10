@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class AccountIdContextInspector(IdContextInspector[AccountContext]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure an AccountContextCarrier with an id payload is safe to use.
@@ -33,7 +33,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
     Provides:
         -   def execute(
                     candidate: Any,
-                    prime_extract: AccountContextConsumable,
+                    validation_trace: AccountContextConsumable,
             ) -> ValidationResult[AccountContextCarrier]
 
     Super Class:
@@ -47,7 +47,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: AccountContextConsumable,
+            validation_trace: AccountContextConsumable,
     ) -> ValidationResult[AccountContextCarrier]:
         """
         Assure a candidate is a safe Account-Id-Context to use or build.
@@ -55,14 +55,14 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
         Action:
             1.  Send an exception chain in the ValidationResult if any of the
                 following occur
-                    -   The prime_extract is faulty.
+                    -   The validation_trace is faulty.
                     -   The blueprint.id attribute is null
                     -   Either candidate or blueprint.id is flagged.
                     -   THe candidate and blueprint.id do not match.
             2.  Otherwise, encapsulate the requested product in the success result.
         Args:
             candidate: Any
-            prime_extract: AccountContextConsumable
+            validation_trace: AccountContextConsumable
         Returns:
             ValidationResult[AccountContextCarrier]
         Raises:
@@ -70,8 +70,8 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Build a blueprint from the prime_extract ---#
-        fingerprint = prime_extract.reference.extract_blueprint()
+        # --- Build a blueprint from the validation_trace ---#
+        fingerprint = validation_trace.reference.extract_blueprint()
         
         # Handle the case that a blueprint cannot be created.
         if fingerprint is None:
@@ -147,7 +147,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
         # --- Forward the appropriate work product to the caller. ---#
         
         # The client wants a safe AccountContext.
-        if prime_extract.recipient_wants_model:
+        if validation_trace.recipient_wants_concrete:
             model = AccountContext(id=id)
             payload = AccountContextCarrier(model=model)
             return ValidationResult.success(payload)

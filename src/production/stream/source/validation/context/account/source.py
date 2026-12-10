@@ -25,13 +25,13 @@ class AccountSource(ContextSource[AccountContext]):
 
     Responsibilities:
         1.  Runs safety checks on Account super class, then send a 
-            RootAccountEnvelope for additional processing.
+            RootAccountValidation for additional processing.
 
     Attributes:
         loader: AccountLoader
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[RootAccountEnvelope]
+        -   def execute(item: Any) -> ValidationResult[RootAccountValidation]
 
     Super Class:
         Source
@@ -62,11 +62,11 @@ class AccountSource(ContextSource[AccountContext]):
                     -   The Loader fails.
                     -   Account, Formation, Deployment, id, or HomeTeam are flagged.
                     -   The position_table_generator fails.
-            2.  Otherwise, send a RootAccountEnvelope in the success result.
+            2.  Otherwise, send a RootAccountValidation in the success result.
         Args:
             candidate: Any
         Returns:
-           ValidationResult[RootAccountEnvelope]
+           ValidationResult[RootAccountValidation]
         Raises:
             RootAccountSourceException
         """
@@ -130,10 +130,10 @@ class AccountSource(ContextSource[AccountContext]):
         id = cast(int, id_validation.payload)
         
         # --- SEND_THE_WORK_PRODUCT. ---#
-        envelope = AccountTraceAnalysis(
+        validation = AccountTraceAnalysis(
             id=id,
-            prime_extract=extract,
+            validation_trace=extract,
         )
-        return ValidationResult.success(envelope)
+        return ValidationResult.success(validation)
 
     

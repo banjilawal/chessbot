@@ -40,22 +40,22 @@ class HumanAccountTraceAnalysis(AccountTraceAnalysis[HumanAccount]):
             id: int,
             firstname: str,
             lastname: str,
-            prime_extract: HumanAccountConsumable,
+            validation_trace: HumanAccountConsumable,
     ):
         """
         Args:
             id: int
             firstname: str
             lastname: str
-            prime_extract: HumanAccountConsumable
+            validation_trace: HumanAccountConsumable
         """
-        super().__init__(id=id, prime_extract=prime_extract)
+        super().__init__(id=id, validation_trace=validation_trace)
         self._firstname = firstname
         self._lastname = lastname
     
     @property
-    def prime_extract(self) -> HumanAccountConsumable:
-        return cast(HumanAccountConsumable, super().prime_extract)
+    def validation_trace(self) -> HumanAccountConsumable:
+        return cast(HumanAccountConsumable, super().validation_trace)
     
     @property
     def firstname(self) -> str:

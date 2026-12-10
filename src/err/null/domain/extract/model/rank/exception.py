@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# RANK_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# RANK_VALIDATION_TRACE_NULL_ERROR #======================#
     "RankConsumableNullException",
 ]
 
-# ======================# RANK_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# RANK_VALIDATION_TRACE_NULL_ERROR #======================#
 class RankConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class RankConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "RankConsumable cannot be null"
-    ERR_CODE = "RANK_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "RANK_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

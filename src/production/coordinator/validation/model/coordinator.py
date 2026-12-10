@@ -13,10 +13,8 @@ from abc import ABC
 from typing import Any, Generic, TypeVar, cast
 
 from artifcat import ValidationResult
-from assurance import ModelLayerToolkit
-from bootstrap import ModelValidationLoader
 from domain import Model
-from production import ValidationCoordinator
+from production import ValidationCoordinator, ValidationTracer
 from transit import ModelValidationRouter
 
 T = TypeVar("T", bound="Model")
@@ -33,7 +31,7 @@ class ModelValidationCoordinator(
         
     Attributes:
         router: ModelValidationRouter[T]
-        loader: ModelValidationLoader[T]
+        source: ValidationTraceAnalyzer[T]
     
     Provides:
 
@@ -44,22 +42,22 @@ class ModelValidationCoordinator(
     def __init__(
             self,
             router: ModelValidationRouter[T],
-            loader: ModelValidationLoader[T],
+            source: ValidationTracer[T],
     ):
         """
         Args:
             router: ModelValidationRouter[T]
-            loader: ModelValidationLoader[T]
+            source: ValidationTraceAnalyzer[T]
         """
-        super().__init__(router=router, loader=loader)
+        super().__init__(router=router, source=source)
         
     @property
     def router(self) -> ModelValidationRouter[T]:
         return super().router
     
     @property
-    def loader(self) -> ModelValidationLoader[T]:
-        return super().loader
+    def source(self) -> ValidationTracer[T]:
+        return super().source
     
     def execute(self, candidate: Any) -> ValidationResult:
         pass

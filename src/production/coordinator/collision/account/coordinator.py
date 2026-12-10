@@ -24,7 +24,7 @@ from util import LoggingLevelRouter
 class AccountCollisionCoordinator(CollisionCoordinator[Account]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Detect if an insert breaks Account collection's uniqueness

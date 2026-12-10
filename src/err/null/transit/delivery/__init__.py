@@ -17,4 +17,4 @@ from .square import *
 from .token import *
 
 # Modules
-from .exception import ProductEnvelopeNullException
+from .exception import ValidationTraceAnalysisNullException

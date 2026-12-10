@@ -15,11 +15,11 @@ from artifcat import MethodResultType
 from err import ConsumableNullException
 
 __all__ = [
-    # ======================# STRUCT_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# STRUCT_VALIDATION_TRACE_NULL_ERROR #======================#
     "StructConsumableNullException",
 ]
 
-# ======================# STRUCT_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# STRUCT_VALIDATION_TRACE_NULL_ERROR #======================#
 class StructConsumableNullException(ConsumableNullException):
     """
     Role:
@@ -44,7 +44,7 @@ class StructConsumableNullException(ConsumableNullException):
         ConsumableNullException
     """
     MSG = "StructConsumable cannot be null"
-    ERR_CODE = "STRUCT_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "STRUCT_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

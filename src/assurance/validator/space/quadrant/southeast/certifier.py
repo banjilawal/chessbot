@@ -24,7 +24,7 @@ from util import LoggingLevelRouter
 class SoutheastQuadrantRootChecker(QuadrantRootChecker[SoutheastQuadrantBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a SoutheastQuadrantBlueprint instance is certified safe, reliable, and consistent before use.

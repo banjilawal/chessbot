@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/encounter/kill/trace.py
+# src/trace/validation/model/encounter/kill/trace.py
 
 """
-Module: trace.validation.validation.model.encounter.kill.trace
+Module: trace.validation.model.encounter.kill.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -33,7 +33,7 @@ class KillEncounterTrace(EncounterTrace[KillEncounter]):
     Provides:
 
     Super Class:
-        EncounterConsumable
+        EncounterValidationTrace
     """
 
     def __init__(

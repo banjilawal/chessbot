@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/path/trace.py
+# src/trace/validation/model/path/trace.py
 
 """
-Module: trace.validation.validation.model.path.trace
+Module: trace.validation.model.path.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,10 +12,11 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import Path, PathBlueprint
+from trace import ModelValidationTrace
 from transit import PathCarrier
 
 
-class PathConsumable(ModelConsumable[Path]):
+class PathTrace(ModelValidationTrace[Path]):
     """
     Role
         - Data Holder
@@ -30,7 +31,7 @@ class PathConsumable(ModelConsumable[Path]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

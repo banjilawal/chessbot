@@ -1,15 +1,15 @@
-# src/trace/validation/validation/model/footstep/__init__.py
+# src/trace/validation/model/footstep/__init__.py
 
 """
-Module: trace.validation.validation.model.footstep.__init__
+Module: trace.validation.model.footstep.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRACE.VALIDATION.VALIDATION.MODEL.FOOTSTEP PACKAGE ===========#
+# =========== TRACE.VALIDATION.MODEL.FOOTSTEP PACKAGE ===========#
 
 # Packages
 
 # Module
-from .trace import FootstepConsumable
+from .trace import FootstepTrace

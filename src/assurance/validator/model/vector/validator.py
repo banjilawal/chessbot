@@ -23,7 +23,7 @@ from util import LoggingLevelRouter
 class VectorValidator(ModelValidator[Vector]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a VectorCarrier is safe to use.
@@ -128,7 +128,7 @@ class VectorValidator(ModelValidator[Vector]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Vector.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Vector(x=x, y=y)
             payload = VectorCarrier(model=model)
             return ValidationResult.success(payload)

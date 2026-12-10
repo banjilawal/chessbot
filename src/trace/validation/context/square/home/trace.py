@@ -29,7 +29,7 @@ class HomeSquareContextTrace(ContextTrace[HomeSquareContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

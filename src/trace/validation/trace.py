@@ -9,15 +9,17 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from abc import ABC
+
 from trace import Trace
 from typing import Generic, Optional, TypeVar
 
 from domain import Blueprint, ValidationState
-
+from transit import EntityCarrier
 
 T = TypeVar("T")
 
-class ValidationTrace(Trace, Generic[T]):
+class ValidationTrace(Trace[T], ABC, Generic[T]):
     """
     Role
         - Data Holder
@@ -32,7 +34,7 @@ class ValidationTrace(Trace, Generic[T]):
     Provides:
         blueprint_exists: bool
         no_blueprint_exists: bool
-        recipient_wants_model: bool
+        recipient_wants_concrete: bool
         recipient_wants_blueprint: bool
 
     Super Class:
@@ -63,7 +65,7 @@ class ValidationTrace(Trace, Generic[T]):
         return self._blueprint
     
     @property
-    def recipient_wants_model(self) -> bool:
+    def recipient_wants_concrete(self) -> bool:
         return (
                 self._reference.has_concrete_item and
                 self.secure_blueprint_exists
@@ -97,10 +99,7 @@ class ValidationTrace(Trace, Generic[T]):
 
     @property
     def is_consistent(self) -> bool:
-        return (
-            self._blueprint is None or
-            self.secure_blueprint_exists
-        )
+        return self._reference is not None
     
     @property
     def is_not_consistent(self) -> bool:

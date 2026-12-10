@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# HOME_SQUARE_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# HOME_SQUARE_VALIDATION_TRACE_NULL_ERROR #======================#
     "HomeSquareConsumableNullException",
 ]
 
-# ======================# HOME_SQUARE_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# HOME_SQUARE_VALIDATION_TRACE_NULL_ERROR #======================#
 class HomeSquareConsumableNullException(SquareConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class HomeSquareConsumableNullException(SquareConsumableNullException):
         SquareConsumableNullException
     """
     MSG = "HomeSquareConsumable cannot be null"
-    ERR_CODE = "HOME_SQUARE_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "HOME_SQUARE_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

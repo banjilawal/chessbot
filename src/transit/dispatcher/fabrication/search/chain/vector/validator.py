@@ -24,7 +24,7 @@ class VectorNodeContextBuilder(
 ):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a VectorNodeContext instance is safe before use.

@@ -15,26 +15,26 @@ from typing import Any, Generic, TypeVar, cast
 from artifcat import ValidationResult
 from bootstrap import ModelValidationLoader
 from domain import Model
-from production import TraceAnalysis, Source
+from production import Source
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
 
-class ValidationTraceAnalyzer(Source[T], ABC, Generic[T]):
+class ValidationTracer(Source[T], ABC, Generic[T]):
     """
     Role
         -   Integrity, Consistency Maintenance
 
     Responsibilities:
         1.  Runs safety checks on root (super) class properties.
-        2.  Send the ProductEnvelope containing verified super class properties
-            and the prime_extract for its client validators.
+        2.  Send the ProductValidation containing verified super class properties
+            and the validation_trace for its client validators.
 
     Attributes:
         loader: ValidationLoader[T]
 
     Provides:
-        -   def execute(candidate: Any) -> ValidationResult[Envelope]:
+        -   def execute(candidate: Any) -> ValidationResult[Validation]:
 
     Super Class:
         Source

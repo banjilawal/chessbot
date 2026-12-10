@@ -13,4 +13,4 @@ version: 0.0.2
 
 
 # Module
-from .trace import KingTokenContextConsumable
+from .trace import KingTokenContextValidationTrace

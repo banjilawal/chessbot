@@ -15,11 +15,11 @@ from err import ModelConsumableNullException
 
 
 __all__ = [
-    # ======================# ACCOUNT_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# ACCOUNT_VALIDATION_TRACE_NULL_ERROR #======================#
     "AccountConsumableNullException",
 ]
 
-# ======================# ACCOUNT_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# ACCOUNT_VALIDATION_TRACE_NULL_ERROR #======================#
 class AccountConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -44,7 +44,7 @@ class AccountConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "AccountConsumable cannot be null"
-    ERR_CODE = "ACCOUNT_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "ACCOUNT_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

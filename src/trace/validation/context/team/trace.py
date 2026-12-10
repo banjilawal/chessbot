@@ -31,7 +31,7 @@ class TeamContextTrace(ContextTrace[TeamContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

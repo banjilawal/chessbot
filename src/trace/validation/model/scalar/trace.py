@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/scalar/trace.py
+# src/trace/validation/model/scalar/trace.py
 
 """
-Module: trace.validation.validation.model.scalar.trace
+Module: trace.validation.model.scalar.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,11 +12,11 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import Scalar, ScalarBlueprint
-from production import ModelValidationTrace
+from trace import ModelValidationTrace
 from transit import ScalarCarrier
 
 
-class ScalarConsumable(ModelValidationTrace[Scalar]):
+class ScalarTrace(ModelValidationTrace[Scalar]):
     """
     Role
         - Data Holder
@@ -31,7 +31,7 @@ class ScalarConsumable(ModelValidationTrace[Scalar]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

@@ -13,7 +13,7 @@ from typing import Optional, cast
 
 
 
-class KingTokenContextConsumable(TokenContextConsumable[KingTokenContext]):
+class KingTokenContextValidationTrace(TokenContextValidationTrace[KingTokenContext]):
     """
     Role
         - Data Holder
@@ -28,7 +28,7 @@ class KingTokenContextConsumable(TokenContextConsumable[KingTokenContext]):
     Provides:
 
     Super Class:
-        TokenContextConsumable
+        TokenContextValidationTrace
     """
 
     def __init__(

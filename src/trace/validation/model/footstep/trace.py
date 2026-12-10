@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/footstep/trace.py
+# src/trace/validation/model/footstep/trace.py
 
 """
-Module: trace.validation.validation.model.footstep.trace
+Module: trace.validation.model.footstep.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,10 +12,11 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import Footstep, FootstepBlueprint
+from trace import ModelValidationTrace
 from transit import FootstepCarrier
 
 
-class FootstepConsumable(ModelConsumable[Footstep]):
+class FootstepTrace(ModelValidationTrace[Footstep]):
     """
     Role
         - Data Holder
@@ -30,7 +31,7 @@ class FootstepConsumable(ModelConsumable[Footstep]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

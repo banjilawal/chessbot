@@ -31,7 +31,7 @@ class BoardContextTrace(ContextTrace[BoardContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

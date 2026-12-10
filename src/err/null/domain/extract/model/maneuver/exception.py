@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# MANEUVER_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# MANEUVER_VALIDATION_TRACE_NULL_ERROR #======================#
     "ManeuverConsumableNullException",
 ]
 
-# ======================# MANEUVER_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# MANEUVER_VALIDATION_TRACE_NULL_ERROR #======================#
 class ManeuverConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -44,7 +44,7 @@ class ManeuverConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "ManeuverConsumable cannot be null"
-    ERR_CODE = "MANEUVER_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "MANEUVER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

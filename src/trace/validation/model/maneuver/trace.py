@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/maneuver/trace.py
+# src/trace/validation/model/maneuver/trace.py
 
 """
-Module: trace.validation.validation.model.maneuver.trace
+Module: trace.validation.model.maneuver.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,7 +15,7 @@ from domain import Maneuver, ManeuverBlueprint
 from transit import ManeuverCarrier
 
 
-class ManeuverConsumable(ModelConsumable[Maneuver]):
+class ManeuverValidationTrace(ModelValidationTrace[Maneuver]):
     """
     Role
         - Data Holder
@@ -30,7 +30,7 @@ class ManeuverConsumable(ModelConsumable[Maneuver]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

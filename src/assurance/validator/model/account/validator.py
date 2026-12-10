@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class AccountValidator(ModelValidationFactory[Account], Validator):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure an AccountCarrier is safe to use.

@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/rank/trace.py
+# src/trace/validation/model/rank/trace.py
 
 """
-Module: trace.validation.validation.model.rank.trace
+Module: trace.validation.model.rank.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -32,7 +32,7 @@ class RankTrace(ModelValidationTrace[T], Generic[T]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

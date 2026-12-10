@@ -24,7 +24,7 @@ from util import LoggingLevelRouter
 class ScalarValidator(ModelValidator[Scalar]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a ScalarCarrier and its contents are safe to use.
@@ -129,7 +129,7 @@ class ScalarValidator(ModelValidator[Scalar]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Scalar.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Scalar(magnitude)
             payload = ScalarCarrier(model=model)
             return ValidationResult.success(payload)

@@ -24,7 +24,7 @@ from util import LoggingLevelRouter
 class WestAxisRootChecker(AxisRootChecker[WestAxisBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a WestAxisBlueprint instance is certified safe, reliable, and consistent before use.

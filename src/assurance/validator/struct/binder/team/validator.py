@@ -26,7 +26,7 @@ from util import IdFactory, LoggingLevelRouter
 class TeamBinderValidator(BinderValidator[TeamBinder]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null Entity.
@@ -147,7 +147,7 @@ class TeamBinderValidator(BinderValidator[TeamBinder]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe TeamBinder.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = TeamBinder(
                 white_team=entry[Archetype.WHITE],
                 black_team=entry[Archetype.BLACK],

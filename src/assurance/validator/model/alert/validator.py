@@ -23,7 +23,7 @@ from util import IdFactory, LoggingLevelRouter
 class AlertValidator(ModelValidator[Alert]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a AlertCarrier and its contents are safe to use.
@@ -162,7 +162,7 @@ class AlertValidator(ModelValidator[Alert]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Alert.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             payload = AlertCarrier(
                 model=Alert(
                     threat=threat,

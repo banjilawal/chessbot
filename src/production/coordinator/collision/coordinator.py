@@ -23,7 +23,7 @@ T = TypeVar("T")
 class CollisionCoordinator(ABC, Generic[T]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Detect if an insert breaks a collection's uniqueness constraint.

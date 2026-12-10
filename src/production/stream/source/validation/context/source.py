@@ -27,14 +27,14 @@ class ContextSource(Source[T], ABC, Generic[T]):
 
     Responsibilities:
         1.  Runs safety checks on root (super) class properties.
-        2.  Send the ProductEnvelope containing verified super class properties
-            and the prime_extract for its client validators.
+        2.  Send the ProductValidation containing verified super class properties
+            and the validation_trace for its client validators.
 
     Attributes:
         loader: ValidationLoader
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ContextProductEnvelope[T]]:
+        -   def execute(item: Any) -> ValidationResult[ContextProductValidation[T]]:
 
     Super Class:
     """

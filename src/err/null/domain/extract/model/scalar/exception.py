@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SCALAR_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# SCALAR_VALIDATION_TRACE_NULL_ERROR #======================#
     "ScalarConsumableNullException",
 ]
 
-# ======================# SCALAR_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# SCALAR_VALIDATION_TRACE_NULL_ERROR #======================#
 class ScalarConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class ScalarConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "ScalarConsumable cannot be null"
-    ERR_CODE = "SCALAR_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "SCALAR_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

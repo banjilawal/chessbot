@@ -1,0 +1,135 @@
+# src/production/stream/endpoint/envelope/square/consumer.py
+
+"""
+Module: production.stream.endpoint.envelope.square.consumer
+Author: Banji Lawal
+Created: 2026-04-03
+version: 0.0.2
+"""
+
+from __future__ import annotations
+
+from typing import Optional, cast
+
+from artifcat import ValidationResult
+from assurance import TraceConsumer, SquareLayerToolkit
+from domain import Square, SquareBlueprint
+from err import PublicSquareTraceConsumerException, RootSquareEnvelopeNullException
+from transit import RootSquareEnvelope, SquareCarrier
+
+from util import LoggingLevelRouter
+
+
+class PublicSquareTraceConsumer(TraceConsumer[Square]):
+    """
+    Role
+        -   Integrity Maintenance
+
+    Responsibilities:
+        1.  Assure a Square covered by a SquareEnvelope is safe.
+
+    Attributes:
+        toolkit: SquareLayerToolkit
+
+    Provides:
+        -   def execute(envelope: RootSquareEnvelope) -> ValidationResult[SquareCarrier]
+
+    Super Class:
+        TraceConsumer
+    """
+    
+    def __init__(self, toolkit: Optional[SquareLayerToolkit] | None = None):
+        super().__init__(toolkit=toolkit or SquareLayerToolkit())
+    
+    @property
+    def toolkit(self) -> SquareLayerToolkit:
+        return cast(SquareLayerToolkit, super().toolkit)
+
+    
+    @LoggingLevelRouter.monitor
+    def execute(self, envelope: RootSquareEnvelope) -> ValidationResult[SquareCarrier]:
+        """
+        Certify a SquareCarrier's payload is either a Square or a Blueprint 
+        that is safe to use.
+
+        Action:
+            1.  Send an exception chain in the ValidationResult if any of the following
+                occur
+                    -   The request is either null or not a SquareValidatorRequest.
+                    -   The request's payload is either,
+                            null
+                            not a SquareCarrier
+                            an empty SquareCarrier.
+                    -   Either the id, board, or coord attributes are flagged unsafe.
+            2.  Otherwise, Send a Carrier with the correct type of payload in the success
+                result.
+        Args:
+            envelope: RootSquareEnvelope
+        Returns:
+            ValidationResult[SquareCarrier]
+        Raises:
+            PublicSquareTraceConsumerException
+        """
+        method = f"{self.__class__.__name__}.execute"
+        
+        priming = self.toolkit.priming_validator.execute(
+            candidate=envelope,
+            target_model=RootSquareEnvelope,
+            null_exception=RootSquareEnvelopeNullException(),
+        )
+        if priming.is_failure:
+            # Send the exception chain on failure.
+            return ValidationResult.failure(
+                PublicSquareTraceConsumerException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=PublicSquareTraceConsumerException.MSG,
+                    err_code=PublicSquareTraceConsumerException.ERR_CODE,
+                    ex=priming.exception,
+                )
+            )
+        safe = cast(RootSquareEnvelope, priming.payload)
+        if not safe.for_public_square_consumer:
+            # Send the exception chain on failure.
+            return ValidationResult.failure(
+                PublicSquareTraceConsumerException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=PublicSquareTraceConsumerException.MSG,
+                    err_code=PublicSquareTraceConsumerException.ERR_CODE,
+                    ex=priming.exception,
+                )
+            )
+        validation_trace = safe.validation_trace
+        # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
+        id = safe.id
+        name = safe.name
+        state = safe.state
+        board = safe.board
+        coord = safe.coord
+        occupant = safe.occupant
+        # --- Forward the appropriate work product to the caller. ---#
+        # The model case
+        if validation_trace.recipient_wants_concrete:
+            model = Square(
+                id=id,
+                name=name,
+                board=board,
+                coord=coord,
+            )
+            model.occupant = occupant
+            model.state = state
+            payload = SquareCarrier(model=model)
+            return ValidationResult.success(payload)
+        # The blueprint case
+        payload = SquareCarrier(
+            blueprint=SquareBlueprint(
+                id=id,
+                name=name,
+                board=board,
+                coord=coord,
+                validation_state=state,
+                occupant=occupant,
+            )
+        )
+        return ValidationResult.success(payload)

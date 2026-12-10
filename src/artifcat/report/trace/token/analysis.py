@@ -34,7 +34,7 @@ class TokenTraceAnalysis(TraceAnalysis[Token]):
         formation: Formation
         home_square: HomeSquare
         deployment: TokenDeployment
-        prime_extract: TokenConsumable
+        validation_trace: TokenConsumable
 
     Provides:
 
@@ -56,7 +56,7 @@ class TokenTraceAnalysis(TraceAnalysis[Token]):
             formation: Formation,
             home_square: HomeSquare,
             deployment: TokenDeployment,
-            prime_extract: TokenTrace,
+            validation_trace: TokenTrace,
     ):
         """
         Args:
@@ -66,9 +66,9 @@ class TokenTraceAnalysis(TraceAnalysis[Token]):
             formation: Formation
             home_square: HomeSquare
             deployment: TokenDeployment
-            prime_extract: TokenConsumable
+            validation_trace: TokenConsumable
         """
-        super().__init__(prime_extract=prime_extract)
+        super().__init__(validation_trace=validation_trace)
         self._id = id
         self._team = team
         self._footstep = footstep
@@ -77,8 +77,8 @@ class TokenTraceAnalysis(TraceAnalysis[Token]):
         self._deployment = deployment
     
     @property
-    def prime_extract(self) -> TokenTrace:
-        return cast(TokenTrace, super().prime_extract)
+    def validation_trace(self) -> TokenTrace:
+        return cast(TokenTrace, super().validation_trace)
     
     @property
     def id(self) -> int:
@@ -106,13 +106,13 @@ class TokenTraceAnalysis(TraceAnalysis[Token]):
     
     @property
     def for_combatant_token_consumer(self) -> bool:
-        return isinstance(self._prime_extract.reference, CombatantTokenCarrier)
+        return isinstance(self._validation_trace.reference, CombatantTokenCarrier)
     
     @property
     def for_pawn_token_consumer(self) -> bool:
-        return isinstance(self._prime_extract.reference, PawnTokenCarrier)
+        return isinstance(self._validation_trace.reference, PawnTokenCarrier)
     
     @property
     def for_king_token_consumer(self) -> bool:
-        return isinstance(self._prime_extract.reference, KingTokenCarrier)
+        return isinstance(self._validation_trace.reference, KingTokenCarrier)
 

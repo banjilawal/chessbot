@@ -27,7 +27,7 @@ from util import LoggingLevelRouter
 class BoardValidator(ModelValidator[Board]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a BoardCarrier and its contents are safe to use.
@@ -240,7 +240,7 @@ class BoardValidator(ModelValidator[Board]):
             )
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         # The client wants a safe Board.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             payload = BoardCarrier(model=model)
             return ValidationResult.success(payload)
         # Otherwise, the client is a BoardBuilder that needs a Blueprint.

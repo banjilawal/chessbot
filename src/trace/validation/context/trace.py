@@ -34,7 +34,7 @@ class ContextTrace(ValidationTrace[T], ABC, Generic[T]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

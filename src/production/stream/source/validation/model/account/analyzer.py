@@ -11,16 +11,19 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import ValidationResult
+from artifcat import AccountTraceAnalysis, ValidationResult
 from assurance import AccountLayerToolkit
 from bootstrap import AccountValidationLoader
 from domain import Account
-from production import AccountTraceAnalysis, AccountTrace, ValidationTraceAnalyzer
+from err.null.transit.carrier.model.player import AccountCarrierNullException
+from production import ModelValidationTracer
+from trace import AccountTrace
+from transit import AccountCarrier
 from util import LoggingLevelRouter
 
 
-class AccountValidationTraceAnalyzer(
-    ValidationTraceAnalyzer[
+class AccountTrace r(
+    ModelValidationTracer[
         Account
     ]
 ):
@@ -30,16 +33,16 @@ class AccountValidationTraceAnalyzer(
 
     Responsibilities:
         1.  Runs safety checks on Account super class, then send a 
-            RootAccountEnvelope for additional processing.
+            AccountTraceAnalysis for additional processing.
 
     Attributes:
         loader: AccountLoader
 
     Provides:
-        -   def execute(candidate: Any) -> ValidationResult[RootAccountEnvelope]
+        -   def execute(candidate: Any) -> ValidationResult[AccountTraceAnalysis]
 
     Super Class:
-        EnvelopeSource
+        ValidationSource
     """
     
     def __init__(
@@ -71,13 +74,13 @@ class AccountValidationTraceAnalyzer(
                     -   The Loader fails.
                     -   Account, Formation, Deployment, id, or HomeTeam are flagged.
                     -   The position_table_generator fails.
-            2.  Otherwise, send a RootAccountEnvelope in the success result.
+            2.  Otherwise, send a AccountTraceAnalysis in the success result.
         Args:
             candidate: Any
         Returns:
-           ValidationResult[RootAccountEnvelope]
+           ValidationResult[AccountTraceAnalysis]
         Raises:
-            RootAccountEnvelopeSourceException
+            AccountTrace rException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -86,28 +89,44 @@ class AccountValidationTraceAnalyzer(
         if bootstrap.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                AccountEnvelopeSourceException(
+                AccountTrace rException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountEnvelopeSourceException.MSG,
-                    err_code=AccountEnvelopeSourceException.ERR_CODE,
+                    msg=AccountTrace rException.MSG,
+                    err_code=AccountTrace rException.ERR_CODE,
                     ex=bootstrap.exception,
                 )
             )
         # --- Get the Trace and Blueprint for additional processing. ---#
-        prime_extract = cast(AccountTrace, bootstrap.payload)
-        reference = prime_extract.reference
-        blueprint = reference.extract_blueprint()
-        
-        # Handle the case that the blueprint is null
-        if blueprint is None:
+        validation_trace = cast(AccountTrace, bootstrap.payload)
+        carrier_validation = self.toolkit.priming_validator.execute(
+            candidate=validation_trace.reference,
+            target_model=AccountCarrier,
+            null_exception=AccountCarrierNullException()
+        )
+        if carrier_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                AccountEnvelopeSourceException(
+                AccountTrace rException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountEnvelopeSourceException.MSG,
-                    err_code=AccountEnvelopeSourceException.ERR_CODE,
+                    msg=AccountTrace rException.MSG,
+                    err_code=AccountTrace rException.ERR_CODE,
+                    ex=carrier_validation.exception,
+                )
+            )
+        reference = cast(AccountCarrier, carrier_validation.payload)
+        fingerprint = reference.extract_blueprint()
+        
+        # Handle the case that the blueprint is null
+        if fingerprint is None:
+            # Send the exception chain on failure.
+            return ValidationResult.failure(
+                AccountTrace rException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=AccountTrace rException.MSG,
+                    err_code=AccountTrace rException.ERR_CODE,
                     ex=AccountCarrierEmptyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -118,8 +137,8 @@ class AccountValidationTraceAnalyzer(
             )
         # --- PROCESS_THE_ID_ATTRIBUTE. ---#
         id_validation = self.toolkit.blueprint_id_extractor.execute(
-            candidate=blueprint,
-            blueprint_owner_name=blueprint.domain_class_name,
+            candidate=fingerprint,
+            blueprint_owner_name=fingerprint.domain_class_name,
             blueprint_type=self.toolkit.types.blueprint,
             blueprint_null_exception=self.toolkit.nulls.blueprint,
         )
@@ -127,22 +146,23 @@ class AccountValidationTraceAnalyzer(
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                AccountEnvelopeSourceException(
+                AccountTrace rException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountEnvelopeSourceException.MSG,
-                    err_code=AccountEnvelopeSourceException.ERR_CODE,
+                    msg=AccountTrace rException.MSG,
+                    err_code=AccountTrace rException.ERR_CODE,
                     ex=id_validation.exception,
                 )
             )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         id = cast(int, id_validation.payload)
+        trace = AccountTrace(reference=reference)
         
         # --- SEND_THE_WORK_PRODUCT. ---#
-        envelope = AccountTraceAnalysis(
+        trace_analysis = AccountTraceAnalysis(
             id=id,
-            prime_extract=prime_extract,
+            validation_trace=trace,
         )
-        return ValidationResult.success(envelope)
+        return ValidationResult.success(trace_analysis)
 
     

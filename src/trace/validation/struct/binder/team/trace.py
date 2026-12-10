@@ -31,7 +31,7 @@ class TeamBinderTrace(BinderValidationTrace[TeamBinder]):
     Provides:
 
     Super Class:
-        BinderConsumable
+        BinderValidationTrace
     """
 
     def __init__(

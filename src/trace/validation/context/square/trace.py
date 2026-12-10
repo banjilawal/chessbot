@@ -31,7 +31,7 @@ class SquareContextTrace(ContextTrace[SquareContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

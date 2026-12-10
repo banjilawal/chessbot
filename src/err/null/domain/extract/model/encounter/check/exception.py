@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# CHECK_ENEMY_KING_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# CHECK_ENEMY_KING_VALIDATION_TRACE_NULL_ERROR #======================#
     "CheckAttackConsumableNullException",
 ]
 
-# ======================# CHECK_ENEMY_KING_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# CHECK_ENEMY_KING_VALIDATION_TRACE_NULL_ERROR #======================#
 class CheckAttackConsumableNullException(AttackConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class CheckAttackConsumableNullException(AttackConsumableNullException):
         AttackConsumableNullException
     """
     MSG = "CheckEnemyKingConsumable cannot be null"
-    ERR_CODE = "CHECK_ENEMY_KING_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "CHECK_ENEMY_KING_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

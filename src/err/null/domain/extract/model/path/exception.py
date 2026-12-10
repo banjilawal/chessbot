@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# PATH_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# PATH_VALIDATION_TRACE_NULL_ERROR #======================#
     "PathConsumableNullException",
 ]
 
-# ======================# PATH_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# PATH_VALIDATION_TRACE_NULL_ERROR #======================#
 class PathConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class PathConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "PathConsumable cannot be null"
-    ERR_CODE = "PATH_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "PATH_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

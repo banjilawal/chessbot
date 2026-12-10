@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class ParticipationBuildDispatcher(ChartBuildDispatcher[Participation]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a Participation instance is certified safe, reliable, and consistent before use.

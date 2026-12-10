@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from domain import CheckmateEncounter, CheckmateEncounterContextBlueprint, EncounterContextConsumable
+from domain import CheckmateEncounter, CheckmateEncounterContextBlueprint, EncounterContextValidationTrace
 from transit import CheckmateEncounterContextCarrier
 
 
-class CheckmateEncounterContextConsumable(EncounterContextConsumable[CheckmateEncounterContext]):
+class CheckmateEncounterContextValidationTrace(EncounterContextValidationTrace[CheckmateEncounterContext]):
     """
     Role
         - Data Holder
@@ -30,7 +30,7 @@ class CheckmateEncounterContextConsumable(EncounterContextConsumable[CheckmateEn
     Provides:
 
     Super Class:
-        EncounterContextConsumable
+        EncounterContextValidationTrace
     """
 
     def __init__(

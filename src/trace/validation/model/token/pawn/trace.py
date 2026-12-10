@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/token/pawn/trace.py
+# src/trace/validation/model/token/pawn/trace.py
 
 """
-Module: trace.validation.validation.model.token.pawn.trace
+Module: trace.validation.model.token.pawn.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -31,7 +31,7 @@ class PawnTokenTrace(TokenTrace[PawnToken]):
     Provides:
 
     Super Class:
-        TokenConsumable
+        TokenValidationTrace
     """
 
     def __init__(

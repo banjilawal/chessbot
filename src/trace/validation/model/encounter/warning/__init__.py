@@ -1,13 +1,13 @@
-# src/trace/validation/validation/model/encounter/warning/__init__.py
+# src/trace/validation/model/encounter/warning/__init__.py
 
 """
-Module: trace.validation.validation.model.encounter.warning.__init__
+Module: trace.validation.model.encounter.warning.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRACE.VALIDATION.VALIDATION.MODEL.ENCOUNTER.WARNING PACKAGE ===========#
+# =========== TRACE.VALIDATION.MODEL.ENCOUNTER.WARNING PACKAGE ===========#
 
 # Packages
 

@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# BISHOP_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# BISHOP_VALIDATION_TRACE_NULL_ERROR #======================#
     "BishopConsumableNullException",
 ]
 
-# ======================# BISHOP_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# BISHOP_VALIDATION_TRACE_NULL_ERROR #======================#
 class BishopConsumableNullException(RankConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class BishopConsumableNullException(RankConsumableNullException):
         RankConsumableNullException
     """
     MSG = "BishopConsumable cannot be null"
-    ERR_CODE = "BISHOP_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "BISHOP_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

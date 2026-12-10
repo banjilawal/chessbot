@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SQUARE_REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# SQUARE_REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
     "SquareRegisterConsumableNullException",
 ]
 
-# ======================# SQUARE_REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# SQUARE_REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
 class SquareRegisterConsumableNullException(
     RegisterConsumableNullException
 ):
@@ -47,7 +47,7 @@ class SquareRegisterConsumableNullException(
         RegisterConsumableNullException
     """
     MSG = "SquareRegisterConsumable cannot be null"
-    ERR_CODE = "SQUARE_REGISTER_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "SQUARE_REGISTER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

@@ -1,15 +1,15 @@
-# src/trace/validation/validation/model/team/__init__.py
+# src/trace/validation/model/team/__init__.py
 
 """
-Module: trace.validation.validation.model.team.__init__
+Module: trace.validation.model.team.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRACE.VALIDATION.VALIDATION.MODEL.TEAM PACKAGE ===========#
+# =========== TRACE.VALIDATION.MODEL.TEAM PACKAGE ===========#
 
 # Packages
 
 # Module
-from .trace import TeamConsumable
+from .trace import TeamTrace

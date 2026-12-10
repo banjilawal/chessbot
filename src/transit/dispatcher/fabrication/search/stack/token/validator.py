@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 class TokenContextBuilder(StackContextBuilder[TokenSearchContext]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a TokenContext instance is safe before use.

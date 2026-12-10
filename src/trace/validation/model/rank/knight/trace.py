@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/rank/knight/trace.py
+# src/trace/validation/model/rank/knight/trace.py
 
 """
-Module: trace.validation.validation.model.rank.knight.trace
+Module: trace.validation.model.rank.knight.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,7 +15,7 @@ from domain import Knight, KnightBlueprint
 from transit import KnightCarrier
 
 
-class KnightConsumable(RankConsumable[Knight]):
+class KnightValidationTrace(RankValidationTrace[Knight]):
     """
     Role
         - Data Holder
@@ -30,7 +30,7 @@ class KnightConsumable(RankConsumable[Knight]):
     Provides:
 
     Super Class:
-        RankConsumable
+        RankValidationTrace
     """
 
     def __init__(

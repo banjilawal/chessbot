@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from domain import StalemateEncounter, StalemateEncounterContextBlueprint, EncounterContextConsumable
+from domain import StalemateEncounter, StalemateEncounterContextBlueprint, EncounterContextValidationTrace
 from transit import StalemateEncounterContextCarrier
 
 
-class StalemateEncounterContextConsumable(EncounterContextConsumable[StalemateEncounterContext]):
+class StalemateEncounterContextValidationTrace(EncounterContextValidationTrace[StalemateEncounterContext]):
     """
     Role
         - Data Holder
@@ -30,7 +30,7 @@ class StalemateEncounterContextConsumable(EncounterContextConsumable[StalemateEn
     Provides:
 
     Super Class:
-        EncounterContextConsumable
+        EncounterContextValidationTrace
     """
 
     def __init__(

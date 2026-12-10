@@ -22,7 +22,7 @@ from transit.dispatcher.fabrication import RegisterBuildDispatcher
 class VectorRegisterBuildDispatcher(RegisterBuildDispatcher[VectorRegister]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a VectorRegister instance is certified safe, reliable, and consistent before use.

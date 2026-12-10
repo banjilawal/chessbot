@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# ATTACK_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# ATTACK_VALIDATION_TRACE_NULL_ERROR #======================#
     "AttackConsumableNullException",
 ]
 
-# ======================# ATTACK_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# ATTACK_VALIDATION_TRACE_NULL_ERROR #======================#
 class AttackConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class AttackConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "AttackConsumable cannot be null"
-    ERR_CODE = "ATTACK_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "ATTACK_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

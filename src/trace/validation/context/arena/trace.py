@@ -30,7 +30,7 @@ class ArenaContextTrace(ContextTrace[ArenaContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

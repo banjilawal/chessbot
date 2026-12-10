@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/token/trace.py
+# src/trace/validation/model/token/trace.py
 
 """
-Module: trace.validation.validation.model.token.trace
+Module: trace.validation.model.token.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Generic, Optional, TypeVar, cast
 
 from domain import Token, TokenBlueprint
-from production import ModelValidationTrace
+from trace import ModelValidationTrace
 from transit import TokenCarrier
 
 T = TypeVar("T", bound="Token")
@@ -33,7 +33,7 @@ class TokenTrace(ModelValidationTrace[T], Generic[T]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
     
     def __init__(

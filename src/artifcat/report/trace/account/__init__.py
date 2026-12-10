@@ -14,4 +14,4 @@ from .human import *
 from .machine import *
 
 # Modules
-from .analysis import AccountValidationTraceAnalysis
+from .analysis import AccountTraceAnalysis

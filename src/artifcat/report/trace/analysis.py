@@ -14,7 +14,7 @@ from typing import Generic, TypeVar
 
 from artifcat import Report
 from domain import Model
-from production import ValidationTrace
+from trace import ValidationTrace
 
 T = TypeVar("T", bound="Model")
 

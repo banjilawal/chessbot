@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# KNIGHT_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# KNIGHT_VALIDATION_TRACE_NULL_ERROR #======================#
     "KnightConsumableNullException",
 ]
 
-# ======================# KNIGHT_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# KNIGHT_VALIDATION_TRACE_NULL_ERROR #======================#
 class KnightConsumableNullException(RankConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class KnightConsumableNullException(RankConsumableNullException):
         RankConsumableNullException
     """
     MSG = "KnightConsumable cannot be null"
-    ERR_CODE = "KNIGHT_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "KNIGHT_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

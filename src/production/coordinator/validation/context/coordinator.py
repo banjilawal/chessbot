@@ -13,7 +13,7 @@ from abc import ABC
 from typing import Any, Generic, TypeVar, cast
 
 from artifcat import ValidationResult
-from bootstrap import ContextValidationLoader
+from bootstrap import ContextValidationSource
 from domain import Context
 from transit import ContextCarrier, ContextValidationRouter
 from util import LoggingLevelRouter
@@ -30,7 +30,7 @@ class ContextValidationCoordinator(ValidationCoordinator[T], ABC, Generic[T]):
             safe to use.
 
     Attributes:
-        loader: ContextValidationLoader[T]
+        source: ContextValidationSource[T]
         router: ContextValidationRouter[T]
 
     Provides:
@@ -42,19 +42,19 @@ class ContextValidationCoordinator(ValidationCoordinator[T], ABC, Generic[T]):
     
     def __init__(
             self,
-            loader: ContextValidationLoader[T],
+            source: ContextValidationSource[T],
             router: ContextValidationRouter[T],
     ):
         """
         Args:
-            loader: ContextValidationLoader[T]
+            source: ContextValidationSource[T]
             router: ContextValidationRouter[T]
         """
-        super().__init__(loader=loader, router=router)
+        super().__init__(source=source, router=router)
     
     @property
-    def loader(self) -> AccountContextValidationLoader:
-        return cast(AccountContextValidationLoader, super().loader)
+    def source(self) -> AccountContextValidationSource:
+        return cast(AccountContextValidationSource, super().source)
     
     @property
     def router(self) -> AccountContextValidationRouter:

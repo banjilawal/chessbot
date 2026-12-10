@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# TEAM_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# TEAM_VALIDATION_TRACE_NULL_ERROR #======================#
     "TeamConsumableNullException",
 ]
 
-# ======================# TEAM_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# TEAM_VALIDATION_TRACE_NULL_ERROR #======================#
 class TeamConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class TeamConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "TeamConsumable cannot be null"
-    ERR_CODE = "TEAM_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "TEAM_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

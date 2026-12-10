@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# COORD_REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# COORD_REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
     "CoordRegisterConsumableNullException",
 ]
 
-# ======================# COORD_REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# COORD_REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
 class CoordRegisterConsumableNullException(
     RegisterConsumableNullException
 ):
@@ -47,7 +47,7 @@ class CoordRegisterConsumableNullException(
         RegisterConsumableNullException
     """
     MSG = "CoordRegisterConsumable cannot be null"
-    ERR_CODE = "COORD_REGISTER_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "COORD_REGISTER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

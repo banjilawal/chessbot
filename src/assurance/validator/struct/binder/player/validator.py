@@ -26,7 +26,7 @@ from util import IdFactory, LoggingLevelRouter
 class PlayerBinderValidator(BinderValidator[PlayerBinder]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null Entity.
@@ -147,7 +147,7 @@ class PlayerBinderValidator(BinderValidator[PlayerBinder]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe PlayerBinder.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = PlayerBinder(
                 white_player=entry[Archetype.WHITE],
                 black_player=entry[Archetype.BLACK],

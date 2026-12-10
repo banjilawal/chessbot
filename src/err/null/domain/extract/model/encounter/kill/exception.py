@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# KILL_ENEMY_COMBATANT_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# KILL_ENEMY_COMBATANT_VALIDATION_TRACE_NULL_ERROR #======================#
     "CombatantAttackConsumableNullException",
 ]
 
-# ======================# KILL_ENEMY_COMBATANT_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# KILL_ENEMY_COMBATANT_VALIDATION_TRACE_NULL_ERROR #======================#
 class CombatantAttackConsumableNullException(AttackConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class CombatantAttackConsumableNullException(AttackConsumableNullException):
         AttackConsumableNullException
     """
     MSG = "KillEnemyCombatantConsumable cannot be null"
-    ERR_CODE = "KILL_ENEMY_COMBATANT_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "KILL_ENEMY_COMBATANT_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

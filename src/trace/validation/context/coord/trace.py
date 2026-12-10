@@ -31,7 +31,7 @@ class CoordContextTrace(ContextTrace[CoordContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

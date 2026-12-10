@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/trace.py
+# src/trace/validation/model/trace.py
 
 """
-Module: trace.validation.validation.model.trace
+Module: trace.validation.model.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,7 +13,8 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar, cast
 
 from domain import Model, ModelBlueprint
-from production import ValidationTrace
+from trace import ValidationTrace
+from transit import ModelCarrier
 
 T = TypeVar("T", bound="Model")
 
@@ -32,7 +33,7 @@ class ModelValidationTrace(ValidationTrace[T], ABC, Generic[T]):
     Provides:
 
     Super Class:
-        Consumable
+        ValidationTrace
     """
 
     def __init__(

@@ -36,6 +36,6 @@ class NameContextInspector(ABC, Generic[T]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: ContextConsumable[T],
+            validation_trace: ContextConsumable[T],
     ) -> ValidationResult[ContextCarrier[T]]:
         pass

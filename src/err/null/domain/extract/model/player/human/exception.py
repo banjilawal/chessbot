@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# HUMAN_PLAYER_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# HUMAN_PLAYER_VALIDATION_TRACE_NULL_ERROR #======================#
     "HumanConsumableNullException",
 ]
 
-# ======================# HUMAN_PLAYER_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# HUMAN_PLAYER_VALIDATION_TRACE_NULL_ERROR #======================#
 class HumanConsumableNullException(PlayerConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class HumanConsumableNullException(PlayerConsumableNullException):
         PlayerConsumableNullException
     """
     MSG = "HumanPlayerConsumable cannot be null"
-    ERR_CODE = "HUMAN_PLAYER_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "HUMAN_PLAYER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

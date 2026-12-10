@@ -11,6 +11,6 @@ version: 0.0.2
 
 # Packages
 from .context import *
-from .envelope import *
+from .model import *
 
 # Modules

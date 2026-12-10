@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class ManeuverValidator(ModelValidator[Maneuver]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a ManeuverCarrier and its contents are safe to use.
@@ -205,7 +205,7 @@ class ManeuverValidator(ModelValidator[Maneuver]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Maneuver.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Maneuver(path=path, benefit=benefit, traveler=traveler)
             payload = ManeuverCarrier(model=model)
             return ValidationResult.success(payload)

@@ -14,7 +14,7 @@ from typing import Optional, cast
 
 
 
-class PawnTokenContextConsumable(TokenContextConsumable[PawnTokenContext]):
+class PawnTokenContextValidationTrace(TokenContextValidationTrace[PawnTokenContext]):
     """
     Role
         - Data Holder
@@ -29,7 +29,7 @@ class PawnTokenContextConsumable(TokenContextConsumable[PawnTokenContext]):
     Provides:
 
     Super Class:
-        TokenContextConsumable
+        TokenContextValidationTrace
     """
 
     def __init__(

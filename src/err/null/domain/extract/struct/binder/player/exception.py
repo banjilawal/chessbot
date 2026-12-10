@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# PLAYER_BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# PLAYER_BINDER_VALIDATION_TRACE_NULL_ERROR #======================#
     "PlayerBinderConsumableNullException",
 ]
 
-# ======================# PLAYER_BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# PLAYER_BINDER_VALIDATION_TRACE_NULL_ERROR #======================#
 class PlayerBinderConsumableNullException(
     BinderConsumableNullException
 ):
@@ -47,7 +47,7 @@ class PlayerBinderConsumableNullException(
         BinderConsumableNullException
     """
     MSG = "PlayerBinderConsumable cannot be null"
-    ERR_CODE = "PLAYER_BINDER_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "PLAYER_BINDER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

@@ -12,12 +12,12 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import (
-    KillEncounter, KillEncounterContextBlueprint, EncounterContextConsumable
+    KillEncounter, KillEncounterContextBlueprint, EncounterContextValidationTrace
 )
 from transit import KillEncounterContextCarrier
 
 
-class KillEncounterContextConsumable(EncounterContextConsumable[KillEncounterContext]):
+class KillEncounterContextValidationTrace(EncounterContextValidationTrace[KillEncounterContext]):
     """
     Role
         - Data Holder
@@ -32,7 +32,7 @@ class KillEncounterContextConsumable(EncounterContextConsumable[KillEncounterCon
     Provides:
 
     Super Class:
-        EncounterContextConsumable
+        EncounterContextValidationTrace
     """
 
     def __init__(

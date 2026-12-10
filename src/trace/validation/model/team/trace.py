@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/team/trace.py
+# src/trace/validation/model/team/trace.py
 
 """
-Module: trace.validation.validation.model.team.trace
+Module: trace.validation.model.team.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,11 +12,11 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import Team, TeamBlueprint
-from production import ModelValidationTrace
+from trace import ModelValidationTrace
 from transit import TeamCarrier
 
 
-class TeamConsumable(ModelValidationTrace[Team]):
+class TeamTrace(ModelValidationTrace[Team]):
     """
     Role
         - Data Holder
@@ -31,7 +31,7 @@ class TeamConsumable(ModelValidationTrace[Team]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

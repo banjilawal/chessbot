@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# BOARD_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# BOARD_VALIDATION_TRACE_NULL_ERROR #======================#
     "BoardConsumableNullException",
 ]
 
-# ======================# BOARD_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# BOARD_VALIDATION_TRACE_NULL_ERROR #======================#
 class BoardConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class BoardConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "BoardConsumable cannot be null"
-    ERR_CODE = "BOARD_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "BOARD_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

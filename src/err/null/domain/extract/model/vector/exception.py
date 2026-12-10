@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# VECTOR_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# VECTOR_VALIDATION_TRACE_NULL_ERROR #======================#
     "VectorConsumableNullException",
 ]
 
-# ======================# VECTOR_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# VECTOR_VALIDATION_TRACE_NULL_ERROR #======================#
 class VectorConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class VectorConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "VectorConsumable cannot be null"
-    ERR_CODE = "VECTOR_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "VECTOR_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

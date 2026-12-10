@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class TeamValidator(ModelValidator[Team]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a TeamCarrier and its contents are safe to use.
@@ -185,7 +185,7 @@ class TeamValidator(ModelValidator[Team]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Team.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Team(
                 id=id,
                 board=board,

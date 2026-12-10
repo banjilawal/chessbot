@@ -31,7 +31,7 @@ class SquareRegisterTrace(RegisterValidationTrace[SquareRegister]):
     Provides:
 
     Super Class:
-        RegisterConsumable
+        RegisterValidationTrace
     """
 
     def __init__(

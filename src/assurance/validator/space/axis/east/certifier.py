@@ -25,7 +25,7 @@ from util import LoggingLevelRouter
 class EastAxisRootChecker(AxisRootChecker[EastAxis]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a EastAxisBlueprint instance is certified safe, reliable, and consistent before use.

@@ -11,11 +11,15 @@ from __future__ import annotations
 
 from typing import cast
 
+from artifcat import AccountTraceAnalysis
 from domain import MachineAccount
-from production import AccountTraceAnalysis
 
 
-class MachineAccountTraceAnalysis(AccountTraceAnalysis[MachineAccount]):
+class MachineAccountTraceAnalysis(
+    AccountTraceAnalysis[
+        MachineAccount
+    ]
+):
     """
     Role
         -   Data Transfer
@@ -38,20 +42,20 @@ class MachineAccountTraceAnalysis(AccountTraceAnalysis[MachineAccount]):
             self,
             id: int,
             name: str,
-            prime_extract: MachineAccountConsumable,
+            validation_trace: MachineAccountConsumable,
     ):
         """
         Args:
             id: int
             name: str
-            prime_extract: MachineAccountConsumable
+            validation_trace: MachineAccountConsumable
         """
-        super().__init__(id=id, prime_extract=prime_extract)
+        super().__init__(id=id, validation_trace=validation_trace)
         self._name = name
     
     @property
-    def prime_extract(self) -> MachineAccountConsumable:
-        return cast(MachineAccountConsumable, super().prime_extract)
+    def validation_trace(self) -> MachineAccountConsumable:
+        return cast(MachineAccountConsumable, super().validation_trace)
     
     @property
     def name(self) -> str:

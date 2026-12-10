@@ -26,7 +26,7 @@ from util import LoggingLevelRouter
 class GameValidator(ModelValidator[Game]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a GameCarrier and its contents are safe to use.
@@ -196,7 +196,7 @@ class GameValidator(ModelValidator[Game]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
 
         # The client wants a safe Maneuver.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Game(id=id, arena=arena, binder=binder)
             payload = GameCarrier(model=model)
             return ValidationResult.success(payload)

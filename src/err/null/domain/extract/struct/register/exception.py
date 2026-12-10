@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
     "RegisterConsumableNullException",
 ]
 
-# ======================# REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
 class RegisterConsumableNullException(StructConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class RegisterConsumableNullException(StructConsumableNullException):
         StructConsumableNullException
     """
     MSG = "RegisterConsumable cannot be null"
-    ERR_CODE = "REGISTER_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "REGISTER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

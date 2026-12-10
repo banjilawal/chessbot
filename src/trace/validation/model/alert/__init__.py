@@ -1,15 +1,15 @@
-# src/trace/validation/validation/model/alert/__init__.py
+# src/trace/validation/model/alert/__init__.py
 
 """
-Module: trace.validation.validation.model.alert.__init__
+Module: trace.validation.model.alert.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRACE.VALIDATION.VALIDATION.MODEL.ALERT PACKAGE ===========#
+# =========== TRACE.VALIDATION.MODEL.ALERT PACKAGE ===========#
 
 # Packages
 
 # Module
-from .trace import AlertConsumable
+from .trace import AlertTrace

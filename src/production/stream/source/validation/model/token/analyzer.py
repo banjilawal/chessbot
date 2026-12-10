@@ -15,30 +15,30 @@ from artifcat import ValidationResult
 from bootstrap import TokenValidationLoader
 from domain import Footstep, Formation, HomeSquare, Team, Token, TokenDeployment
 from err import FormationNullException, TokenDeploymentNullException
-from production import ModelValidationTraceAnalyzer, TokenTraceAnalysis, TokenTrace
+from production import ModelModelValidationTracer, TokenTraceAnalysis, TokenTrace
 from request import FootstepValidationRequest, TeamValidationRequest
 from transit import FootstepCarrier, TeamCarrier
 
 from util import IdFactory, LoggingLevelRouter
 
 
-class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
+class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
     """
     Role
         -   Integrity, Consistency Maintenance
 
     Responsibilities:
         1.  Runs safety checks on Token super class, then send a 
-            RootTokenEnvelope for additional processing.
+            RootTokenValidation for additional processing.
 
     Attributes:
         loader: TokenLoader
 
     Provides:
-        -   def execute(candidate: Any) -> ValidationResult[RootTokenEnvelope]
+        -   def execute(candidate: Any) -> ValidationResult[RootTokenValidation]
 
     Super Class:
-        EnvelopeSource
+        ValidationSource
     """
     
     def __init__(
@@ -66,13 +66,13 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
                     -   The Loader fails.
                     -   Token, Formation, Deployment, id, or HomeTeam are flagged.
                     -   The position_table_generator fails.
-            2.  Otherwise, send a RootTokenEnvelope in the success result.
+            2.  Otherwise, send a RootTokenValidation in the success result.
         Args:
             candidate: Any
         Returns:
-           ValidationResult[RootTokenEnvelope]
+           ValidationResult[RootTokenValidation]
         Raises:
-            TokenEnvelopeSourceException
+            TokenValidationSourceException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -81,11 +81,11 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         if bootstrap.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                TokenEnvelopeSourceException(
+                TokenValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=TokenEnvelopeSourceException.MSG,
-                    err_code=TokenEnvelopeSourceException.ERR_CODE,
+                    msg=TokenValidationSourceException.MSG,
+                    err_code=TokenValidationSourceException.ERR_CODE,
                     ex=bootstrap.exception,
                 )
             )
@@ -98,11 +98,11 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                TokenEnvelopeSourceException(
+                TokenValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=TokenEnvelopeSourceException.MSG,
-                    err_code=TokenEnvelopeSourceException.ERR_CODE,
+                    msg=TokenValidationSourceException.MSG,
+                    err_code=TokenValidationSourceException.ERR_CODE,
                     ex=TokenCarrierEmptyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -122,11 +122,11 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                TokenEnvelopeSourceException(
+                TokenValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=TokenEnvelopeSourceException.MSG,
-                    err_code=TokenEnvelopeSourceException.ERR_CODE,
+                    msg=TokenValidationSourceException.MSG,
+                    err_code=TokenValidationSourceException.ERR_CODE,
                     ex=id_validation.exception,
                 )
             )
@@ -141,11 +141,11 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         if team_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                TokenEnvelopeSourceException(
+                TokenValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=TokenEnvelopeSourceException.MSG,
-                    err_code=TokenEnvelopeSourceException.ERR_CODE,
+                    msg=TokenValidationSourceException.MSG,
+                    err_code=TokenValidationSourceException.ERR_CODE,
                     ex=team_validation.exception,
                 )
             )
@@ -160,11 +160,11 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         if footstep_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                TokenEnvelopeSourceException(
+                TokenValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=TokenEnvelopeSourceException.MSG,
-                    err_code=TokenEnvelopeSourceException.ERR_CODE,
+                    msg=TokenValidationSourceException.MSG,
+                    err_code=TokenValidationSourceException.ERR_CODE,
                     ex=footstep_validation.exception,
                 )
             )
@@ -178,11 +178,11 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         if deployment_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                TokenEnvelopeSourceException(
+                TokenValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=TokenEnvelopeSourceException.MSG,
-                    err_code=TokenEnvelopeSourceException.ERR_CODE,
+                    msg=TokenValidationSourceException.MSG,
+                    err_code=TokenValidationSourceException.ERR_CODE,
                     ex=deployment_validation.exception,
                 )
             )
@@ -190,11 +190,11 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         if fingerprint.has_deployment_inconsistency:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                TokenEnvelopeSourceException(
+                TokenValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=TokenEnvelopeSourceException.MSG,
-                    err_code=TokenEnvelopeSourceException.ERR_CODE,
+                    msg=TokenValidationSourceException.MSG,
+                    err_code=TokenValidationSourceException.ERR_CODE,
                     ex=TokenDeploymentConsistencyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -213,11 +213,11 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         if formation_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                TokenEnvelopeSourceException(
+                TokenValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=TokenEnvelopeSourceException.MSG,
-                    err_code=TokenEnvelopeSourceException.ERR_CODE,
+                    msg=TokenValidationSourceException.MSG,
+                    err_code=TokenValidationSourceException.ERR_CODE,
                     ex=formation_validation.exception,
                 )
             )
@@ -229,11 +229,11 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         if home_detection.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                TokenEnvelopeSourceException(
+                TokenValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=TokenEnvelopeSourceException.MSG,
-                    err_code=TokenEnvelopeSourceException.ERR_CODE,
+                    msg=TokenValidationSourceException.MSG,
+                    err_code=TokenValidationSourceException.ERR_CODE,
                     ex=home_detection.exception,
                 )
             )
@@ -246,15 +246,15 @@ class TokenValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Token]):
         deployment = cast(TokenDeployment, deployment_validation.payload)
         
         # --- SEND_THE_WORK_PRODUCT. ---#
-        envelope = TokenTraceAnalysis(
+        validation = TokenTraceAnalysis(
             id=id,
             team=team,
             footstep=footstep,
             formation=formation,
             deployment=deployment,
             home_square=home_square,
-            prime_extract=extract,
+            validation_trace=extract,
         )
-        return ValidationResult.success(envelope)
+        return ValidationResult.success(validation)
 
     

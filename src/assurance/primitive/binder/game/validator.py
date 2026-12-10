@@ -32,7 +32,7 @@ from util import IdFactory, LoggingLevelRouter
 class GamePlayerArchetypeBinderValidator:
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a GamePlayerArchetypeBinder is safe to use.

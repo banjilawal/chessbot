@@ -32,7 +32,7 @@ class NodeValidationTrace(StructValidationTrace[T], Generic[T]):
     Provides:
 
     Super Class:
-        StructConsumable
+        StructValidationTrace
     """
 
     def __init__(

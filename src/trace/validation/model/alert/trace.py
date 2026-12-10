@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/alert/trace.py
+# src/trace/validation/model/alert/trace.py
 
 """
-Module: trace.validation.validation.model.alert.trace
+Module: trace.validation.model.alert.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,11 +12,11 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import Alert, AlertBlueprint
-from production import ModelValidationTrace
+from trace import ModelValidationTrace
 from transit import AlertCarrier
 
 
-class AlertConsumable(ModelValidationTrace[Alert]):
+class AlertTrace(ModelValidationTrace[Alert]):
     """
     Role
         - Data Holder
@@ -31,7 +31,7 @@ class AlertConsumable(ModelValidationTrace[Alert]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

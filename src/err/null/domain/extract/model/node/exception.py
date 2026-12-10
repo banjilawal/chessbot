@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NODE_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# NODE_VALIDATION_TRACE_NULL_ERROR #======================#
     "NodeConsumableNullException",
 ]
 
-# ======================# NODE_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# NODE_VALIDATION_TRACE_NULL_ERROR #======================#
 class NodeConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class NodeConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "NodeConsumable cannot be null"
-    ERR_CODE = "NODE_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "NODE_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

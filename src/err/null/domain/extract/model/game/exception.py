@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# GAME_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# GAME_VALIDATION_TRACE_NULL_ERROR #======================#
     "GameConsumableNullException",
 ]
 
-# ======================# GAME_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# GAME_VALIDATION_TRACE_NULL_ERROR #======================#
 class GameConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -44,7 +44,7 @@ class GameConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "GameConsumable cannot be null"
-    ERR_CODE = "GAME_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "GAME_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

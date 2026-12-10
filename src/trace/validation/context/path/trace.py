@@ -31,7 +31,7 @@ class PathContextTrace(ContextTrace[PathContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

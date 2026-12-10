@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# PAWN_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# PAWN_VALIDATION_TRACE_NULL_ERROR #======================#
     "PawnConsumableNullException",
 ]
 
-# ======================# PAWN_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# PAWN_VALIDATION_TRACE_NULL_ERROR #======================#
 class PawnConsumableNullException(RankConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class PawnConsumableNullException(RankConsumableNullException):
         RankConsumableNullException
     """
     MSG = "PawnConsumable cannot be null"
-    ERR_CODE = "PAWN_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "PAWN_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

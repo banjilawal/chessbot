@@ -34,7 +34,7 @@ class StructValidationTrace(ValidationTrace[T], ABC, Generic[T]):
     Provides:
 
     Super Class:
-        Consumable
+        ValidationTrace
     """
 
     def __init__(

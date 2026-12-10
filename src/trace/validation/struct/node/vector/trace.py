@@ -31,7 +31,7 @@ class VectorNodeTrace(NodeValidationTrace[VectorNode]):
     Provides:
 
     Super Class:
-        NodeConsumable
+        NodeValidationTrace
     """
 
     def __init__(

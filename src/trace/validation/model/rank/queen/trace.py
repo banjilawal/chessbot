@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/rank/queen/trace.py
+# src/trace/validation/model/rank/queen/trace.py
 
 """
-Module: trace.validation.validation.model.rank.queen.trace
+Module: trace.validation.model.rank.queen.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,7 +15,7 @@ from domain import Queen, QueenBlueprint
 from transit import QueenCarrier
 
 
-class QueenConsumable(RankConsumable[Queen]):
+class QueenValidationTrace(RankValidationTrace[Queen]):
     """
     Role
         - Data Holder
@@ -30,7 +30,7 @@ class QueenConsumable(RankConsumable[Queen]):
     Provides:
 
     Super Class:
-        RankConsumable
+        RankValidationTrace
     """
 
     def __init__(

@@ -31,7 +31,7 @@ class ManeuverContextTrace(ContextTrace[ManeuverContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

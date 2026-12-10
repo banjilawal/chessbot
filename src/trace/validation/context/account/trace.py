@@ -31,7 +31,7 @@ class AccountContextTrace(ContextTrace[AccountContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

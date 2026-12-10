@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class CoordValidator(ModelValidator[Coord]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a CoordCarrier and its contents are safe to use.
@@ -156,7 +156,7 @@ class CoordValidator(ModelValidator[Coord]):
         
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         # The client wants a safe Coord.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Coord(board=board, row=row, column=column)
             payload = CoordCarrier(model=model)
             return ValidationResult.success(payload)

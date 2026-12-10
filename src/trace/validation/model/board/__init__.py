@@ -1,15 +1,15 @@
-# src/trace/validation/validation/model/board/__init__.py
+# src/trace/validation/model/board/__init__.py
 
 """
-Module: trace.validation.validation.model.board.__init__
+Module: trace.validation.model.board.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRACE.VALIDATION.VALIDATION.MODEL.BOARD PACKAGE ===========#
+# =========== TRACE.VALIDATION.MODEL.BOARD PACKAGE ===========#
 
 # Packages
 
 # Module
-from .trace import BoardConsumable
+from .trace import BoardTrace

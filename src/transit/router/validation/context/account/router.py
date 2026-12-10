@@ -117,8 +117,8 @@ class AccountContextValidationRouter(
                     ex=bootstrap.exception,
                 )
             )
-        prime_extract = cast(AccountContextConsumable, bootstrap.payload)
-        fingerprint = prime_extract.reference.extract_blueprint()
+        validation_trace = cast(AccountContextConsumable, bootstrap.payload)
+        fingerprint = validation_trace.reference.extract_blueprint()
         
         if fingerprint is None:
             return ValidationResult.failure(
@@ -139,32 +139,32 @@ class AccountContextValidationRouter(
         if fingerprint.id is not None:
             result = self._id_inspector.execute(
                 candidate=fingerprint.id,
-                prime_extract=prime_extract,
+                validation_trace=validation_trace,
             )
         if fingerprint.firstname is not None:
             result = self._firstname_inspector.execute(
                 candidate=fingerprint.firstname,
-                prime_extract=prime_extract,
+                validation_trace=validation_trace,
             )
         if fingerprint.lastname is not None:
             result = self._lastname_inspector.execute(
                 candidate=fingerprint.lastname,
-                prime_extract=prime_extract,
+                validation_trace=validation_trace,
             )
         if fingerprint.email is not None:
             result = self._email_inspector.execute(
                 candidate=fingerprint.email,
-                prime_extract=prime_extract,
+                validation_trace=validation_trace,
             )
         if fingerprint.machine_name is not None:
             result = self._machine_name_inspector.execute(
                 candidate=fingerprint.machine_name,
-                prime_extract=prime_extract,
+                validation_trace=validation_trace,
             )
         if fingerprint.account_type is not None:
             result = self._account_type_inspector.execute(
                 candidate=fingerprint.account_type,
-                prime_extract=prime_extract,
+                validation_trace=validation_trace,
             )
         if result.is_failure:
             return ValidationResult.failure(

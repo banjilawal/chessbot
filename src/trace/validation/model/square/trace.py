@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/square/trace.py
+# src/trace/validation/model/square/trace.py
 
 """
-Module: trace.validation.validation.model.square.trace
+Module: trace.validation.model.square.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -31,7 +31,7 @@ class SquareTrace(ModelValidationTrace[Square]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

@@ -25,6 +25,7 @@ class ValidationService(Microservice[ValidationResult], ABC, Generic[T]):
     """
     Role
         -   Service
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Deliver either a safe DomainObject or Blueprint which can be used directly.

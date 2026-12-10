@@ -31,6 +31,7 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
         domain_null_exception: HumanAccountNullException
     
     Provides:
+        string_property_dict: Dict[str, str]
     
     Super Class:
         AccountBlueprint
@@ -78,7 +79,8 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
         return self._email
     
     @property
-    def names_dict(self) -> Dict[str, str]:
+    def string_property_dict(self) -> Dict[str, str]:
+        """Dict of firstname, lastname, email"""
         return {
             "firstname": self._firstname,
             "lastname": self._lastname,

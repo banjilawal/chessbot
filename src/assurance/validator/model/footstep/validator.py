@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class FootstepValidator(ModelValidator[Footstep]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a FootstepCarrier and its contents are safe to use.
@@ -134,7 +134,7 @@ class FootstepValidator(ModelValidator[Footstep]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Team.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Footstep(
                 position=position,
                 previous_position=previous_position,

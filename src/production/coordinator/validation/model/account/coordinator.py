@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
-from bootstrap import AccountValidationLoader
+from bootstrap import AccountValidationSource
 from domain import Account
 from production import AccountTrace, ModelValidationCoordinator
 from transit import AccountCarrier, AccountValidationRouter
@@ -27,14 +27,14 @@ class AccountValidationCoordinator(
 ):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure an AccountCarrier is safe to use.
 
     Attributes:
         router: AccountValidationRouter
-        loader: AccountValidationLoader
+        source: AccountValidationSource
 
     Provides:
         -   def execute(candidate: Any) -> ValidationResult[AccountCarrier]:
@@ -46,16 +46,16 @@ class AccountValidationCoordinator(
     def __init__(
             self,
             router: Optional[AccountValidationRouter] | None = None,
-            trace_analyzer: Optional[AccountValidationTraceAnalyzer] | None = None,
+            source: Optional[AccountTrace Analyzer] | None = None,
     ):
         """
         Args:
             router: Optional[AccountValidationRouter]
-             loader: Optional[AccountValidationLoader]
+             source: Optional[AccountValidationSource]
         """
         super().__init__(
             router=router or AccountValidationRouter(),
-            loader=loader or AccountValidationLoader(),
+            source=source or AccountValidationSource(),
         )
     
     @property
@@ -63,12 +63,12 @@ class AccountValidationCoordinator(
         return cast(AccountValidationRouter, super().router)
     
     @property
-    def loader(self) -> AccountValidationLoader:
-        return cast(AccountValidationLoader, super().loader)
+    def source(self) -> AccountValidationSource:
+        return cast(AccountValidationSource, super().source)
     
     @property
     def toolkit(self) -> AccountLayerToolkit:
-        return  self.loader.toolkit
+        return  self.source.toolkit
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[AccountCarrier]:
@@ -91,7 +91,7 @@ class AccountValidationCoordinator(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        bootstrap = self.loader.execute(candidate=candidate)
+        bootstrap = self.source.execute(candidate=candidate)
         if bootstrap.is_failure:
             return ValidationResult.failure(
                 AccountValidationCoordinatorException(

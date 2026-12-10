@@ -24,7 +24,7 @@ class HumanAccountCarrier(AccountCarrier[HumanAccount]):
         1.  Transport a hydrated HumanAccount or its Blueprint.
 
     Attributes:
-        has_model: bool
+        has_concrete: bool
         has_blueprint: bool
         entity: [HumanAccount|HumanAccountBlueprint]
 
@@ -35,21 +35,21 @@ class HumanAccountCarrier(AccountCarrier[HumanAccount]):
         HumanAccountCarrier
     """
     
-    _model: Optional[HumanAccount]
+    _concrete: Optional[HumanAccount]
     _blueprint: Optional[HumanAccountBlueprint]
     
     def __init__(
             self,
-            model: Optional[HumanAccount] | None = None,
+            concrete: Optional[HumanAccount] | None = None,
             blueprint: Optional[HumanAccountBlueprint] | None = None,
     ):
         """
         Args:
-            model: Optional[HumanAccount]
+            concrete: Optional[HumanAccount]
             blueprint: Optional[HumanAccountBlueprint]
         """
-        super().__init__()
-        self._model = model
+        super().__init__(concrete=concrete, blueprint=blueprint)
+        self._concrete = concrete
         self._blueprint = blueprint
     
     @property
@@ -57,15 +57,15 @@ class HumanAccountCarrier(AccountCarrier[HumanAccount]):
         if self.is_empty:
             return None
         if self.has_concrete_item:
-            return self._model
+            return self._concrete
         return self._blueprint
     
     @property
     def has_concrete_item(self) -> bool:
         return (
-                self._model is not None and
+                self._concrete is not None and
                 self._blueprint is None and
-                isinstance(self._model, HumanAccount)
+                isinstance(self._concrete, HumanAccount)
         )
     
     @property
@@ -79,11 +79,11 @@ class HumanAccountCarrier(AccountCarrier[HumanAccount]):
         if self.is_empty: return None
         if self.has_blueprint: return self._blueprint
         
-        model = cast(HumanAccount, self._model)
+        concrete = cast(HumanAccount, self._concrete)
         return HumanAccountBlueprint(
-            id=model.id,
-            firstname=model.firstname,
-            lastname=model.lastname
+            id=concrete.id,
+            firstname=concrete.firstname,
+            lastname=concrete.lastname
         )
     
     

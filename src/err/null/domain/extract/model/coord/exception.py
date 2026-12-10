@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# COORD_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# COORD_VALIDATION_TRACE_NULL_ERROR #======================#
     "CoordConsumableNullException",
 ]
 
-# ======================# COORD_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# COORD_VALIDATION_TRACE_NULL_ERROR #======================#
 class CoordConsumableNullException(ModelConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class CoordConsumableNullException(ModelConsumableNullException):
         ExtractConsumableNullException
     """
     MSG = "CoordConsumable cannot be null"
-    ERR_CODE = "COORD_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "COORD_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

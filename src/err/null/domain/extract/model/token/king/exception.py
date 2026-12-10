@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# KING_TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# KING_TOKEN_VALIDATION_TRACE_NULL_ERROR #======================#
     "KingTokenConsumableNullException",
 ]
 
-# ======================# KING_TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# KING_TOKEN_VALIDATION_TRACE_NULL_ERROR #======================#
 class KingTokenConsumableNullException(TokenConsumableNullException):
     """
     Role:
@@ -45,7 +45,7 @@ class KingTokenConsumableNullException(TokenConsumableNullException):
         TokenConsumableNullException
     """
     MSG = "KingTokenConsumable cannot be null"
-    ERR_CODE = "KING_TOKEN_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "KING_TOKEN_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

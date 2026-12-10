@@ -22,7 +22,7 @@ from transit.dispatcher.fabrication import BinderBuildDispatcher
 class TeamBinderBuildDispatcher(BinderBuildDispatcher[TeamBinder]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a TeamBinder instance is certified safe, reliable, and consistent before use.

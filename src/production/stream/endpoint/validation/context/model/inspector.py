@@ -23,7 +23,7 @@ T = TypeVar("T", bound="Context")
 class ContextInspector(ABC, Generic[T]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a ContextCarrier and its payload are safe to use.
@@ -34,7 +34,7 @@ class ContextInspector(ABC, Generic[T]):
     Provides:
         -   def execute(
                     candidate: Any,
-                    prime_extract: ContextConsumable,
+                    validation_trace: ContextConsumable,
             ) -> ValidationResult[ContextCarrier[T]]
 
     Super Class:
@@ -54,14 +54,14 @@ class ContextInspector(ABC, Generic[T]):
     def execute(
             self,
             candidate: Any,
-            prime_extract: ContextConsumable[T],
+            validation_trace: ContextConsumable[T],
     ) -> ValidationResult[ContextCarrier[T]]:
         """
         Assure a candidate is a safe Context to use or build.
 
         Args:
             candidate: Any
-            prime_extract: AccountContextConsumable
+            validation_trace: AccountContextConsumable
         Returns:
             ValidationResult[ContextCarrier[T]]
         Raises:

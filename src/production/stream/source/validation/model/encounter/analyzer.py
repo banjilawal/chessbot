@@ -16,29 +16,29 @@ from assurance import EncounterLayerToolkit
 from bootstrap import EncounterValidationLoader
 from config import NumericSetting
 from domain import Encounter, Maneuver, Square, Token
-from production import EncounterTrace, ModelValidationTraceAnalyzer, RootEncounterEnvelope
+from production import EncounterTrace, ModelModelValidationTracer, RootEncounterValidation
 from request import ManeuverValidationRequest, SquareValidationRequest, TokenValidationRequest
 from transit import ManeuverCarrier, SquareCarrier, TokenCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
-class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encounter]):
+class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter]):
     """
     Role
         -   Integrity, Consistency Maintenance
 
     Responsibilities:
         1.  Runs safety checks on Encounter super class, then send a 
-            RootEncounterEnvelope for additional processing.
+            RootEncounterValidation for additional processing.
 
     Attributes:
         loader: EncounterLoader
 
     Provides:
-        -   def execute(candidate: Any) -> ValidationResult[RootEncounterEnvelope]
+        -   def execute(candidate: Any) -> ValidationResult[RootEncounterValidation]
 
     Super Class:
-        RootEnvelopeSource
+        RootValidationSource
     """
     
     def __init__(
@@ -60,7 +60,7 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
         return self.loader.toolkit
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[RootEncounterEnvelope]:
+    def execute(self, candidate: Any) -> ValidationResult[RootEncounterValidation]:
         """
         Assure a candidate's properties are reference for an Encounter
 
@@ -70,13 +70,13 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
                     -   The Loader fails.
                     -   Token, Formation, Deployment, id, or HomeSquare are flagged.
                     -   The position_table_generator fails.
-            2.  Otherwise, send a RootEncounterEnvelope in the success result.
+            2.  Otherwise, send a RootEncounterValidation in the success result.
         Args:
             candidate: Any
         Returns:
-           ValidationResult[RootEncounterEnvelope]
+           ValidationResult[RootEncounterValidation]
         Raises:
-            RootEncounterEnvelopeSourceException
+            RootEncounterValidationSourceException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -85,28 +85,28 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
         if bootstrap.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                EncounterEnvelopeSourceException(
+                EncounterValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EncounterEnvelopeSourceException.MSG,
-                    err_code=EncounterEnvelopeSourceException.ERR_CODE,
+                    msg=EncounterValidationSourceException.MSG,
+                    err_code=EncounterValidationSourceException.ERR_CODE,
                     ex=bootstrap.exception,
                 )
             )
         # --- Get the Trace and Blueprint for additional processing. ---#
-        prime_extract = cast(EncounterTrace, bootstrap.payload)
-        reference = prime_extract.reference
+        validation_trace = cast(EncounterTrace, bootstrap.payload)
+        reference = validation_trace.reference
         blueprint = reference.extract_blueprint()
         
         # Handle the case that the blueprint is null
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                EncounterEnvelopeSourceException(
+                EncounterValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EncounterEnvelopeSourceException.MSG,
-                    err_code=EncounterEnvelopeSourceException.ERR_CODE,
+                    msg=EncounterValidationSourceException.MSG,
+                    err_code=EncounterValidationSourceException.ERR_CODE,
                     ex=EncounterCarrierEmptyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -126,11 +126,11 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                EncounterEnvelopeSourceException(
+                EncounterValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EncounterEnvelopeSourceException.MSG,
-                    err_code=EncounterEnvelopeSourceException.ERR_CODE,
+                    msg=EncounterValidationSourceException.MSG,
+                    err_code=EncounterValidationSourceException.ERR_CODE,
                     ex=id_validation.exception,
                 )
             )
@@ -145,11 +145,11 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
         if location_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                EncounterEnvelopeSourceException(
+                EncounterValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EncounterEnvelopeSourceException.MSG,
-                    err_code=EncounterEnvelopeSourceException.ERR_CODE,
+                    msg=EncounterValidationSourceException.MSG,
+                    err_code=EncounterValidationSourceException.ERR_CODE,
                     ex=location_validation.exception,
                 )
             )
@@ -164,11 +164,11 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
         if victim_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                EncounterEnvelopeSourceException(
+                EncounterValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EncounterEnvelopeSourceException.MSG,
-                    err_code=EncounterEnvelopeSourceException.ERR_CODE,
+                    msg=EncounterValidationSourceException.MSG,
+                    err_code=EncounterValidationSourceException.ERR_CODE,
                     ex=victim_validation.exception,
                 )
             )
@@ -183,11 +183,11 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
         if attacker_maneuver_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                EncounterEnvelopeSourceException(
+                EncounterValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EncounterEnvelopeSourceException.MSG,
-                    err_code=EncounterEnvelopeSourceException.ERR_CODE,
+                    msg=EncounterValidationSourceException.MSG,
+                    err_code=EncounterValidationSourceException.ERR_CODE,
                     ex=attacker_maneuver_validation.exception,
                 )
             )
@@ -201,11 +201,11 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
         if attacker_reward.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                EncounterEnvelopeSourceException(
+                EncounterValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EncounterEnvelopeSourceException.MSG,
-                    err_code=EncounterEnvelopeSourceException.ERR_CODE,
+                    msg=EncounterValidationSourceException.MSG,
+                    err_code=EncounterValidationSourceException.ERR_CODE,
                     ex=attacker_reward.exception,
                 )
             )
@@ -221,11 +221,11 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
         if victim == attacker:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                EncounterEnvelopeSourceException(
+                EncounterValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EncounterEnvelopeSourceException.MSG,
-                    err_code=EncounterEnvelopeSourceException.ERR_CODE,
+                    msg=EncounterValidationSourceException.MSG,
+                    err_code=EncounterValidationSourceException.ERR_CODE,
                     ex=TokenAttackingItselfException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -238,11 +238,11 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
         if victim.is_friend(attacker):
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                EncounterEnvelopeSourceException(
+                EncounterValidationSourceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EncounterEnvelopeSourceException.MSG,
-                    err_code=EncounterEnvelopeSourceException.ERR_CODE,
+                    msg=EncounterValidationSourceException.MSG,
+                    err_code=EncounterValidationSourceException.ERR_CODE,
                     ex=FriendlyFireAttackException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -252,14 +252,14 @@ class EncounterModelValidationTraceAnalyzer(ModelValidationTraceAnalyzer[Encount
                 )
             )
         # --- SEND_THE_WORK_PRODUCT. ---#
-        envelope = RootEncounterEnvelope(
+        validation = RootEncounterValidation(
             id=id,
             victim=victim,
             location=location,
             attacker_reward=attacker_reward,
             attacker_maneuver=attacker_maneuver,
-            prime_extract=prime_extract,
+            validation_trace=validation_trace,
         )
-        return ValidationResult.success(envelope)
+        return ValidationResult.success(validation)
 
     

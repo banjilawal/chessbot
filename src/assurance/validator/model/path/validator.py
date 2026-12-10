@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class PathValidator(ModelValidator[Path]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a PathCarrier and its contents are safe to use.
@@ -151,7 +151,7 @@ class PathValidator(ModelValidator[Path]):
         
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         # The client wants a safe Path.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Path(label=label, endpoints=endpoints)
             payload = PathCarrier(model=model)
             return ValidationResult.success(payload)

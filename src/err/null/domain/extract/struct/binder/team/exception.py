@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# TEAM_BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
+    # ======================# TEAM_BINDER_VALIDATION_TRACE_NULL_ERROR #======================#
     "TeamBinderConsumableNullException",
 ]
 
-# ======================# TEAM_BINDER_PRIME_EXTRACT_NULL_ERROR #======================#
+# ======================# TEAM_BINDER_VALIDATION_TRACE_NULL_ERROR #======================#
 class TeamBinderConsumableNullException(
     BinderConsumableNullException
 ):
@@ -47,7 +47,7 @@ class TeamBinderConsumableNullException(
         BinderConsumableNullException
     """
     MSG = "TeamBinderConsumable cannot be null"
-    ERR_CODE = "TEAM_BINDER_PRIME_EXTRACT_NULL_ERROR"
+    ERR_CODE = "TEAM_BINDER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

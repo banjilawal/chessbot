@@ -25,7 +25,7 @@ from util import LoggingLevelRouter
 class SouthwestQuadrantRootChecker(QuadrantRootChecker[SouthwestQuadrantBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a SouthwestQuadrants or their blueprints are certified safe, reliable, and consistent

@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from domain import EncounterWarning, EncounterWarningContextBlueprint, EncounterContextConsumable
+from domain import EncounterWarning, EncounterWarningContextBlueprint, EncounterContextValidationTrace
 from transit import EncounterWarningContextCarrier
 
 
-class EncounterWarningContextConsumable(EncounterContextConsumable[EncounterWarningContext]):
+class EncounterWarningContextValidationTrace(EncounterContextValidationTrace[EncounterWarningContext]):
     """
     Role
         - Data Holder
@@ -30,7 +30,7 @@ class EncounterWarningContextConsumable(EncounterContextConsumable[EncounterWarn
     Provides:
 
     Super Class:
-        EncounterContextConsumable
+        EncounterContextValidationTrace
     """
 
     def __init__(

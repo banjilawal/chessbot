@@ -28,7 +28,7 @@ class RootEncounterEnvelope(Envelope[Encounter]):
         location: Square
         attacker_reward: int
         attacker_maneuver: Maneuver
-        prime_extract: EncounterConsumable
+        validation_trace: EncounterConsumable
 
     Provides:
         for_kill_encounter_consumer: bool
@@ -53,7 +53,7 @@ class RootEncounterEnvelope(Envelope[Encounter]):
             location: Square,
             attacker_reward: int,
             attacker_maneuver: Maneuver,
-            prime_extract: EncounterConsumable,
+            validation_trace: EncounterConsumable,
     ):
         """
             id: int
@@ -61,9 +61,9 @@ class RootEncounterEnvelope(Envelope[Encounter]):
             location: Square
             attacker_reward: int
             attacker_maneuver: Maneuver
-            prime_extract: EncounterConsumable
+            validation_trace: EncounterConsumable
         """
-        super().__init__(prime_extract=prime_extract)
+        super().__init__(validation_trace=validation_trace)
         self._id = id
         self._victim = victim
         self._location = location
@@ -91,8 +91,8 @@ class RootEncounterEnvelope(Envelope[Encounter]):
         return self._attacker_maneuver
         
     @property
-    def prime_extract(self) -> EncounterConsumable:
-        return cast(EncounterConsumable, super().prime_extract)
+    def validation_trace(self) -> EncounterConsumable:
+        return cast(EncounterConsumable, super().validation_trace)
     
     @property
     def victim_is_combatant(self) -> bool:
@@ -110,19 +110,19 @@ class RootEncounterEnvelope(Envelope[Encounter]):
     
     @property
     def for_kill_encounter_consumer(self) -> bool:
-        return isinstance(self._prime_extract.reference, KillEncounterCarrier)
+        return isinstance(self._validation_trace.reference, KillEncounterCarrier)
     
     @property
     def for_checkmate_encounter_consumer(self) -> bool:
-        return isinstance(self._prime_extract.reference, CheckmateEncounterCarrier)
+        return isinstance(self._validation_trace.reference, CheckmateEncounterCarrier)
     
     @property
     def for_encounter_warning_consumer(self) -> bool:
-        return isinstance(self._prime_extract.reference, EncounterWarningCarrier)
+        return isinstance(self._validation_trace.reference, EncounterWarningCarrier)
     
     @property
     def for_stalemate_encounter_consumer(self) -> bool:
-        return isinstance(self._prime_extract.reference, StalemateEncounterCarrier)
+        return isinstance(self._validation_trace.reference, StalemateEncounterCarrier)
     
 
     

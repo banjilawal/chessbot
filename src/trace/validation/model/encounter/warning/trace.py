@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/encounter/warning/trace.py
+# src/trace/validation/model/encounter/warning/trace.py
 
 """
-Module: trace.validation.validation.model.encounter.warning.trace
+Module: trace.validation.model.encounter.warning.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -31,7 +31,7 @@ class EncounterWarningTrace(EncounterTrace[EncounterWarning]):
     Provides:
 
     Super Class:
-        EncounterConsumable
+        EncounterValidationTrace
     """
 
     def __init__(

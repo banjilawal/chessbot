@@ -23,7 +23,7 @@ from transit.dispatcher.fabrication import RegisterBuildDispatcher
 class SquareRegisterBuildDispatcher(RegisterBuildDispatcher[SquareRegister]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a SquareRegister instance is certified safe, reliable, and consistent before use.

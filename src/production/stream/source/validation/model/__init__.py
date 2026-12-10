@@ -16,4 +16,4 @@ from .square import *
 from .token import *
 
 # Modules
-from .analyzer import ModelTraceAnalyzer
+from .analyzer import ModelValidationTracer

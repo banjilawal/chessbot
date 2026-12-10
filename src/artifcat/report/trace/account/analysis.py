@@ -13,11 +13,12 @@ from typing import Generic, TypeVar, cast
 
 from artifcat import ValidationTraceAnalysis
 from domain import Account
+from trace import AccountTrace
 from transit import HumanAccountCarrier, MachineAccountCarrier
 
 T = TypeVar("T", bound="Account")
 
-class AccountValidationTraceAnalysis(
+class AccountTraceAnalysis(
     ValidationTraceAnalysis[T], 
     Generic[T]
 ):
@@ -44,12 +45,12 @@ class AccountValidationTraceAnalysis(
     def __init__(
             self,
             id: int,
-            validation_trace: AccountValidationTrace[T],
+            validation_trace: AccountTrace[T],
     ):
         """
         Args:
             id: int
-            validation_trace: AccountValidationTrace[T]
+            validation_trace: AccountTrace[T]
         """
         super().__init__(validation_trace=validation_trace)
         self._id = id
@@ -59,8 +60,8 @@ class AccountValidationTraceAnalysis(
         return self._id
     
     @property
-    def validation_trace(self) ->  AccountValidationTrace[T][T]:
-        return cast(AccountValidationTrace[T], super().validation_trace)
+    def validation_trace(self) ->   AccountTrace[T]:
+        return super().validation_trace
     
     @property
     def for_machine_account_consumer(self) -> bool:

@@ -31,7 +31,7 @@ class GameContextTrace(ContextTrace[GameContext]):
     Provides:
 
     Super Class:
-        ContextConsumable
+        ContextValidationTrace
     """
 
     def __init__(

@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/game/trace.py
+# src/trace/validation/model/game/trace.py
 
 """
-Module: trace.validation.validation.model.game.trace
+Module: trace.validation.model.game.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,11 +12,11 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import Game, GameBlueprint
-from production import ModelValidationTrace
+from trace import ModelValidationTrace
 from transit import GameCarrier
 
 
-class GameConsumable(ModelValidationTrace[Game]):
+class GameValidationTrace(ModelValidationTrace[Game]):
     """
     Role
         - Data Holder
@@ -31,7 +31,7 @@ class GameConsumable(ModelValidationTrace[Game]):
     Provides:
 
     Super Class:
-        ModelConsumable
+        ModelValidationTrace
     """
 
     def __init__(

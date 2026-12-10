@@ -12,7 +12,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
-from artifcat import ValidationResult
+from artifcat import ValidationResult, ValidationTraceAnalysis
 from assurance import ModelLayerToolkit
 from domain import Model
 from production import ValidationTrace
@@ -53,12 +53,12 @@ class ModelValidationRouter(ValidationRouter[T], ABC, Generic[T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, validation_trace: ValidationTrace[T]) -> ValidationResult[ModelCarrier[T]]:
+    def execute(self, trace_analysis: ValidationTraceAnalysis[T]) -> ValidationResult[ModelCarrier[T]]:
         """
         Args:
-            validation_trace: ValidationTrace[T]
+            trace_analysis: ValidationTraceAnalysis[T]
         Returns:
-            ValidationResult[ModelCarrier[T]]
+            ValidationResult[ValidationTraceAnalysis[T]
         Raises:
             ValidationRouterException
         """

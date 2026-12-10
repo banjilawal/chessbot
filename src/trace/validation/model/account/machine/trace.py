@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/account/machine/trace.py
+# src/trace/validation/model/account/machine/trace.py
 
 """
-Module: trace.validation.validation.model.account.machine.trace
+Module: trace.validation.model.account.machine.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import MachineAccount, MachineAccountBlueprint
-from production import AccountTrace
+from trace import AccountTrace
 from transit import MachineAccountCarrier
 
 
@@ -31,7 +31,7 @@ class MachineAccountTrace(AccountTrace[MachineAccount]):
     Provides:
 
     Super Class:
-        AccountConsumable
+        AccountTrace 
     """
 
     def __init__(

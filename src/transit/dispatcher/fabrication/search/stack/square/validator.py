@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 class SquareContextBuilder(StackContextBuilder[SquareSearchContext]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a SquareContext instance is safe before use.

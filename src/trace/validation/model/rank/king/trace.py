@@ -1,7 +1,7 @@
-# src/trace/validation/validation/model/rank/king/trace.py
+# src/trace/validation/model/rank/king/trace.py
 
 """
-Module: trace.validation.validation.model.rank.king.trace
+Module: trace.validation.model.rank.king.trace
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,7 +15,7 @@ from domain import King, KingBlueprint
 from transit import KingCarrier
 
 
-class KingConsumable(RankConsumable[King]):
+class KingValidationTrace(RankValidationTrace[King]):
     """
     Role
         - Data Holder
@@ -30,7 +30,7 @@ class KingConsumable(RankConsumable[King]):
     Provides:
 
     Super Class:
-        RankConsumable
+        RankValidationTrace
     """
 
     def __init__(
