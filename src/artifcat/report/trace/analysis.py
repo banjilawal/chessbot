@@ -9,40 +9,43 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from abc import ABC
 from typing import Generic, TypeVar
 
+from artifcat import Report
 from domain import Model
-from production import ValidationTrace, Analysis
+from production import ValidationTrace
 
 T = TypeVar("T", bound="Model")
 
-class TraceAnalysis(Analysis, Generic[T]):
+class ValidationTraceAnalysis(Report, ABC, Generic[T]):
     """
     Role
-        -   Consumable Data Analysis
+        -   Reporting
 
     Responsibilities:
         1.  Transient object which holds intermediate data refined during a multistage
             validation process.
             
     Attributes:
-        prime_extract: Consumable[T]
+        validation_trace: ValidationTrace[T]
 
     Provides:
 
     Super Class:
+        Report
     """
-    _prime_extract: ValidationTrace[T]
+    _validation_trace: ValidationTrace[T]
     
-    def __init__(self, prime_extract: ValidationTrace[T]):
+    def __init__(self, validation_trace: ValidationTrace[T]):
         """
         Args:
-            prime_extract: Consumable[T]
+             validation_trace: ValidationTrace[T]
         """
-        self._prime_extract = prime_extract
+        self._validation_trace = validation_trace
         
     @property
-    def prime_extract(self) -> ValidationTrace[T]:
-        return self._prime_extract
+    def validation_trace(self) -> ValidationTrace[T]:
+        return self._validation_trace
 
     

@@ -12,6 +12,5 @@ version: 0.0.2
 # Packages
 from .endpoint import *
 from .source import *
-from .trace import *
 
 # Modules

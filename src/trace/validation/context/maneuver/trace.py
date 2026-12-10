@@ -1,0 +1,55 @@
+# src/trace/validation/context/maneuver/trace.py
+
+"""
+Module: trace.validation.context.maneuver.trace
+Author: Banji Lawal
+Created: 2026-04-03
+version: 0.0.2
+"""
+
+from __future__ import annotations
+
+from typing import Optional, cast
+
+from domain import ManeuverContext
+from production import ContextTrace
+from transit import ManeuverContextCarrier
+
+
+class ManeuverContextTrace(ContextTrace[ManeuverContext]):
+    """
+    Role
+        - Data Holder
+
+    Responsibilities:
+        1.  Persist ContextBlueprint and ContextCarrier data for ManeuverValidator.
+
+    Attributes:
+        contextCarrier: ManeuverContextCarrier
+        blueprint: Optional[ManeuverContextBlueprint]
+
+    Provides:
+
+    Super Class:
+        ContextConsumable
+    """
+
+    def __init__(
+            self,
+            reference: ManeuverContextCarrier,
+            blueprint: Optional[ManeuverContextBlueprint] | None = None,
+    ):
+        """
+        Args:
+            reference: ManeuverContextCarrier
+            blueprint: Optional[ContextBlueprint[Maneuver]]
+        """
+        super().__init__(reference=reference, blueprint=blueprint)
+        
+    @property
+    def reference(self) -> ManeuverContextCarrier:
+        return cast(ManeuverContextCarrier, super().reference)
+    
+    @property
+    def blueprint(self) -> Optional[ManeuverContextBlueprint]:
+        return cast(ManeuverContextBlueprint, super().blueprint)

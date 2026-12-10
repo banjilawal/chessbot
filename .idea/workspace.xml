@@ -5,42 +5,133 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/report/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/coordinator/validation/coordinator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/validation/coordinator.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/coordinator/validation/model/account/coordinator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/validation/model/account/coordinator.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/analysis.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/account/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/account/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/account/human/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/account/human/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/account/human/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/account/human/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/account/machine/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/account/machine/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/account/machine/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/account/machine/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/encounter/envelope.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/encounter/envelope.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/square/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/square/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/token/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/token/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/token/combatant/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/token/combatant/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/analysis/validation/token/combatant/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/validation/token/combatant/analysis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/account/source.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/account/analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/encounter/source.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/encounter/analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/square/source.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/square/analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/token/source.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/token/analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/source.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/model/account/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/account/router.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/account/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/account/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/account/analysis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/report/trace/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/report/trace/analysis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/account/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/account/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/account/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/arena/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/arena/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/arena/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/board/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/board/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/board/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/coord/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/coord/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/coord/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/checkmate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/checkmate/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/checkmate/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/checkmate/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/kill/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/kill/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/kill/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/kill/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/stalemate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/stalemate/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/stalemate/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/stalemate/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/warning/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/warning/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/warning/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/encounter/warning/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/game/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/game/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/game/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/maneuver/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/maneuver/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/maneuver/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/path/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/path/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/path/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/path/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/player/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/player/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/player/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/square/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/square/home/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/square/home/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/square/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/square/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/team/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/team/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/team/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/combatant/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/combatant/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/combatant/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/combatant/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/king/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/king/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/king/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/king/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/pawn/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/pawn/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/pawn/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/token/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/vector/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/context/vector/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/context/vector/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/human/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/human/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/human/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/human/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/machine/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/machine/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/machine/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/machine/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/account/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/alert/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/alert/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/alert/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/alert/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/arena/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/arena/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/arena/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/board/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/board/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/board/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/coord/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/coord/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/coord/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/checkmate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/checkmate/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/checkmate/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/checkmate/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/kill/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/kill/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/kill/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/kill/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/stalemate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/stalemate/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/stalemate/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/stalemate/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/warning/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/warning/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/warning/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/encounter/warning/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/footstep/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/footstep/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/footstep/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/footstep/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/game/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/game/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/game/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/maneuver/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/maneuver/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/maneuver/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/path/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/path/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/path/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/path/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/player/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/player/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/player/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/bishop/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/bishop/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/bishop/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/bishop/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/king/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/king/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/king/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/king/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/knight/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/knight/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/knight/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/knight/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/pawn/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/pawn/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/pawn/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/queen/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/queen/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/queen/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/queen/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/rook/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/rook/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/rook/extract.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/rook/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/scalar/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/scalar/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/scalar/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/scalar/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/square/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/square/home/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/square/home/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/square/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/square/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/team/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/team/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/team/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/combatant/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/combatant/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/combatant/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/combatant/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/king/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/king/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/king/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/king/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/pawn/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/pawn/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/pawn/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/token/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/vector/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/model/vector/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/model/vector/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/binder/player/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/binder/player/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/binder/team/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/binder/team/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/binder/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/binder/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/node/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/node/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/node/vector/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/node/vector/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/coord/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/coord/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/square/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/square/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/vector/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/vector/resource.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/vector/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/struct/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/trace/validation/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/trace/validation/trace.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,60 +177,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000090770134" />
-      <entry key="S10" value="1.0001609859633296" />
-      <entry key="S30" value="1.1125268995664492" />
-      <entry key="S60" value="1.5806135301632982" />
-      <entry key="M2" value="2.319559493917081" />
-      <entry key="M5" value="3.1642911690892577" />
-      <entry key="M10" value="4.242787805421946" />
-      <entry key="M15" value="8.33356030798021" />
-      <entry key="M30" value="39.150798091319416" />
-      <entry key="H1" value="117.07529781774757" />
-      <entry key="H2" value="267.4704419283477" />
-      <entry key="H4" value="556.9121463909643" />
-      <entry key="D1" value="4679.76515296786" />
-      <entry key="W1" value="26940.11157873329" />
+      <entry key="MS500" value="1.0000036390954334" />
+      <entry key="S2" value="1.046084218491265" />
+      <entry key="S5" value="1.40377960833688" />
+      <entry key="S10" value="2.1172572895018638" />
+      <entry key="S30" value="4.8986135349321005" />
+      <entry key="S60" value="8.651371322694674" />
+      <entry key="M2" value="15.34948412689948" />
+      <entry key="M5" value="33.99027207587138" />
+      <entry key="M10" value="64.42675452755523" />
+      <entry key="M15" value="89.19052581657093" />
+      <entry key="M30" value="144.67224343567918" />
+      <entry key="H1" value="235.1747647412229" />
+      <entry key="H2" value="393.9204392646467" />
+      <entry key="H4" value="688.9740776043103" />
+      <entry key="D1" value="4796.808779327539" />
+      <entry key="W1" value="27071.81358780199" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.176944351940232E-233" />
-      <entry key="S10" value="3.430662256679112E-117" />
-      <entry key="S30" value="1.5082363837153203E-39" />
-      <entry key="S60" value="3.902277499392061E-20" />
-      <entry key="M2" value="2.1075266314143314E-10" />
-      <entry key="M5" value="1.7931944420178765E-4" />
-      <entry key="M10" value="0.02227689010310882" />
-      <entry key="M15" value="0.13600709646403164" />
-      <entry key="M30" value="1.054944536425281" />
-      <entry key="H1" value="3.2931840883468766" />
-      <entry key="H2" value="6.1675270048559945" />
-      <entry key="H4" value="9.449158175686591" />
-      <entry key="D1" value="60.50143590341839" />
-      <entry key="W1" value="750.8659734961344" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="1.0171982534107709E-178" />
+      <entry key="S30" value="4.6681552777182646E-60" />
+      <entry key="S60" value="2.1709813367894115E-30" />
+      <entry key="M2" value="1.5719619926245158E-15" />
+      <entry key="M5" value="1.594758670921069E-6" />
+      <entry key="M10" value="0.00210081764479297" />
+      <entry key="M15" value="0.028178471509844902" />
+      <entry key="M30" value="0.48018386021141235" />
+      <entry key="H1" value="2.2218000593655622" />
+      <entry key="H2" value="5.065887518157481" />
+      <entry key="H4" value="8.5637772096091" />
+      <entry key="D1" value="59.51746002884914" />
+      <entry key="W1" value="749.1091409470346" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9460576467255959" />
-      <entry key="MS500" value="0.9889709163809315" />
-      <entry key="S2" value="0.9972312513520695" />
-      <entry key="S5" value="0.9988915870999107" />
-      <entry key="S10" value="0.9995942718333379" />
-      <entry key="S30" value="1.1092641210253338" />
-      <entry key="S60" value="1.5724574897591523" />
-      <entry key="M2" value="2.3102817787988297" />
-      <entry key="M5" value="3.1583612724336976" />
-      <entry key="M10" value="4.260710190358126" />
-      <entry key="M15" value="8.464225243381682" />
-      <entry key="M30" value="40.193366998377385" />
-      <entry key="H1" value="120.34883693291383" />
-      <entry key="H2" value="273.6176647763266" />
-      <entry key="H4" value="566.3439322597904" />
-      <entry key="D1" value="4740.248245574715" />
-      <entry key="W1" value="27690.959168438665" />
+      <entry key="MS100" value="0.9592641193252643" />
+      <entry key="MS500" value="0.9917203197331466" />
+      <entry key="S2" value="1.0438460351359335" />
+      <entry key="S5" value="1.4023787694338794" />
+      <entry key="S10" value="2.116068942127719" />
+      <entry key="S30" value="4.897615759474969" />
+      <entry key="S60" value="8.650503169551357" />
+      <entry key="M2" value="15.348233696134331" />
+      <entry key="M5" value="33.98302467418876" />
+      <entry key="M10" value="64.41644007505852" />
+      <entry key="M15" value="89.20538220676269" />
+      <entry key="M30" value="145.13738069720986" />
+      <entry key="H1" value="237.37744663146876" />
+      <entry key="H2" value="398.96637346118143" />
+      <entry key="H4" value="697.5203786219842" />
+      <entry key="D1" value="4856.307892047525" />
+      <entry key="W1" value="27820.904344433944" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -197,11 +288,11 @@
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\coordinator\fabrication" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\report\trace" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\report" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\router\validation\model" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\interface\integrity" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\coordinator\fabrication" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -1020,7 +1111,7 @@
       <workItem from="1794227184139" duration="423082000" />
       <workItem from="1795669432848" duration="14110000" />
       <workItem from="1796666630451" duration="113771000" />
-      <workItem from="1796837372724" duration="18632000" />
+      <workItem from="1796837372724" duration="20613000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -2306,7 +2397,7 @@
           <option name="timeStamp" value="486" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/stream/trace/validation/__init__.py</url>
+          <url>file://$PROJECT_DIR$/src/trace/validation/__init__.py</url>
           <line>13</line>
           <option name="timeStamp" value="488" />
         </line-breakpoint>
@@ -2371,17 +2462,17 @@
           <option name="timeStamp" value="509" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/stream/trace/validation/model/vector/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/trace/validation/model/vector/trace.py</url>
           <line>11</line>
           <option name="timeStamp" value="511" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/stream/trace/validation/model/token/combatant/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/trace/validation/model/token/combatant/trace.py</url>
           <line>11</line>
           <option name="timeStamp" value="512" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/stream/trace/validation/model/game/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/trace/validation/model/game/trace.py</url>
           <line>11</line>
           <option name="timeStamp" value="513" />
         </line-breakpoint>
@@ -3510,17 +3601,17 @@
           <option name="timeStamp" value="811" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/stream/trace/validation/model/account/machine/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/trace/validation/model/account/machine/trace.py</url>
           <line>11</line>
           <option name="timeStamp" value="815" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/stream/trace/validation/struct/register/vector/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/trace/validation/struct/register/vector/trace.py</url>
           <line>11</line>
           <option name="timeStamp" value="816" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/production/stream/trace/validation/model/rank/king/resource.py</url>
+          <url>file://$PROJECT_DIR$/src/trace/validation/model/rank/king/trace.py</url>
           <line>11</line>
           <option name="timeStamp" value="818" />
         </line-breakpoint>
@@ -3569,6 +3660,11 @@
           <url>file://$PROJECT_DIR$/src/production/coordinator/validation/model/coordinator.py</url>
           <line>11</line>
           <option name="timeStamp" value="832" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/artifcat/report/trace/account/__init__.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="834" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
