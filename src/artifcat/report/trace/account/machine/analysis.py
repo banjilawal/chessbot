@@ -1,4 +1,4 @@
-# src/artifact/report/trace/account/machine/envelope.py
+# src/artifact/report/trace/account/machine/analysis.py
 
 """
 Module: artifact.report.trace.account.machine.analysis
@@ -13,6 +13,7 @@ from typing import cast
 
 from artifcat import AccountTraceAnalysis
 from domain import MachineAccount
+from trace import MachineAccountTrace
 
 
 class MachineAccountTraceAnalysis(
@@ -25,7 +26,7 @@ class MachineAccountTraceAnalysis(
         -   Data Transfer
 
     Responsibilities:
-        1.  Data from a RooAccountValidator forwarded to client validators.
+        1.  Data from a AccountValidator forwarded to client validators.
 
     Attributes:
         name: str
@@ -33,7 +34,7 @@ class MachineAccountTraceAnalysis(
     Provides:
 
     Super Class:
-        RootAccountTraceAnalysis
+        AccountTraceAnalysis
     """
     _id: int
     _name: str
@@ -42,20 +43,20 @@ class MachineAccountTraceAnalysis(
             self,
             id: int,
             name: str,
-            validation_trace: MachineAccountConsumable,
+            validation_trace: MachineAccountTrace,
     ):
         """
         Args:
             id: int
             name: str
-            validation_trace: MachineAccountConsumable
+            validation_trace: MachineAccountTrace
         """
         super().__init__(id=id, validation_trace=validation_trace)
         self._name = name
     
     @property
-    def validation_trace(self) -> MachineAccountConsumable:
-        return cast(MachineAccountConsumable, super().validation_trace)
+    def validation_trace(self) -> MachineAccountTrace:
+        return cast(MachineAccountTrace, super().validation_trace)
     
     @property
     def name(self) -> str:

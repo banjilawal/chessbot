@@ -19,8 +19,8 @@ from err import (
     RootEncounterModelNullException
 )
 from production import (
-    CheckmateEncounterModelConsumer, EncounterWarningModelConsumer,
-    KillEncounterModelConsumer
+    CheckmateEncounterTraceConsumer, EncounterWarningTraceConsumer,
+    KillEncounterTraceConsumer
 )
 from transit import EncounterCarrier, ModelValidationRouter, RootEncounterModel
 from util import LoggingLevelRouter
@@ -37,9 +37,9 @@ class EncounterValidationRouter(ModelValidationRouter[Encounter]):
 
     Attributes:
         toolkit: EncounterLayerToolkit
-        kill_consumer: KillEncounterModelConsumer
-        checkmate_consumer: CheckmateEncounterModelConsumer
-        encounter_warning_consumer: EncounterWarningModelConsumer
+        kill_consumer: KillEncounterTraceConsumer
+        checkmate_consumer: CheckmateEncounterTraceConsumer
+        encounter_warning_consumer: EncounterWarningTraceConsumer
 
     Provides:
         -   def execute(model: EncounterModel) -> ValidationResult[EncounterCarrier]
@@ -47,37 +47,37 @@ class EncounterValidationRouter(ModelValidationRouter[Encounter]):
     Super Class:
         ModelValidationRouter
     """
-    _kill_consumer: KillEncounterModelConsumer
-    _checkmate_consumer: CheckmateEncounterModelConsumer
-    _encounter_warning_consumer: EncounterWarningModelConsumer
+    _kill_consumer: KillEncounterTraceConsumer
+    _checkmate_consumer: CheckmateEncounterTraceConsumer
+    _encounter_warning_consumer: EncounterWarningTraceConsumer
     
     def __init__(
             self,
             toolkit: Optional[EncounterLayerToolkit]
                      | None = None,
-            kill_consumer: Optional[KillEncounterModelConsumer]
+            kill_consumer: Optional[KillEncounterTraceConsumer]
                            | None = None,
-            checkmate_consumer: Optional[CheckmateEncounterModelConsumer]
+            checkmate_consumer: Optional[CheckmateEncounterTraceConsumer]
                                 | None = None,
-            encounter_warning_consumer: Optional[EncounterWarningModelConsumer]
+            encounter_warning_consumer: Optional[EncounterWarningTraceConsumer]
                                         | None = None,
     ):
         """
         Args:
             toolkit: Optional[EncounterLayerToolkit]
-            kill_consumer: Optional[KillEncounterModelConsumer]
-            checkmate_consumer: Optional[CheckmateEncounterModelConsumer]
-            encounter_warning_consumer: Optional[EncounterWarningModelConsumer]
+            kill_consumer: Optional[KillEncounterTraceConsumer]
+            checkmate_consumer: Optional[CheckmateEncounterTraceConsumer]
+            encounter_warning_consumer: Optional[EncounterWarningTraceConsumer]
         """
         super().__init__(toolkit=toolkit or EncounterLayerToolkit())
         self._kill_consumer = (
-                kill_consumer or KillEncounterModelConsumer()
+                kill_consumer or KillEncounterTraceConsumer()
         )
         self._checkmate_consumer = (
-                checkmate_consumer or CheckmateEncounterModelConsumer()
+                checkmate_consumer or CheckmateEncounterTraceConsumer()
         )
         self._encounter_warning_consumer = (
-                encounter_warning_consumer or EncounterWarningModelConsumer()
+                encounter_warning_consumer or EncounterWarningTraceConsumer()
         )
     
     @property

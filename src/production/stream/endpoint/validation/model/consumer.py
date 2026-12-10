@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/consumer.py
+# src/production/stream/endpoint/validation/consumer.py
 
 """
-Module: production.stream.endpoint.envelope.consumer
+Module: production.stream.endpoint.validation.consumer
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -56,7 +56,7 @@ class TraceConsumer(ProductionEndpoint, ABC, Generic[T]):
         
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, trace_analysis: ValidationTraceAnalysis[T]) -> ValidationResult:
+    def execute(self, trace_analysis: ValidationTraceAnalysis[T]) -> ValidationResult[ModelCarrier[T]]:
         """
         Assure the subclass properties can assemble a safe subclass Carrier.
 

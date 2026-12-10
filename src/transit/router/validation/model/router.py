@@ -28,7 +28,7 @@ class ModelValidationRouter(ValidationRouter[T], ABC, Generic[T]):
         -   Integrity, Consistency Maintenance
 
     Responsibilities:
-        1.  Use Carrier type to route a ProductModel to a RootModelConsumer.
+        1.  Use Carrier type to route a ProductModel to a RootTraceConsumer.
 
     Attributes:
         toolkit: ModelLayerToolkit[T]

@@ -9,8 +9,8 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Generic, TypeVar
+from abc import ABC, abstractclassmethod, abstractmethod
+from typing import Any, Dict, Generic, TypeVar
 
 from artifcat import Report
 from domain import Model
@@ -47,5 +47,13 @@ class ValidationTraceAnalysis(Report, ABC, Generic[T]):
     @property
     def validation_trace(self) -> ValidationTrace[T]:
         return self._validation_trace
+    
+    @property
+    @abstractmethod
+    def verified_fields(self) -> Dict[str, Any]:
+        pass
+        
+        
+    
 
     

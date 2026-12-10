@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/account/machine/consumer.py
+# src/production/stream/endpoint/validation/account/machine/consumer.py
 
 """
-Module: production.stream.endpoint.envelope.account.machine.consumer
+Module: production.stream.endpoint.validation.account.machine.consumer
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -26,7 +26,7 @@ class MachineAccountTraceConsumer(
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure a MachineAccount covered by a RootSquareAccountTraceAnalysis is safe.
+        1.  Assure a MachineAccount covered by a SquareAccountTraceAnalysis is safe.
 
     Attributes:
         toolkit: AccountLayerToolkit
@@ -55,7 +55,7 @@ class MachineAccountTraceConsumer(
             1.  Send an exception chain in the ValidationResult if any of the
                 following occur.
                     -   The consumer cannot be primed.
-                    -   The envelope is not meant for the consumer. 
+                    -   The traceAnalysis is not meant for the consumer. 
                     -   the victim is a KingToken.
                     -   The location is not consistent.
             2.  Otherwise, Send a Carrier with the correct type of payload in
@@ -69,7 +69,7 @@ class MachineAccountTraceConsumer(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the envelope cannot be primed.
+        # Handle the traceAnalysis cannot be primed.
         priming = self._toolkit.priming_validator.execute(
             candidate=trace_analysis,
             target_model=AccountTraceAnalysis,
@@ -103,29 +103,13 @@ class MachineAccountTraceConsumer(
                     )
                 )
             )
-        analysis = analysis.validation_trace
-        reference = analysis.reference
-        fingerprint = reference.extract_blueprint()
-        if fingerprint is None:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                MachineAccountTraceConsumerException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=MachineAccountTraceConsumerException.MSG,
-                    err_code=MachineAccountTraceConsumerException.ERR_CODE,
-                    ex=AccountCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=AccountCarrierEmptyException.MSG,
-                        err_code=AccountCarrierEmptyException.ERR_CODE,
-                    )
-                )
-            )
-        name_validation = self.toolkit.identity_service.validate_name(
-            candidate=fingerprint.name
+        # --- Extract the downstream trace elements for validation. ---#
+        machine_name = analysis.name
+
+        validation = self.toolkit.identity_service.validate_name(
+            candidate=machine_name
         )
-        if name_validation.is_failure:
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 MachineAccountTraceConsumerException(
@@ -133,12 +117,12 @@ class MachineAccountTraceConsumer(
                     cls_name=self.__class__.__name__,
                     msg=MachineAccountTraceConsumerException.MSG,
                     err_code=MachineAccountTraceConsumerException.ERR_CODE,
-                    ex=name_validation.exception,
+                    ex=validation.exception,
                 )
             )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         id = analysis.id
-        name = cast(str, name_validation.payload)
+        name = cast(str, validation.payload)
         
         # --- Forward the appropriate work product to the caller. ---#
         if analysis.recipient_wants_concrete:

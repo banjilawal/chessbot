@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from assurance import TokenLayerToolkit
 from domain import Token
 from err import TokenModelNullException, TokenValidationRouteMissingException, TokenValidationRouterException
-from production import CombatantTokenModelConsumer, KingTokenModelConsumer, PawnTokenModelConsumer
+from production import CombatantTokenTraceConsumer, KingTokenTraceConsumer, PawnTokenTraceConsumer
 from transit import ModelValidationRouter, TokenCarrier, TokenModel
 from util import LoggingLevelRouter
 
@@ -31,9 +31,9 @@ class TokenValidationRouter(ModelValidationRouter[Token]):
 
     Attributes:
         toolkit: TokenLayerToolkit
-        pawn_consumer: PawnTokenModelConsumer
-        king_consumer: KingTokenModelConsumer
-        combatant_consumer: CombatantTokenModelConsumer
+        pawn_consumer: PawnTokenTraceConsumer
+        king_consumer: KingTokenTraceConsumer
+        combatant_consumer: CombatantTokenTraceConsumer
 
     Provides:
         -   def execute(model: TokenModel) -> ValidationResult[TokenCarrier]
@@ -41,28 +41,28 @@ class TokenValidationRouter(ModelValidationRouter[Token]):
     Super Class:
         ModelValidationRouter
     """
-    _pawn_consumer: PawnTokenModelConsumer
-    _king_consumer: KingTokenModelConsumer
-    _combatant_consumer: CombatantTokenModelConsumer
+    _pawn_consumer: PawnTokenTraceConsumer
+    _king_consumer: KingTokenTraceConsumer
+    _combatant_consumer: CombatantTokenTraceConsumer
     
     def __init__(
             self,
             toolkit: Optional[TokenLayerToolkit] | None = None,
-            pawn_consumer: Optional[PawnTokenModelConsumer] | None = None,
-            king_consumer: Optional[KingTokenModelConsumer] | None = None,
-            combatant_consumer: Optional[CombatantTokenModelConsumer] | None = None,
+            pawn_consumer: Optional[PawnTokenTraceConsumer] | None = None,
+            king_consumer: Optional[KingTokenTraceConsumer] | None = None,
+            combatant_consumer: Optional[CombatantTokenTraceConsumer] | None = None,
     ):
         """
         Args:
-            pawn_consumer: Optional[PawnTokenModelConsumer]
-            king_consumer: Optional[KingTokenModelConsumer]
-            combatant_consumer: Optional[CombatantTokenModelConsumer]
+            pawn_consumer: Optional[PawnTokenTraceConsumer]
+            king_consumer: Optional[KingTokenTraceConsumer]
+            combatant_consumer: Optional[CombatantTokenTraceConsumer]
             toolkit: Optional[TokenLayerToolkit]
         """
         super().__init__(toolkit=toolkit or TokenLayerToolkit())
-        self._pawn_consumer = pawn_consumer or PawnTokenModelConsumer()
-        self._king_consumer = king_consumer or KingTokenModelConsumer()
-        self._combatant_consumer = combatant_consumer or CombatantTokenModelConsumer()
+        self._pawn_consumer = pawn_consumer or PawnTokenTraceConsumer()
+        self._king_consumer = king_consumer or KingTokenTraceConsumer()
+        self._combatant_consumer = combatant_consumer or CombatantTokenTraceConsumer()
 
     
     @property

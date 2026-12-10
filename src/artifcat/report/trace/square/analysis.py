@@ -1,4 +1,4 @@
-# src/artifact/report/trace/square/envelope.py
+# src/artifact/report/trace/square/analysis.py
 
 """
 Module: artifact.report.trace.square.analysis
@@ -9,20 +9,21 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import Any, Dict, Optional, cast
 
+from artifcat import ValidationTraceAnalysis
 from domain import Coord, Square, SquareState, Token
-from production import TraceAnalysis, SquareTrace
+from trace import SquareTrace
 from transit import HomeSquareCarrier
 
 
-class SquareTraceAnalysis(TraceAnalysis[Square]):
+class SquareTraceAnalysis(ValidationTraceAnalysis[Square]):
     """
     Role
         -   Data Transfer
 
     Responsibilities:
-        1.  Data from a RootSquareValidator forwarded to client validators.
+        1.  Data from a SquareValidator forwarded to client validators.
 
     Attributes:
         id: int
@@ -37,7 +38,7 @@ class SquareTraceAnalysis(TraceAnalysis[Square]):
         for_public_square_consumer: bool
 
     Super Class:
-        Envelope
+        ValidationTraceAnalysis
     """
     _id: int
     _name: str
@@ -102,5 +103,15 @@ class SquareTraceAnalysis(TraceAnalysis[Square]):
     @property
     def for_public_square_consumer(self) -> bool:
         return self.for_home_square_consumer
+    
+    @property
+    def verified_fields(self) -> Dict[str, Any]:
+        return {
+            "id": self._id,
+            "name:": self._name,
+            "coord": self._coord,
+            "state": self._state,
+            "occupant": self._occupant,
+        }
     
 

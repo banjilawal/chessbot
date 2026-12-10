@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/encounter/consumer.py
+# src/production/stream/endpoint/validation/encounter/consumer.py
 
 """
-Module: production.stream.endpoint.envelope.encounter.consumer
+Module: production.stream.endpoint.validation.encounter.consumer
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,7 +15,7 @@ from typing import Generic, Optional, TypeVar, cast
 from artifcat import ValidationResult
 from assurance import EncounterLayerToolkit, TraceConsumer
 from domain import Encounter
-from transit import EncounterCarrier, RootEncounterEnvelope
+from transit import EncounterCarrier, EncounterTraceAnalysis
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Encounter")
@@ -27,13 +27,13 @@ class EncounterTraceConsumer(TraceConsumer[T], ABC, Generic[T]):
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure an Encounter covered by a RootEncounerEnvelope is safe.
+        1.  Assure an Encounter covered by a EncounterTraceAnalysisTraceAnalysis is safe.
 
     Attributes:
         toolkit: EncounterLayerToolkit
 
     Provides:
-        -   def execute(trace_analysis: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]
+        -   def execute(trace_analysis: EncounterTraceAnalysis) -> ValidationResult[EncounterCarrier]
 
     Super Class:
         TraceConsumer
@@ -50,5 +50,5 @@ class EncounterTraceConsumer(TraceConsumer[T], ABC, Generic[T]):
 
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, trace_analysis: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]:
+    def execute(self, trace_analysis: EncounterTraceAnalysis) -> ValidationResult[EncounterCarrier]:
         pass

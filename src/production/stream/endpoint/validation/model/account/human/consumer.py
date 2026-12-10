@@ -35,7 +35,7 @@ class HumanAccountTraceConsumer(
 
     Provides:
         -   def execute(
-                        validation_trace: RootHumanAccountTrace
+                        validation_trace: HumanAccountTrace
             ) -> ValidationResult[HumanAccountCarrier]
 
     Super Class:
@@ -105,34 +105,17 @@ class HumanAccountTraceConsumer(
                     )
                 )
             )
-        # --- Extract the trace elements. ---#
-        trace = analysis.validation_trace
-        reference = trace.reference
-        fingerprint = reference.extract_blueprint()
+        # --- Extract the downstream trace elements for validation. ---#
+        firstname = analysis.firstname
+        lastname = analysis.lastname
+        email = analysis.email
         
-        # Handle the case that the carrier is empty.
-        if fingerprint is None:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                HumanAccountTraceConsumerException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=HumanAccountTraceConsumerException.MSG,
-                    err_code=HumanAccountTraceConsumerException.ERR_CODE,
-                    ex=AccountCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=AccountCarrierEmptyException.MSG,
-                        err_code=AccountCarrierEmptyException.ERR_CODE,
-                    )
-                )
+        properties = []
+        for item in [firstname, lastname, email]:
+            validation = self.toolkit.identity_service.validate_name(
+                candidate=item
             )
-        property: Dict[str, str] = {}
-        for key in fingerprint.string_property_dict.keys():
-            name_validation = self.toolkit.identity_service.validate_name(
-                candidate=fingerprint.names_dict[key]
-            )
-            if name_validation.is_failure:
+            if validation.is_failure:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(
                     HumanAccountTraceConsumerException(
@@ -140,15 +123,15 @@ class HumanAccountTraceConsumer(
                         cls_name=self.__class__.__name__,
                         msg=HumanAccountTraceConsumerException.MSG,
                         err_code=HumanAccountTraceConsumerException.ERR_CODE,
-                        ex=name_validation.exception,
+                        ex=validation.exception,
                     )
                 )
-            property[key] = cast(str, name_validation.payload)
+            properties.append(cast(str, validation.payload))
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         id = analysis.id
-        firstname = property["firstname"]
-        lastname = property["lastname"]
-        email = property["email"]
+        firstname = properties[0]
+        lastname = properties[1]
+        email = properties[2]
         
         # --- Forward the appropriate work product to the caller. ---#
         if analysis.recipient_wants_concrete:

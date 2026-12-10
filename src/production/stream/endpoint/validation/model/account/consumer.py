@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/account/consumer.py
+# src/production/stream/endpoint/validation/account/consumer.py
 
 """
-Module: production.stream.endpoint.envelope.account.consumer
+Module: production.stream.endpoint.validation.account.consumer
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

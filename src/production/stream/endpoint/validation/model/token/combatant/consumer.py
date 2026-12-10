@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/token/combatant/consumer.py
+# src/production/stream/endpoint/validation/token/combatant/consumer.py
 
 """
-Module: production.stream.endpoint.envelope.token.combatant.consumer
+Module: production.stream.endpoint.validation.token.combatant.consumer
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,34 +11,30 @@ from __future__ import annotations
 
 from typing import cast
 
-from artifcat import ValidationResult
-from domain import CombatantReadiness, CombatantToken, CombatantTokenBlueprint, Token, TokenConsumable
-from err import (
-    CombatantReadinessNullException, CombatantTokenTraceConsumerException, TokenEnvelopeNullException,
-    TokenCarrierEmptyException,
-    TokenConsistencyException, TokenNullException, TokenValidationRouterException
-)
+from artifcat import TokenTraceAnalysis, ValidationResult
+from domain import CombatantToken
 from production import TokenTraceConsumer
-from transit import CombatantTokenCarrier, TokenEnvelope
 from util import LoggingLevelRouter
 
 
 class CombatantTokenTraceConsumer(
-    TokenTraceConsumer[CombatantToken]
+    TokenTraceConsumer[
+        CombatantToken
+    ]
 ):
     """
     Role
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure a CombatantToken covered by a RootTokenEnvelope is safe.
+        1.  Assure a CombatantToken covered by a TokenTraceAnalysis is safe.
 
     Attributes:
         toolkit: TokenLayerToolkit
 
     Provides:
         -   def execute(
-                    trace_analysis: RootTokenEnvelope
+                    trace_analysis: TokenTraceAnalysis
             ) -> ValidationResult[CombatantTokenCarrier]
 
     Super Class:
@@ -51,8 +47,8 @@ class CombatantTokenTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            trace_analysis: TokenEnvelope,
-    ) -> ValidationResult[CombatantTokenCarrier]:
+            trace_analysis: TokenTraceAnalysis,
+    ) -> ValidationResult:
         """
         Assure the properties can assemble a safe CombatantTokenCarrier.
 
@@ -60,13 +56,13 @@ class CombatantTokenTraceConsumer(
             1.  Send an exception chain in the ValidationResult if any of the
                 following occur.
                     -   The consumer cannot be primed.
-                    -   The envelope is not meant for the consumer. 
+                    -   The traceAnalysis is not meant for the consumer. 
                     -   the victim is a KingToken.
                     -   The location is not consistent.
             2.  Otherwise, Send a Carrier with the correct type of payload in
                 the success result.
         Args:
-             trace_analysis: RootTokenEnvelope
+             trace_analysis: TokenTraceAnalysis
         Returns:
             ValidationResult[CombatantTokenCarrier]
         Raises:
@@ -77,8 +73,8 @@ class CombatantTokenTraceConsumer(
         # --- INITIATE_THE_VALIDATION_PROCESS ---#
         priming = self.toolkit.priming_validator.execute(
             candidate=trace_analysis,
-            target_model=TokenEnvelope,
-            null_exception=TokenEnvelopeNullException(),
+            target_model=TokenTraceAnalysis,
+            null_exception=TokenTraceAnalysisNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -91,9 +87,11 @@ class CombatantTokenTraceConsumer(
                     ex=priming.exception
                 )
             )
-        safe = cast(TokenEnvelope, priming.payload)
-        # Handle the case that the envelope wrong envelope was delivered.
-        if not safe.for_combatant_token_consumer:
+        # --- Cast the priming for additional analysis. ---#
+        analysis = cast(TokenTraceAnalysis, priming.payload)
+        
+        # Handle the case that the analysis is for the wrong class.
+        if not analysis.for_combatant_token_consumer:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 CombatantTokenTraceConsumerException(
@@ -110,7 +108,7 @@ class CombatantTokenTraceConsumer(
                 )
             )
         # --- EXTRACT_THE_BLUEPRINT_THE_VALIDATOR_NEEDS ---#
-        extract = safe.validation_trace
+        extract = analysis.validation_trace
         reference = cast(CombatantTokenCarrier, extract.reference)
         fingerprint = reference.extract_blueprint()
         
@@ -173,7 +171,7 @@ class CombatantTokenTraceConsumer(
                 )
             # Otherwise update captor_placeholder
             captor = cast(Token, captor_validation.payload)
-            if safe.team == captor.team:
+            if analysis.team == captor.team:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(
                     CombatantTokenTraceConsumerException(
@@ -197,26 +195,26 @@ class CombatantTokenTraceConsumer(
         # The client wants a safe CombatantToken.
         if extract.recipient_wants_concrete:
             model = CombatantToken(
-                id=safe.id,
-                team=safe.team,
-                footstep=safe.footstep,
-                formation=safe.formation,
-                home_square=safe.home_square,
+                id=analysis.id,
+                team=analysis.team,
+                footstep=analysis.footstep,
+                formation=analysis.formation,
+                home_square=analysis.home_square,
             )
             # Update the mutatable fields.
             model.captor = captor
             model.readiness = readiness
-            model.deployment = safe.deployment
+            model.deployment = analysis.deployment
             payload = CombatantTokenCarrier(model=model)
             return ValidationResult.success(payload)
         # Otherwise, the client is a TokenBuilder that needs a Blueprint.
         blueprint = CombatantTokenBlueprint(
-            id=safe.id,
-            team=safe.team,
-            footstep=safe.footstep,
-            formation=safe.formation,
-            home_square=safe.home_square,
-            deployment=safe.deployment,
+            id=analysis.id,
+            team=analysis.team,
+            footstep=analysis.footstep,
+            formation=analysis.formation,
+            home_square=analysis.home_square,
+            deployment=analysis.deployment,
             captor=captor,
             readiness=readiness,
         )

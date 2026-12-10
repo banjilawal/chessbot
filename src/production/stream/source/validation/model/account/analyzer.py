@@ -22,7 +22,7 @@ from transit import AccountCarrier
 from util import LoggingLevelRouter
 
 
-class AccountTrace r(
+class AccountTracer(
     ModelValidationTracer[
         Account
     ]
@@ -80,7 +80,7 @@ class AccountTrace r(
         Returns:
            ValidationResult[AccountTraceAnalysis]
         Raises:
-            AccountTrace rException
+            AccountTracerException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -89,16 +89,18 @@ class AccountTrace r(
         if bootstrap.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                AccountTrace rException(
+                AccountTracerException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountTrace rException.MSG,
-                    err_code=AccountTrace rException.ERR_CODE,
+                    msg=AccountTracerException.MSG,
+                    err_code=AccountTracerException.ERR_CODE,
                     ex=bootstrap.exception,
                 )
             )
         # --- Get the Trace and Blueprint for additional processing. ---#
         validation_trace = cast(AccountTrace, bootstrap.payload)
+        
+        # Handle the case that trace has a malformed reference.
         carrier_validation = self.toolkit.priming_validator.execute(
             candidate=validation_trace.reference,
             target_model=AccountCarrier,
@@ -107,11 +109,11 @@ class AccountTrace r(
         if carrier_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                AccountTrace rException(
+                AccountTracerException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountTrace rException.MSG,
-                    err_code=AccountTrace rException.ERR_CODE,
+                    msg=AccountTracerException.MSG,
+                    err_code=AccountTracerException.ERR_CODE,
                     ex=carrier_validation.exception,
                 )
             )
@@ -122,11 +124,11 @@ class AccountTrace r(
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                AccountTrace rException(
+                AccountTracerException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountTrace rException.MSG,
-                    err_code=AccountTrace rException.ERR_CODE,
+                    msg=AccountTracerException.MSG,
+                    err_code=AccountTracerException.ERR_CODE,
                     ex=AccountCarrierEmptyException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -146,11 +148,11 @@ class AccountTrace r(
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                AccountTrace rException(
+                AccountTracerException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountTrace rException.MSG,
-                    err_code=AccountTrace rException.ERR_CODE,
+                    msg=AccountTracerException.MSG,
+                    err_code=AccountTracerException.ERR_CODE,
                     ex=id_validation.exception,
                 )
             )
@@ -159,6 +161,7 @@ class AccountTrace r(
         trace = AccountTrace(reference=reference)
         
         # --- SEND_THE_WORK_PRODUCT. ---#
+        trace_analysis
         trace_analysis = AccountTraceAnalysis(
             id=id,
             validation_trace=trace,

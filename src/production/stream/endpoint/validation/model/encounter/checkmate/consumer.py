@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/encounter/checkmate/encounter.py
+# src/production/stream/endpoint/validation/encounter/checkmate/encounter.py
 
 """
-Module: production.stream.endpoint.envelope.encounter.checkmate.encounter
+Module: production.stream.endpoint.validation.encounter.checkmate.encounter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -17,9 +17,9 @@ from domain import CheckmateEncounter, CheckmateEncounterBlueprint, KingToken
 from err import (
     CheckmateCombatantException, EncounterValidationRouterException,
     CheckmateEncounterTraceConsumerException,
-    RootEncounterEnvelopeNullException
+    EncounterTraceAnalysisNullException
 )
-from transit import CheckmateEncounterCarrier, RootEncounterEnvelope
+from transit import CheckmateEncounterCarrier, EncounterTraceAnalysis
 from util import LoggingLevelRouter
 
 
@@ -31,14 +31,14 @@ class CheckmateEncounterTraceConsumer(
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure a CheckmateEncounter covered by a RootSquareEncounterEnvelope is safe.
+        1.  Assure a CheckmateEncounter covered by a SquareEncounterTraceAnalysis is safe.
 
     Attributes:
         toolkit: EncounterLayerToolkit
 
     Provides:
         -   def execute(
-                    trace_analysis: RootEncounterEnvelope
+                    trace_analysis: EncounterTraceAnalysis
             ) -> ValidationResult[CheckmateEncounterCarrier]
 
     Super Class:
@@ -51,7 +51,7 @@ class CheckmateEncounterTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            trace_analysis: RootEncounterEnvelope
+            trace_analysis: EncounterTraceAnalysis
     ) -> ValidationResult[CheckmateEncounterCarrier]:
         """
         Assure the properties can assemble a safe CheckmateEncounterCarrier.
@@ -60,13 +60,13 @@ class CheckmateEncounterTraceConsumer(
             1.  Send an exception chain in the ValidationResult if any of the
                 following occur.
                     -   The consumer cannot be primed.
-                    -   The envelope is not meant for the consumer. 
+                    -   The traceAnalysis is not meant for the consumer. 
                     -   the victim is a KingToken.
                     -   The location is not consistent.
             2.  Otherwise, Send a Carrier with the correct type of payload in
                 the success result.
         Args:
-             trace_analysis: RootEncounterEnvelope
+             trace_analysis: EncounterTraceAnalysis
         Returns:
             ValidationResult[CheckmateEncounterCarrier]
         Raises:
@@ -74,11 +74,11 @@ class CheckmateEncounterTraceConsumer(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the envelope cannot be primed.
+        # Handle the traceAnalysis cannot be primed.
         priming = self._toolkit.priming_validator.execute(
-            candidate=envelope,
-            target_model=RootEncounterEnvelope,
-            null_exception=RootEncounterEnvelopeNullException(),
+            candidate=trace_analysis,
+            target_model=EncounterTraceAnalysis,
+            null_exception=EncounterTraceAnalysisNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -91,7 +91,7 @@ class CheckmateEncounterTraceConsumer(
                     ex=priming.exception
                 )
             )
-        safe = cast(RootEncounterEnvelope, priming.authorization_applicant)
+        safe = cast(EncounterTraceAnalysis, priming.authorization_applicant)
         
         if not safe.for_checkmate_encounter_consumer:
             # Send the exception chain on failure.

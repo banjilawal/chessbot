@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/token/consumer.py
+# src/production/stream/endpoint/validation/token/consumer.py
 
 """
-Module: production.stream.endpoint.envelope.token.consumer
+Module: production.stream.endpoint.validation.token.consumer
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,30 +11,31 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from artifcat import ValidationResult
+from artifcat import CombatantTokenTraceAnalysis, TokenTraceAnalysis, ValidationResult
 from domain import PawnToken
-from err import PawnTokenTraceConsumerException, TokenEnvelopeNullException
 from production import CombatantTokenTraceConsumer, TokenTraceConsumer
-from transit import CombatantTokenCarrier, PawnTokenCarrier, TokenEnvelope
+from transit import CombatantTokenCarrier, PawnTokenCarrier
 from util import LoggingLevelRouter
 
 
 class PawnTokenTraceConsumer(
-    TokenTraceConsumer[PawnToken]
+    TokenTraceConsumer[
+        PawnToken
+    ]
 ):
     """
     Role
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure a PawnToken covered by a RootTokenEnvelope is safe.
+        1.  Assure a PawnToken covered by a TokenTraceAnalysis is safe.
 
     Attributes:
         combatant_consumer: CombatantTokenTraceConsumer
 
     Provides:
         -   def execute(
-                    trace_analysis: RootTokenEnvelope
+                    trace_analysis: TokenTraceAnalysis
             ) -> ValidationResult[PawnTokenCarrier]
 
     Super Class:
@@ -57,7 +58,7 @@ class PawnTokenTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            trace_analysis: TokenEnvelope
+            trace_analysis: TokenTraceAnalysis,
     ) -> ValidationResult[PawnTokenCarrier]:
         """
         Assure the properties can assemble a safe PawnTokenCarrier.
@@ -66,13 +67,13 @@ class PawnTokenTraceConsumer(
             1.  Send an exception chain in the ValidationResult if any of the
                 following occur.
                     -   The consumer cannot be primed.
-                    -   The envelope is not meant for the consumer. 
+                    -   The traceAnalysis is not meant for the consumer. 
                     -   the victim is a KingToken.
                     -   The location is not consistent.
             2.  Otherwise, Send a Carrier with the correct type of payload in
                 the success result.
         Args:
-             trace_analysis: RootTokenEnvelope
+             trace_analysis: TokenTraceAnalysis
         Returns:
             ValidationResult[PawnTokenCarrier]
         Raises:
@@ -80,11 +81,11 @@ class PawnTokenTraceConsumer(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- PREPROCESS_THE_ENVELOPE ---#
+        # --- PREPROCESS_THE_TRACEANALYSIS ---#
         priming = self._toolkit.priming_validator.execute(
             candidate=trace_analysis,
-            target_model=TokenEnvelope,
-            null_exception=TokenEnvelopeNullException(),
+            target_model=TokenTraceAnalysis,
+            null_exception=TokenTraceAnalysisNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -98,10 +99,10 @@ class PawnTokenTraceConsumer(
                 )
             )
         # --- RUN_THE_COMBATANT_TOKEN_VALIDATION_PROCESS. ---#
-        original = cast(TokenEnvelope, priming.payload)
+        original = cast(TokenTraceAnalysis, priming.payload)
         consumption_result = self._combatant_consumer.execute(trace_analysis=original)
         
-        # Handle the case that envelope cannot be consumed.
+        # Handle the case that traceAnalysis cannot be consumed.
         if consumption_result.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -147,7 +148,7 @@ class PawnTokenTraceConsumer(
                     )
                 )
             )
-        safe = CombatantTokenEnvelope(
+        analysis = CombatantTokenTraceAnalysis(
             id=original.id,
             team=original.team,
             footstep=original.footstep,

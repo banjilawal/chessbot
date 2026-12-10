@@ -1,4 +1,4 @@
-# src/artifact/report/trace/encounter/envelope.py
+# src/artifact/report/trace/encounter/analysis.py
 
 """
 Module: artifact.report.trace.encounter.analysis
@@ -11,16 +11,18 @@ from __future__ import annotations
 
 from typing import cast
 
-from domain import Encounter
+from artifcat import ValidationTraceAnalysis
+from domain import CombatantToken, Encounter, Maneuver, Square, Token
+from trace import EncounterTrace
 
 
-class RootEncounterEnvelope(Envelope[Encounter]):
+class EncounterTraceAnalysis(ValidationTraceAnalysis[Encounter]):
     """
     Role
         -   Data Transfer
 
     Responsibilities:
-        1.  Data from a RootEncounterValidator forwarded to client validators.
+        1.  Data from a EncounterValidator forwarded to client validators.
 
     Attributes:
         id: int
@@ -28,7 +30,7 @@ class RootEncounterEnvelope(Envelope[Encounter]):
         location: Square
         attacker_reward: int
         attacker_maneuver: Maneuver
-        validation_trace: EncounterConsumable
+        validation_trace: EncounterTrace
 
     Provides:
         for_kill_encounter_consumer: bool
@@ -37,7 +39,7 @@ class RootEncounterEnvelope(Envelope[Encounter]):
         for_stalemate_encounter_consumer: bool
 
     Super Class:
-        Envelope
+        ValidationTraceAnalysis
     """
     
     _id: int
@@ -53,7 +55,7 @@ class RootEncounterEnvelope(Envelope[Encounter]):
             location: Square,
             attacker_reward: int,
             attacker_maneuver: Maneuver,
-            validation_trace: EncounterConsumable,
+            validation_trace: EncounterTrace,
     ):
         """
             id: int
@@ -61,7 +63,7 @@ class RootEncounterEnvelope(Envelope[Encounter]):
             location: Square
             attacker_reward: int
             attacker_maneuver: Maneuver
-            validation_trace: EncounterConsumable
+            validation_trace: EncounterTrace
         """
         super().__init__(validation_trace=validation_trace)
         self._id = id
@@ -91,8 +93,8 @@ class RootEncounterEnvelope(Envelope[Encounter]):
         return self._attacker_maneuver
         
     @property
-    def validation_trace(self) -> EncounterConsumable:
-        return cast(EncounterConsumable, super().validation_trace)
+    def validation_trace(self) -> EncounterTrace:
+        return cast(EncounterTrace, super().validation_trace)
     
     @property
     def victim_is_combatant(self) -> bool:

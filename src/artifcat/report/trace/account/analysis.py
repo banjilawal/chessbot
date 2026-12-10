@@ -1,4 +1,4 @@
-# src/artifact/report/trace/account/envelope.py
+# src/artifact/report/trace/account/analysis.py
 
 """
 Module: artifact.report.trace.account.analysis
@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, TypeVar, cast
+from typing import Any, Dict, Generic, TypeVar, cast
 
 from artifcat import ValidationTraceAnalysis
 from domain import Account
@@ -19,7 +19,7 @@ from transit import HumanAccountCarrier, MachineAccountCarrier
 T = TypeVar("T", bound="Account")
 
 class AccountTraceAnalysis(
-    ValidationTraceAnalysis[T], 
+    ValidationTraceAnalysis[T],
     Generic[T]
 ):
     """
@@ -61,7 +61,7 @@ class AccountTraceAnalysis(
     
     @property
     def validation_trace(self) ->   AccountTrace[T]:
-        return super().validation_trace
+        return cast(AccountTrace[T], super().validation_trace)
     
     @property
     def for_machine_account_consumer(self) -> bool:
@@ -70,4 +70,8 @@ class AccountTraceAnalysis(
     @property
     def for_human_account_consumer(self) -> bool:
         return isinstance(self._validation_trace.reference, HumanAccountCarrier)
+    
+    @property
+    def verified_fields(self) -> Dict[str, Any]:
+        return {"id": self._id}
 

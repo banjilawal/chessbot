@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/encounter/kill/encounter.py
+# src/production/stream/endpoint/validation/encounter/kill/encounter.py
 
 """
-Module: production.stream.endpoint.envelope.encounter.kill.encounter
+Module: production.stream.endpoint.validation.encounter.kill.encounter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -17,9 +17,9 @@ from domain import CombatantToken, KillEncounter, KillEncounterBlueprint
 from err import (
     EncounterValidationRouterException, EncounterLocationMismatchException,
     KillEncounterTraceConsumerException, KillKingException,
-    RootEncounterEnvelopeNullException
+    EncounterTraceAnalysisNullException
 )
-from transit import KillEncounterCarrier, RootEncounterEnvelope
+from transit import KillEncounterCarrier, EncounterTraceAnalysis
 from util import LoggingLevelRouter
 
 
@@ -31,13 +31,13 @@ class KillEncounterTraceConsumer(
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure a KillEncounter covered by a RootSquareEncounterEnvelope is safe.
+        1.  Assure a KillEncounter covered by a SquareEncounterTraceAnalysis is safe.
 
     Attributes:
         toolkit: EncounterLayerToolkit
 
     Provides:
-        -   def execute(trace_analysis: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]
+        -   def execute(trace_analysis: EncounterTraceAnalysis) -> ValidationResult[EncounterCarrier]
 
     Super Class:
         TraceConsumer
@@ -49,7 +49,7 @@ class KillEncounterTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            trace_analysis: RootEncounterEnvelope
+            trace_analysis: EncounterTraceAnalysis
     ) -> ValidationResult[KillEncounterCarrier]:
         """
         Assure the properties can assemble a safe KillEncounterCarrier.
@@ -58,13 +58,13 @@ class KillEncounterTraceConsumer(
             1.  Send an exception chain in the ValidationResult if any of the
                 following occur.
                     -   The consumer cannot be primed.
-                    -   The envelope is not meant for the consumer. 
+                    -   The traceAnalysis is not meant for the consumer. 
                     -   the victim is a KingToken.
                     -   The location is not consistent.
             2.  Otherwise, Send a Carrier with the correct type of payload in
                 the success result.
         Args:
-             trace_analysis: RootEncounterEnvelope
+             trace_analysis: EncounterTraceAnalysis
         Returns:
             ValidationResult[KillEncounterCarrier]
         Raises:
@@ -72,11 +72,11 @@ class KillEncounterTraceConsumer(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the envelope cannot be primed.
+        # Handle the traceAnalysis cannot be primed.
         priming = self._toolkit.priming_validator.execute(
-            candidate=envelope,
-            target_model=RootEncounterEnvelope,
-            null_exception=RootEncounterEnvelopeNullException(),
+            candidate=trace_analysis,
+            target_model=EncounterTraceAnalysis,
+            null_exception=EncounterTraceAnalysisNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -89,7 +89,7 @@ class KillEncounterTraceConsumer(
                     ex=priming.exception
                 )
             )
-        safe = cast(RootEncounterEnvelope, priming.authorization_applicant)
+        safe = cast(EncounterTraceAnalysis, priming.authorization_applicant)
         
         if not safe.for_kill_encounter_consumer:
             # Send the exception chain on failure.

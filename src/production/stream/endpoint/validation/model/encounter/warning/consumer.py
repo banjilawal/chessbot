@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/encounter/warning/encounter.py
+# src/production/stream/endpoint/validation/encounter/warning/encounter.py
 
 """
-Module: production.stream.endpoint.envelope.encounter.warning.encounter
+Module: production.stream.endpoint.validation.encounter.warning.encounter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,11 +16,11 @@ from assurance import EncounterTraceConsumer
 from domain import EncounterWarning, EncounterWarningBlueprint, KingToken, Square
 from err import (
     CheckmateCombatantException, EncounterCarrierEmptyException,
-    EncounterValidationRouterException, RootEncounterEnvelopeNullException,
+    EncounterValidationRouterException, EncounterTraceAnalysisNullException,
     EncounterWarningTraceConsumerException
 )
 from exchange import SquareValidationRequest
-from transit import EncounterWarningCarrier, RootEncounterEnvelope, SquareCarrier
+from transit import EncounterWarningCarrier, EncounterTraceAnalysis, SquareCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -32,7 +32,7 @@ class EncounterWarningTraceConsumer(
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure an EncounterWarning covered by a RootSquareEncounterEnvelope 
+        1.  Assure an EncounterWarning covered by a SquareEncounterTraceAnalysis 
             is safe.
 
     Attributes:
@@ -40,7 +40,7 @@ class EncounterWarningTraceConsumer(
 
     Provides:
         -   def execute(
-                    trace_analysis: RootEncounterEnvelope
+                    trace_analysis: EncounterTraceAnalysis
             ) -> ValidationResult[EncounterWarningCarrier]
 
     Super Class:
@@ -53,7 +53,7 @@ class EncounterWarningTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            trace_analysis: RootEncounterEnvelope
+            trace_analysis: EncounterTraceAnalysis
     ) -> ValidationResult[EncounterWarningCarrier]:
         """
         Assure the properties can assemble a safe EncounterWarningCarrier.
@@ -62,13 +62,13 @@ class EncounterWarningTraceConsumer(
             1.  Send an exception chain in the ValidationResult if any of the
                 following occur.
                     -   The consumer cannot be primed.
-                    -   The envelope is not meant for the consumer. 
+                    -   The traceAnalysis is not meant for the consumer. 
                     -   the victim is a KingToken.
                     -   The location is not consistent.
             2.  Otherwise, Send a Carrier with the correct type of payload in
                 the success result.
         Args:
-             trace_analysis: RootEncounterEnvelope
+             trace_analysis: EncounterTraceAnalysis
         Returns:
             ValidationResult[EncounterWarningCarrier]
         Raises:
@@ -76,11 +76,11 @@ class EncounterWarningTraceConsumer(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the envelope cannot be primed.
+        # Handle the traceAnalysis cannot be primed.
         priming = self._toolkit.priming_validator.execute(
-            candidate=envelope,
-            target_model=RootEncounterEnvelope,
-            null_exception=RootEncounterEnvelopeNullException(),
+            candidate=trace_analysis,
+            target_model=EncounterTraceAnalysis,
+            null_exception=EncounterTraceAnalysisNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -93,7 +93,7 @@ class EncounterWarningTraceConsumer(
                     ex=priming.exception
                 )
             )
-        safe = cast(RootEncounterEnvelope, priming.authorization_applicant)
+        safe = cast(EncounterTraceAnalysis, priming.authorization_applicant)
         
         if not safe.for_encounter_warning_consumer:
             # Send the exception chain on failure.

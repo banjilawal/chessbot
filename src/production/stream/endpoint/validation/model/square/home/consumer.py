@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/square/home/consumer.py
+# src/production/stream/endpoint/validation/square/home/consumer.py
 
 """
-Module: production.stream.endpoint.envelope.square.home.consumer
+Module: production.stream.endpoint.validation.square.home.consumer
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,9 +16,9 @@ from assurance import TraceConsumer, SquareLayerToolkit
 from domain import Formation, HomeSquare, HomeSquareBlueprint
 from err import (
     EmptyHomeSquareCarrierException, FormationNullException, HomeSquareTraceConsumerException,
-    RootSquareEnvelopeNullException,
+    SquareTraceAnalysisNullException,
 )
-from transit import HomeSquareCarrier, RootSquareEnvelope
+from transit import HomeSquareCarrier, SquareTraceAnalysis
 from util import LoggingLevelRouter
 
 
@@ -28,14 +28,14 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure a HomeSquare covered by a SquareEnvelope is safe.
+        1.  Assure a HomeSquare covered by a SquareTraceAnalysis is safe.
 
     Attributes:
         toolkit: SquareLayerToolkit
 
     Provides:
         -   def execute(
-                    trace_analysis: RootSquareEnvelope
+                    trace_analysis: SquareTraceAnalysis
             ) -> ValidationResult[HomeSquareCarrier]
 
     Super Class:
@@ -51,7 +51,7 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
 
     
     @LoggingLevelRouter.monitor
-    def execute(self, trace_analysis: RootSquareEnvelope) -> ValidationResult[HomeSquareCarrier]:
+    def execute(self, trace_analysis: SquareTraceAnalysis) -> ValidationResult[HomeSquareCarrier]:
         """
         Certify a SquareCarrier's payload is either a Square or a Blueprint 
         that is safe to use.
@@ -68,7 +68,7 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
             2.  Otherwise, Send a Carrier with the correct type of payload in the success
                 result.
         Args:
-            trace_analysis: RootSquareEnvelope
+            trace_analysis: SquareTraceAnalysis
         Returns:
             ValidationResult[HomeSquareCarrier]
         Raises:
@@ -78,9 +78,9 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
         
         # Handle the case that the consumer cannot be primed.
         priming = self.toolkit.priming_validator.execute(
-            candidate=envelope,
-            target_model=RootSquareEnvelope,
-            null_exception=RootSquareEnvelopeNullException(),
+            candidate=trace_analysis,
+            target_model=SquareTraceAnalysis,
+            null_exception=SquareTraceAnalysisNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -93,7 +93,7 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
                     ex=priming.exception,
                 )
             )
-        safe = cast(RootSquareEnvelope, priming.payload)
+        safe = cast(SquareTraceAnalysis, priming.payload)
         if not safe.for_home_square_consumer:
             # Send the exception chain on failure.
             return ValidationResult.failure(

@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/token/king/consumer.py
+# src/production/stream/endpoint/validation/token/king/consumer.py
 
 """
-Module: production.stream.endpoint.envelope.token.king.consumer
+Module: production.stream.endpoint.validation.token.king.consumer
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -18,11 +18,11 @@ from domain import (
 )
 from err import (
     KingReadinessNullException, KingTokenTraceConsumerException,
-    TokenEnvelopeNullException, ThreatLevelNullException, TokenCarrierEmptyException,
+    TokenTraceAnalysisNullException, ThreatLevelNullException, TokenCarrierEmptyException,
     TokenValidationRouterException
 )
 from exchange import AlertValidationRequest, SquareValidationRequest
-from transit import AlertCarrier, KingTokenCarrier, TokenEnvelope, SquareCarrier
+from transit import AlertCarrier, KingTokenCarrier, TokenTraceAnalysis, SquareCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -34,14 +34,14 @@ class KingTokenTraceConsumer(
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure a KingToken covered by a RootTokenEnvelope is safe.
+        1.  Assure a KingToken covered by a TokenTraceAnalysis is safe.
 
     Attributes:
         toolkit: TokenLayerToolkit
 
     Provides:
         -   def execute(
-                    trace_analysis: RootTokenEnvelope
+                    trace_analysis: TokenTraceAnalysis
             ) -> ValidationResult[KingTokenCarrier]
 
     Super Class:
@@ -54,7 +54,7 @@ class KingTokenTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            trace_analysis: TokenEnvelope
+            trace_analysis: TokenTraceAnalysis
     ) -> ValidationResult[KingTokenCarrier]:
         """
         Assure the properties can assemble a safe KingTokenCarrier.
@@ -63,13 +63,13 @@ class KingTokenTraceConsumer(
             1.  Send an exception chain in the ValidationResult if any of the
                 following occur.
                     -   The consumer cannot be primed.
-                    -   The envelope is not meant for the consumer. 
+                    -   The traceAnalysis is not meant for the consumer. 
                     -   the victim is a KingToken.
                     -   The location is not consistent.
             2.  Otherwise, Send a Carrier with the correct type of payload in
                 the success result.
         Args:
-             trace_analysis: RootTokenEnvelope
+             trace_analysis: TokenTraceAnalysis
         Returns:
             ValidationResult[KingTokenCarrier]
         Raises:
@@ -79,9 +79,9 @@ class KingTokenTraceConsumer(
         
         # --- INITIATE_THE_VALIDATION_PROCESS ---#
         priming = self.toolkit.priming_validator.execute(
-            candidate=envelope,
-            target_model=TokenEnvelope,
-            null_exception=TokenEnvelopeNullException(),
+            candidate=trace_analysis,
+            target_model=TokenTraceAnalysis,
+            null_exception=TokenTraceAnalysisNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -94,8 +94,8 @@ class KingTokenTraceConsumer(
                     ex=priming.exception
                 )
             )
-        safe = cast(TokenEnvelope, priming.authorization_applicant)
-        # Handle the case that the envelope wrong envelope was delivered.
+        safe = cast(TokenTraceAnalysis, priming.authorization_applicant)
+        # Handle the case that the traceAnalysis wrong traceAnalysis was delivered.
         if not safe.for_king_token_consumer:
             # Send the exception chain on failure.
             return ValidationResult.failure(

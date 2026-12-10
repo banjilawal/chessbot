@@ -1,7 +1,7 @@
-# src/production/stream/endpoint/envelope/token/consumer.py
+# src/production/stream/endpoint/validation/token/consumer.py
 
 """
-Module: production.stream.endpoint.envelope.token.consumer
+Module: production.stream.endpoint.validation.token.consumer
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,7 +16,7 @@ from artifcat import ValidationResult
 from assurance import TokenLayerToolkit
 from domain import Token
 from production import TraceConsumer
-from transit import TokenCarrier, TokenEnvelope
+from transit import TokenCarrier, TokenTraceAnalysis
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Token")
@@ -28,13 +28,13 @@ class TokenTraceConsumer(TraceConsumer[T], ABC, Generic[T]):
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Assure an Token covered by a RootEncounerEnvelope is safe.
+        1.  Assure a Token covered by a TokenTraceAnalysis is safe.
 
     Attributes:
         toolkit: TokenLayerToolkit
 
     Provides:
-        -   def execute(trace_analysis: RootTokenEnvelope) -> ValidationResult[TokenCarrier]
+        -   def execute(trace_analysis: TokenTraceAnalysis) -> ValidationResult[TokenCarrier]
 
     Super Class:
         TraceConsumer
@@ -54,5 +54,5 @@ class TokenTraceConsumer(TraceConsumer[T], ABC, Generic[T]):
         
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, trace_analysis: TokenEnvelope) -> ValidationResult[TokenCarrier]:
+    def execute(self, trace_analysis: TokenTraceAnalysis[T]) -> ValidationResult[TokenCarrier]:
         pass

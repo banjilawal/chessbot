@@ -1,4 +1,4 @@
-# src/artifact/report/trace/token/combatant/envelope.py
+# src/artifact/report/trace/token/combatant/analysis.py
 
 """
 Module: artifact.report.trace.token.combatant.analysis
@@ -9,13 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import Any, Dict, Optional, cast
 
-from domain import (
-    CombatantReadiness, Footstep, Formation, HomeSquare, Team, Token,
-    TokenDeployment
-)
-from production import TokenTraceAnalysis
+from artifcat import TokenTraceAnalysis
+from domain import CombatantReadiness, Footstep, Formation, HomeSquare, Team, Token, TokenDeployment
+from trace import CombatantTokenTrace, TokenTrace
 
 
 class CombatantTokenTraceAnalysis(TokenTraceAnalysis):
@@ -24,25 +22,19 @@ class CombatantTokenTraceAnalysis(TokenTraceAnalysis):
         -   Data Transfer
 
     Responsibilities:
-        1.  Data from a RooTokenValidator forwarded to client validators.
+        1.  Data from a TokenValidator forwarded to client validators.
 
     Attributes:
-        readiness: CombatantReadiness
         captor: Optional[Token]
+        readiness: CombatantReadiness
 
     Provides:
-
+    
     Super Class:
-        RootTokenEnvelope
+       TokenTraceAnalysis
     """
-    _id: int
-    _team: Team
-    _footstep: Footstep
-    _formation: Formation
-    _home_square: HomeSquare
-    _deployment: TokenDeployment
-    _readiness: CombatantReadiness
     _captor: Optional[Token]
+    _readiness: CombatantReadiness
 
     def __init__(
             self,
@@ -53,7 +45,7 @@ class CombatantTokenTraceAnalysis(TokenTraceAnalysis):
             home_square: HomeSquare,
             deployment: TokenDeployment,
             readiness: CombatantReadiness,
-            validation_trace: TokenConsumable,
+            validation_trace: TokenTrace,
             captor: Optional[Token] | None = None,
     ):
         """
@@ -65,7 +57,7 @@ class CombatantTokenTraceAnalysis(TokenTraceAnalysis):
             home_square: HomeSquare
             deployment: TokenDeployment
             readiness: CombatantReadiness
-            validation_trace: TokenConsumable
+            validation_trace: TokenTrace
             captor: Optional[Token]
         """
         super().__init__(
@@ -81,14 +73,12 @@ class CombatantTokenTraceAnalysis(TokenTraceAnalysis):
         self._readiness = readiness
     
     @property
-    def validation_trace(self) -> TokenConsumable:
-        return cast(TokenConsumable, super().validation_trace)
-    
-    @property
-    def captor(self) -> Optional[Token]:
-        return self._captor
-    
-    @property
-    def readiness(self) -> CombatantReadiness:
-        return self._readiness
+    def verified_fields(self) -> Dict[str, Any]:
+        table = super().verified_fields
+        
+        # --- Append downstream properties. ---#
+        table["captor"] = self._captor
+        table["readiness"] = self._readiness
+        return table
+
 

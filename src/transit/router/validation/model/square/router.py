@@ -13,7 +13,7 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from assurance import (
-    HomeSquareModelConsumer, PublicSquareModelConsumer, SquareLayerToolkit
+    HomeSquareTraceConsumer, PublicSquareTraceConsumer, SquareLayerToolkit
 )
 from domain import Square
 from err import RootSquareModelNullException, SquareValidationRouteMissingException, SquareValidationRouterException
@@ -32,8 +32,8 @@ class SquareValidationRouter(ValidationRouter[Square]):
 
     Attributes:
         toolkit: SquareLayerToolkit
-        home_consumer: HomeSquareModelConsumer
-        public_consumer: PublicSquareModelConsumer
+        home_consumer: HomeSquareTraceConsumer
+        public_consumer: PublicSquareTraceConsumer
 
     Provides:
         -   def execute(model: RootSquareModel) -> ValidationResult[SquareCarrier]
@@ -41,24 +41,24 @@ class SquareValidationRouter(ValidationRouter[Square]):
     Super Class:
         ValidationRouter
     """
-    _home_consumer: HomeSquareModelConsumer
-    _public_consumer: PublicSquareModelConsumer
+    _home_consumer: HomeSquareTraceConsumer
+    _public_consumer: PublicSquareTraceConsumer
     
     def __init__(
             self,
             toolkit: Optional[SquareLayerToolkit] | None = None,
-            home_consumer: Optional[HomeSquareModelConsumer] | None = None,
-            public_consumer: Optional[PublicSquareModelConsumer] | None = None,
+            home_consumer: Optional[HomeSquareTraceConsumer] | None = None,
+            public_consumer: Optional[PublicSquareTraceConsumer] | None = None,
     ):
         """
         Args:
             toolkit: Optional[SquareLayerToolkit]
-            home_consumer: Optional[HomeSquareModelConsumer]
-            public_consumer: Optional[PublicSquareModelConsumer]
+            home_consumer: Optional[HomeSquareTraceConsumer]
+            public_consumer: Optional[PublicSquareTraceConsumer]
         """
         super().__init__(toolkit=toolkit or SquareLayerToolkit())
-        self._home_consumer = home_consumer or HomeSquareModelConsumer()
-        self._public_consumer = public_consumer or PublicSquareModelConsumer()
+        self._home_consumer = home_consumer or HomeSquareTraceConsumer()
+        self._public_consumer = public_consumer or PublicSquareTraceConsumer()
     
     @property
     def toolkit(self) -> SquareLayerToolkit:

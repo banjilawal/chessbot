@@ -1,4 +1,4 @@
-# src/artifact/report/trace/token/envelope.py
+# src/artifact/report/trace/token/analysis.py
 
 """
 Module: artifact.report.trace.token.analysis
@@ -9,23 +9,24 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Any, Dict
 
+from artifcat import ValidationTraceAnalysis
 from domain import (
     Footstep, Formation, HomeSquare, Team, Token, TokenDeployment,
-
 )
-from production import TraceAnalysis, TokenTrace
+from trace import TokenTrace
 from transit import CombatantTokenCarrier, KingTokenCarrier, PawnTokenCarrier
 
-
-class TokenTraceAnalysis(TraceAnalysis[Token]):
+class TokenTraceAnalysis(
+    ValidationTraceAnalysis[Token]
+):
     """
     Role
         -   Data Transfer
 
     Responsibilities:
-        1.  Data from a RooTokenValidator forwarded to client validators.
+        1.  Data from a TokenValidator forwarded to client validators.
 
     Attributes:
         id: int
@@ -34,12 +35,17 @@ class TokenTraceAnalysis(TraceAnalysis[Token]):
         formation: Formation
         home_square: HomeSquare
         deployment: TokenDeployment
-        validation_trace: TokenConsumable
-
+        validation_trace: TokenTrace
+        
+        verified_fields:  Dict[str, Any]
+        for_combatant_token_consumer: bool
+        for_pawn_token_consumer: bool
+        for_king_token_consumer: bool
+        
     Provides:
 
     Super Class:
-        Envelope
+        ValidationTraceAnalysis
     """
     _id: int
     _team: Team
@@ -66,7 +72,7 @@ class TokenTraceAnalysis(TraceAnalysis[Token]):
             formation: Formation
             home_square: HomeSquare
             deployment: TokenDeployment
-            validation_trace: TokenConsumable
+            validation_trace: TokenTrace
         """
         super().__init__(validation_trace=validation_trace)
         self._id = id
@@ -75,34 +81,17 @@ class TokenTraceAnalysis(TraceAnalysis[Token]):
         self._formation = formation
         self._home_square = home_square
         self._deployment = deployment
-    
+
     @property
-    def validation_trace(self) -> TokenTrace:
-        return cast(TokenTrace, super().validation_trace)
-    
-    @property
-    def id(self) -> int:
-        return self._id
-    
-    @property
-    def team(self) -> Team:
-        return self._team
-    
-    @property
-    def footstep(self) -> Footstep:
-        return self._footstep
-    
-    @property
-    def formation(self) -> Formation:
-        return self._formation
-    
-    @property
-    def home_square(self) -> HomeSquare:
-        return self._home_square
-    
-    @property
-    def deployment(self) -> TokenDeployment:
-        return self._deployment
+    def verified_fields(self) -> Dict[str, Any]:
+        return {
+            "id": self._id,
+            "team": self._team,
+            "footstep": self._footstep,
+            "formation": self._formation,
+            "home_square": self._home_square,
+            "deployment": self._deployment,
+        }
     
     @property
     def for_combatant_token_consumer(self) -> bool:
@@ -115,4 +104,5 @@ class TokenTraceAnalysis(TraceAnalysis[Token]):
     @property
     def for_king_token_consumer(self) -> bool:
         return isinstance(self._validation_trace.reference, KingTokenCarrier)
+    
 
