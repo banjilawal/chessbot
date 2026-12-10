@@ -41,7 +41,7 @@ class KingTokenTraceConsumer(
 
     Provides:
         -   def execute(
-                    envelope: RootTokenEnvelope
+                    trace_analysis: RootTokenEnvelope
             ) -> ValidationResult[KingTokenCarrier]
 
     Super Class:
@@ -54,7 +54,7 @@ class KingTokenTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            envelope: TokenEnvelope
+            trace_analysis: TokenEnvelope
     ) -> ValidationResult[KingTokenCarrier]:
         """
         Assure the properties can assemble a safe KingTokenCarrier.
@@ -69,7 +69,7 @@ class KingTokenTraceConsumer(
             2.  Otherwise, Send a Carrier with the correct type of payload in
                 the success result.
         Args:
-             envelope: RootTokenEnvelope
+             trace_analysis: RootTokenEnvelope
         Returns:
             ValidationResult[KingTokenCarrier]
         Raises:

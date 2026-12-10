@@ -38,7 +38,7 @@ class CombatantTokenTraceConsumer(
 
     Provides:
         -   def execute(
-                    envelope: RootTokenEnvelope
+                    trace_analysis: RootTokenEnvelope
             ) -> ValidationResult[CombatantTokenCarrier]
 
     Super Class:

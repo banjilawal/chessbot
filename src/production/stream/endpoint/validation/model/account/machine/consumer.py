@@ -33,11 +33,11 @@ class MachineAccountTraceConsumer(
 
     Provides:
         -   def execute(
-                    envelope: AccountTraceAnalysis
+                    trace_analysis: AccountTraceAnalysis
             ) -> ValidationResult[MachineAccountCarrier]
 
     Super Class:
-        TraceConsumer
+        AccountTraceConsumer
     """
     
     def __init__(self):
@@ -46,7 +46,7 @@ class MachineAccountTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            trace_analysis: AccountTraceAnalysis
+            trace_analysis: AccountTraceAnalysis,
     ) -> ValidationResult[MachineAccountCarrier]:
         """
         Assure the properties can assemble a safe MachineAccountCarrier.

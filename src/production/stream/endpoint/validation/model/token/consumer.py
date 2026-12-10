@@ -34,7 +34,7 @@ class TokenTraceConsumer(TraceConsumer[T], ABC, Generic[T]):
         toolkit: TokenLayerToolkit
 
     Provides:
-        -   def execute(envelope: RootTokenEnvelope) -> ValidationResult[TokenCarrier]
+        -   def execute(trace_analysis: RootTokenEnvelope) -> ValidationResult[TokenCarrier]
 
     Super Class:
         TraceConsumer

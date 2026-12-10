@@ -40,7 +40,7 @@ class EncounterWarningTraceConsumer(
 
     Provides:
         -   def execute(
-                    envelope: RootEncounterEnvelope
+                    trace_analysis: RootEncounterEnvelope
             ) -> ValidationResult[EncounterWarningCarrier]
 
     Super Class:
@@ -53,7 +53,7 @@ class EncounterWarningTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            envelope: RootEncounterEnvelope
+            trace_analysis: RootEncounterEnvelope
     ) -> ValidationResult[EncounterWarningCarrier]:
         """
         Assure the properties can assemble a safe EncounterWarningCarrier.
@@ -68,7 +68,7 @@ class EncounterWarningTraceConsumer(
             2.  Otherwise, Send a Carrier with the correct type of payload in
                 the success result.
         Args:
-             envelope: RootEncounterEnvelope
+             trace_analysis: RootEncounterEnvelope
         Returns:
             ValidationResult[EncounterWarningCarrier]
         Raises:

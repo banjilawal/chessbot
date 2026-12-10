@@ -32,7 +32,7 @@ class PublicSquareTraceConsumer(TraceConsumer[Square]):
         toolkit: SquareLayerToolkit
 
     Provides:
-        -   def execute(envelope: RootSquareEnvelope) -> ValidationResult[SquareCarrier]
+        -   def execute(trace_analysis: RootSquareEnvelope) -> ValidationResult[SquareCarrier]
 
     Super Class:
         TraceConsumer
@@ -47,7 +47,7 @@ class PublicSquareTraceConsumer(TraceConsumer[Square]):
 
     
     @LoggingLevelRouter.monitor
-    def execute(self, envelope: RootSquareEnvelope) -> ValidationResult[SquareCarrier]:
+    def execute(self, trace_analysis: RootSquareEnvelope) -> ValidationResult[SquareCarrier]:
         """
         Certify a SquareCarrier's payload is either a Square or a Blueprint 
         that is safe to use.
@@ -64,7 +64,7 @@ class PublicSquareTraceConsumer(TraceConsumer[Square]):
             2.  Otherwise, Send a Carrier with the correct type of payload in the success
                 result.
         Args:
-            envelope: RootSquareEnvelope
+            trace_analysis: RootSquareEnvelope
         Returns:
             ValidationResult[SquareCarrier]
         Raises:

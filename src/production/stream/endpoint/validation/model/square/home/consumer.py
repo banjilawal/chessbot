@@ -35,7 +35,7 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
 
     Provides:
         -   def execute(
-                    envelope: RootSquareEnvelope
+                    trace_analysis: RootSquareEnvelope
             ) -> ValidationResult[HomeSquareCarrier]
 
     Super Class:
@@ -51,7 +51,7 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
 
     
     @LoggingLevelRouter.monitor
-    def execute(self, envelope: RootSquareEnvelope) -> ValidationResult[HomeSquareCarrier]:
+    def execute(self, trace_analysis: RootSquareEnvelope) -> ValidationResult[HomeSquareCarrier]:
         """
         Certify a SquareCarrier's payload is either a Square or a Blueprint 
         that is safe to use.
@@ -68,7 +68,7 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
             2.  Otherwise, Send a Carrier with the correct type of payload in the success
                 result.
         Args:
-            envelope: RootSquareEnvelope
+            trace_analysis: RootSquareEnvelope
         Returns:
             ValidationResult[HomeSquareCarrier]
         Raises:

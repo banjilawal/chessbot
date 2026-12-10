@@ -37,7 +37,7 @@ class KillEncounterTraceConsumer(
         toolkit: EncounterLayerToolkit
 
     Provides:
-        -   def execute(envelope: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]
+        -   def execute(trace_analysis: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]
 
     Super Class:
         TraceConsumer
@@ -49,7 +49,7 @@ class KillEncounterTraceConsumer(
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            envelope: RootEncounterEnvelope
+            trace_analysis: RootEncounterEnvelope
     ) -> ValidationResult[KillEncounterCarrier]:
         """
         Assure the properties can assemble a safe KillEncounterCarrier.
@@ -64,7 +64,7 @@ class KillEncounterTraceConsumer(
             2.  Otherwise, Send a Carrier with the correct type of payload in
                 the success result.
         Args:
-             envelope: RootEncounterEnvelope
+             trace_analysis: RootEncounterEnvelope
         Returns:
             ValidationResult[KillEncounterCarrier]
         Raises:

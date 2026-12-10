@@ -34,7 +34,7 @@ class PawnTokenTraceConsumer(
 
     Provides:
         -   def execute(
-                    envelope: RootTokenEnvelope
+                    trace_analysis: RootTokenEnvelope
             ) -> ValidationResult[PawnTokenCarrier]
 
     Super Class:

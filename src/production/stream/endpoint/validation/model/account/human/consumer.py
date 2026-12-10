@@ -85,7 +85,10 @@ class HumanAccountTraceConsumer(
                     ex=priming.exception
                 )
             )
+        # --- Cast the priming for additional analysis. ---#
         analysis = cast(HumanAccountTraceAnalysis, priming.payload)
+        
+        # Handle the case that the analysis is for the wrong class.
         if not analysis.for_human_account_consumer:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -102,9 +105,12 @@ class HumanAccountTraceConsumer(
                     )
                 )
             )
+        # --- Extract the trace elements. ---#
         trace = analysis.validation_trace
         reference = trace.reference
         fingerprint = reference.extract_blueprint()
+        
+        # Handle the case that the carrier is empty.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(

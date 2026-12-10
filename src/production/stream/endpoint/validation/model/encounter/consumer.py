@@ -33,7 +33,7 @@ class EncounterTraceConsumer(TraceConsumer[T], ABC, Generic[T]):
         toolkit: EncounterLayerToolkit
 
     Provides:
-        -   def execute(envelope: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]
+        -   def execute(trace_analysis: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]
 
     Super Class:
         TraceConsumer
@@ -50,5 +50,5 @@ class EncounterTraceConsumer(TraceConsumer[T], ABC, Generic[T]):
 
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, envelope: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]:
+    def execute(self, trace_analysis: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]:
         pass
