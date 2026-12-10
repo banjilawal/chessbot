@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import VectorNodeLayerToolkit
 from bootstrap import NodeValidationLoader
-from domain import VectorNode, VectorNodeConsumable
+from domain import VectorNode, VectorNodeTrace
 from err import (
     EmptyVectorNodeCarrierException, VectorNodeLoaderException,
     VectorNodeValidationRequestNullException
@@ -58,7 +58,7 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         return cast(VectorNodeLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[VectorNodeConsumable]:
+    def execute(self, candidate: Any) -> ValidationResult[VectorNodeTrace]:
         """
         Model the VectorNodeBlueprint to validate the candidate.
 
@@ -76,7 +76,7 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         Args:
             candidate: Any
         Returns:
-            ValidationResult[VectorNodeConsumable]
+            ValidationResult[VectorNodeTrace]
         Raises:
             VectorNodeLoaderException
         """
@@ -141,5 +141,5 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
                 )
             )
         # --- Send the work product. ---#
-        extract = VectorNodeConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = VectorNodeTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

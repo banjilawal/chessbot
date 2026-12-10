@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Account, AccountConsumable
+from domain import Account, AccountTrace
 from err import (
     AccountCarrierEmptyException, AccountValidationLoaderException, AccountValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
         toolkit: AccountLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[AccountConsumable[T]
+        -   def execute(item: Any) -> ValidationResult[AccountTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
         return cast(AccountLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[AccountConsumable]:
+    def execute(self, candidate: Any) -> ValidationResult[AccountTrace]:
         """
         Extract the AccountBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
                         -   Not an AccountCarrier
                         -   An empty AccountCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a AccountConsumable
+            2.  Otherwise, pack the original carrier and the blueprint in a AccountTrace
                 for the success result.
         Args:
-            bootstrap: Any
+            candidate: Any
         Returns:
-            ValidationResult[AccountConsumable]
+            ValidationResult[AccountTrace]
         Raises:
             AccountLoaderException
         """
@@ -83,7 +83,7 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
         
         # Handle the case that the candidate is null or the rong type.
         priming = self.toolkit.priming_validator.execute(
-            candidate=bootstrap,
+            candidate=candidate,
             target_model=AccountValidationRequest,
             null_exception=AccountValidationRequestNullException(),
         )
@@ -140,5 +140,5 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
                 )
             )
         # --- Send the work product. ---#
-        extract = AccountConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = AccountTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

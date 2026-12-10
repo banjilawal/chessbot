@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import PathLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Path, PathConsumable
+from domain import Path, PathTrace
 from err import (
     PathCarrierEmptyException, PathValidationLoaderException, PathValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class PathValidationLoader(ModelValidationLoader[Path]):
         toolkit: PathLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[PathConsumable[T]
+        -   def execute(item: Any) -> ValidationResult[PathTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class PathValidationLoader(ModelValidationLoader[Path]):
         return cast(PathLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[PathConsumable]:
+    def execute(self, bootstrap: Any) -> ValidationResult[PathTrace]:
         """
         Extract the PathBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class PathValidationLoader(ModelValidationLoader[Path]):
                         -   Not a PathCarrier
                         -   An empty PathCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a PathConsumable
+            2.  Otherwise, pack the original carrier and the blueprint in a PathTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[PathConsumable]
+            ValidationResult[PathTrace]
         Raises:
             PathLoaderException
         """
@@ -140,5 +140,5 @@ class PathValidationLoader(ModelValidationLoader[Path]):
                 )
             )
         # --- Send the work product. ---#
-        extract = PathConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = PathTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

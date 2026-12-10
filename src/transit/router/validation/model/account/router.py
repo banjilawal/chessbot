@@ -1,7 +1,7 @@
-# src/transit/route/validation/envelope/account/router.py
+# src/transit/route/validation/model/account/router.py
 
 """
-Module: transit.route.validation.envelope.account.router
+Module: transit.route.validation.model.account.router
 Author: Banji Lawal
 Created: 2026-04-03
 version: 1.0.2
@@ -14,49 +14,50 @@ from typing import Optional, cast
 from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
 from domain import Account
-from err import AccountEnvelopeNullException, AccountValidationRouteMissingException, AccountValidationRouterException
-from production import HumanAccountEnvelopeConsumer, MachineAccountEnvelopeConsumer
-from transit import AccountCarrier, AccountEnvelope, ModelEnvelopeRouter
+from err import AccountModelNullException, AccountValidationRouteMissingException, AccountValidationRouterException
+from production import HumanAccountModelConsumer, MachineAccountModelConsumer
+from transit import AccountCarrier, AccountModel, ModelValidationRouter
+from util import LoggingLevelRouter
 
 
-class AccountEnvelopeRouter(ModelEnvelopeRouter[Account]):
+class AccountValidationRouter(ModelValidationRouter[Account]):
     """
     Role
         - Router
 
     Responsibilities:
-        1.  Route a RootAccountEnvelope to its appropriate Consumer
+        1.  Route a RootAccountModel to its appropriate Consumer
             by Carrier type.
 
     Attributes:
         toolkit: AccountLayerToolkit
-        human_consumer: HumanAccountEnvelopeConsumer
-        machine_consumer: MachineAccountEnvelopeConsumer
+        human_consumer: HumanAccountModelConsumer
+        machine_consumer: MachineAccountModelConsumer
 
     Provides:
-        -   def execute(envelope: AccountEnvelope) -> ValidationResult[AccountCarrier]
+        -   def execute(model: AccountModel) -> ValidationResult[AccountCarrier]
 
     Super Class:
         ValidationRouter
     """
-    _human_consumer: HumanAccountEnvelopeConsumer
-    _machine_consumer: MachineAccountEnvelopeConsumer
+    _human_consumer: HumanAccountModelConsumer
+    _machine_consumer: MachineAccountModelConsumer
     
     def __init__(
             self,
             toolkit: Optional[AccountLayerToolkit] | None = None,
-            human_consumer: Optional[HumanAccountEnvelopeConsumer] | None = None,
-            machine_consumer: Optional[MachineAccountEnvelopeConsumer] | None = None,
+            human_consumer: Optional[HumanAccountModelConsumer] | None = None,
+            machine_consumer: Optional[MachineAccountModelConsumer] | None = None,
     ):
         """
         Args:
             toolkit: Optional[AccountLayerToolkit]
-            human_consumer: Optional[HumanAccountEnvelopeConsumer]
-            machine_consumer: Optional[MachineAccountEnvelopeConsumer]
+            human_consumer: Optional[HumanAccountModelConsumer]
+            machine_consumer: Optional[MachineAccountModelConsumer]
         """
         super().__init__(toolkit=toolkit or AccountLayerToolkit())
-        self._human_consumer = human_consumer or HumanAccountEnvelopeConsumer()
-        self._machine_consumer = machine_consumer or MachineAccountEnvelopeConsumer()
+        self._human_consumer = human_consumer or HumanAccountModelConsumer()
+        self._machine_consumer = machine_consumer or MachineAccountModelConsumer()
 
     
     @property
@@ -64,7 +65,7 @@ class AccountEnvelopeRouter(ModelEnvelopeRouter[Account]):
         return cast(AccountLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, envelope: AccountEnvelope) -> ValidationResult[AccountCarrier]:
+    def execute(self, validation_trace: AccountTrace) -> ValidationResult[AccountCarrier]:
         """
         Assure a candidate is a safe AccountCarrier.
 
@@ -72,11 +73,11 @@ class AccountEnvelopeRouter(ModelEnvelopeRouter[Account]):
             1.  Send an exception chain in the ValidationResult if any of
                 the following occur:
                     -   The router cannot be primed.
-                    -   The endpoint cannot consume the envelope.
+                    -   The endpoint cannot consume the model.
                     -   No consumption route exists
             2.  Otherwise, cast the payload and send in the success result.
         Args:
-            envelope: RootAccountEnvelope
+            model: RootAccountModel
         Returns:
             ValidationResult[AccountCarrier]
         Raises:
@@ -86,9 +87,9 @@ class AccountEnvelopeRouter(ModelEnvelopeRouter[Account]):
         
         # Handle the case that the router cannot be primed.
         priming = self.toolkit.priming_validator.execute(
-            candidate=envelope,
-            target_model=AccountEnvelope,
-            null_exception=AccountEnvelopeNullException(),
+            candidate=model,
+            target_model=AccountModel,
+            null_exception=AccountModelNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -102,7 +103,7 @@ class AccountEnvelopeRouter(ModelEnvelopeRouter[Account]):
                 )
             )
         # Otherwise get the payload.
-        safe = cast(AccountEnvelope, priming.payload)
+        safe = cast(AccountModel, priming.payload)
         
         # --- Route to the appropriate consumer. ---#
         result = ValidationResult.failure(
@@ -112,12 +113,12 @@ class AccountEnvelopeRouter(ModelEnvelopeRouter[Account]):
         )
         # Route to human_account_validation consumers.
         if safe.for_human_account_consumer:
-            result = self._human_consumer.execute(envelope=safe)
+            result = self._human_consumer.execute(model=safe)
         # Route to the machine_account_validation consumers
         if safe.for_machine_account_consumer:
-            result = self._machine_consumer.execute(envelope=safe)
+            result = self._machine_consumer.execute(model=safe)
             
-        # Handle the case that the envelope is not consumed.
+        # Handle the case that the model is not consumed.
         if result.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

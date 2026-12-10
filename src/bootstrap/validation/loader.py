@@ -15,7 +15,7 @@ from typing import Any, Generic, TypeVar
 from artifcat import ValidationResult
 from assurance import LayerToolkit
 from bootstrap import Loader
-from domain import Consumable
+from production import ValidationTrace
 from util import LoggingLevelRouter
 
 T = TypeVar("T")
@@ -32,7 +32,7 @@ class ValidationLoader(Loader[ValidationResult], ABC, Generic[T]):
         toolkit: LayerToolkit[T]
 
     Provides:
-        -   def execute(candidate: Any) -> ValidationResult[Consumable[T]]:
+        -   def execute(candidate: Any) -> ValidationResult[Trace[T]]:
 
     Super Class:
     """
@@ -51,7 +51,7 @@ class ValidationLoader(Loader[ValidationResult], ABC, Generic[T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[Consumable[T]]:
+    def execute(self, bootstrap: Any) -> ValidationResult[ValidationTrace[T]]:
         """
         Extract a safe Extract[T] from the candidate.
         Args:

@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import  TeamBinderLayerToolkit
 from bootstrap import BinderValidationLoader
-from domain import TeamBinder, TeamBinderConsumable
+from domain import TeamBinder, TeamBinderTrace
 from err import (
     TeamBinderCarrierEmptyException, TeamBinderConsistencyException,
     TeamBinderLoaderException
@@ -58,7 +58,7 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
         return cast(TeamBinderLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[TeamBinderConsumable]:
+    def execute(self, bootstrap: Any) -> ValidationResult[TeamBinderTrace]:
         """
         Extract the TeamBinderBlueprint to validate the candidate.
 
@@ -72,11 +72,11 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
                         -   An empty TeamBinderCarrier.
                 -   A blueprint cannot be extracted from the carrier.
             2.  Otherwise, pack the original carrier and the blueprint in a
-                TeamBinderConsumable for the success result.
+                TeamBinderTrace for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[TeamBinderConsumable]
+            ValidationResult[TeamBinderTrace]
         Raises:
             TeamBinderLoaderException
         """
@@ -158,5 +158,5 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
                 )
             )
         # --- Send the work product. ---#
-        extract = TeamBinderConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = TeamBinderTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

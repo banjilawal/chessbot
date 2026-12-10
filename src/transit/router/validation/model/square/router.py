@@ -1,7 +1,7 @@
-# src/transit/route/validation/envelope/square/router.py
+# src/transit/route/validation/model/square/router.py
 
 """
-Module: transit.route.validation.envelope.square.router
+Module: transit.route.validation.model.square.router
 Author: Banji Lawal
 Created: 2026-04-03
 version: 1.0.2
@@ -13,59 +13,59 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from assurance import (
-    HomeSquareEnvelopeConsumer, PublicSquareEnvelopeConsumer, SquareLayerToolkit
+    HomeSquareModelConsumer, PublicSquareModelConsumer, SquareLayerToolkit
 )
 from domain import Square
-from err import RootSquareEnvelopeNullException, SquareValidationRouteMissingException, SquareValidationRouterException
-from transit import RootSquareEnvelope, SquareCarrier, EnvelopeRouter
+from err import RootSquareModelNullException, SquareValidationRouteMissingException, SquareValidationRouterException
+from transit import RootSquareModel, SquareCarrier, ValidationRouter
 from util import LoggingLevelRouter
 
 
-class SquareEnvelopeRouter(EnvelopeRouter[Square]):
+class SquareValidationRouter(ValidationRouter[Square]):
     """
     Role
         - Router
 
     Responsibilities:
-        1.  Route a RootSquareEnvelope to its appropriate Consumer
+        1.  Route a RootSquareModel to its appropriate Consumer
             by Carrier type.
 
     Attributes:
         toolkit: SquareLayerToolkit
-        home_consumer: HomeSquareEnvelopeConsumer
-        public_consumer: PublicSquareEnvelopeConsumer
+        home_consumer: HomeSquareModelConsumer
+        public_consumer: PublicSquareModelConsumer
 
     Provides:
-        -   def execute(envelope: RootSquareEnvelope) -> ValidationResult[SquareCarrier]
+        -   def execute(model: RootSquareModel) -> ValidationResult[SquareCarrier]
 
     Super Class:
         ValidationRouter
     """
-    _home_consumer: HomeSquareEnvelopeConsumer
-    _public_consumer: PublicSquareEnvelopeConsumer
+    _home_consumer: HomeSquareModelConsumer
+    _public_consumer: PublicSquareModelConsumer
     
     def __init__(
             self,
             toolkit: Optional[SquareLayerToolkit] | None = None,
-            home_consumer: Optional[HomeSquareEnvelopeConsumer] | None = None,
-            public_consumer: Optional[PublicSquareEnvelopeConsumer] | None = None,
+            home_consumer: Optional[HomeSquareModelConsumer] | None = None,
+            public_consumer: Optional[PublicSquareModelConsumer] | None = None,
     ):
         """
         Args:
             toolkit: Optional[SquareLayerToolkit]
-            home_consumer: Optional[HomeSquareEnvelopeConsumer]
-            public_consumer: Optional[PublicSquareEnvelopeConsumer]
+            home_consumer: Optional[HomeSquareModelConsumer]
+            public_consumer: Optional[PublicSquareModelConsumer]
         """
         super().__init__(toolkit=toolkit or SquareLayerToolkit())
-        self._home_consumer = home_consumer or HomeSquareEnvelopeConsumer()
-        self._public_consumer = public_consumer or PublicSquareEnvelopeConsumer()
+        self._home_consumer = home_consumer or HomeSquareModelConsumer()
+        self._public_consumer = public_consumer or PublicSquareModelConsumer()
     
     @property
     def toolkit(self) -> SquareLayerToolkit:
         return cast(SquareLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, envelope: RootSquareEnvelope) -> ValidationResult[SquareCarrier]:
+    def execute(self, model: RootSquareModel) -> ValidationResult[SquareCarrier]:
         """
         Assure a candidate is a safe SquareCarrier.
 
@@ -73,11 +73,11 @@ class SquareEnvelopeRouter(EnvelopeRouter[Square]):
             1.  Send an exception chain in the ValidationResult if any of
                 the following occur:
                     -   The router cannot be primed.
-                    -   The endpoint cannot consume the envelope.
+                    -   The endpoint cannot consume the model.
                     -   No consumption route exists
             2.  Otherwise, cast the payload and send in the success result.
         Args:
-            envelope: RootSquareEnvelope
+            model: RootSquareModel
         Returns:
             ValidationResult[SquareCarrier]
         Raises:
@@ -87,9 +87,9 @@ class SquareEnvelopeRouter(EnvelopeRouter[Square]):
         
         # Handle the case that the router cannot be primed.
         priming = self.toolkit.priming_validator.execute(
-            candidate=envelope,
-            target_model=RootSquareEnvelope,
-            null_exception=RootSquareEnvelopeNullException(),
+            candidate=model,
+            target_model=RootSquareModel,
+            null_exception=RootSquareModelNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -103,7 +103,7 @@ class SquareEnvelopeRouter(EnvelopeRouter[Square]):
                 )
             )
         # Otherwise get the payload.
-        safe = cast(RootSquareEnvelope, priming.payload)
+        safe = cast(RootSquareModel, priming.payload)
         
         # --- Route to the appropriate consumer. ---#
         result = ValidationResult.failure(
@@ -114,12 +114,12 @@ class SquareEnvelopeRouter(EnvelopeRouter[Square]):
         
         # Route to home_square_validation consumers.
         if safe.for_home_square_consumer:
-            result = self._home_consumer.execute(envelope=safe)
+            result = self._home_consumer.execute(model=safe)
         # Route all other square_validation consumers.
         if safe.for_public_square_consumer:
-            result = self._public_consumer.execute(envelope=safe)
+            result = self._public_consumer.execute(model=safe)
             
-        # Handle the case that the envelope is not consumed.
+        # Handle the case that the model is not consumed.
         if result.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

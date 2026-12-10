@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import TeamLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Team, TeamConsumable
+from domain import Team, TeamTrace
 from err import (
     TeamCarrierEmptyException, TeamValidationLoaderException, TeamValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
         toolkit: TeamLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[TeamConsumable[T]
+        -   def execute(item: Any) -> ValidationResult[TeamTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
         return cast(TeamLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[TeamConsumable]:
+    def execute(self, bootstrap: Any) -> ValidationResult[TeamTrace]:
         """
         Extract the TeamBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
                         -   Not a TeamCarrier
                         -   An empty TeamCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a TeamConsumable
+            2.  Otherwise, pack the original carrier and the blueprint in a TeamTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[TeamConsumable]
+            ValidationResult[TeamTrace]
         Raises:
             TeamLoaderException
         """
@@ -140,5 +140,5 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
                 )
             )
         # --- Send the work product. ---#
-        extract = TeamConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = TeamTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

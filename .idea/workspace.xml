@@ -6,7 +6,24 @@
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/coordinator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/fabrication/token/coordinator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/fabrication/model/account/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/fabrication/model/account/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/fabrication/coordinator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/fabrication/coordinator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/validation/coordinator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/validation/coordinator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/validation/model/account/coordinator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/validation/model/account/coordinator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/validation/model/coordinator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/validation/model/coordinator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/account/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/account/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/account/router.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/encounter/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/encounter/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/encounter/router.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/model/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/model/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/model/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/router.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/router.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/square/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/square/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/square/router.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/token/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/envelope/token/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/model/token/router.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,22 +69,22 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000122404801948" />
-      <entry key="S2" value="1.0664692137024905" />
-      <entry key="S5" value="1.6541972874475426" />
-      <entry key="S10" value="2.8590052733880533" />
-      <entry key="S30" value="5.354182378546105" />
-      <entry key="S60" value="6.833480202814698" />
-      <entry key="M2" value="8.22458097463728" />
-      <entry key="M5" value="9.622278750145528" />
-      <entry key="M10" value="10.275933735956668" />
-      <entry key="M15" value="10.972689453340216" />
-      <entry key="M30" value="23.676595269266205" />
-      <entry key="H1" value="95.31969103857688" />
-      <entry key="H2" value="263.80475942404377" />
-      <entry key="H4" value="550.6019322682545" />
-      <entry key="D1" value="4860.065017213699" />
-      <entry key="W1" value="26989.185087843856" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000400755362" />
+      <entry key="S5" value="1.0016434129862852" />
+      <entry key="S10" value="1.0572470139766186" />
+      <entry key="S30" value="1.695967613687793" />
+      <entry key="S60" value="2.8428364761378884" />
+      <entry key="M2" value="5.2093601810817685" />
+      <entry key="M5" value="13.726757322937717" />
+      <entry key="M10" value="26.003703857226633" />
+      <entry key="M15" value="34.1673419812288" />
+      <entry key="M30" value="53.204488488281505" />
+      <entry key="H1" value="103.83900055922916" />
+      <entry key="H2" value="242.89379669958973" />
+      <entry key="H4" value="526.6468494786441" />
+      <entry key="D1" value="4739.38818199597" />
+      <entry key="W1" value="26936.094939777115" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -75,37 +92,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="3.3039541464803415E-123" />
-      <entry key="S60" value="6.457456708846033E-62" />
-      <entry key="M2" value="3.2593355373233697E-31" />
-      <entry key="M5" value="9.618684099290396E-13" />
-      <entry key="M10" value="1.510405247826959E-6" />
-      <entry key="M15" value="1.8252669486794372E-4" />
-      <entry key="M30" value="0.022889586781635125" />
-      <entry key="H1" value="0.2725544894470418" />
-      <entry key="H2" value="1.13048119120439" />
-      <entry key="H4" value="3.1822384980109373" />
-      <entry key="D1" value="57.59811845265894" />
-      <entry key="W1" value="754.9321739913241" />
+      <entry key="S30" value="1.7256539168079494E-209" />
+      <entry key="S60" value="4.666823202107515E-105" />
+      <entry key="M2" value="8.7621159191527E-53" />
+      <entry key="M5" value="2.2641626957903285E-21" />
+      <entry key="M10" value="7.328067657997497E-11" />
+      <entry key="M15" value="2.428046759451681E-7" />
+      <entry key="M30" value="8.348400602254378E-4" />
+      <entry key="H1" value="0.052051830164456366" />
+      <entry key="H2" value="0.4940315365635778" />
+      <entry key="H4" value="2.1036737677878885" />
+      <entry key="D1" value="53.75875978351486" />
+      <entry key="W1" value="747.5290413939631" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.5696441209138684E-6" />
-      <entry key="MS500" value="0.07620344895218326" />
-      <entry key="S2" value="0.5383729425586709" />
-      <entry key="S5" value="1.1856604244231" />
-      <entry key="S10" value="2.4036890405687363" />
-      <entry key="S30" value="5.055762632634005" />
-      <entry key="S60" value="6.64486424985545" />
-      <entry key="M2" value="8.115166219702596" />
-      <entry key="M5" value="9.573538320921537" />
-      <entry key="M10" value="10.25056165476377" />
-      <entry key="M15" value="10.955633803468674" />
-      <entry key="M30" value="23.68955638350493" />
-      <entry key="H1" value="95.58339096547277" />
-      <entry key="H2" value="264.92532737058303" />
-      <entry key="H4" value="553.7739729106721" />
-      <entry key="D1" value="4917.645362686166" />
-      <entry key="W1" value="27744.098950098072" />
+      <entry key="MS100" value="0.6830201283771977" />
+      <entry key="MS500" value="0.9265880618903709" />
+      <entry key="S2" value="0.9811189974558555" />
+      <entry key="S5" value="0.9937183064614427" />
+      <entry key="S10" value="1.0474496838730671" />
+      <entry key="S30" value="1.6691981949201207" />
+      <entry key="S60" value="2.8091250188688854" />
+      <entry key="M2" value="5.170939677660693" />
+      <entry key="M5" value="13.673406269161054" />
+      <entry key="M10" value="25.95004434446971" />
+      <entry key="M15" value="34.120483166461554" />
+      <entry key="M30" value="53.17368202268365" />
+      <entry key="H1" value="103.87109489457569" />
+      <entry key="H2" value="243.3735757890843" />
+      <entry key="H4" value="528.7386014711091" />
+      <entry key="D1" value="4793.129456959905" />
+      <entry key="W1" value="27683.605720076146" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -141,7 +158,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/production/coordinator/fabrication/token",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/transit/router/validation/model",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -156,18 +173,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\router\validation\model" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\coordinator\validation\model" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\coordinator\fabrication" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\coordinator\fabrication\token" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\interface\transaction" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\interface\integrity" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\interface" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\coordinator\fabrication" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\router\validation\model" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\interface\integrity" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\coordinator\fabrication" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\stream" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\stream\source\validation" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\stream\source\validation\model" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -986,7 +1003,7 @@
       <workItem from="1794227184139" duration="423082000" />
       <workItem from="1795669432848" duration="14110000" />
       <workItem from="1796666630451" duration="113771000" />
-      <workItem from="1796837372724" duration="7106000" />
+      <workItem from="1796837372724" duration="11922000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -2863,11 +2880,6 @@
           <option name="timeStamp" value="648" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/transit/router/validation/__init__.py</url>
-          <line>12</line>
-          <option name="timeStamp" value="651" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/request/permission/crud/insertion/push/__init__.py</url>
           <line>12</line>
           <option name="timeStamp" value="653" />
@@ -3535,6 +3547,11 @@
           <url>file://$PROJECT_DIR$/src/production/stream/source/source.py</url>
           <line>11</line>
           <option name="timeStamp" value="829" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/production/coordinator/validation/model/coordinator.py</url>
+          <line>11</line>
+          <option name="timeStamp" value="832" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

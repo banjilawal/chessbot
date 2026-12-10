@@ -1,7 +1,7 @@
-# src/transit/route/validation/envelope/envelope/router.py
+# src/transit/route/validation/model/router.py
 
 """
-Module: transit.route.validation.envelope.model.router
+Module: transit.route.validation.model.router
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -10,33 +10,34 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar, cast
+from typing import Generic, TypeVar
 
 from artifcat import ValidationResult
-from assurance import LayerToolkit, ModelLayerToolkit
+from assurance import ModelLayerToolkit
 from domain import Model
-from transit import ModelCarrier, ProductEnvelope, EnvelopeRouter
+from production import ValidationTrace
+from transit import ModelCarrier, ValidationRouter
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
 
-class ModelEnvelopeRouter(EnvelopeRouter[T], ABC, Generic[T]):
+class ModelValidationRouter(ValidationRouter[T], ABC, Generic[T]):
     """
     Role
         -   Router
         -   Integrity, Consistency Maintenance
 
     Responsibilities:
-        1.  Use Carrier type to route a ProductEnvelope to a RootEnvelopeConsumer.
+        1.  Use Carrier type to route a ProductModel to a RootModelConsumer.
 
     Attributes:
         toolkit: ModelLayerToolkit[T]
 
     Provides:
-        -   def execute(envelope: ProductEnvelope[T]) -> ValidationResult[ModelCarrier[T]]
+        -   def execute(model: ProductModel[T]) -> ValidationResult[ModelCarrier[T]]
         
     Super Class:
-        EnvelopeRouter
+        ValidationRouter
     """
     
     def __init__(self, toolkit: ModelLayerToolkit[T]):
@@ -48,17 +49,17 @@ class ModelEnvelopeRouter(EnvelopeRouter[T], ABC, Generic[T]):
     
     @property
     def toolkit(self) -> ModelLayerToolkit[T]:
-        return cast(ModelLayerToolkit[T], super().toolkit)
+        return super().toolkit
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, envelope: ProductEnvelope[T]) -> ValidationResult[ModelCarrier[T]]:
+    def execute(self, validation_trace: ValidationTrace[T]) -> ValidationResult[ModelCarrier[T]]:
         """
         Args:
-            envelope: ProductEnvelope[T]
+            validation_trace: ValidationTrace[T]
         Returns:
             ValidationResult[ModelCarrier[T]]
         Raises:
-            ValidationValidationRouterException
+            ValidationRouterException
         """
         pass

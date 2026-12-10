@@ -13,7 +13,7 @@ from typing import Any, Optional, Type, cast
 
 from artifcat import ValidationResult
 from assurance import PlayerLayerToolkit
-from domain import Player, PlayerConsumable
+from domain import Player, PlayerTrace
 from err import (
     PlayerCarrierEmptyException, PlayerValidationLoaderException, PlayerValidationRequestNullException
 )
@@ -35,7 +35,7 @@ class PlayerValidationLoader(ModelValidationLoader[Player]):
         toolkit: PlayerLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[PlayerConsumable[T]
+        -   def execute(item: Any) -> ValidationResult[PlayerTrace[T]
 
     Super Class:
         ModelLoader
@@ -56,7 +56,7 @@ class PlayerValidationLoader(ModelValidationLoader[Player]):
         return cast(PlayerLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[PlayerConsumable]:
+    def execute(self, candidate: Any) -> ValidationResult[PlayerTrace]:
         """
         Extract the PlayerBlueprint to validate the candidate.
 
@@ -69,12 +69,12 @@ class PlayerValidationLoader(ModelValidationLoader[Player]):
                         -   Not a PlayerCarrier
                         -   An empty PlayerCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a PlayerConsumable
+            2.  Otherwise, pack the original carrier and the blueprint in a PlayerTrace
                 for the success result.
         Args:
             candidate: Any
         Returns:
-            ValidationResult[PlayerConsumable]
+            ValidationResult[PlayerTrace]
         Raises:
             PlayerLoaderException
         """
@@ -139,5 +139,5 @@ class PlayerValidationLoader(ModelValidationLoader[Player]):
                 )
             )
         # --- Send the work product. ---#
-        extract = PlayerConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = PlayerTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

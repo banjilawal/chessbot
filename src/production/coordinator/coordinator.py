@@ -31,7 +31,6 @@ class ProductionCoordinator(ABC, Generic[T]):
 
     Super Class:
     """
-    pass
     _router: Router[T]
     
     def __init__(self, router: Router[T]):

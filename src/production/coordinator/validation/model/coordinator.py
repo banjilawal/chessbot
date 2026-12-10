@@ -9,19 +9,21 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-from typing import Any, Generic, TypeVar
+from abc import ABC
+from typing import Any, Generic, TypeVar, cast
 
 from artifcat import ValidationResult
-from bootstrap import ModelValidationLoader, ValidationLoader
+from assurance import ModelLayerToolkit
+from bootstrap import ModelValidationLoader
 from domain import Model
-from production import EnvelopeCoordinator, ValidationCoordinator
-from transit import EnvelopeRouter, ModelCarrier, ValidationRouter
-from util import LoggingLevelRouter
+from production import ValidationCoordinator
+from transit import ModelValidationRouter
 
 T = TypeVar("T", bound="Model")
 
-class ModelValidationCoordinator(ValidationCoordinator[T], ABC, Generic[T]):
+class ModelValidationCoordinator(
+    ValidationCoordinator[ValidationResult], ABC, Generic[T]
+):
     """
     Role
         -   Coordinator
@@ -30,40 +32,39 @@ class ModelValidationCoordinator(ValidationCoordinator[T], ABC, Generic[T]):
         1.  Run different validation lines for each of an Object's subclasses.
         
     Attributes:
-        loader: ValidationLoader[T]
-        router: EnvelopeRouter[T]
-
+        router: ModelValidationRouter[T]
+        loader: ModelValidationLoader[T]
+    
     Provides:
 
     Super Class:
+        ValidationCoordinator
     """
-    _router: EnvelopeRouter[T]
-    _coordinator: EnvelopeCoordinator[T]
     
-    def __init__(self,  router: EnvelopeRouter[T], coordinator: EnvelopeCoordinator[T]):
+    def __init__(
+            self,
+            router: ModelValidationRouter[T],
+            loader: ModelValidationLoader[T],
+    ):
         """
         Args:
-            router: EnvelopeRouter[T]
-            coordinator: EnvelopeCoordinator[T]
+            router: ModelValidationRouter[T]
+            loader: ModelValidationLoader[T]
         """
-        super().__init__(router=router)
-        self._coordinator = coordinator
+        super().__init__(router=router, loader=loader)
+        
+    @property
+    def router(self) -> ModelValidationRouter[T]:
+        return super().router
     
+    @property
+    def loader(self) -> ModelValidationLoader[T]:
+        return super().loader
     
-    @abstractmethod
-    @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[ModelCarrier[T]]:
-        """
-        Assure a candidate is a safe ModelCarrier.
-
-        Args:
-            candidate: Any
-        Returns:
-            ValidationResult[MOdelCarrier[T]]
-        Raises:
-            ModelValidationCoordinatorException
-        """
+    def execute(self, candidate: Any) -> ValidationResult:
         pass
+        
+    
 
 
 

@@ -12,15 +12,18 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
+from assurance import AccountLayerToolkit
+from bootstrap import AccountValidationLoader
 from domain import Account
-from err import AccountValidatorException
-from production import AccountValidationCoordinator, ModelValidationCoordinator
-from transit import AccountCarrier, AccountValidation, AccountValidationRouter
+from production import AccountTrace, ModelValidationCoordinator
+from transit import AccountCarrier, AccountValidationRouter
 from util import LoggingLevelRouter
 
 
 class AccountValidationCoordinator(
-    ModelValidationCoordinator[Account]
+    ModelValidationCoordinator[
+        Account
+    ]
 ):
     """
     Role
@@ -30,8 +33,8 @@ class AccountValidationCoordinator(
         1.  Ensure an AccountCarrier is safe to use.
 
     Attributes:
-        router: Optional[AccountValidationRouter]
-        coordinator: Optional[AccountValidationCoordinator]
+        router: AccountValidationRouter
+        loader: AccountValidationLoader
 
     Provides:
         -   def execute(candidate: Any) -> ValidationResult[AccountCarrier]:
@@ -43,28 +46,32 @@ class AccountValidationCoordinator(
     def __init__(
             self,
             router: Optional[AccountValidationRouter] | None = None,
-            coordinator: Optional[AccountValidationCoordinator] | None = None,
+            loader: Optional[AccountValidationLoader] | None = None,
     ):
         """
         Args:
             router: Optional[AccountValidationRouter]
-            coordinator: Optional[AccountValidationCoordinator]
+             loader: Optional[AccountValidationLoader]
         """
         super().__init__(
             router=router or AccountValidationRouter(),
-            coordinator=coordinator or AccountValidationCoordinator(),
+            loader=loader or AccountValidationLoader(),
         )
     
     @property
     def router(self) -> AccountValidationRouter:
-        return super().router
+        return cast(AccountValidationRouter, super().router)
     
     @property
-    def coordinator(self) -> AccountValidationCoordinator:
-        return cast(AccountValidationCoordinator, super().coordinator)
+    def loader(self) -> AccountValidationLoader:
+        return cast(AccountValidationLoader, super().loader)
+    
+    @property
+    def toolkit(self) -> AccountLayerToolkit:
+        return  self.loader.toolkit
     
     @LoggingLevelRouter.monitor
-    def execute(self, item: Any) -> ValidationResult[AccountCarrier]:
+    def execute(self, candidate: Any) -> ValidationResult[AccountCarrier]:
         """
         Assure a candidate is a safe AccountCarrier.
 
@@ -76,35 +83,35 @@ class AccountValidationCoordinator(
                     -   The coordinator does not return a product
             2.  Otherwise, send an AccountCarrier in the success result.
         Args:
-            item: Any
+            candidate: Any
         Returns:
             ValidationResult[AccountCarrier]
         Raises:
-            AccountValidatorException
+            AccountValidationCoordinatorException
         """
         method = f"{self.__class__.__name__}.execute"
         
-        product = self.coordinator.execute(item=item)
-        if product.is_failure:
+        bootstrap = self.loader.execute(candidate=candidate)
+        if bootstrap.is_failure:
             return ValidationResult.failure(
-                AccountValidatorException(
+                AccountValidationCoordinatorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountValidatorException.MSG,
-                    err_code=AccountValidatorException.ERR_CODE,
-                    ex=product.exception,
+                    msg=AccountValidationCoordinatorException.MSG,
+                    err_code=AccountValidationCoordinatorException.ERR_CODE,
+                    ex=bootstrap.exception,
                 )
             )
-        validation = cast(AccountValidation, product.content)
+        trace = cast(AccountTrace, bootstrap.payload)
         
-        validation = self.router.execute(validation=validation)
+        validation = self.router.execute(validation_trace=trace)
         if validation.is_failure:
             return ValidationResult.failure(
-                AccountValidatorException(
+                AccountValidationCoordinatorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountValidatorException.MSG,
-                    err_code=AccountValidatorException.ERR_CODE,
+                    msg=AccountValidationCoordinatorException.MSG,
+                    err_code=AccountValidationCoordinatorException.ERR_CODE,
                     ex=validation.exception,
                 )
             )

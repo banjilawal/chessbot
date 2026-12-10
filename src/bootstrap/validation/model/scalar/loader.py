@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import ScalarLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Scalar, ScalarConsumable
+from domain import Scalar, ScalarTrace
 from err import (
     ScalarCarrierEmptyException, ScalarValidationLoaderException, ScalarValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class ScalarValidationLoader(ModelValidationLoader[Scalar]):
         toolkit: ScalarLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ScalarConsumable[T]
+        -   def execute(item: Any) -> ValidationResult[ScalarTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class ScalarValidationLoader(ModelValidationLoader[Scalar]):
         return cast(ScalarLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[ScalarConsumable]:
+    def execute(self, bootstrap: Any) -> ValidationResult[ScalarTrace]:
         """
         Extract the ScalarBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class ScalarValidationLoader(ModelValidationLoader[Scalar]):
                         -   Not a ScalarCarrier
                         -   An empty ScalarCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a ScalarConsumable
+            2.  Otherwise, pack the original carrier and the blueprint in a ScalarTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[ScalarConsumable]
+            ValidationResult[ScalarTrace]
         Raises:
             ScalarLoaderException
         """
@@ -140,5 +140,5 @@ class ScalarValidationLoader(ModelValidationLoader[Scalar]):
                 )
             )
         # --- Send the work product. ---#
-        extract = ScalarConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = ScalarTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

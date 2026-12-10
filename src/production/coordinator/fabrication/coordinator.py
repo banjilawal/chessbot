@@ -53,6 +53,7 @@ class BuildCoordinator(ProductionCoordinator[BuildResult], ABC, Generic[T]):
             loader: BuildLoader[T]
             router: BuildRouter[T]
         """
+        super().__init__()
         self._loader = loader
         self._router = router
     

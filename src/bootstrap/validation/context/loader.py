@@ -15,7 +15,7 @@ from typing import Any, Generic, TypeVar, cast
 from artifcat import ValidationResult
 from assurance import LayerToolkit
 from bootstrap import ValidationLoader
-from domain import Context, ContextConsumable
+from domain import Context, ContextTrace
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Context")
@@ -31,7 +31,7 @@ class ContextValidationLoader(ValidationLoader[T], ABC, Generic[T]):
     Attributes:
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ContextConsumable[T]
+        -   def execute(item: Any) -> ValidationResult[ContextTrace[T]
 
     Super Class:
         Loader
@@ -46,7 +46,7 @@ class ContextValidationLoader(ValidationLoader[T], ABC, Generic[T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[ContextConsumable[T]]:
+    def execute(self, bootstrap: Any) -> ValidationResult[ContextTrace[T]]:
         """
         Extract a safe ModelBlueprint from the candidate.
         Args:

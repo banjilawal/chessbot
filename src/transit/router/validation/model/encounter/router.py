@@ -1,7 +1,7 @@
-# src/transit/route/validation/envelope/encounter/router.py
+# src/transit/route/validation/model/encounter/router.py
 
 """
-Module: transit.route.validation.envelope.encounter.router
+Module: transit.route.validation.model.encounter.router
 Author: Banji Lawal
 Created: 2026-04-03
 version: 1.0.2
@@ -16,68 +16,68 @@ from assurance import EncounterLayerToolkit
 from domain import Encounter
 from err import (
     EncounterValidationRouteMissingException, EncounterValidationRouterException,
-    RootEncounterEnvelopeNullException
+    RootEncounterModelNullException
 )
 from production import (
-    CheckmateEncounterEnvelopeConsumer, EncounterWarningEnvelopeConsumer,
-    KillEncounterEnvelopeConsumer
+    CheckmateEncounterModelConsumer, EncounterWarningModelConsumer,
+    KillEncounterModelConsumer
 )
-from transit import EncounterCarrier, ModelEnvelopeRouter, RootEncounterEnvelope
+from transit import EncounterCarrier, ModelValidationRouter, RootEncounterModel
 from util import LoggingLevelRouter
 
 
-class EncounterEnvelopeRouter(ModelEnvelopeRouter[Encounter]):
+class EncounterValidationRouter(ModelValidationRouter[Encounter]):
     """
     Role
         - Router
 
     Responsibilities:
-        1.  Route a RootEncounterEnvelope to its appropriate Consumer
+        1.  Route a RootEncounterModel to its appropriate Consumer
             by Carrier type.
 
     Attributes:
         toolkit: EncounterLayerToolkit
-        kill_consumer: KillEncounterEnvelopeConsumer
-        checkmate_consumer: CheckmateEncounterEnvelopeConsumer
-        encounter_warning_consumer: EncounterWarningEnvelopeConsumer
+        kill_consumer: KillEncounterModelConsumer
+        checkmate_consumer: CheckmateEncounterModelConsumer
+        encounter_warning_consumer: EncounterWarningModelConsumer
 
     Provides:
-        -   def execute(envelope: EncounterEnvelope) -> ValidationResult[EncounterCarrier]
+        -   def execute(model: EncounterModel) -> ValidationResult[EncounterCarrier]
 
     Super Class:
-        ModelEnvelopeRouter
+        ModelValidationRouter
     """
-    _kill_consumer: KillEncounterEnvelopeConsumer
-    _checkmate_consumer: CheckmateEncounterEnvelopeConsumer
-    _encounter_warning_consumer: EncounterWarningEnvelopeConsumer
+    _kill_consumer: KillEncounterModelConsumer
+    _checkmate_consumer: CheckmateEncounterModelConsumer
+    _encounter_warning_consumer: EncounterWarningModelConsumer
     
     def __init__(
             self,
             toolkit: Optional[EncounterLayerToolkit]
                      | None = None,
-            kill_consumer: Optional[KillEncounterEnvelopeConsumer]
+            kill_consumer: Optional[KillEncounterModelConsumer]
                            | None = None,
-            checkmate_consumer: Optional[CheckmateEncounterEnvelopeConsumer]
+            checkmate_consumer: Optional[CheckmateEncounterModelConsumer]
                                 | None = None,
-            encounter_warning_consumer: Optional[EncounterWarningEnvelopeConsumer]
+            encounter_warning_consumer: Optional[EncounterWarningModelConsumer]
                                         | None = None,
     ):
         """
         Args:
             toolkit: Optional[EncounterLayerToolkit]
-            kill_consumer: Optional[KillEncounterEnvelopeConsumer]
-            checkmate_consumer: Optional[CheckmateEncounterEnvelopeConsumer]
-            encounter_warning_consumer: Optional[EncounterWarningEnvelopeConsumer]
+            kill_consumer: Optional[KillEncounterModelConsumer]
+            checkmate_consumer: Optional[CheckmateEncounterModelConsumer]
+            encounter_warning_consumer: Optional[EncounterWarningModelConsumer]
         """
         super().__init__(toolkit=toolkit or EncounterLayerToolkit())
         self._kill_consumer = (
-                kill_consumer or KillEncounterEnvelopeConsumer()
+                kill_consumer or KillEncounterModelConsumer()
         )
         self._checkmate_consumer = (
-                checkmate_consumer or CheckmateEncounterEnvelopeConsumer()
+                checkmate_consumer or CheckmateEncounterModelConsumer()
         )
         self._encounter_warning_consumer = (
-                encounter_warning_consumer or EncounterWarningEnvelopeConsumer()
+                encounter_warning_consumer or EncounterWarningModelConsumer()
         )
     
     @property
@@ -85,7 +85,7 @@ class EncounterEnvelopeRouter(ModelEnvelopeRouter[Encounter]):
         return cast(EncounterLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, envelope: RootEncounterEnvelope) -> ValidationResult[EncounterCarrier]:
+    def execute(self, model: RootEncounterModel) -> ValidationResult[EncounterCarrier]:
         """
         Assure a candidate is a safe EncounterCarrier.
 
@@ -93,11 +93,11 @@ class EncounterEnvelopeRouter(ModelEnvelopeRouter[Encounter]):
             1.  Send an exception chain in the ValidationResult if any of
                 the following occur:
                     -   The router cannot be primed.
-                    -   The endpoint cannot consume the envelope.
+                    -   The endpoint cannot consume the model.
                     -   No consumption route exists
             2.  Otherwise, cast the payload and send in the success result.
         Args:
-            envelope: RootEncounterEnvelope
+            model: RootEncounterModel
         Returns:
             ValidationResult[EncounterCarrier]
         Raises:
@@ -107,9 +107,9 @@ class EncounterEnvelopeRouter(ModelEnvelopeRouter[Encounter]):
         
         # Handle the case that the router cannot be primed.
         priming = self.toolkit.priming_validator.execute(
-            candidate=envelope,
-            target_model=RootEncounterEnvelope,
-            null_exception=RootEncounterEnvelopeNullException(),
+            candidate=model,
+            target_model=RootEncounterModel,
+            null_exception=RootEncounterModelNullException(),
         )
         if priming.is_failure:
             # Send the exception chain on failure.
@@ -123,7 +123,7 @@ class EncounterEnvelopeRouter(ModelEnvelopeRouter[Encounter]):
                 )
             )
         # Otherwise get the payload.
-        safe = cast(RootEncounterEnvelope, priming.payload)
+        safe = cast(RootEncounterModel, priming.payload)
         
         # --- Route to the appropriate consumer. ---#
         result = ValidationResult.failure(
@@ -134,15 +134,15 @@ class EncounterEnvelopeRouter(ModelEnvelopeRouter[Encounter]):
         
         # Route to kill_encounter_validation consumers.
         if safe.for_kill_encounter_consumer:
-            result = self._kill_consumer.execute(envelope=safe)
+            result = self._kill_consumer.execute(model=safe)
         # Route to checkmate_encounter_validation consumers.
         if safe.for_checkmate_encounter_consumer:
-            result = self._checkmate_consumer.execute(envelope=safe)
+            result = self._checkmate_consumer.execute(model=safe)
         # Route to encounter_warning_validation consumers
         if safe.for_encounter_warning_consumer:
-            result = self._encounter_warning_consumer.execute(envelope=safe)
+            result = self._encounter_warning_consumer.execute(model=safe)
             
-        # Handle the case that the envelope is not consumed.
+        # Handle the case that the model is not consumed.
         if result.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

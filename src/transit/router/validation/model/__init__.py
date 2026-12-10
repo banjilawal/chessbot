@@ -14,7 +14,6 @@ from .account import *
 from .encounter import *
 from .square import *
 from .token import *
-from .model import *
 
 # Module
-from .router import EnvelopeRouter
+from .router import ModelValidationRouter

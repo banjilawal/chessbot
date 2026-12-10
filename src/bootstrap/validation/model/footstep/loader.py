@@ -13,7 +13,7 @@ from typing import Any, Optional, Type, cast
 
 from artifcat import ValidationResult
 from assurance import FootstepLayerToolkit
-from domain import Footstep, FootstepConsumable
+from domain import Footstep, FootstepTrace
 from err import (
     FootstepCarrierEmptyException, FootstepValidationLoaderException,
     FootstepValidationRequestNullException
@@ -36,7 +36,7 @@ class FootstepValidationLoader(ModelValidationLoader[Footstep]):
         toolkit: FootstepLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[FootstepConsumable[T]
+        -   def execute(item: Any) -> ValidationResult[FootstepTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class FootstepValidationLoader(ModelValidationLoader[Footstep]):
         return cast(FootstepLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[FootstepConsumable]:
+    def execute(self, candidate: Any) -> ValidationResult[FootstepTrace]:
         """
         Extract the FootstepBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class FootstepValidationLoader(ModelValidationLoader[Footstep]):
                         -   Not a FootstepCarrier
                         -   An empty FootstepCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a FootstepConsumable
+            2.  Otherwise, pack the original carrier and the blueprint in a FootstepTrace
                 for the success result.
         Args:
             candidate: Any
         Returns:
-            ValidationResult[FootstepConsumable]
+            ValidationResult[FootstepTrace]
         Raises:
             FootstepLoaderException
         """
@@ -140,5 +140,5 @@ class FootstepValidationLoader(ModelValidationLoader[Footstep]):
                 )
             )
         # --- Send the work product. ---#
-        extract = FootstepConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = FootstepTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

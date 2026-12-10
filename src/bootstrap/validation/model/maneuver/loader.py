@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import ManeuverLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Maneuver, ManeuverConsumable
+from domain import Maneuver, ManeuverTrace
 from err import (
     ManeuverCarrierEmptyException, ManeuverValidationLoaderException, ManeuverValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class ManeuverValidationLoader(ModelValidationLoader[Maneuver]):
         toolkit: ManeuverLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ManeuverConsumable[T]
+        -   def execute(item: Any) -> ValidationResult[ManeuverTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class ManeuverValidationLoader(ModelValidationLoader[Maneuver]):
         return cast(ManeuverLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[ManeuverConsumable]:
+    def execute(self, bootstrap: Any) -> ValidationResult[ManeuverTrace]:
         """
         Extract the ManeuverBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class ManeuverValidationLoader(ModelValidationLoader[Maneuver]):
                         -   Not a ManeuverCarrier
                         -   An empty ManeuverCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a ManeuverConsumable
+            2.  Otherwise, pack the original carrier and the blueprint in a ManeuverTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[ManeuverConsumable]
+            ValidationResult[ManeuverTrace]
         Raises:
             ManeuverLoaderException
         """
@@ -140,5 +140,5 @@ class ManeuverValidationLoader(ModelValidationLoader[Maneuver]):
                 )
             )
         # --- Send the work product. ---#
-        extract = ManeuverConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = ManeuverTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import BoardLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Board, BoardConsumable
+from domain import Board, BoardTrace
 from err import (
     BoardCarrierEmptyException, BoardValidationLoaderException, BoardValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
         toolkit: BoardLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[BoardConsumable[T]
+        -   def execute(item: Any) -> ValidationResult[BoardTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
         return cast(BoardLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[BoardConsumable]:
+    def execute(self, bootstrap: Any) -> ValidationResult[BoardTrace]:
         """
         Extract the BoardBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
                         -   Not a BoardCarrier
                         -   An empty BoardCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a BoardConsumable
+            2.  Otherwise, pack the original carrier and the blueprint in a BoardTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[BoardConsumable]
+            ValidationResult[BoardTrace]
         Raises:
             BoardLoaderException
         """
@@ -140,5 +140,5 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
                 )
             )
         # --- Send the work product. ---#
-        extract = BoardConsumable(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = BoardTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)
