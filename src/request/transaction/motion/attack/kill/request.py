@@ -1,7 +1,7 @@
-# src/request/transaction/encounter/kill/request.py
+# src/request/transaction/motion/attack/kill/request.py
 
 """
-Module: request.transaction.encounter.kill.request
+Module: request.transaction.motion.attack.kill.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

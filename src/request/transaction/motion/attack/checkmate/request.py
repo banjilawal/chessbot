@@ -1,7 +1,7 @@
-# src/request/transaction/encounter/checkmate/request.py
+# src/request/transaction/motion/attack/checkmate/request.py
 
 """
-Module: request.transaction.encounter.checkmate.request
+Module: request.transaction.motion.attack.checkmate.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

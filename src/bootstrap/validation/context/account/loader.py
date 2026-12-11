@@ -16,7 +16,7 @@ from assurance import AccountLayerToolkit
 from bootstrap import ContextValidationLoader
 from domain import AccountContext, AccountContextTrace, FlagState
 from err import AccountContextValidationLoaderException
-from exchange import AccountContextValidationRequest
+from request import AccountContextValidationRequest
 from transit import AccountContextCarrier
 from util import LoggingLevelRouter
 
@@ -56,7 +56,7 @@ class AccountContextValidationLoader(
         return cast(AccountLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[AccountContextTrace]:
+    def execute(self, candidate: Any) -> ValidationResult[AccountContextTrace]:
         """
         Extract the AccountBlueprint to validate the candidate.
 
@@ -72,7 +72,7 @@ class AccountContextValidationLoader(
             2.  Otherwise, pack the original carrier and the blueprint in an
                 AccountContextTrace for the success result.
         Args:
-            bootstrap: Any
+            candidate: Any
         Returns:
             ValidationResult[AccountContextTrace]
         Raises:
@@ -82,7 +82,7 @@ class AccountContextValidationLoader(
         
         # Handle the case that the candidate is null or the rong type.
         priming = self.toolkit.priming_validator.execute(
-            candidate=bootstrap,
+            candidate=candidate,
             target_model=AccountContextValidationRequest,
             null_exception=AccountContextValidationRequestNullException(),
         )
@@ -98,7 +98,7 @@ class AccountContextValidationLoader(
                 )
             )
         # --- Cast priming to request for additional tests. ---#
-        request = cast(Type[AccountContextValidationRequest], priming.payload)
+        request = cast(AccountContextValidationRequest, priming.payload)
         
         # Handle the case that request.item is the wrong carrier type.
         carrier_validation = self.toolkit.priming_validator.execute(
@@ -119,10 +119,10 @@ class AccountContextValidationLoader(
             )
         # --- Cast carrier_validation payload then extract blueprint. ---#
         carrier = cast(AccountContextCarrier, carrier_validation.payload)
-        blueprint = carrier.extract_blueprint()
+        fingerprint = carrier.extract_blueprint()
         
         # Handle the case that the blueprint is null.
-        if blueprint is None:
+        if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountContextValidationLoaderException(
@@ -139,7 +139,8 @@ class AccountContextValidationLoader(
                 )
             )
         # Handle the case that the too many flags are enabled.
-        if blueprint.size > blueprint.capacity:
+        if fingerprint.size > fingerprint.capacity:
+            # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountContextValidationLoaderException(
                     cls_mthd=method,
@@ -155,7 +156,8 @@ class AccountContextValidationLoader(
                 )
             )
         # Handle the case that no flags are enabled.
-        if blueprint.is_empty:
+        if fingerprint.is_empty:
+            # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountContextValidationLoaderException(
                     cls_mthd=method,
@@ -170,7 +172,26 @@ class AccountContextValidationLoader(
                     )
                 )
             )
-        blueprint.flag_state = FlagState.VALID_SIZE
+        id_validation = self.toolkit.identity_service.validate_id(
+            candidate=request.id
+        )
+        if id_validation.is_failure:
+            # Send the exception chain on failure.
+            return ValidationResult.failure(
+                AccountContextValidationLoaderException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=AccountContextValidationLoaderException.MSG,
+                    err_code=AccountContextValidationLoaderException.ERR_CODE,
+                    ex=id_validation.exception,
+                )
+            )
+        request_id = cast(int, id_validation.payload)
+        fingerprint.flag_state = FlagState.VALID_SIZE
         # --- Send the work product. ---#
-        trace = AccountContextTrace(reference=carrier, blueprint=blueprint)
+        trace = AccountContextTrace(
+            request_id=request_id,
+            reference=carrier,
+            blueprint=fingerprint,
+        )
         return ValidationResult.success(trace)

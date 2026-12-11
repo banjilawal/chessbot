@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from bootstrap import AccountContextValidationLoader
 from domain import AccountContext
-from production import AccountContextTrace, AccountTraceAnalysis, ContextSource
+from production import ContextSource
 from util import LoggingLevelRouter
 
 
@@ -52,7 +52,7 @@ class AccountSource(ContextSource[AccountContext]):
         return cast(AccountContextValidationLoader, super().loader)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[AccountTraceAnalysis]:
+    def execute(self, candidate: Any) -> ValidationResult[AccountContextTraceAnalysis]:
         """
         Assure a item's properties are reference for a Account
 
@@ -86,12 +86,12 @@ class AccountSource(ContextSource[AccountContext]):
                 )
             )
         # --- Get the Trace and Blueprint for additional processing. ---#
-        extract = cast(AccountContextTrace, bootstrap.payload)
-        reference = extract.reference
-        blueprint = reference.extract_blueprint()
+        trace = cast(AccountContextTrace, bootstrap.payload)
+        reference = trace.reference
+        fingerprint = reference.extract_blueprint()
         
         # Handle the case that the blueprint is null
-        if blueprint is None:
+        if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 AccountSourceException(
@@ -109,8 +109,8 @@ class AccountSource(ContextSource[AccountContext]):
             )
         # --- PROCESS_THE_ID_ATTRIBUTE. ---#
         id_validation = self.loader.toolkit.blueprint_id_extractor.execute(
-            candidate=blueprint,
-            blueprint_owner_name=blueprint.domain_class_name,
+            candidate=fingerprint,
+            blueprint_owner_name=fingerprint.domain_class_name,
             blueprint_type=self.loader.toolkit.types.blueprint,
             blueprint_null_exception=self.loader.toolkit.nulls.blueprint,
         )
@@ -130,9 +130,9 @@ class AccountSource(ContextSource[AccountContext]):
         id = cast(int, id_validation.payload)
         
         # --- SEND_THE_WORK_PRODUCT. ---#
-        validation = AccountTraceAnalysis(
+        trace = AccountContextTrace(
             id=id,
-            validation_trace=extract,
+            validation_trace=trace,
         )
         return ValidationResult.success(validation)
 

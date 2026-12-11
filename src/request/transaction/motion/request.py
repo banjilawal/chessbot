@@ -9,12 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from abc import ABC
+from typing import Generic, TypeVar
 
-from artifcat import ManeuverResult
 from domain import Path, Token
 from request import TransactionRequest
 
-class ManeuverRequest(TransactionRequest[ManeuverResult]):
+T = TypeVar("T", bound="MotionResult")
+
+class MotionRequest(TransactionRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -63,6 +66,6 @@ class ManeuverRequest(TransactionRequest[ManeuverResult]):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, ManeuverRequest):
+        if isinstance(other, MotionRequest):
             return self.id == other.id
         return False

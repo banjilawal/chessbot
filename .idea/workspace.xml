@@ -4,7 +4,35 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="" />
+    <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/request/transaction/motion/maneuver/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/transaction/motion/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/context/account/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/context/account/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/validation/context/account/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/validation/context/account/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/validation/context/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/validation/context/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/coordinator/validation/context/coordinator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/coordinator/validation/context/coordinator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/context/account/source.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/context/account/source.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/checkmate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/checkmate/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/checkmate/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/checkmate/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/kill/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/kill/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/kill/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/kill/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/stalemate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/stalemate/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/stalemate/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/stalemate/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/warning/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/warning/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/attack/warning/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/attack/warning/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/motion/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/maneuver/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/motion/maneuver/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/promotion/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/promotion/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/validation/model/account/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/validation/model/account/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/trace/validation/context/account/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/trace/validation/context/account/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/trace/validation/context/trace.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/trace/validation/context/trace.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/context/account/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/context/account/router.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/transit/router/validation/context/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/router/validation/context/router.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -48,61 +76,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2581720743035651" />
-      <entry key="MS500" value="3.4249732711837786" />
-      <entry key="S2" value="7.490276181481743" />
-      <entry key="S5" value="17.441783166145683" />
-      <entry key="S10" value="33.48107371065742" />
-      <entry key="S30" value="74.26295526769312" />
-      <entry key="S60" value="104.87408662091089" />
-      <entry key="M2" value="131.96276658796575" />
-      <entry key="M5" value="165.7748384613328" />
-      <entry key="M10" value="209.97242914504878" />
-      <entry key="M15" value="247.14057242671223" />
-      <entry key="M30" value="325.57539068450353" />
-      <entry key="H1" value="413.36415987727986" />
-      <entry key="H2" value="529.652627067764" />
-      <entry key="H4" value="747.2330785479634" />
-      <entry key="D1" value="4091.1679503897776" />
-      <entry key="W1" value="26547.13406766053" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000000010218" />
+      <entry key="S5" value="1.0000241354014845" />
+      <entry key="S10" value="1.0069435718016784" />
+      <entry key="S30" value="1.3244143872941432" />
+      <entry key="S60" value="2.2962612059250818" />
+      <entry key="M2" value="5.273065806724996" />
+      <entry key="M5" value="12.055104669353387" />
+      <entry key="M10" value="16.77859929473096" />
+      <entry key="M15" value="18.84656368275446" />
+      <entry key="M30" value="21.320458475773048" />
+      <entry key="H1" value="28.021259991121305" />
+      <entry key="H2" value="88.01514027544304" />
+      <entry key="H4" value="306.7424661905336" />
+      <entry key="D1" value="3518.6404788811838" />
+      <entry key="W1" value="26001.70018822728" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.208426162725757E-228" />
-      <entry key="S5" value="1.464549174505809E-91" />
-      <entry key="S10" value="3.826942871935543E-46" />
-      <entry key="S30" value="7.260248532508209E-16" />
-      <entry key="S60" value="2.698334708432042E-8" />
-      <entry key="M2" value="1.7156201682504613E-4" />
-      <entry key="M5" value="0.046823240476189326" />
-      <entry key="M10" value="0.49508074278771097" />
-      <entry key="M15" value="1.3228630891476256" />
-      <entry key="M30" value="4.306734612647113" />
-      <entry key="H1" value="8.85757175894598" />
-      <entry key="H2" value="14.68830350721416" />
-      <entry key="H4" value="23.447551691172038" />
-      <entry key="D1" value="80.33850002630734" />
-      <entry key="W1" value="748.4181804680857" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="1.4599117440776576E-191" />
+      <entry key="S60" value="4.188754606160798E-96" />
+      <entry key="M2" value="3.030194080401536E-48" />
+      <entry key="M5" value="2.2123990506259456E-19" />
+      <entry key="M10" value="1.027915139769845E-9" />
+      <entry key="M15" value="1.7961757459994312E-6" />
+      <entry key="M30" value="0.0037207087682599024" />
+      <entry key="H1" value="0.23669332592165662" />
+      <entry key="H2" value="2.5996374743170696" />
+      <entry key="H4" value="10.911078029159334" />
+      <entry key="D1" value="76.75766060160076" />
+      <entry key="W1" value="739.2971256041" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.1475975411611237" />
-      <entry key="MS500" value="3.3169001081884835" />
-      <entry key="S2" value="7.435766277537392" />
-      <entry key="S5" value="17.404228597181223" />
-      <entry key="S10" value="33.450501714477845" />
-      <entry key="S30" value="74.24246152074217" />
-      <entry key="S60" value="104.85527860965558" />
-      <entry key="M2" value="131.93716891331175" />
-      <entry key="M5" value="165.7863209451072" />
-      <entry key="M10" value="210.4263948073697" />
-      <entry key="M15" value="248.41717405295097" />
-      <entry key="M30" value="329.83070561589744" />
-      <entry key="H1" value="422.17582018302863" />
-      <entry key="H2" value="544.3032614682529" />
-      <entry key="H4" value="770.6490824215635" />
-      <entry key="D1" value="4171.485052382428" />
-      <entry key="W1" value="27295.533419865646" />
+      <entry key="MS100" value="2.974768938225055E-17" />
+      <entry key="MS500" value="4.950974022412249E-4" />
+      <entry key="S2" value="0.14916696787965786" />
+      <entry key="S5" value="0.46718429655099436" />
+      <entry key="S10" value="0.689910285739779" />
+      <entry key="S30" value="1.1964131638428812" />
+      <entry key="S60" value="2.2130853529781347" />
+      <entry key="M2" value="5.200313299732518" />
+      <entry key="M5" value="11.997265209281037" />
+      <entry key="M10" value="16.739868970396167" />
+      <entry key="M15" value="18.817929241169214" />
+      <entry key="M30" value="21.308169137381554" />
+      <entry key="H1" value="28.247455164931633" />
+      <entry key="H2" value="90.60058162167499" />
+      <entry key="H4" value="317.63232794641095" />
+      <entry key="D1" value="3595.3760471317732" />
+      <entry key="W1" value="26740.97824632316" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -138,7 +166,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/artifcat/report/trace/token",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/request/transaction",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -153,18 +181,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\report\trace\token" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\report\trace\square\home" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\report" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\stream\source\validation\model" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\router\validation\model" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\motion" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\report\trace" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\report" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\transit\router\validation\model" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\production\interface\integrity" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -984,7 +1012,7 @@
       <workItem from="1795669432848" duration="14110000" />
       <workItem from="1796666630451" duration="113771000" />
       <workItem from="1796837372724" duration="40695000" />
-      <workItem from="1796913606436" duration="16989000" />
+      <workItem from="1796913606436" duration="30059000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -2671,7 +2699,7 @@
           <option name="timeStamp" value="596" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/request/transaction/attack/checkmate/request.py</url>
+          <url>file://$PROJECT_DIR$/src/request/transaction/motion/attack/checkmate/request.py</url>
           <line>11</line>
           <option name="timeStamp" value="597" />
         </line-breakpoint>
@@ -2691,7 +2719,7 @@
           <option name="timeStamp" value="600" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/request/transaction/attack/__init__.py</url>
+          <url>file://$PROJECT_DIR$/src/request/transaction/motion/attack/__init__.py</url>
           <line>12</line>
           <option name="timeStamp" value="602" />
         </line-breakpoint>
@@ -2787,7 +2815,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/bootstrap/validation/context/account/loader.py</url>
-          <line>152</line>
+          <line>153</line>
           <option name="timeStamp" value="631" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -3240,7 +3268,7 @@
           <option name="timeStamp" value="752" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/request/transaction/maneuver/request.py</url>
+          <url>file://$PROJECT_DIR$/src/request/transaction/motion/maneuver/request.py</url>
           <line>10</line>
           <option name="timeStamp" value="753" />
         </line-breakpoint>
@@ -3549,6 +3577,11 @@
           <url>file://$PROJECT_DIR$/src/trace/validation/model/encounter/trace.py</url>
           <line>11</line>
           <option name="timeStamp" value="839" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/request/transaction/motion/maneuver/request.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="840" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

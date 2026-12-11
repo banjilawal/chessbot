@@ -11,18 +11,23 @@ from __future__ import annotations
 
 from typing import cast
 
-from exchange import ModelValidationRequest
+
 from domain import Account
+from request import ModelValidationRequest
 from transit import AccountCarrier
 
 
-class AccountValidationRequest(ModelValidationRequest[Account]):
+class AccountValidationRequest(
+    ModelValidationRequest[
+        Account
+    ]
+):
     """
      Role:
          -  Messaging
 
      Responsibilities:
-        1. Provide details about a Account a validation job.
+        1. Provide details about an Account a validation job.
 
      Attributes:
          id: int

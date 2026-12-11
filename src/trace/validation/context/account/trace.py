@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import AccountContext, AccountContextBlueprint
-from production import ContextTrace
+from trace import ContextTrace
 from transit import AccountContextCarrier
 
 
@@ -36,15 +36,17 @@ class AccountContextTrace(ContextTrace[AccountContext]):
 
     def __init__(
             self,
+            request_id: int,
             reference: AccountContextCarrier,
             blueprint: Optional[AccountContextBlueprint] | None = None,
     ):
         """
         Args:
+            request_id: int
             reference: AccountContextCarrier
             blueprint: Optional[AccountContextBlueprint]
         """
-        super().__init__(reference=reference, blueprint=blueprint)
+        super().__init__(request_id=request_id, reference=reference, blueprint=blueprint)
         
     @property
     def reference(self) -> AccountContextCarrier:

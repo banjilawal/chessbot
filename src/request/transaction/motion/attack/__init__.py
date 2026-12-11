@@ -1,13 +1,13 @@
-# src/request/transaction/encounter/__init__.py
+# src/request/transaction/motion/attack/__init__.py
 
 """
-Module: request.transaction.encounter.__init__
+Module: request.transaction.motion.attack.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== REQUEST.TRANSACTION.ENCOUNTER PACKAGE ===========#
+# =========== REQUEST.TRANSACTION.MOTION.ATTACK PACKAGE ===========#
 
 # Packages
 from .checkmate import *

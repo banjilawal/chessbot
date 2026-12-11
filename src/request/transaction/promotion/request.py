@@ -15,7 +15,11 @@ from domain import Elevatable, PawnToken, Rank
 from request import TransactionRequest
 
 
-class PromotionRequest(TransactionRequest[PromotionResult]):
+class PromotionRequest(
+    TransactionRequest[
+        PromotionResult
+    ]
+):
     """
      Role:
          -  Messaging
@@ -35,7 +39,12 @@ class PromotionRequest(TransactionRequest[PromotionResult]):
     _pawn: PawnToken
     _promotion_level: Rank
     
-    def __init__(self, id: int, pawn: PawnToken, promotion_level: Rank):
+    def __init__(
+            self,
+            id: int,
+            pawn: PawnToken,
+            promotion_level: Rank
+    ):
         """
         Args:
             id: int

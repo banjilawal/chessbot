@@ -1,7 +1,7 @@
-# src/request/transaction/encounter/stalemate/request.py
+# src/request/transaction/motion/attack/stalemate/request.py
 
 """
-Module: request.transaction.encounter.stalemate.request
+Module: request.transaction.motion.attack.stalemate.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

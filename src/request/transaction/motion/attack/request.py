@@ -1,7 +1,7 @@
-# src/request/transaction/encounter/request.py
+# src/request/transaction/motion/attack/request.py
 
 """
-Module: request.transaction.encounter.request
+Module: request.transaction.motion.attack.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,11 +12,15 @@ from __future__ import annotations
 
 
 from artifcat import AttackResult
-from domain import Square, Token
-from request import ManeuverRequest
+from domain import CombatantToken, Path, Square, Token
+from request import MotionRequest
 
 
-class AttackRequest(ManeuverRequest[AttackResult]):
+class AttackRequest(
+    MotionRequest[
+        AttackResult
+    ]
+):
     """
      Role:
          -  Messaging
@@ -42,25 +46,26 @@ class AttackRequest(ManeuverRequest[AttackResult]):
     def __init__(
             self,
             id: int,
-            victim: Token,
-            location: Square,
+            path: Path,
+            attacker: Token,
+            victim: CombatantToken,
     ):
         """
         Args:
             id: int
-            victim: Token
-            location: Square
+            path: Path,
+            attacker: Token
+            victim: CombantToken
         """
-        super().__init__(id=id)
+        super().__init__(id=id, path=path, traveler=attacker)
         self._victim = victim
-        self._location = location
         
     @property
-    def location(self) -> Square:
-        return self._location
+    def attacker(self) -> Token:
+        return super().traveler
     
     @property
-    def victim(self) -> Token:
+    def victim(self) -> CombatantToken:
         return self._victim
     
     def __eq__(self, other):
