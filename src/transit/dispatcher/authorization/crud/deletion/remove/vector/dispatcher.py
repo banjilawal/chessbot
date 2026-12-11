@@ -15,7 +15,7 @@ from artifcat import RemoveVectorNodeDecision
 from authorization import RemoveVectorNodePermitter
 
 from err import RemoveVectorNodePermissionDispatcherException
-from request import RemoveVectorNodePermissionRequest, RemoveVectorNodeRequest
+from request import RemoveVectorNodePermissionRequest, VectorNodeRemovalRequest
 from transit import RemoveNodePermissionDispatcher
 from util import LoggingLevelRouter
 
@@ -88,7 +88,7 @@ class RemoveVectorNodePermissionDispatcher(
             )
         # --- Extract the requests for removeitional processing. ---#
         permission_request = cast(RemoveVectorNodePermissionRequest, decision.permission_request)
-        transaction_request = cast(RemoveVectorNodeRequest, decision.transaction_request)
+        transaction_request = cast(VectorNodeRemovalRequest, decision.transaction_request)
 
         # --- Prepare and forward the transaction approval. ---#
         return RemoveVectorNodeDecision.grant(

@@ -15,12 +15,12 @@ from artifcat import DeletionResult
 from domain import VectorNode
 from err import VectorNodeDeletionMicroserviceException
 from microservice import DeletionMicroservice
-from request import RemoveVectorNodeRequest
+from request import VectorNodeRemovalRequest
 from transit import RemoveVectorNodeDispatcher
 from util import LoggingLevelRouter
 
 
-class VectorNodeDeletionMicroservice(DeletionMicroservice[RemoveVectorNodeRequest]):
+class VectorNodeDeletionMicroservice(DeletionMicroservice[VectorNodeRemovalRequest]):
     """
     Role:
         -   API
@@ -56,7 +56,7 @@ class VectorNodeDeletionMicroservice(DeletionMicroservice[RemoveVectorNodeReques
         return cast(RemoveVectorNodeDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: RemoveVectorNodeRequest) -> DeletionResult[VectorNode]:
+    def execute(self, request: VectorNodeRemovalRequest) -> DeletionResult[VectorNode]:
         """
         Handles RemoveVectorNodeRequests.
 

@@ -14,11 +14,11 @@ from typing import Generic, TypeVar
 
 from artifcat import DeletionResult
 from operation import NodeRemover
-from request import RemoveNodeRequest
+from request import NodeRemovalRequest
 from transit import DeletionDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="RemoveNodeRequest")
+T = TypeVar("T", bound="NodeRemovalRequest")
 
 class RemoveNodeDispatcher(DeletionDispatcher[T], ABC, Generic[T]):
     """

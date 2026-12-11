@@ -16,7 +16,11 @@ from domain import VectorNodeContext
 from request import ChainTrimRequest
 
 
-class VectorChainTrimRequest(ChainTrimRequest[VectorNodeChain]):
+class VectorChainTrimRequest(
+    ChainTrimRequest[
+        VectorNodeChain
+    ]
+):
     """
      Role:
          -  Messaging
@@ -32,10 +36,15 @@ class VectorChainTrimRequest(ChainTrimRequest[VectorNodeChain]):
      Provides:
 
      Super Class:
-        ChainNodeRequest
+        ChainTrimRequest
      """
     
-    def __init__(self, id: int, collection: VectorNodeChain, context: VectorNodeContext):
+    def __init__(
+            self,
+            id: int,
+            collection: VectorNodeChain,
+            context: VectorNodeContext,
+    ):
         """
         Args:
             id: int

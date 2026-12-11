@@ -12,10 +12,10 @@ from __future__ import annotations
 from typing import Generic, Optional, TypeVar
 
 from artifcat import DeletionDecision, Permission
-from request import RemoveNodePermissionRequest, RemoveNodeRequest
+from request import RemoveNodePermissionRequest, NodeRemovalRequest
 
 P = TypeVar("P", bound="RemoveNodePermissionRequest")
-T = TypeVar("T", bound="RemoveNodeRequest")
+T = TypeVar("T", bound="NodeRemovalRequest")
 
 
 class RemoveNodeDecision(DeletionDecision[P, T], Generic[P, T]):

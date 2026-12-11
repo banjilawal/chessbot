@@ -12,14 +12,16 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar, cast
 
-from exchange import ValidationRequest
 from domain import Model
+from request import ValidationRequest
 from transit import ModelCarrier
 
 T = TypeVar("T", bound="Model")
 
 
-class ModelValidationRequest(ValidationRequest[T], ABC, Generic[T]):
+class ModelValidationRequest(
+    ValidationRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging

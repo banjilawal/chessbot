@@ -19,7 +19,7 @@ from request import CrudRequest
 
 T = TypeVar("T", bound="DataStruct")
 
-class ChainTrimRequest(CrudRequest[TrimResult], ABC, Generic[T]):
+class TrimRequest(CrudRequest[TrimResult], ABC, Generic[T]):
     """
      Role:
          -  Messaging

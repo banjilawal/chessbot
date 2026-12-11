@@ -19,7 +19,9 @@ from transit import ContextCarrier
 T = TypeVar("T", bound="Context")
 
 
-class ContextValidationRequest(ValidationRequest[T], ABC, Generic[T]):
+class ContextValidationRequest(
+    ValidationRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging

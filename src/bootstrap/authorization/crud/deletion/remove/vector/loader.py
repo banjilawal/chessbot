@@ -18,7 +18,7 @@ from domain import VectorNodeContext
 from err import (
     RemoveVectorNodePermissionLoaderException, VectorChainNullException
 )
-from request import RemoveVectorNodePermissionRequest, RemoveVectorNodeRequest
+from request import RemoveVectorNodePermissionRequest, VectorNodeRemovalRequest
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -100,7 +100,7 @@ class RemoveVectorNodeAuthorizationLoader(
         # Handle the case that permission_request.payload gets flagged.
         permission_payload_validation = self.priming_validator.execute(
             candidate=permission_request.authorization_applicant,
-            target_model=RemoveVectorNodeRequest,
+            target_model=VectorNodeRemovalRequest,
             null_exception=CrudRequestNullException()
         )
         if permission_payload_validation.is_failure:
@@ -116,7 +116,7 @@ class RemoveVectorNodeAuthorizationLoader(
             )
         # --- Cast permission_payload to an RemoveVectorNodeRequest for field validation. ---#
         transaction_request = cast(
-            RemoveVectorNodeRequest,
+            VectorNodeRemovalRequest,
             permission_payload_validation.payload,
         )
         # Handle the case that the collection has an error.
@@ -159,7 +159,7 @@ class RemoveVectorNodeAuthorizationLoader(
         chain = cast(VectorNodeChain, collection_validation.payload)
         
         # --- Prepare an approval of the transaction. ---#
-        transaction_request = RemoveVectorNodeRequest(
+        transaction_request = VectorNodeRemovalRequest(
             id=transaction_request.id,
             context=context,
             collection=chain,

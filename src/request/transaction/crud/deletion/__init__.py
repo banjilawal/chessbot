@@ -10,8 +10,8 @@ version: 0.0.2
 # =========== REQUEST.TRANSACTION.CRUD.DELETION PACKAGE ===========#
 
 # Packages
+from .node import *
 from .pop import *
-from .remove import *
 
 # Modules
 from .request import DeletionRequest

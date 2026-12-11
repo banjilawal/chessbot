@@ -13,13 +13,15 @@ from abc import ABC
 from typing import Generic, TypeVar, cast
 
 from domain import ArchetypeBinder
-from exchange import StructValidationRequest
+from request import StructValidationRequest
 from transit import BinderCarrier
 
 T = TypeVar("T", bound="ArchetypeBinder")
 
 
-class BinderValidationRequest(StructValidationRequest[T], ABC, Generic[T]):
+class BinderValidationRequest(
+    StructValidationRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging

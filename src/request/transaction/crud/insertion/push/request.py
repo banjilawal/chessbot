@@ -37,7 +37,12 @@ class ModelPushRequest(InsertionRequest[T], ABC, Generic[T]):
         InsertionRequest
      """
     
-    def __init__(self, id: int, item: T, collection: Stack[T]):
+    def __init__(
+            self,
+            id: int,
+            item: T,
+            collection: Stack[T],
+    ):
         """
         Args:
             id: int

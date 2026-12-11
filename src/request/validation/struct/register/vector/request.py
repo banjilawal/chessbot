@@ -12,12 +12,14 @@ from __future__ import annotations
 from typing import cast
 
 from domain import VectorRegister
-from exchange import RegisterValidationRequest
+from request import RegisterValidationRequest
 from transit import VectorRegisterCarrier
 
 
 class VectorRegisterValidationRequest(
-    RegisterValidationRequest[VectorRegister]
+    RegisterValidationRequest[
+        VectorRegister
+    ]
 ):
     """
      Role:
@@ -37,7 +39,11 @@ class VectorRegisterValidationRequest(
         RegisterValidationRequest
      """
     
-    def __init__(self, id: int, item: VectorRegisterCarrier):
+    def __init__(
+            self,
+            id: int,
+            item: VectorRegisterCarrier,
+    ):
         """
         Args:
             id: int

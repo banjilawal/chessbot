@@ -16,7 +16,11 @@ from request import NodeValidationRequest
 from transit import VectorNodeCarrier
 
 
-class VectorNodeValidationRequest(NodeValidationRequest[VectorNode]):
+class VectorNodeValidationRequest(
+    NodeValidationRequest[
+        VectorNode
+    ]
+):
     """
      Role:
          -  Messaging

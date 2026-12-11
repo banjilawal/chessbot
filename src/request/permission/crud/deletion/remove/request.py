@@ -12,9 +12,9 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar, cast
 
-from request import DeletionPermissionRequest, RemoveNodeRequest
+from request import DeletionPermissionRequest, NodeRemovalRequest
 
-T = TypeVar("T", bound="RemoveNodeRequest")
+T = TypeVar("T", bound="NodeRemovalRequest")
 
 
 class RemoveNodePermissionRequest(

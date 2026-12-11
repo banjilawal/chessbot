@@ -40,7 +40,12 @@ class DeletionRequest(CrudRequest[DeletionResult], ABC, Generic[T]):
     _context: Context[T]
     _collection: DataStruct[T]
     
-    def __init__(self, id: int, context: Context[T], collection: DataStruct[T]):
+    def __init__(
+            self,
+            id: int,
+            context: Context[T],
+            collection: DataStruct[T],
+    ):
         """
         Args:
             id: int

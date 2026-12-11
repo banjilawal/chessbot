@@ -9,11 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from request import RemoveNodePermissionRequest, RemoveVectorNodeRequest
+from request import RemoveNodePermissionRequest, VectorNodeRemovalRequest
 
 
 class RemoveVectorNodePermissionRequest(
-    RemoveNodePermissionRequest[RemoveVectorNodeRequest]
+    RemoveNodePermissionRequest[VectorNodeRemovalRequest]
 ):
     """
      Role:
@@ -31,7 +31,7 @@ class RemoveVectorNodePermissionRequest(
         RemoveNodePermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: RemoveVectorNodeRequest):
+    def __init__(self, id: int, authorization_applicant: VectorNodeRemovalRequest):
         """
         Args:
             id: int
@@ -40,5 +40,5 @@ class RemoveVectorNodePermissionRequest(
         super().__init__(id=id, authorization_applicant=authorization_applicant)
         
     @property
-    def authorization_applicant(self) -> RemoveVectorNodeRequest:
+    def authorization_applicant(self) -> VectorNodeRemovalRequest:
         return super().authorization_applicant

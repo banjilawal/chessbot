@@ -13,13 +13,15 @@ from abc import ABC
 from typing import Generic, TypeVar, cast
 
 from domain import Register
-from exchange import StructValidationRequest
+from request import StructValidationRequest
 from transit import RegisterCarrier
 
 T = TypeVar("T", bound="Register")
 
 
-class RegisterValidationRequest(StructValidationRequest[T], ABC, Generic[T]):
+class RegisterValidationRequest(
+    StructValidationRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging

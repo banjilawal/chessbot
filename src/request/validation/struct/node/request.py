@@ -19,7 +19,9 @@ from transit import NodeCarrier
 T = TypeVar("T", bound="Node")
 
 
-class NodeValidationRequest(StructValidationRequest[T], ABC, Generic[T]):
+class NodeValidationRequest(
+    StructValidationRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging

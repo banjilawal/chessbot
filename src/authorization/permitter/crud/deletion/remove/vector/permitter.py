@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import RemoveVectorNodeDecision
 from authorization import RemoveNodePermitter
 from bootstrap import RemoveVectorNodeAuthorizationLoader
-from request import RemoveVectorNodePermissionRequest, RemoveVectorNodeRequest
+from request import RemoveVectorNodePermissionRequest, VectorNodeRemovalRequest
 from util import LoggingLevelRouter
 
 
@@ -88,7 +88,7 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
             )
         # --- Extract the transaction_request for processing. ---#
         permission_form = cast(RemoveVectorNodePermissionRequest, bootstrap.permission_request)
-        applicant = cast(RemoveVectorNodeRequest, bootstrap.transaction_request)
+        applicant = cast(VectorNodeRemovalRequest, bootstrap.transaction_request)
         
         # Get the ids
         form_id = permission_form.id
@@ -131,7 +131,7 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
             )
  
         # --- Otherwise prepare an approval of the transaction. ---#
-        transaction_request = RemoveVectorNodeRequest(
+        transaction_request = VectorNodeRemovalRequest(
             id=applicant_id,
             context=context,
             collection=collection,
