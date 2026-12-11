@@ -13,6 +13,7 @@ from typing import Optional, cast
 
 from artifcat import PromotionResult
 from domain import Bishop, King, Knight, Pawn, PromotionState, Queen, Rook
+from err import PromoterException
 from operation import Worker
 from request import PromotionPermissionRequest, PromotionRequest
 from transit import PromotionPermissionDispatcher

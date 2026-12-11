@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/crud/exception.py
 
 """
-Module: err.null.exchange.request.transaction.crud.exception
+Module: err.null.request.transaction.crud.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,12 +16,14 @@ from artifcat import MethodResultType
 from err import TransactionRequestNullException
 
 __all__ = [
-    # ======================# CRUD_transaction_request_NULL_ERROR #======================#
+    # ======================# CRUD_TRANSACTION_REQUEST_NULL_ERROR #======================#
     "CrudRequestNullException",
 ]
 
-# ======================# CRUD_transaction_request_NULL_ERROR #======================#
-class CrudRequestNullException(TransactionRequestNullException):
+# ======================# CRUD_TRANSACTION_REQUEST_NULL_ERROR #======================#
+class CrudRequestNullException(
+    TransactionRequestNullException
+):
     """
     Role:
         - Error Tracing
@@ -45,7 +47,7 @@ class CrudRequestNullException(TransactionRequestNullException):
         TransactionRequestNullException
     """
     MSG = "CrudRequest cannot be null."
-    ERR_CODE = "CRUD_transaction_request_NULL_ERROR"
+    ERR_CODE = "CRUD_TRANSACTION_REQUEST_NULL_ERROR"
     
     def __init__(
             self,

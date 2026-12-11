@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/promotion/exception.py
 
 """
-Module: err.null.exchange.request.transaction.promotion.exception
+Module: err.null.request.transaction.promotion.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,12 +16,14 @@ from artifcat import MethodResultType
 from err import TransactionRequestNullException
 
 __all__ = [
-    # ======================# PROMOTION_transaction_request_NULL_ERROR #======================#
+    # ======================# PROMOTION_REQUEST_NULL_ERROR #======================#
     "PromotionRequestNullException",
 ]
 
-# ======================# PROMOTION_transaction_request_NULL_ERROR #======================#
-class PromotionRequestNullException(TransactionRequestNullException):
+# ======================# PROMOTION_REQUEST_NULL_ERROR #======================#
+class PromotionRequestNullException(
+    TransactionRequestNullException
+):
     """
     Role:
         - Error Tracing
@@ -45,7 +47,7 @@ class PromotionRequestNullException(TransactionRequestNullException):
         TransactionRequestNullException
     """
     MSG = "PromotionRequest cannot be null."
-    ERR_CODE = "PROMOTION_transaction_request_NULL_ERROR"
+    ERR_CODE = "PROMOTION_REQUEST_NULL_ERROR"
     
     def __init__(
             self,

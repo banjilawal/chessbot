@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/crud/deletion/pop/arena/exception.py
 
 """
-Module: err.null.exchange.request.transaction.crud.deletion.pop.arena.exception
+Module: err.null.request.transaction.crud.deletion.pop.arena.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2

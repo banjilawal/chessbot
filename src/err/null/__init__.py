@@ -21,8 +21,7 @@ from .exchange import *
 from .microservice import *
 from .operation import *
 from .primitive import *
-from .query import *
-from .relation import *
+from .request import *
 from .space import *
 from .topology import *
 from .transit import *

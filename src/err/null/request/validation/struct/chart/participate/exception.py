@@ -1,7 +1,7 @@
 # src/err/null/request/validation/struct/chart/participate/exception.py
 
 """
-Module: err.null.exchange.request.validation.struct.chart.participate.exception
+Module: err.null.request.validation.struct.chart.participate.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2

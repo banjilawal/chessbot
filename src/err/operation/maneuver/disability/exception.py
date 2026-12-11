@@ -11,17 +11,17 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import MoverException
+from err import ManeuverException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# MANEUVERING_DISABLED_TOKEN_ERROR #======================#
-    "DisabledTokenMoverException",
+    "DisabledTokenManeuverException",
 ]
 
 # ======================# MANEUVERING_DISABLED_TOKEN_ERROR #======================#
-class DisabledTokenMoverException(MoverException):
+class DisabledTokenManeuverException(ManeuverException):
     """
     Role:
         - Error Tracing

@@ -14,4 +14,4 @@ from .disability import *
 from .occupied import *
 
 # Modules
-from .exception import MoverException
+from .exception import ManeuverException

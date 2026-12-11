@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/crud/insertion/push/player/exception.py
 
 """
-Module: err.null.exchange.request.transaction.crud.insertion.push.player.exception
+Module: err.null.request.transaction.crud.insertion.push.player.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2

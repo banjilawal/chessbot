@@ -1,7 +1,7 @@
 # src/err/null/request/authorization/crud/search/encounter/exception.py
 
 """
-Module: err.null.exchange.request.authorization.crud.search.encounter.exception
+Module: err.null.request.authorization.crud.search.encounter.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2

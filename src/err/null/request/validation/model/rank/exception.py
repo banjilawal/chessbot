@@ -1,7 +1,7 @@
 # src/err/null/request/validation/model/rank/exception.py
 
 """
-Module: err.null.exchange.request.validation.model.rank.exception
+Module: err.null.request.validation.model.rank.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2

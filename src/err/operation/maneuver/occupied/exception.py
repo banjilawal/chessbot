@@ -11,17 +11,17 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import MoverException
+from err import ManeuverException
 from artifcat import MethodResultType
 
 
 __all__ = [
     # ======================# MANEUVER_DESTINATION_ALREADY_OCCUPIED #======================#
-    "MoverDestinationOccupiedException",
+    "ManeuverDestinationOccupiedException",
 ]
 
 # ======================# MANEUVER_DESTINATION_ALREADY_OCCUPIED #======================#
-class MoverDestinationOccupiedException(MoverException):
+class ManeuverDestinationOccupiedException(ManeuverException):
     """
     Role:
         - Error Tracing

@@ -1,7 +1,7 @@
 # src/err/null/request/fabrication/struct/register/coord/exception.py
 
 """
-Module: err.null.exchange.request.fabrication.struct.register.coord.exception
+Module: err.null.request.fabrication.struct.register.coord.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
