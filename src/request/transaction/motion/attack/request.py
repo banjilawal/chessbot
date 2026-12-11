@@ -11,16 +11,11 @@ from __future__ import annotations
 
 
 
-from artifcat import AttackResult
 from domain import CombatantToken, Path, Square, Token
-from request import MotionRequest
+from request import ManeuverRequest
 
 
-class AttackRequest(
-    MotionRequest[
-        AttackResult
-    ]
-):
+class AttackRequest(ManeuverRequest):
     """
      Role:
          -  Messaging
@@ -35,13 +30,9 @@ class AttackRequest(
      Provides:
      
      Super Class:
-        TransactionRequest
+        ManeuverRequest
      """
-    
     _victim: Token
-    _location: Square
-
-
     
     def __init__(
             self,

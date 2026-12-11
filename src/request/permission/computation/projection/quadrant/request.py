@@ -16,7 +16,9 @@ from util import IdFactory
 
 
 class QuadrantProjectionPermissionRequest(
-    ProjectionPermissionRequest[QuadrantProjectionRequest]
+    ProjectionPermissionRequest[
+        QuadrantProjectionRequest
+    ]
 ):
     """
      Role:

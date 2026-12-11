@@ -14,7 +14,9 @@ from request import VectorAdditionRequest, VectorPermissionRequest
 
 
 class VectorAdditionPermissionRequest(
-    VectorPermissionRequest[VectorAdditionRequest]
+    VectorPermissionRequest[
+        VectorAdditionRequest
+    ]
 ):
     """
      Role:
@@ -33,13 +35,20 @@ class VectorAdditionPermissionRequest(
         VectorPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: VectorAdditionRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: VectorAdditionRequest,
+    ):
         """
         Args:
             id: int
             authorization_applicant: VectorAdditionRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> VectorAdditionRequest:

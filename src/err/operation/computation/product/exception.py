@@ -42,7 +42,7 @@ class ScalarProductException(ComputerException):
     Provides:
 
     Super Class:
-        VectorOperationException
+        VectorWorkerException
     """
     MSG = "Error during scalar product."
     ERR_CODE = "SCALAR_PRODUCT_ERROR"

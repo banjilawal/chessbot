@@ -42,7 +42,7 @@ class VectorTransformException(ComputerException):
     Provides:
 
     Super Class:
-        VectorOperationException
+        VectorWorkerException
     """
     MSG = "Error during VectorTransform."
     ERR_CODE = "VECTOR_TRANSFORM_OPERATION_ERROR"

@@ -42,7 +42,7 @@ class MoverException(WorkerException):
     Provides:
 
     Super Class:
-        OperationException
+        WorkerException
     """
     MSG = "Maneuver failed."
     ERR_CODE = "MANEUVER_FAILURE"

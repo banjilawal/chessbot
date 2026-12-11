@@ -16,7 +16,9 @@ from util import IdFactory
 
 
 class AxisProjectionPermissionRequest(
-    ProjectionPermissionRequest[AxisProjectionRequest]
+    ProjectionPermissionRequest[
+        AxisProjectionRequest
+    ]
 ):
     """
      Role:
@@ -44,7 +46,10 @@ class AxisProjectionPermissionRequest(
             id: int
             authorization_applicant: T
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
         
     @property
     def applicant(self) -> AxisProjectionRequest:

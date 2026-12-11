@@ -42,7 +42,7 @@ class VectorEuclideanException(ComputerException):
     Provides:
 
     Super Class:
-        VectorOperationException
+        VectorWorkerException
     """
     MSG = "Error during Euclidean distance calculation."
     ERR_CODE = "EUCLIDEAN_DISTANCE_CALCULATION_ERROR"

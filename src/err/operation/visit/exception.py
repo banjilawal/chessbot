@@ -42,7 +42,7 @@ class SquareVisitException(WorkerException):
     Provides:
 
     Super Class:
-        OperationException
+        WorkerException
     """
     MSG = "square visit failed."
     ERR_CODE = "SQUARE_VISIT_FAILURE"

@@ -9,12 +9,12 @@ version: 0.0.2
 
 from __future__ import annotations
 
-
 from request import SequenceTreeRequest, TreePermissionRequest
 
-
 class SequenceTreePermissionRequest(
-    TreePermissionRequest[SequenceTreeRequest]
+    TreePermissionRequest[
+        SequenceTreeRequest
+    ]
 ):
     """
      Role:

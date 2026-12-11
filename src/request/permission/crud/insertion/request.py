@@ -17,7 +17,9 @@ from request import CrudPermissionRequest, InsertionRequest
 T = TypeVar("T", bound="InsertionRequest")
 
 
-class InsertionPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
+class InsertionPermissionRequest(
+    CrudPermissionRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging
@@ -35,13 +37,20 @@ class InsertionPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
         CrudPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: T,
+    ):
         """
         Args:
             id: int
             authorization_applicant: T
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> T:

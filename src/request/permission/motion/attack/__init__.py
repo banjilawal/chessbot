@@ -10,10 +10,6 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.ATTACK PACKAGE ===========#
 
 # Packages
-from .checkmate import *
-from .kill import *
-from .stalemate import *
-from .warning import *
 
 # Modules
 from .request import AttackPermissionRequest

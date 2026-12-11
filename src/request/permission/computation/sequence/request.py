@@ -14,7 +14,9 @@ from request import ComputationPermissionRequest, SequenceRequest
 
 
 class SequencePermissionRequest(
-    ComputationPermissionRequest[SequenceRequest]
+    ComputationPermissionRequest[
+        SequenceRequest
+    ]
 ):
     """
      Role:

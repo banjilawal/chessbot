@@ -17,7 +17,7 @@ from request import CrudPermissionRequest, ChainTrimRequest
 T = TypeVar("T", bound="ChainTrimRequest")
 
 
-class ChainTrimPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
+class TrimPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -35,13 +35,19 @@ class ChainTrimPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
         CrudPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self,
+            id: int, authorization_applicant: T,
+    ):
         """
         Args:
             id: int
             authorization_applicant: T
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id,
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> T:
@@ -50,6 +56,6 @@ class ChainTrimPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, ChainTrimPermissionRequest):
+        if isinstance(other, TrimPermissionRequest):
             return self.id == other.id
         return False

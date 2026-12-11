@@ -15,7 +15,9 @@ from request import AccountPushRequest, PushPermissionRequest
 
 
 class AccountPushPermissionRequest(
-    PushPermissionRequest[AccountPushRequest]
+    PushPermissionRequest[
+        AccountPushRequest
+    ]
 ):
     """
      Role:
@@ -33,13 +35,20 @@ class AccountPushPermissionRequest(
         PushPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: AccountPushRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: AccountPushRequest,
+    ):
         """
         Args:
             id: int
             authorization_applicant: AccountPushRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
         
     @property
     def authorization_applicant(self) -> AccountPushRequest:

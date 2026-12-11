@@ -14,7 +14,9 @@ from request import ScalarProductRequest, VectorPermissionRequest
 
 
 class ScalarProductPermissionRequest(
-    VectorPermissionRequest[ScalarProductRequest]
+    VectorPermissionRequest[
+        ScalarProductRequest
+    ]
 ):
     """
      Role:
@@ -39,7 +41,10 @@ class ScalarProductPermissionRequest(
             id: int
             authorization_applicant: ScalarProductPermissionRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> ScalarProductRequest:

@@ -9,12 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from abc import ABC
 from typing import Generic, TypeVar
 
 from artifcat import TransactionResult
 from transit import PermissionDispatcher
-from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="TransactionResult")
 
@@ -30,7 +29,6 @@ class Worker(ABC, Generic[T]):
         permitter: PermissionDispatcher
         
     Provides:
-        -   def execute(request: Q) -> R
 
     Super Class:
     """

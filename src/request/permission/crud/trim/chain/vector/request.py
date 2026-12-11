@@ -13,7 +13,9 @@ from request import ChainTrimPermissionRequest, VectorChainTrimRequest
 
 
 class VectorChainTrimPermissionRequest(
-    ChainTrimPermissionRequest[VectorChainTrimRequest]
+    ChainTrimPermissionRequest[
+        VectorChainTrimRequest
+    ]
 ):
     """
      Role:
@@ -31,10 +33,17 @@ class VectorChainTrimPermissionRequest(
         ChainTrimPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: VectorChainTrimRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: VectorChainTrimRequest,
+    ):
         """
         Args:
             id: int
             authorization_applicant: VectorChainTrimRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )

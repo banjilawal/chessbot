@@ -33,13 +33,20 @@ class AccountSearchPermissionRequest(
         ModelSearchPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: AccountSearchRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: AccountSearchRequest,
+    ):
         """
         Args:
             id: int
             authorization_applicant: AccountSearchRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> AccountSearchRequest:

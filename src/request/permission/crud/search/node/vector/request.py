@@ -9,11 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from request import SearchPermissionRequest, VectorNodeSearchRequest
+from request import NodeSearchPermissionRequest, VectorNodeSearchRequest
 
 
 class VectorNodeSearchPermissionRequest(
-    SearchPermissionRequest[VectorNodeSearchRequest]
+    NodeSearchPermissionRequest[
+        VectorNodeSearchRequest
+    ]
 ):
     """
      Role:
@@ -28,16 +30,23 @@ class VectorNodeSearchPermissionRequest(
      Provides:
 
      Super Class:
-        SearchPermissionRequest
+        NodeSearchPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: VectorNodeSearchRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: VectorNodeSearchRequest,
+    ):
         """
         Args:
             id: int
             authorization_applicant: VectorNodeSearchRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> VectorNodeSearchRequest:

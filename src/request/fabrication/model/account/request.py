@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from typing import cast
 
-from exchange import ModelBuildRequest
 from domain import Account
+from request import ModelBuildRequest
 from transit import AccountCarrier
 
 

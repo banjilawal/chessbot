@@ -29,16 +29,23 @@ class AttackPermissionRequest(
      Provides:
 
      Super Class:
-        PermissionRequest
+        ManeuverPermissionRequest
      """
     
-    def __init__(self, id: int,  authorization_applicant: AttackRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: AttackRequest
+    ):
         """
         Args:
             id: int
             authorization_applicant: AttackRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id,
+            authorization_applicant=authorization_applicant,
+        )
     
     
     @property

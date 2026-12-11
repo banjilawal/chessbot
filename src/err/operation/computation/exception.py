@@ -40,7 +40,7 @@ class ComputerException(WorkerException):
     Provides:
 
     Super Class:
-        OperationException
+        WorkerException
     """
     MSG = "Vector operation aborted."
     ERR_CODE = "VECTOR_OPERATION_ERROR"

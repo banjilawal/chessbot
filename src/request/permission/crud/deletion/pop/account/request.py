@@ -37,7 +37,10 @@ class AccountPopPermissionRequest(
             id: int
             authorization_applicant: AccountPopRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
         
     @property
     def authorization_applicant(self) -> AccountPopRequest:

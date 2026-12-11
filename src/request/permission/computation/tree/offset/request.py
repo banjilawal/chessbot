@@ -16,7 +16,9 @@ from util import IdFactory
 
 
 class OffsetTreePermissionRequest(
-    TreePermissionRequest[OffsetTreeRequest]
+    TreePermissionRequest[
+        OffsetTreeRequest
+    ]
 ):
     """
      Role:
@@ -45,7 +47,10 @@ class OffsetTreePermissionRequest(
             id: int
             authorization_applicant: OffsetTreeRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
         
     @property
     def applicant(self) -> OffsetTreeRequest:

@@ -14,7 +14,9 @@ from request import PermissionRequest, PromotionRequest
 
 
 class PromotionPermissionRequest(
-    PermissionRequest[PromotionRequest]
+    PermissionRequest[
+        PromotionRequest
+    ]
 ):
     """
      Role:
@@ -43,7 +45,15 @@ class PromotionPermissionRequest(
             id: int
             authorization_applicant: PromotionRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        """
+        Args:
+            id: int
+            authorization_applicant: ManeuverRequest
+        """
+        super().__init__(
+            id=id,
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> PromotionRequest:
@@ -52,6 +62,6 @@ class PromotionPermissionRequest(
     def __eq__(self, other) -> bool:
         if other is self: return True
         if other is None: return False
-        if isinstance(other, PermissionRequest):
+        if isinstance(other, PromotionPermissionRequest):
             return self.id == other.id
         return False

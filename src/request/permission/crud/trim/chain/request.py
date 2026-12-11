@@ -12,12 +12,14 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar, cast
 
-from request import ChainTrimPermissionRequest, ChainTrimRequest
+from request import ChainTrimRequest, TrimPermissionRequest
 
 T = TypeVar("T", bound="ChainTrimRequest")
 
 
-class ChainTrimPermissionRequest(ChainTrimPermissionRequest[T], ABC, Generic[T]):
+class ChainTrimPermissionRequest(
+    TrimPermissionRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging
@@ -35,13 +37,20 @@ class ChainTrimPermissionRequest(ChainTrimPermissionRequest[T], ABC, Generic[T])
         TrimPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: T,
+    ):
         """
         Args:
             id: int
             authorization_applicant: T
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> T:

@@ -36,7 +36,10 @@ class PermissionRequest(ABC, Generic[T]):
     _id: int
     _authorization_applicant: T
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: T):
         """
         Args:
             id: int
@@ -53,7 +56,9 @@ class PermissionRequest(ABC, Generic[T]):
     def authorization_applicant(self) -> T:
         return self._authorization_applicant
     
-    @abstractmethod
     def __eq__(self, other) -> bool:
-        pass
-    
+        if other is self: return True
+        if other is None: return False
+        if isinstance(other, PermissionRequest):
+            return self.id == other.id
+        return False

@@ -1,7 +1,7 @@
-# src/request/permission/maneuver.request.py
+# src/request/permission/motion/maneuver.request.py
 
 """
-Module: request.permission.maneuver.request
+Module: request.permission.motion.maneuver.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -10,11 +10,13 @@ version: 0.0.2
 from __future__ import annotations
 
 
-from request import ManeuverRequest, PermissionRequest
+from request import ManeuverRequest, MotionPermissionRequest
 
 
 class ManeuverPermissionRequest(
-    PermissionRequest[ManeuverRequest]
+    MotionPermissionRequest[
+        ManeuverRequest
+    ]
 ):
     """
      Role:
@@ -43,7 +45,10 @@ class ManeuverPermissionRequest(
             id: int
             authorization_applicant: ManeuverRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id,
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> ManeuverRequest:

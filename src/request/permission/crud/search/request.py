@@ -17,7 +17,9 @@ from request import CrudPermissionRequest, SearchRequest
 T = TypeVar("T", bound="SearchRequest")
 
 
-class SearchPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
+class SearchPermissionRequest(
+    CrudPermissionRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging
@@ -35,13 +37,20 @@ class SearchPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
         CrudPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: T,
+    ):
         """
         Args:
             id: int
             authorization_applicant: T
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     def __eq__(self, other):
         if other is self: return True

@@ -42,7 +42,7 @@ class VectorAdditionException(ComputerException):
     Provides:
 
     Super Class:
-        VectorOperationException
+        VectorWorkerException
     """
     MSG = "Error during Vector addition."
     ERR_CODE = "VECTOR_ADDITION_ERROR"
