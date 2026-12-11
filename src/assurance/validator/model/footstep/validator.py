@@ -109,7 +109,7 @@ class FootstepValidator(ModelValidator[Footstep]):
         candidate_points = fingerprint.to_dict
         for key in candidate_points.keys():
             # Handle the case that a position is not a safe Coord.
-            coord_validation = self.loader.toolkit.dependency.coord.extract_model(
+            coord_validation = self.loader.toolkit.dependency.coord.concrete_extractor(
                 request=CoordValidationRequest(
                     item=CoordCarrier(model=candidate_points[key]),
                     id=IdFactory.next_id(class_name="CoordValidationRequest"),

@@ -156,7 +156,7 @@ class ManeuverAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_TOKEN_APPLICANT_ATTRIBUTE. ---#
-        token_validation = self._token_validation_service.extract_model(
+        token_validation = self._token_validation_service.concrete_extractor(
             request=TokenValidationRequest(
                 item=TokenCarrier(model=applicant.traveler),
                 id=IdFactory.next_id("ValidationRequest")
@@ -175,7 +175,7 @@ class ManeuverAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_PATH_APPLICANT_ATTRIBUTE. ---#
-        path_validation = self._path_validation_service.extract_model(
+        path_validation = self._path_validation_service.concrete_extractor(
             request=PathValidationRequest(
                 item=PathCarrier(model=applicant.path),
                 id=IdFactory.next_id("ValidationRequest")

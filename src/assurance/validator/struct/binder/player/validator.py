@@ -124,7 +124,7 @@ class PlayerBinderValidator(BinderValidator[PlayerBinder]):
         # --- Cast priming_result into a request for additional tests. ---#
         entry: Dict[Archetype, Player] = {}
         for key in blueprint.bindings:
-            player_validation = self.toolkit.dependency.player.extract_model(
+            player_validation = self.toolkit.dependency.player.concrete_extractor(
                 request=PlayerValidationRequest(
                     item=PlayerCarrier(model=entry[key]),
                     id=IdFactory.next_id(class_name="PlayerBinderRequest")

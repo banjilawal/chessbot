@@ -137,7 +137,7 @@ class RemoveVectorNodeAuthorizationLoader(
                 )
             )
         # Handle the case that the transaction_request.item is not a valid vector.
-        context_validation = self.validation_service.extract_model(
+        context_validation = self.validation_service.concrete_extractor(
             request=VectorNodeContextValidationRequest(
                 item=VectorNodeContextCarrier(model=transaction_request.context),
                 id=IdFactory.next_id(class_name="Request")

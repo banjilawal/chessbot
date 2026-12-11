@@ -149,7 +149,7 @@ class AddVectorNodeAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_VECTOR_ADD_ITEM_ATTRIBUTE. ---#
-        item_validation = self._validation_service.extract_model(
+        item_validation = self._validation_service.concrete_extractor(
             request=VectorNodeValidationRequest(
                 item=VectorNodeCarrier(model=applicant.item),
                 id=IdFactory.next_id("Request")

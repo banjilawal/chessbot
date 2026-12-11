@@ -5,838 +5,142 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/projection/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/projection/axis/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/projection/quadrant/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/projection/quadrant/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/sequence/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/sequence/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/tree/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/tree/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/tree/offset/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/addition/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/distance/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/distance/euclidean/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/distance/euclidean/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/product/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/node/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/node/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/node/vector/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/account/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/account/player/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/account/player/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/arena/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/board/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/coord/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/encounter/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/game/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/player/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/square/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/team/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/token/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/append/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/append/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/account/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/arena/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/board/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/coord/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/encounter/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/game/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/player/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/square/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/team/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/token/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/account/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/arena/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/board/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/coord/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/encounter/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/game/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/path/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/path/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/player/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/square/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/team/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/token/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/motion/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/motion/attack/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/motion/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/motion/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/authorization/promotion/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/node/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/node/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/node/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/attack/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/motion/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/motion/attack/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/motion/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/motion/maneuver/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/projection/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/projection/axis/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/projection/axis/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/projection/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/projection/quadrant/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/projection/quadrant/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/sequence/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/tree/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/tree/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/tree/offset/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/tree/offset/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/addition/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/addition/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/distance/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/distance/euclidean/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/distance/euclidean/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/distance/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/product/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/vector/product/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/node/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/node/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/node/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/node/vector/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/account/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/account/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/account/player/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/account/player/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/arena/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/arena/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/board/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/board/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/coord/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/coord/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/encounter/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/encounter/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/game/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/maneuver/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/player/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/square/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/square/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/team/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/team/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/token/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/token/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/append/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/append/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/append/vector/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/account/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/account/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/arena/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/arena/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/board/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/board/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/coord/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/coord/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/encounter/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/encounter/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/game/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/game/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/maneuver/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/player/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/player/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/square/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/square/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/team/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/team/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/token/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/push/token/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/account/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/account/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/arena/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/arena/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/board/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/board/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/coord/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/coord/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/encounter/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/encounter/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/game/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/game/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/maneuver/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/path/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/path/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/player/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/player/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/square/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/square/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/team/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/team/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/token/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/token/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/vector/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/vector/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/motion/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/motion/attack/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/motion/attack/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/motion/maneuver/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/motion/maneuver/exception.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/promotion/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/promotion/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/microservice/validation/model/rank/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/microservice/validation/model/rank/microservice.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/microservice/validation/model/token/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/microservice/validation/model/token/microservice.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/attack/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/attack/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/attack/friend/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/attack/friend/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/node/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/attack/location/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/attack/location/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/motion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/attack/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/attack/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/account/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/account/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/account/player/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/account/player/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/arena/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/arena/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/board/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/board/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/coord/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/coord/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/encounter/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/game/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/game/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/maneuver/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/path/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/path/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/player/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/player/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/square/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/square/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/team/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/team/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/token/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/pop/token/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/remove/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/remove/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/remove/vector/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/deletion/remove/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/distance/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/add/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/add/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/add/vector/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/add/vector/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/account/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/account/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/arena/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/arena/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/board/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/board/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/coord/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/coord/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/attack/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/game/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/game/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/maneuver/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/player/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/player/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/square/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/team/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/team/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/token/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/insertion/push/token/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/search/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/account/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/tree/offset/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/arena/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/arena/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/board/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/board/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/coord/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/coord/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/game/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/game/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/maneuver/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/path/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/path/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/player/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/projection/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/square/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/square/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/team/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/sequence/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/token/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/token/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/vector/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/crud/search/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/addition/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/destination/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/destination/blocked/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/destination/blocked/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/projection/axis/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/destination/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/append/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/destination/premature/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/destination/premature/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/origin/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/origin/consistency/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/origin/consistency/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/maneuver/origin/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/deletion/pop/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/double/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/double/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/pawn/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/pawn/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/computation/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/rank/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/rank/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/insertion/append/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/row/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/promotion/row/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/ready/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/ready/disabled/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/ready/disabled/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/ready/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/ready/token/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/checker/ready/token/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/account/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/arena/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/board/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/coord/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/game/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/player/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/square/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/team/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/token/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/pop/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/pop/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/remove/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/remove/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/deletion/node/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/remove/vector/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/deletion/remove/vector/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/add/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/add/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/append/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/add/vector/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/add/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/product/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/account/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/arena/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/board/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/coord/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/game/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/player/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/square/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/team/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/token/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/insertion/push/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/insertion/push/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/account/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/arena/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/board/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/coord/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/game/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/player/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/push/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/push/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/square/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/team/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/token/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/vector/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/crud/search/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/crud/search/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/motion/attack/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/motion/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/promotion/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/permitter/promotion/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/promotion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/model/alert/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/model/alert/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/model/coord/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/model/coord/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/model/footstep/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/model/footstep/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/model/maneuver/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/model/maneuver/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/model/path/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/model/path/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/model/player/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/model/player/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/model/team/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/model/team/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/struct/binder/player/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/struct/binder/player/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/struct/binder/team/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/struct/binder/team/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/struct/node/vector/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/struct/node/vector/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/struct/register/coord/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/struct/register/coord/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/struct/register/square/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/struct/register/square/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assurance/validator/struct/register/vector/validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/assurance/validator/struct/register/vector/validator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/axis/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/axis/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/quadrant/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/quadrant/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axis/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axis/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/quadrant/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/quadrant/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/deletion/remove/vector/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/deletion/remove/vector/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/insertion/add/vector/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/insertion/add/vector/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/maneuver/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/maneuver/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/promotion/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/promotion/loader.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/err/null/request/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/arena/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/board/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/arena/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/board/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/arena/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/board/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/push/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/push/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/push/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/push/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/promotion/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/promotion/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/promotion/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/authorization/promotion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/alert/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/alert/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/alert/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/alert/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/arena/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/board/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/checkmate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/checkmate/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/checkmate/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/checkmate/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/kill/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/kill/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/kill/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/kill/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/stalemate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/stalemate/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/stalemate/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/stalemate/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/warning/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/warning/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/warning/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/encounter/warning/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/footstep/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/footstep/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/footstep/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/footstep/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/path/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/path/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/path/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/path/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/human/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/human/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/human/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/human/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/machine/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/machine/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/machine/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/player/machine/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/bishop/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/bishop/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/bishop/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/bishop/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/king/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/king/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/king/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/king/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/knight/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/knight/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/knight/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/knight/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/pawn/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/pawn/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/pawn/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/queen/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/queen/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/queen/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/queen/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/rook/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/rook/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/rook/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/rank/rook/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/scalar/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/scalar/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/scalar/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/scalar/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/square/home/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/square/home/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/square/home/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/square/home/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/combatant/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/combatant/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/combatant/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/combatant/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/combatant/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/combatant/pawn/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/combatant/pawn/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/combatant/pawn/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/king/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/king/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/king/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/token/king/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/model/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/model/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/binder/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/chart/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/chart/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/chart/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/chart/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/chart/participate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/chart/participate/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/chart/participate/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/chart/participate/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/warning/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/warning/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/warning/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/node/warning/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/fabrication/struct/register/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/account/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/account/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/account/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/account/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/arena/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/board/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/pop/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/remove/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/remove/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/node/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/remove/vector/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/deletion/remove/vector/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/add/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/add/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/node/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/add/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/node/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/add/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/node/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/account/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/account/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/account/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/account/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/arena/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/board/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/permission/crud/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/insertion/push/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/arena/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/board/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/attack/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/attack/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/push/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/push/exception.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/crud/search/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/encounter/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/motion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/maneuver/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/motion/attack/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/promotion/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/promotion/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/transaction/promotion/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/transaction/promotion/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/account/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/account/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/alert/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/alert/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/alert/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/alert/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/arena/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/arena/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/arena/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/arena/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/board/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/board/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/board/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/board/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/checkmate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/checkmate/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/checkmate/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/checkmate/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/kill/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/kill/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/kill/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/kill/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/stalemate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/stalemate/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/stalemate/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/stalemate/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/warning/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/warning/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/warning/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/encounter/warning/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/footstep/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/footstep/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/footstep/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/footstep/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/game/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/game/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/path/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/path/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/path/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/path/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/player/human/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/player/human/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/player/human/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/player/human/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/player/machine/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/player/machine/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/player/machine/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/player/machine/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/bishop/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/bishop/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/bishop/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/bishop/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/king/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/king/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/king/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/king/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/knight/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/knight/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/knight/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/knight/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/pawn/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/pawn/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/pawn/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/queen/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/queen/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/queen/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/queen/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/rook/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/rook/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/rook/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/rank/rook/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/scalar/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/scalar/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/scalar/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/scalar/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/square/home/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/square/home/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/square/home/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/square/home/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/token/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/token/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/token/combatant/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/token/combatant/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/token/combatant/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/token/combatant/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/token/combatant/pawn/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/token/combatant/pawn/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/token/combatant/pawn/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/token/combatant/pawn/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/token/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/token/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/token/king/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/token/king/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/token/king/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/token/king/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/model/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/model/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/player/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/player/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/player/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/player/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/team/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/team/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/team/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/binder/team/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/chart/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/chart/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/chart/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/chart/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/chart/participate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/chart/participate/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/chart/participate/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/chart/participate/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/warning/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/warning/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/warning/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/node/warning/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/coord/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/coord/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/coord/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/coord/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/square/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/square/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/square/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/square/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/validation/struct/register/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/operation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/operation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/operation/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/operation/maneuver/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/operation/maneuver/disability/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/operation/maneuver/disability/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/operation/maneuver/disability/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/operation/maneuver/disability/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/operation/maneuver/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/operation/maneuver/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/operation/maneuver/occupied/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/operation/maneuver/occupied/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/operation/maneuver/occupied/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/operation/maneuver/occupied/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/maneuver/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/motion/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/maneuver/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/motion/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/promotion/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/promotion/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/player/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/account/player/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/arena/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/arena/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/board/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/board/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/coord/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/coord/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/encounter/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/encounter/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/game/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/game/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/maneuver/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/maneuver/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/player/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/player/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/square/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/square/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/team/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/team/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/token/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/pop/token/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/vector/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/deletion/remove/vector/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/vector/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/add/vector/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/player/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/account/player/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/arena/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/arena/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/board/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/board/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/coord/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/coord/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/encounter/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/encounter/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/game/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/game/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/maneuver/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/maneuver/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/player/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/player/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/square/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/square/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/team/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/team/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/token/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/insertion/push/token/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/account/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/account/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/arena/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/arena/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/board/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/board/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/coord/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/coord/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/encounter/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/encounter/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/game/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/game/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/maneuver/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/maneuver/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/player/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/player/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/push/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/push/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/square/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/square/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/team/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/team/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/token/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/token/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/vector/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/crud/search/vector/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/encounter/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/encounter/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/maneuver/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/maneuver/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/promotion/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/null/request/authorization/promotion/exception.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/microservice/validation/model/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/validation/model/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/warning/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/encounter/warning/consumer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/king/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/king/consumer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/pawn/consumer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/validation/model/token/pawn/consumer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/encounter/analyzer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/encounter/analyzer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/square/analyzer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/square/analyzer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/production/stream/source/validation/model/token/analyzer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/source/validation/model/token/analyzer.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -881,61 +185,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
+      <entry key="MS100" value="4.453681897172755E-153" />
+      <entry key="MS500" value="3.3864435368988075E-31" />
+      <entry key="S2" value="2.412325789175657E-8" />
+      <entry key="S5" value="8.973764783249593E-4" />
+      <entry key="S10" value="0.02999564147769737" />
+      <entry key="S30" value="0.38036137815148685" />
+      <entry key="S60" value="1.1679253485616117" />
+      <entry key="M2" value="4.9329974879085" />
+      <entry key="M5" value="21.19926869337459" />
+      <entry key="M10" value="38.71864636095095" />
+      <entry key="M15" value="50.10490332908892" />
+      <entry key="M30" value="76.84082082840537" />
+      <entry key="H1" value="122.97634499830609" />
+      <entry key="H2" value="219.0556064527978" />
+      <entry key="H4" value="454.252177122566" />
+      <entry key="D1" value="3518.164665479548" />
+      <entry key="W1" value="25987.1658655484" />
+    </decayedCancelled>
+    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000002208582" />
-      <entry key="S10" value="1.0000149388908572" />
-      <entry key="S30" value="1.0292559211484136" />
-      <entry key="S60" value="1.2599665371567994" />
-      <entry key="M2" value="2.2288222475865602" />
-      <entry key="M5" value="6.630131977144027" />
-      <entry key="M10" value="12.973770984245112" />
-      <entry key="M15" value="19.214368293759854" />
-      <entry key="M30" value="41.53684913945219" />
-      <entry key="H1" value="85.26132405527223" />
-      <entry key="H2" value="181.23462409085175" />
-      <entry key="H4" value="419.50130258181423" />
-      <entry key="D1" value="3494.0068152385297" />
-      <entry key="W1" value="25965.432473886787" />
-    </decayedCancelled>
-    <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.4120664744248528E-253" />
-      <entry key="S2" value="6.130046734312953E-64" />
-      <entry key="S5" value="5.187827347573437E-26" />
-      <entry key="S10" value="2.2776802557807436E-13" />
-      <entry key="S30" value="6.107043580945215E-5" />
-      <entry key="S60" value="0.007823173252022869" />
-      <entry key="M2" value="0.095294294376628" />
-      <entry key="M5" value="0.7792890778517116" />
-      <entry key="M10" value="2.27724712367819" />
-      <entry key="M15" value="3.567059554348579" />
-      <entry key="M30" value="6.644153150915158" />
-      <entry key="H1" value="11.980077669756716" />
-      <entry key="H2" value="23.055417963964175" />
-      <entry key="H4" value="45.77772775073362" />
-      <entry key="D1" value="154.0646602650279" />
-      <entry key="W1" value="822.3640601618868" />
+      <entry key="S5" value="1.0000000019636468" />
+      <entry key="S10" value="1.0000730205966897" />
+      <entry key="S30" value="1.085743011388034" />
+      <entry key="S60" value="1.5062155284390668" />
+      <entry key="M2" value="2.233557281396883" />
+      <entry key="M5" value="3.2512449688301692" />
+      <entry key="M10" value="4.443795429264474" />
+      <entry key="M15" value="5.643869083597704" />
+      <entry key="M30" value="8.92529462697459" />
+      <entry key="H1" value="14.6091021421707" />
+      <entry key="H2" value="25.84427050691391" />
+      <entry key="H4" value="48.617039876208224" />
+      <entry key="D1" value="158.29612074644186" />
+      <entry key="W1" value="827.0232695028368" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.0150973230429724E-16" />
-      <entry key="MS500" value="7.258705978667063E-4" />
-      <entry key="S2" value="0.16414014067801902" />
-      <entry key="S5" value="0.4853845190236829" />
-      <entry key="S10" value="0.6967103591756741" />
-      <entry key="S30" value="0.9158098230666578" />
-      <entry key="S60" value="1.2088798429833636" />
-      <entry key="M2" value="2.2917701495084586" />
-      <entry key="M5" value="7.390019531395579" />
-      <entry key="M10" value="15.234517005014423" />
-      <entry key="M15" value="22.766259489151174" />
-      <entry key="M30" value="48.16773395661261" />
-      <entry key="H1" value="97.2287284560417" />
-      <entry key="H2" value="204.27524585702932" />
-      <entry key="H4" value="465.2592977176119" />
-      <entry key="D1" value="3648.04831459343" />
-      <entry key="W1" value="26787.777113734697" />
+      <entry key="MS100" value="4.674578143289143E-44" />
+      <entry key="MS500" value="2.157488476847567E-9" />
+      <entry key="S2" value="0.006815336564678061" />
+      <entry key="S5" value="0.1363408197982829" />
+      <entry key="S10" value="0.3884651137653569" />
+      <entry key="S30" value="1.1358664856849299" />
+      <entry key="S60" value="2.4621819717276563" />
+      <entry key="M2" value="7.034307448256642" />
+      <entry key="M5" value="24.38496507266865" />
+      <entry key="M10" value="43.12310387825167" />
+      <entry key="M15" value="55.71835275474613" />
+      <entry key="M30" value="85.74494610272059" />
+      <entry key="H1" value="137.5688028316902" />
+      <entry key="H2" value="244.8833970942058" />
+      <entry key="H4" value="502.8489816185246" />
+      <entry key="D1" value="3676.4375837909856" />
+      <entry key="W1" value="26814.169702834537" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -971,7 +275,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/err/null/request",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/microservice/validation/model",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -986,11 +290,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\microservice\validation\model" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\null\request" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\null\request\transaction" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\null\request\transaction\motion" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\bootstrap\authorization\computation" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\null\request" />
@@ -1817,7 +1121,7 @@
       <workItem from="1795669432848" duration="14110000" />
       <workItem from="1796666630451" duration="113771000" />
       <workItem from="1796837372724" duration="40695000" />
-      <workItem from="1796913606436" duration="59228000" />
+      <workItem from="1796913606436" duration="60651000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -2957,7 +2261,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/err/null/request/__init__.py</url>
-          <line>12</line>
+          <line>11</line>
           <option name="timeStamp" value="445" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">

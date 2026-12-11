@@ -194,7 +194,7 @@ class PawnTokenTraceConsumer(
                 )
             )
         # --- START_THE_RANK_VALIDATION_PROCESS ---#
-        rank_validation = self.toolkit.dependency.rank.extract_model(
+        rank_validation = self.toolkit.dependency.rank.concrete_extractor(
             request=RankValidationRequest(
                 item=RankCarrier(model=blueprint.rank),
                 id=IdFactory.next_id(class_name="RankValidationRequest")

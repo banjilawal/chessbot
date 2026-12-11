@@ -114,7 +114,7 @@ class CoordValidator(ModelValidator[Coord]):
                 )
             )
         # --- PROCESS_THE_BOARD_ATTRIBUTE. ---#
-        board_validation = self.loader.toolkit.dependency.board.extract_model(
+        board_validation = self.loader.toolkit.dependency.board.concrete_extractor(
             request=BoardValidationRequest(
                 item=BoardCarrier(model=fingerprint.board),
                 id=IdFactory.next_id(class_name="BoardValidationRequest"),

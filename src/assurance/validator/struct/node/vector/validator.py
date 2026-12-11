@@ -122,7 +122,7 @@ class VectorNodeValidator(NodeValidator[VectorNode]):
         # Handle the case where the not_null content is not a Vector
         content = fingerprint.content
         if content is not None:
-            vector_validation = self.toolkit.dependency.vector.extract_model(
+            vector_validation = self.toolkit.dependency.vector.concrete_extractor(
                 request=VectorValidationRequest(
                     item=VectorCarrier(model=content),
                     id=IdFactory.next_id(class_name="ValidationRequest"),

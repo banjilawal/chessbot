@@ -124,7 +124,7 @@ class TeamBinderValidator(BinderValidator[TeamBinder]):
         # --- Cast priming_result into a request for additional tests. ---#
         entry: Dict[Archetype, Team] = {}
         for key in blueprint.bindings:
-            team_validation = self.toolkit.dependency.team.extract_model(
+            team_validation = self.toolkit.dependency.team.concrete_extractor(
                 request=TeamValidationRequest(
                     item=TeamCarrier(model=entry[key]),
                     id=IdFactory.next_id(class_name="TeamBinderRequest")

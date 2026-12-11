@@ -113,7 +113,7 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                 )
             )
         # --- PROCESS_THE_TRAVELER_ATTRIBUTE. ---#
-        traveler_validation = self.loader.toolkit.dependency.token.extract_model(
+        traveler_validation = self.loader.toolkit.dependency.token.concrete_extractor(
             request=TokenValidationRequest(
                 item=TokenCarrier(model=fingerprint.traveler),
                 id=IdFactory.next_id(class_name="TokenValidationRequest"),
@@ -132,7 +132,7 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                 )
             )
         # --- PROCESS_THE_PATH_ATTRIBUTE. ---#
-        path_validation = self.loader.toolkit.dependency.path.extract_model(
+        path_validation = self.loader.toolkit.dependency.path.concrete_extractor(
             request=PathValidationRequest(
                 item=PathCarrier(model=fingerprint.path),
                 id=IdFactory.next_id(class_name="PathValidationRequest"),

@@ -148,7 +148,7 @@ class EncounterWarningTraceConsumer(
             )
         danger_zone = blueprint.danger_zone
         if danger_zone is not None:
-            danger_zone_validation = self.toolkit.dependency.square.extract_model(
+            danger_zone_validation = self.toolkit.dependency.square.concrete_extractor(
                 request=SquareValidationRequest(
                     item=SquareCarrier(model=danger_zone),
                     id=IdFactory.next_id(class_name="SquareValidationRequest"),

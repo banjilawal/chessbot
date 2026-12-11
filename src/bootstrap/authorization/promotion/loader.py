@@ -18,16 +18,16 @@ from err import (
     PromotionAuthorizationLoaderException, PromotionPermissionRequestNullException,
     PromotionRequestNullException
 )
-from exchange import (
-    PromotionPermissionRequest, PromotionRequest, RankValidationRequest,
-    RankValidationService, TokenValidationRequest, TokenValidationService
-)
+from microservice import RankValidationService, TokenValidationService
+from request import PromotionPermissionRequest, PromotionRequest, RankValidationRequest, TokenValidationRequest
 from transit import RankCarrier, TokenCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
 class PromotionAuthorizationLoader(
-    AuthorizationLoader[PromotionPermissionRequest]
+    AuthorizationLoader[
+        PromotionPermissionRequest
+    ]
 ):
     """
     Role:
@@ -165,7 +165,7 @@ class PromotionAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_PROMOTION_CANDIDATE_ATTRIBUTE. ---#
-        token_validation = self._token_validation_service.extract_model(
+        token_validation = self._token_validation_service.concrete_extractor(
             request=TokenValidationRequest(
                 item=TokenCarrier(model=applicant.token),
                 id=IdFactory.next_id("TokenValidationRequest")
@@ -199,7 +199,7 @@ class PromotionAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_PROMOTION_RANK_ATTRIBUTE. ---#
-        rank_validation = self._rank_validation_service.extract_model(
+        rank_validation = self._rank_validation_service.concrete_extractor(
             request=RankValidationRequest(
                 item=RankCarrier(model=applicant.promotion_level),
                 id=IdFactory.next_id(class_name="RankValidationRequest")

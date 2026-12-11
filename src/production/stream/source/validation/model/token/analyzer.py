@@ -131,7 +131,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
                 )
             )
         # --- PROCESS_THE_TEAM_ATTRIBUTE. ---#
-        team_validation = self.loader.toolkit.dependency.team.extract_model(
+        team_validation = self.loader.toolkit.dependency.team.concrete_extractor(
             request=TeamValidationRequest(
                 item=TeamCarrier(model=fingerprint.team),
                 id=IdFactory.next_id(class_name="TeamValidationRequest"),
@@ -150,7 +150,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
                 )
             )
         # --- PROCESS_THE_FOOTSTEP_ATTRIBUTE. ---#
-        footstep_validation = self.loader.toolkit.dependency.footstep.extract_model(
+        footstep_validation = self.loader.toolkit.dependency.footstep.concrete_extractor(
             request=FootstepValidationRequest(
                 item=FootstepCarrier(model=fingerprint.footstep),
                 id=IdFactory.next_id(class_name="FootstepValidationRequest"),

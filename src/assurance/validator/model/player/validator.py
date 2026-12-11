@@ -142,7 +142,7 @@ class PlayerValidator(ModelValidator[Player]):
                 )
             )
         # --- Handle the case that the account is not safe. ---#
-        account_validation = self.loader.dependency.account.extract_model(
+        account_validation = self.loader.dependency.account.concrete_extractor(
             request=AccountValidationRequest(
                 item=AccountCarrier(concrete=fingerprint.account),
                 id=IdFactory.next_id(class_name="AccountValidationRequest"),

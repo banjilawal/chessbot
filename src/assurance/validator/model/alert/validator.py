@@ -118,7 +118,7 @@ class AlertValidator(ModelValidator[Alert]):
         # --- PROCESS_THE_THREAT_ATTRIBUTE. ---#
         threat = blueprint.threat
         if threat is not None:
-            threat_validation = self.toolkit.dependency.encounter.extract_model(
+            threat_validation = self.toolkit.dependency.encounter.concrete_extractor(
                 request=EncounterValidationRequest(
                     item=EncounterWarningCarrier(model=blueprint.threat),
                     id=IdFactory.next_id(class_name="EncounterValidationRequest"),
@@ -140,7 +140,7 @@ class AlertValidator(ModelValidator[Alert]):
         # --- PROCESS_THE_CHECKMATE_ATTRIBUTE. ---#
         checkmate = blueprint.checkmate
         if checkmate is not None:
-            checkmate_validation = self.toolkit.dependency.encounter.extract_model(
+            checkmate_validation = self.toolkit.dependency.encounter.concrete_extractor(
                 request=EncounterValidationRequest(
                     item=CheckmateEncounterCarrier(model=blueprint.checkmate),
                     id=IdFactory.next_id(class_name="EncounterValidationRequest"),

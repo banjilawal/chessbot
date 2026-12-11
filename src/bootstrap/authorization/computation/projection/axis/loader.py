@@ -156,7 +156,7 @@ class AxisProjectionAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_VECTTOR_NODE_CANDIDATE_ATTRIBUTE. ---#
-        node_validation = self.node_validation_service.extract_model(
+        node_validation = self.node_validation_service.concrete_extractor(
             request=VectorNodeValidationRequest(
                 item=VectorNodeCarrier(model=applicant.origin),
                 id=IdFactory.next_id(class_name="Request")

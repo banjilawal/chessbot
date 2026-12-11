@@ -12,15 +12,15 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from artifcat import MethodResultType
-from err import LoaderException
+from err import NullException
 
 __all__ = [
-    # ======================# LOADER_FAILURE #======================#
+    # ======================# PERMISSION_REQUEST_NULL_ERROR #======================#
     "PermissionRequestNullException",
 ]
 
-# ======================# LOADER_FAILURE #======================#
-class PermissionRequestNullException(LoaderException):
+# ======================# PERMISSION_REQUEST_NULL_ERROR #======================#
+class PermissionRequestNullException(NullException):
     """
     Role:
         - Error Tracing
@@ -41,10 +41,10 @@ class PermissionRequestNullException(LoaderException):
     Provides:
 
     Super Class:
-        LoaderException
+        NullException
     """
     MSG = "PermissionRequest cannot be null."
-    ERR_CODE = "LOADER_FAILURE"
+    ERR_CODE = "PERMISSION_REQUEST_NULL_ERROR"
     
     def __init__(
             self,

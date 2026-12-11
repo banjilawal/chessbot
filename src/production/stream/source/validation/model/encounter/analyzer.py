@@ -135,7 +135,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
                 )
             )
         # --- PROCESS_THE_LOCATION_ATTRIBUTE. ---#
-        location_validation = self.toolkit.dependency.square.extract_model(
+        location_validation = self.toolkit.dependency.square.concrete_extractor(
             request=SquareValidationRequest(
                 item=SquareCarrier(model=blueprint.location),
                 id=IdFactory.next_id(class_name="Request"),
@@ -154,7 +154,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
                 )
             )
         # --- PROCESS_THE_VICTIM_ATTRIBUTE. ---#
-        victim_validation = self.toolkit.dependency.token.extract_model(
+        victim_validation = self.toolkit.dependency.token.concrete_extractor(
             request=TokenValidationRequest(
                 item=TokenCarrier(model=blueprint.victim),
                 id=IdFactory.next_id(class_name="Request"),
@@ -173,7 +173,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
                 )
             )
         # --- PROCESS_THE_ATTACKER_MANEUVER_ATTRIBUTE. ---#
-        attacker_maneuver_validation = self.toolkit.dependency.maneuver.extract_model(
+        attacker_maneuver_validation = self.toolkit.dependency.maneuver.concrete_extractor(
             request=ManeuverValidationRequest(
                 item=ManeuverCarrier(model=blueprint.attacker_maneuver),
                 id=IdFactory.next_id(class_name="Request"),

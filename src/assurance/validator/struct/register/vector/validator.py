@@ -119,7 +119,7 @@ class VectorRegisterValidator(RegisterValidator[VectorRegister]):
         entry = struct.to_dict
         endpoints: Dict[str, Vector] = {}
         for key in struct.to_dict:
-            vector_validation = self.toolkit.dependency.vector.extract_model(
+            vector_validation = self.toolkit.dependency.vector.concrete_extractor(
                 request=VectorValidationRequest(
                     item=VectorCarrier(model=entry[key]),
                     id=IdFactory.next_id(class_name="VectorRegisterRequest")

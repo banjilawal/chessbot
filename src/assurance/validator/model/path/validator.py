@@ -128,7 +128,7 @@ class PathValidator(ModelValidator[Path]):
                 )
             label = cast(int, label_validation.payload)
         # --- PROCESS_THE_ENDPOINTS_ATTRIBUTE. ---#
-        endpoints_validation = self.loader.toolkit.dependency.square_register.extract_model(
+        endpoints_validation = self.loader.toolkit.dependency.square_register.concrete_extractor(
             request=SquareRegisterValidationRequest(
                 item=SquareRegisterCarrier(model=fingerprint.endpoints),
                 id=IdFactory.next_id(class_name="SquareRegisterValidationRequest"),

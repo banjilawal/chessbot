@@ -182,7 +182,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
                 )
             )
         # --- PROCESS_THE_COORD_ATTRIBUTE. ---#
-        coord_validation = self.toolkit.dependency.coord.extract_model(
+        coord_validation = self.toolkit.dependency.coord.concrete_extractor(
             request=CoordValidationRequest(
                 item=CoordCarrier(model=blueprint.coord),
                 id=IdFactory.next_id(class_name="CoordValidationRequest"),
@@ -203,7 +203,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
         # --- PROCESS_THE_OCCUPANT_ATTRIBUTE. ---#
         occupant = blueprint.occupant
         if occupant is not None:
-            occupant_validation = self.toolkit.dependency.traveler.extract_model(
+            occupant_validation = self.toolkit.dependency.traveler.concrete_extractor(
                 request=TokenValidationRequest(
                     item=TokenCarrier(model=occupant),
                     id=IdFactory.next_id(class_name="TokenValidationRequest")

@@ -141,7 +141,7 @@ class TeamValidator(ModelValidator[Team]):
                 )
             )
         # --- Handle the case that the board is not safe. ---#
-        board_validation = self.loader.dependency.board.extract_model(
+        board_validation = self.loader.dependency.board.concrete_extractor(
             request=BoardValidationRequest(
                 item=BoardCarrier(model=blueprint.board),
                 id=IdFactory.next_id(class_name="BoardValidationRequest"),
@@ -159,7 +159,7 @@ class TeamValidator(ModelValidator[Team]):
                 )
             )
         # --- Handle the case that the owner is not safe. ---#
-        owner_validation = self.loader.dependency.owner.extract_model(
+        owner_validation = self.loader.dependency.owner.concrete_extractor(
             request=PlayerValidationRequest(
                 item=PlayerCarrier(model=blueprint.owner),
                 id=IdFactory.next_id(class_name="PlayerValidationRequest"),
