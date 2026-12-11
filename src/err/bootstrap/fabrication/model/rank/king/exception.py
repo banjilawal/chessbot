@@ -16,17 +16,17 @@ from err import RankBuildLoaderException
 
 __all__ = [
     # ======================# KING_BUILD_LOADER_FAILURE #======================#
-    "KingBuildLoaderException",
+    "KingLoaderException",
 ]
 
 # ======================# KING_BUILD_LOADER_FAILURE #======================#
-class KingBuildLoaderException(RankBuildLoaderException):
+class KingLoaderException(RankBuildLoaderException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a KingBuildLoader failed.
+        1.  Indicating a KingBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -41,10 +41,11 @@ class KingBuildLoaderException(RankBuildLoaderException):
     Provides:
 
     Super Class:
-        RankBuildLoaderException
+        RankLoaderException
     """
     MSG = "KingBuildLoader failed."
     ERR_CODE = "KING_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

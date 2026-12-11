@@ -17,11 +17,13 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# COORD_REGISTER_VALIDATION_LOADER_FAILURE #======================#
-    "CoordRegisterLoaderException",
+    "CoordRegisterValidationLoaderException",
 ]
 
 # ======================# COORD_REGISTER_VALIDATION_LOADER_FAILURE #======================#
-class CoordRegisterLoaderException(RegisterValidationLoaderException):
+class CoordRegisterValidationLoaderException(
+    RegisterValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class CoordRegisterLoaderException(RegisterValidationLoaderException):
     """
     MSG = "CoordRegisterValidationLoader failed."
     ERR_CODE = "COORD_REGISTER_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# REGISTER_VALIDATION_LOADER_FAILURE #======================#
-class RegisterValidationLoaderException(ValidationLoaderException):
+class RegisterValidationLoaderException(
+    ValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class RegisterValidationLoaderException(ValidationLoaderException):
     Provides:
 
     Super Class:
-        StructLoaderException
+        StructValidationLoaderException
     """
     MSG = "RegisterValidationLoader failed."
     ERR_CODE = "REGISTER_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

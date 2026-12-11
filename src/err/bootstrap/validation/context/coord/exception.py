@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# COORD_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class CoordContextValidationLoaderException(ContextValidationLoaderException):
+class CoordContextValidationLoaderException(
+    ContextValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class CoordContextValidationLoaderException(ContextValidationLoaderException):
     Provides:
 
     Super Class:
-        ContextValidationLoaderException
+        ContextLoaderException
     """
     MSG = "CoordContextValidationLoader failed."
     ERR_CODE = "COORD_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

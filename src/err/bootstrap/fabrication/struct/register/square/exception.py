@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# SQUARE_REGISTER_BUILD_LOADER_FAILURE #======================#
-class SquareRegisterBuildLoaderException(RegisterBuildLoaderException):
+class SquareRegisterBuildLoaderException(
+    RegisterBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a SquareRegisterBuildLoader failed.
+        1.  Indicating a SquareRegisterBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class SquareRegisterBuildLoaderException(RegisterBuildLoaderException):
     Provides:
 
     Super Class:
-        RegisterBuildLoaderException
+        RegisterLoaderException
     """
     MSG = "SquareRegisterBuildLoader failed."
     ERR_CODE = "SQUARE_REGISTER_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

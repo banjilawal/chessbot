@@ -27,7 +27,7 @@ class MoverException(WorkerException):
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a maneuver failed.
+        1.  Indicating a Promoter could not fulfil a task.
 
     Attributes:
         msg: Optional[str]

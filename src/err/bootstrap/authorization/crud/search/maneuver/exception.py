@@ -15,12 +15,14 @@ from artifcat import MethodResultType
 from err import SearchAuthorizationLoaderException
 
 __all__ = [
-    # ======================# MANEUVER_PUSH_LOADER_FAILURE #======================#
+    # ======================# MANEUVER_SEARCH_AUTHORIZATION_LOADER_FAILURE #======================#
     "ManeuverSearchAuthorizationLoaderException",
 ]
 
-# ======================# MANEUVER_PUSH_LOADER_FAILURE #======================#
-class ManeuverSearchAuthorizationLoaderException(SearchAuthorizationLoaderException):
+# ======================# MANEUVER_SEARCH_AUTHORIZATION_LOADER_FAILURE #======================#
+class ManeuverSearchAuthorizationLoaderException(
+    SearchAuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -44,7 +46,8 @@ class ManeuverSearchAuthorizationLoaderException(SearchAuthorizationLoaderExcept
         SearchAuthorizationLoaderException
     """
     MSG = "ManeuverSearchAuthorizationLoader failed."
-    ERR_CODE = "MANEUVER_PUSH_LOADER_FAILURE"
+    ERR_CODE = "MANEUVER_SEARCH_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.SEARCH_RESULT
     
     def __init__(
             self,
@@ -70,6 +73,7 @@ class ManeuverSearchAuthorizationLoaderException(SearchAuthorizationLoaderExcept
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

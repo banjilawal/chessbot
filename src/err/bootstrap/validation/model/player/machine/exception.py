@@ -46,6 +46,7 @@ class MachinePlayerLoaderException(PlayerValidationLoaderException):
     """
     MSG = "MachinePlayerValidationLoader failed."
     ERR_CODE = "MACHINE_PLAYER_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

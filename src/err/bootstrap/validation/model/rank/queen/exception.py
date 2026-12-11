@@ -45,6 +45,7 @@ class QueenLoaderException(RankValidationLoaderException):
     """
     MSG = "QueenValidationLoader failed."
     ERR_CODE = "QUEEN_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

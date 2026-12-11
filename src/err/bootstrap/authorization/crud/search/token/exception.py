@@ -15,12 +15,14 @@ from artifcat import MethodResultType
 from err import SearchAuthorizationLoaderException
 
 __all__ = [
-    # ======================# TOKEN_PUSH_LOADER_FAILURE #======================#
+    # ======================# TOKEN_SEARCH_AUTHORIZATION_LOADER_FAILURE #======================#
     "TokenSearchAuthorizationLoaderException",
 ]
 
-# ======================# TOKEN_PUSH_LOADER_FAILURE #======================#
-class TokenSearchAuthorizationLoaderException(SearchAuthorizationLoaderException):
+# ======================# TOKEN_SEARCH_AUTHORIZATION_LOADER_FAILURE #======================#
+class TokenSearchAuthorizationLoaderException(
+    SearchAuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -44,7 +46,8 @@ class TokenSearchAuthorizationLoaderException(SearchAuthorizationLoaderException
         SearchAuthorizationLoaderException
     """
     MSG = "TokenSearchAuthorizationLoader failed."
-    ERR_CODE = "TOKEN_PUSH_LOADER_FAILURE"
+    ERR_CODE = "TOKEN_SEARCH_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.SEARCH_RESULT
     
     def __init__(
             self,
@@ -70,6 +73,7 @@ class TokenSearchAuthorizationLoaderException(SearchAuthorizationLoaderException
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

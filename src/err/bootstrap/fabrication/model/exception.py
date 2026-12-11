@@ -21,31 +21,34 @@ __all__ = [
 ]
 
 # ======================# MODEL_BUILD_LOADER_FAILURE #======================#
-class ModelBuildLoaderException(BuildLoaderException):
+class ModelBuildLoaderException(
+    BuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a ModelBuildLoader failed.
+        1.  Indicating a ModelBuildLoader failed.
 
     Attributes:
-        msg: Optional[str]
-        var: Optional[str]
-        val: Optional[Any]
-        ex: Optional[Exception]
-        cls_name: Optional[str]
-        cls_mthd: Optional[str]
-        err_code: Optional[str]
-        mthd_rslt_type: Optional[MethodResultType]
+            msg: Optional[str]
+            var: Optional[str]
+            val: Optional[Any]
+            ex: Optional[Exception]
+            cls_name: Optional[str]
+            cls_mthd: Optional[str]
+            err_code: Optional[str]
+            mthd_rslt_type: Optional[MethodResultType]
             
     Provides:
 
     Super Class:
-        BuildLoaderException
+        ModelBuildLoaderException
     """
     MSG = "ModelBuildLoader failed."
     ERR_CODE = "MODEL_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

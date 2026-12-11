@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# ARENA_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class ArenaContextBuildLoaderException(ContextBuildLoaderException):
+class ArenaContextBuildLoaderException(
+    ContextBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a ArenaContextBuildLoader failed.
+        1.  Indicating a ArenaContextBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class ArenaContextBuildLoaderException(ContextBuildLoaderException):
     Provides:
 
     Super Class:
-        ContextBuildLoaderException
+        ContextLoaderException
     """
     MSG = "ArenaContextBuildLoader failed."
     ERR_CODE = "ARENA_CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

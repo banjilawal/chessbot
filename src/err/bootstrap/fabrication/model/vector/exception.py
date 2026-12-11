@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# VECTOR_BUILD_LOADER_FAILURE #======================#
-class VectorBuildLoaderException(ModelBuildLoaderException):
+class VectorBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class VectorBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "VectorBuildLoader failed."
     ERR_CODE = "VECTOR_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

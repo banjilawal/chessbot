@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# STRUCT_BUILD_LOADER_FAILURE #======================#
-class StructBuildLoaderException(BuildLoaderException):
+class StructBuildLoaderException(
+    BuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a StructBuildLoader failed.
+        1.  Indicating a StructBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +44,11 @@ class StructBuildLoaderException(BuildLoaderException):
     Provides:
 
     Super Class:
-        BuildLoaderException
+        LoaderException
     """
-    MSG = "StructLoader failure."
+    MSG = "StructBuildLoader failure."
     ERR_CODE = "STRUCT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class StructBuildLoaderException(BuildLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

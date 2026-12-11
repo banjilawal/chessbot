@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# MANEUVER_BUILD_LOADER_FAILURE #======================#
-class ManeuverBuildLoaderException(ModelBuildLoaderException):
+class ManeuverBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a ManeuverBuildLoader failed.
+        1.  Indicating a ManeuverBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +44,11 @@ class ManeuverBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "ManeuverBuildLoader failed."
     ERR_CODE = "MANEUVER_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# VECTOR_REGISTER_BUILD_LOADER_FAILURE #======================#
-class VectorRegisterBuildLoaderException(RegisterBuildLoaderException):
+class VectorRegisterBuildLoaderException(
+    RegisterBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a VectorRegisterBuildLoader failed.
+        1.  Indicating a VectorRegisterBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class VectorRegisterBuildLoaderException(RegisterBuildLoaderException):
     Provides:
 
     Super Class:
-        RegisterBuildLoaderException
+        RegisterLoaderException
     """
     MSG = "VectorRegisterBuildLoader failed."
     ERR_CODE = "VECTOR_REGISTER_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

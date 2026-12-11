@@ -15,12 +15,14 @@ from artifcat import MethodResultType
 from err import SearchAuthorizationLoaderException
 
 __all__ = [
-    # ======================# SEARCH_VECTOR_NODE_LOADER_FAILURE #======================#
+    # ======================# SEARCH_VECTOR_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
     "VectorSearchAuthorizationLoaderException",
 ]
 
-# ======================# SEARCH_VECTOR_NODE_LOADER_FAILURE #======================#
-class VectorSearchAuthorizationLoaderException(SearchAuthorizationLoaderException):
+# ======================# SEARCH_VECTOR_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
+class VectorSearchAuthorizationLoaderException(
+    SearchAuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -44,7 +46,8 @@ class VectorSearchAuthorizationLoaderException(SearchAuthorizationLoaderExceptio
         SearchAuthorizationLoaderException
     """
     MSG = "VectorSearchAuthorizationLoader failed."
-    ERR_CODE = "SEARCH_VECTOR_NODE_LOADER_FAILURE"
+    ERR_CODE = "SEARCH_VECTOR_NODE_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.SEARCH_RESULT
     
     def __init__(
             self,
@@ -70,6 +73,7 @@ class VectorSearchAuthorizationLoaderException(SearchAuthorizationLoaderExceptio
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

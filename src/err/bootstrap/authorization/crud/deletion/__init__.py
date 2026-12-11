@@ -10,7 +10,7 @@ version: 0.0.2
 # ============ ERR.BOOTSTRAP.AUTHORIZATION.CRUD.DELETION PACKAGE ===========#
 
 # Packages
-from .remove import *
+from .node import *
 from .pop import *
 
 # Modules

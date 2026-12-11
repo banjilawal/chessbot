@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# SQUARE_BUILD_LOADER_FAILURE #======================#
-class SquareBuildLoaderException(ModelBuildLoaderException):
+class SquareBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class SquareBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "SquareBuildLoader failed."
     ERR_CODE = "SQUARE_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

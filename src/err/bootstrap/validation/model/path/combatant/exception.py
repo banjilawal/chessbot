@@ -46,6 +46,7 @@ class CombatantPathLoaderException(PathValidationLoaderException):
     """
     MSG = "Candidate did not pass an CombatantPathValidationLoader failed."
     ERR_CODE = "COMBATANT_PATH_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

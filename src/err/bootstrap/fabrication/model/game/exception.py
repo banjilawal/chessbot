@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# GAME_BUILD_LOADER_FAILURE #======================#
-class GameBuildLoaderException(ModelBuildLoaderException):
+class GameBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a GameBuildLoader failed.
+        1.  Indicating a GameBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class GameBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "GameBuildLoader failed."
     ERR_CODE = "GAME_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

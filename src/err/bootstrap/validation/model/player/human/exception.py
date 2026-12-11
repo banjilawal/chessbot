@@ -46,6 +46,7 @@ class HumanPlayerLoaderException(PlayerValidationLoaderException):
     """
     MSG = "HumanPlayerValidationLoader failed."
     ERR_CODE = "HUMAN_PLAYER_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

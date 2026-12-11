@@ -15,12 +15,14 @@ from artifcat import MethodResultType
 from err import CrudAuthorizationLoaderException
 
 __all__ = [
-    # ======================# INSERTION_LOADER_FAILURE #======================#
+    # ======================# INSERTION_AUTHORIZATION_LOADER_FAILURE #======================#
     "InsertionAuthorizationLoaderException",
 ]
 
-# ======================# INSERTION_LOADER_FAILURE #======================#
-class InsertionAuthorizationLoaderException(CrudAuthorizationLoaderException):
+# ======================# INSERTION_AUTHORIZATION_LOADER_FAILURE #======================#
+class InsertionAuthorizationLoaderException(
+    CrudAuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -44,7 +46,8 @@ class InsertionAuthorizationLoaderException(CrudAuthorizationLoaderException):
         CrudAuthorizationLoaderException
     """
     MSG = "InsertionAuthorizationLoader failed."
-    ERR_CODE = "INSERTION_LOADER_FAILURE"
+    ERR_CODE = "INSERTION_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.INSERTION_RESULT
     
     def __init__(
             self,
@@ -70,6 +73,7 @@ class InsertionAuthorizationLoaderException(CrudAuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

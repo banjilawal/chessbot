@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# BLOCKED_PATH_BUILD_LOADER_FAILURE #======================#
-    "BlockedPathBuildLoaderException",
+    "BlockedPathLoaderException",
 ]
 
 # ======================# BLOCKED_PATH_BUILD_LOADER_FAILURE #======================#
-class BlockedPathBuildLoaderException(PathBuildLoaderException):
+class BlockedPathLoaderException(PathBuildLoaderException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a BlockedPathBuildLoader failed.
+        1.  Indicating a BlockedPathBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +42,11 @@ class BlockedPathBuildLoaderException(PathBuildLoaderException):
     Provides:
 
     Super Class:
-        PathBuildLoaderException
+        PathLoaderException
     """
     MSG = "Candidate did not pass an BlockedPathBuildLoader failed."
     ERR_CODE = "BLOCKED_PATH_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

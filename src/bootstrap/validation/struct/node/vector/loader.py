@@ -16,7 +16,7 @@ from assurance import VectorNodeLayerToolkit
 from bootstrap import NodeValidationLoader
 from domain import VectorNode, VectorNodeTrace
 from err import (
-    EmptyVectorNodeCarrierException, VectorNodeLoaderException,
+    EmptyVectorNodeCarrierException, VectorNodeValidationLoaderException,
     VectorNodeValidationRequestNullException
 )
 from request import VectorNodeValidationRequest
@@ -91,11 +91,11 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         if priming.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                VectorNodeLoaderException(
+                VectorNodeValidationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeLoaderException.MSG,
-                    err_code=VectorNodeLoaderException.ERR_CODE,
+                    msg=VectorNodeValidationLoaderException.MSG,
+                    err_code=VectorNodeValidationLoaderException.ERR_CODE,
                     ex=priming.exception,
                 )
             )
@@ -111,11 +111,11 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         if model_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                VectorNodeLoaderException(
+                VectorNodeValidationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeLoaderException.MSG,
-                    err_code=VectorNodeLoaderException.ERR_CODE,
+                    msg=VectorNodeValidationLoaderException.MSG,
+                    err_code=VectorNodeValidationLoaderException.ERR_CODE,
                     ex=model_validation.exception,
                 )
             )
@@ -127,11 +127,11 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                VectorNodeLoaderException(
+                VectorNodeValidationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeLoaderException.MSG,
-                    err_code=VectorNodeLoaderException.ERR_CODE,
+                    msg=VectorNodeValidationLoaderException.MSG,
+                    err_code=VectorNodeValidationLoaderException.ERR_CODE,
                     ex=EmptyVectorNodeCarrierException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,

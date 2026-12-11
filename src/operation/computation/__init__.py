@@ -12,7 +12,7 @@ version: 0.0.2
 # Packages
 from .generator import *
 from .projection import *
-from .sequencer import *
+from .sequence import *
 from .tree import *
 from .vector import *
 

@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# PLAYER_BUILD_LOADER_FAILURE #======================#
-class PlayerBuildLoaderException(ModelBuildLoaderException):
+class PlayerBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class PlayerBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "PlayerBuildLoader failed."
     ERR_CODE = "PLAYER_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

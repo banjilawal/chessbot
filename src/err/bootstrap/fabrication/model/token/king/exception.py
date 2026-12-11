@@ -17,11 +17,11 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# KING_TOKEN_BUILD_LOADER_FAILURE #======================#
-    "KingTokenBuildLoaderException",
+    "KingTokenLoaderException",
 ]
 
 # ======================# KING_TOKEN_BUILD_LOADER_FAILURE #======================#
-class KingTokenBuildLoaderException(TokenBuildLoaderException):
+class KingTokenLoaderException(TokenBuildLoaderException):
     """
     Role:
         - Error Tracing
@@ -42,10 +42,11 @@ class KingTokenBuildLoaderException(TokenBuildLoaderException):
     Provides:
 
     Super Class:
-        TokenBuildLoaderException
+        TokenLoaderException
     """
     MSG = "KingTokenBuildLoader failed."
     ERR_CODE = "KING_TOKEN_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# ATTACK_BUILD_LOADER_FAILURE #======================#
-class EncounterBuildLoaderException(ModelBuildLoaderException):
+class EncounterBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class EncounterBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "AttackBuildLoader failed."
     ERR_CODE = "ATTACK_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

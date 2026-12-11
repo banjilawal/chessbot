@@ -46,6 +46,7 @@ class BlockedPathLoaderException(PathValidationLoaderException):
     """
     MSG = "Candidate did not pass an BlockedPathValidationLoader failed."
     ERR_CODE = "BLOCKED_PATH_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

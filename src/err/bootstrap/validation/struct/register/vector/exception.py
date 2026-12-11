@@ -17,11 +17,13 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# VECTOR_REGISTER_VALIDATION_LOADER_FAILURE #======================#
-    "VectorRegisterLoaderException",
+    "VectorRegisterValidationLoaderException",
 ]
 
 # ======================# VECTOR_REGISTER_VALIDATION_LOADER_FAILURE #======================#
-class VectorRegisterLoaderException(RegisterValidationLoaderException):
+class VectorRegisterValidationLoaderException(
+    RegisterValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class VectorRegisterLoaderException(RegisterValidationLoaderException):
     """
     MSG = "VectorRegisterValidationLoader failed."
     ERR_CODE = "VECTOR_REGISTER_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

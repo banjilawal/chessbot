@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# SQUARE_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class SquareContextBuildLoaderException(ContextBuildLoaderException):
+class SquareContextBuildLoaderException(
+    ContextBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a SquareContextBuildLoader failed.
+        1.  Indicating a SquareContextBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class SquareContextBuildLoaderException(ContextBuildLoaderException):
     Provides:
 
     Super Class:
-        ContextBuildLoaderException
+        ContextLoaderException
     """
     MSG = "SquareContextBuildLoader failed."
     ERR_CODE = "SQUARE_CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

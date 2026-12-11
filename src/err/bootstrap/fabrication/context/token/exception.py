@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# TOKEN_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class TokenContextBuildLoaderException(ContextBuildLoaderException):
+class TokenContextBuildLoaderException(
+    ContextBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a TokenContextBuildLoader failed.
+        1.  Indicating a TokenContextBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class TokenContextBuildLoaderException(ContextBuildLoaderException):
     Provides:
 
     Super Class:
-        ContextBuildLoaderException
+        ContextLoaderException
     """
     MSG = "TokenContextBuildLoader failed."
     ERR_CODE = "TOKEN_CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

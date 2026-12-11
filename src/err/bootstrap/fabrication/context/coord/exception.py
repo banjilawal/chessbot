@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# COORD_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class CoordContextBuildLoaderException(ContextBuildLoaderException):
+class CoordContextBuildLoaderException(
+    ContextBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a CoordContextBuildLoader failed.
+        1.  Indicating a CoordContextBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class CoordContextBuildLoaderException(ContextBuildLoaderException):
     Provides:
 
     Super Class:
-        ContextBuildLoaderException
+        ContextLoaderException
     """
     MSG = "CoordContextBuildLoader failed."
     ERR_CODE = "COORD_CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

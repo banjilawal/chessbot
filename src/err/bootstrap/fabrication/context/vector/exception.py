@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# VECTOR_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class VectorContextBuildLoaderException(ContextBuildLoaderException):
+class VectorContextBuildLoaderException(
+    ContextBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a VectorContextBuildLoader failed.
+        1.  Indicating a VectorContextBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class VectorContextBuildLoaderException(ContextBuildLoaderException):
     Provides:
 
     Super Class:
-        ContextBuildLoaderException
+        ContextLoaderException
     """
     MSG = "VectorContextBuildLoader failed."
     ERR_CODE = "VECTOR_CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

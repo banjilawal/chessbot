@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ValidationLoaderException
+from err import ModelValidationLoaderException
 from artifcat import MethodResultType
 
 
@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# FOOTSTEP_VALIDATION_LOADER_FAILURE #======================#
-class FootstepValidationLoaderException(ValidationLoaderException):
+class FootstepValidationLoaderException(
+    ModelValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class FootstepValidationLoaderException(ValidationLoaderException):
     """
     MSG = "FootstepLoader failure."
     ERR_CODE = "FOOTSTEP_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class FootstepValidationLoaderException(ValidationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

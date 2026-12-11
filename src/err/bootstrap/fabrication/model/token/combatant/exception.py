@@ -17,11 +17,11 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# COMBATANT_TOKEN_BUILD_LOADER_FAILURE #======================#
-    "CombatantTokenBuildLoaderException",
+    "CombatantTokenLoaderException",
 ]
 
 # ======================# COMBATANT_TOKEN_BUILD_LOADER_FAILURE #======================#
-class CombatantTokenBuildLoaderException(TokenBuildLoaderException):
+class CombatantTokenLoaderException(TokenBuildLoaderException):
     """
     Role:
         - Error Tracing
@@ -42,10 +42,11 @@ class CombatantTokenBuildLoaderException(TokenBuildLoaderException):
     Provides:
 
     Super Class:
-        TokenBuildLoaderException
+        TokenLoaderException
     """
     MSG = "CombatantTokenBuildLoader failed."
     ERR_CODE = "COMBATANT_TOKEN_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

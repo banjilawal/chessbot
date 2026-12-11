@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ValidationLoaderException
+from err import ModelValidationLoaderException
 from artifcat import MethodResultType
 
 
@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# GAME_VALIDATION_LOADER_FAILURE #======================#
-class GameValidationLoaderException(ValidationLoaderException):
+class GameValidationLoaderException(
+    ModelValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class GameValidationLoaderException(ValidationLoaderException):
     """
     MSG = "GameValidationLoader failed."
     ERR_CODE = "GAME_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

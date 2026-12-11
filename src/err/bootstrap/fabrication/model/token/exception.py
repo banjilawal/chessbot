@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# TOKEN_BUILD_LOADER_FAILURE #======================#
-class TokenBuildLoaderException(ModelBuildLoaderException):
+class TokenBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class TokenBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "TokenBuildLoader failed."
     ERR_CODE = "TOKEN_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

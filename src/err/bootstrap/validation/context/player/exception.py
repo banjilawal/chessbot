@@ -1,7 +1,7 @@
-# src/err/bootstrap/validation/context/player/exception.py
+# src/err/bootstrap/validation/context/coord/exception.py
 
 """
-Module: err.bootstrap.validation.context.player.exception
+Module: err.bootstrap.validation.context.coord.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,18 +16,20 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# PLAYER_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-    "PlayerContextValidationLoaderException",
+    # ======================# COORD_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
+    "CoordContextValidationLoaderException",
 ]
 
-# ======================# PLAYER_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class PlayerContextValidationLoaderException(ContextValidationLoaderException):
+# ======================# COORD_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
+class CoordContextValidationLoaderException(
+    ContextValidationLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a PlayerContextValidationLoader failed.
+        1.  Indicating a CoordContextValidationLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class PlayerContextValidationLoaderException(ContextValidationLoaderException):
     Provides:
 
     Super Class:
-        ContextValidationLoaderException
+        ContextLoaderException
     """
-    MSG = "PlayerContextValidationLoader failed."
-    ERR_CODE = "PLAYER_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MSG = "CoordContextValidationLoader failed."
+    ERR_CODE = "COORD_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

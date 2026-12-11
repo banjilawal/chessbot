@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# ACCOUNT_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class AccountContextValidationLoaderException(ContextValidationLoaderException):
+class AccountContextValidationLoaderException(
+    ContextValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class AccountContextValidationLoaderException(ContextValidationLoaderException):
     Provides:
 
     Super Class:
-        ContextValidationLoaderException
+        ContextLoaderException
     """
     MSG = "AccountContextValidationLoader failed."
     ERR_CODE = "ACCOUNT_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

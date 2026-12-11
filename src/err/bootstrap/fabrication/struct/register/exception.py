@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import StructBuildLoaderException
+from err import BuildLoaderException
 from artifcat import MethodResultType
 
 
@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# REGISTER_BUILD_LOADER_FAILURE #======================#
-class RegisterBuildLoaderException(StructBuildLoaderException):
+class RegisterBuildLoaderException(
+    BuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a RegisterBuildLoader failed.
+        1.  Indicating a RegisterBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -46,6 +48,7 @@ class RegisterBuildLoaderException(StructBuildLoaderException):
     """
     MSG = "RegisterBuildLoader failed."
     ERR_CODE = "REGISTER_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

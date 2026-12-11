@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# TEAM_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class TeamContextValidationLoaderException(ContextValidationLoaderException):
+class TeamContextValidationLoaderException(
+    ContextValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class TeamContextValidationLoaderException(ContextValidationLoaderException):
     Provides:
 
     Super Class:
-        ContextValidationLoaderException
+        ContextLoaderException
     """
     MSG = "TeamContextValidationLoader failed."
     ERR_CODE = "TEAM_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# VECTOR_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class VectorContextValidationLoaderException(ContextValidationLoaderException):
+class VectorContextValidationLoaderException(
+    ContextValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class VectorContextValidationLoaderException(ContextValidationLoaderException):
     Provides:
 
     Super Class:
-        ContextValidationLoaderException
+        ContextLoaderException
     """
     MSG = "VectorContextValidationLoader failed."
     ERR_CODE = "VECTOR_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

@@ -1,7 +1,7 @@
-# src/err/bootstrap/validation/struct/exception.py
+# src/err/bootstrap/validation/struct/node/exception.py
 
 """
-Module: err.bootstrap.validation.struct.exception
+Module: err.bootstrap.validation.struct.node.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# NODE_VALIDATION_LOADER_FAILURE #======================#
-class NodeValidationLoaderException(ValidationLoaderException):
+class NodeValidationLoaderException(
+    ValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -30,22 +32,23 @@ class NodeValidationLoaderException(ValidationLoaderException):
         1.  Indicating a NodeValidationLoader failed.
 
     Attributes:
-        msg: Optional[str]
-        var: Optional[str]
-        val: Optional[Any]
-        ex: Optional[Exception]
-        cls_name: Optional[str]
-        cls_mthd: Optional[str]
-        err_code: Optional[str]
-        mthd_rslt_type: Optional[MethodResultType]
-        
+            msg: Optional[str]
+            var: Optional[str]
+            val: Optional[Any]
+            ex: Optional[Exception]
+            cls_name: Optional[str]
+            cls_mthd: Optional[str]
+            err_code: Optional[str]
+            mthd_rslt_type: Optional[MethodResultType]
+            
     Provides:
 
     Super Class:
-         StructLoaderException
+        StructValidationLoaderException
     """
-    MSG = "NodeLoader failure."
+    MSG = "NodeValidationLoader failed."
     ERR_CODE = "NODE_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class NodeValidationLoaderException(ValidationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

@@ -16,17 +16,17 @@ from err import RankBuildLoaderException
 
 __all__ = [
     # ======================# ROOK_BUILD_LOADER_FAILURE #======================#
-    "RookBuildLoaderException",
+    "RookLoaderException",
 ]
 
 # ======================# ROOK_BUILD_LOADER_FAILURE #======================#
-class RookBuildLoaderException(RankBuildLoaderException):
+class RookLoaderException(RankBuildLoaderException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a RookBuildLoader failed.
+        1.  Indicating a RookBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -41,10 +41,11 @@ class RookBuildLoaderException(RankBuildLoaderException):
     Provides:
 
     Super Class:
-        RankBuildLoaderException
+        RankLoaderException
     """
     MSG = "RookBuildLoader failed."
     ERR_CODE = "ROOK_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

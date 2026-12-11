@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# MANEUVER_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class ManeuverContextValidationLoaderException(ContextValidationLoaderException):
+class ManeuverContextValidationLoaderException(
+    ContextValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class ManeuverContextValidationLoaderException(ContextValidationLoaderException)
     Provides:
 
     Super Class:
-        ContextValidationLoaderException
+        ContextLoaderException
     """
     MSG = "ManeuverContextValidationLoader failed."
     ERR_CODE = "MANEUVER_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

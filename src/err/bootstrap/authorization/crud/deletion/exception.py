@@ -15,12 +15,14 @@ from artifcat import MethodResultType
 from err import CrudAuthorizationLoaderException
 
 __all__ = [
-    # ======================# DELETION_LOADER_FAILURE #======================#
+    # ======================# DELETION_AUTHORIZATION_LOADER_FAILURE #======================#
     "DeletionAuthorizationLoaderException",
 ]
 
-# ======================# DELETION_LOADER_FAILURE #======================#
-class DeletionAuthorizationLoaderException(CrudAuthorizationLoaderException):
+# ======================# DELETION_AUTHORIZATION_LOADER_FAILURE #======================#
+class DeletionAuthorizationLoaderException(
+    CrudAuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -44,7 +46,8 @@ class DeletionAuthorizationLoaderException(CrudAuthorizationLoaderException):
         CrudAuthorizationLoaderException
     """
     MSG = "DeletionAuthorizationLoader failed."
-    ERR_CODE = "DELETION_LOADER_FAILURE"
+    ERR_CODE = "DELETION_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.DELETION_RESULT
     
     def __init__(
             self,
@@ -70,6 +73,7 @@ class DeletionAuthorizationLoaderException(CrudAuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

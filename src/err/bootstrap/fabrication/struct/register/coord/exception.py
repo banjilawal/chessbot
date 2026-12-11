@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# COORD_REGISTER_BUILD_LOADER_FAILURE #======================#
-class CoordRegisterBuildLoaderException(RegisterBuildLoaderException):
+class CoordRegisterBuildLoaderException(
+    RegisterBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a CoordRegisterBuildLoader failed.
+        1.  Indicating a CoordRegisterBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class CoordRegisterBuildLoaderException(RegisterBuildLoaderException):
     Provides:
 
     Super Class:
-        RegisterBuildLoaderException
+        RegisterLoaderException
     """
     MSG = "CoordRegisterBuildLoader failed."
     ERR_CODE = "COORD_REGISTER_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

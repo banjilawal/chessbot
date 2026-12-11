@@ -41,7 +41,7 @@ class WrongPersonaException(RankBuildLoaderException):
     Provides:
 
     Super Class:
-        RankBuildLoaderException
+        RankLoaderException
     """
     MSG = "PersonaBuildLoader failed."
     ERR_CODE = "WRONG_PERSONA_ERROR"

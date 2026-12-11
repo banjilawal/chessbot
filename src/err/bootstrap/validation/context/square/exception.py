@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# SQUARE_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class SquareContextValidationLoaderException(ContextValidationLoaderException):
+class SquareContextValidationLoaderException(
+    ContextValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class SquareContextValidationLoaderException(ContextValidationLoaderException):
     Provides:
 
     Super Class:
-        ContextValidationLoaderException
+        ContextLoaderException
     """
     MSG = "SquareContextValidationLoader failed."
     ERR_CODE = "SQUARE_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

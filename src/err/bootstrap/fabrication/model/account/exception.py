@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# ACCOUNT_BUILD_LOADER_FAILURE #======================#
-class AccountBuildLoaderException(ModelBuildLoaderException):
+class AccountBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class AccountBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "AccountBuildLoader failed."
     ERR_CODE = "ACCOUNT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

@@ -7,9 +7,9 @@ Created: 2026-04-04
 version: 0.0.2
 """
 
-# ============ ERR.BOOTSTRAP.VALIDATION.STRUCT.NODE.VECTOR PACKAGE ===========#
+# =========== ERR.BOOTSTRAP.VALIDATION.STRUCT.NODE.VECTOR PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .exception import VectorNodeLoaderException
+from .exception import VectorNodeValidationLoaderException

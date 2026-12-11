@@ -17,11 +17,13 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# VECTOR_NODE_VALIDATION_LOADER_FAILURE #======================#
-    "VectorNodeLoaderException",
+    "VectorNodeValidationLoaderException",
 ]
 
 # ======================# VECTOR_NODE_VALIDATION_LOADER_FAILURE #======================#
-class VectorNodeLoaderException(NodeValidationLoaderException):
+class VectorNodeValidationLoaderException(
+    NodeValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -30,22 +32,23 @@ class VectorNodeLoaderException(NodeValidationLoaderException):
         1.  Indicating a VectorNodeValidationLoader failed.
 
     Attributes:
-        msg: Optional[str]
-        var: Optional[str]
-        val: Optional[Any]
-        ex: Optional[Exception]
-        cls_name: Optional[str]
-        cls_mthd: Optional[str]
-        err_code: Optional[str]
-        mthd_rslt_type: Optional[MethodResultType]
+            msg: Optional[str]
+            var: Optional[str]
+            val: Optional[Any]
+            ex: Optional[Exception]
+            cls_name: Optional[str]
+            cls_mthd: Optional[str]
+            err_code: Optional[str]
+            mthd_rslt_type: Optional[MethodResultType]
             
     Provides:
 
     Super Class:
         NodeLoaderException
     """
-    MSG = "VectorNodeLoader failure."
+    MSG = "VectorNodeValidationLoader failed."
     ERR_CODE = "VECTOR_NODE_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class VectorNodeLoaderException(NodeValidationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

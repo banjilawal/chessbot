@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# MANEUVER_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class ManeuverContextBuildLoaderException(ContextBuildLoaderException):
+class ManeuverContextBuildLoaderException(
+    ContextBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a ManeuverContextBuildLoader failed.
+        1.  Indicating a ManeuverContextBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class ManeuverContextBuildLoaderException(ContextBuildLoaderException):
     Provides:
 
     Super Class:
-        ContextBuildLoaderException
+        ContextLoaderException
     """
     MSG = "ManeuverContextBuildLoader failed."
     ERR_CODE = "MANEUVER_CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

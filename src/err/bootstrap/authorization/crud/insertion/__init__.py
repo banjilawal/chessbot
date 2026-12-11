@@ -10,7 +10,7 @@ version: 0.0.2
 # ============ ERR.BOOTSTRAP.AUTHORIZATION.CRUD.INSERTION PACKAGE ===========#
 
 # Packages
-from .add import *
+from .append import *
 from .push import *
 
 # Modules

@@ -17,11 +17,13 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# STRUCT_VALIDATION_LOADER_FAILURE #======================#
-    "ValidationLoaderException",
+    "StructValidationLoaderException",
 ]
 
 # ======================# STRUCT_VALIDATION_LOADER_FAILURE #======================#
-class ValidationLoaderException(ValidationLoaderException):
+class StructValidationLoaderException(
+    ValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -44,8 +46,9 @@ class ValidationLoaderException(ValidationLoaderException):
     Super Class:
         LoaderException
     """
-    MSG = "StructLoader failure."
+    MSG = "StructValidationLoader failure."
     ERR_CODE = "STRUCT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class ValidationLoaderException(ValidationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

@@ -46,6 +46,7 @@ class PawnTokenLoaderException(TokenValidationLoaderException):
     """
     MSG = "PawnTokenValidationLoader failed."
     ERR_CODE = "PAWN_TOKEN_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

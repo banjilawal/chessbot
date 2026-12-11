@@ -11,18 +11,19 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+from err import ValidationLoaderException
+from artifcat import MethodResultType
+
 
 __all__ = [
     # ======================# CONTEXT_VALIDATION_LOADER_FAILURE #======================#
     "ContextValidationLoaderException",
 ]
 
-from err import ValidationLoaderException
-from artifcat import MethodResultType
-
-
 # ======================# CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class ContextValidationLoaderException(ValidationLoaderException):
+class ContextValidationLoaderException(
+    ValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -31,22 +32,23 @@ class ContextValidationLoaderException(ValidationLoaderException):
         1.  Indicating a ContextValidationLoader failed.
 
     Attributes:
-        msg: Optional[str]
-        var: Optional[str]
-        val: Optional[Any]
-        ex: Optional[Exception]
-        cls_name: Optional[str]
-        cls_mthd: Optional[str]
-        err_code: Optional[str]
-        mthd_rslt_type: Optional[MethodResultType]
+            msg: Optional[str]
+            var: Optional[str]
+            val: Optional[Any]
+            ex: Optional[Exception]
+            cls_name: Optional[str]
+            cls_mthd: Optional[str]
+            err_code: Optional[str]
+            mthd_rslt_type: Optional[MethodResultType]
             
     Provides:
 
     Super Class:
-        LoaderException
+        ContextValidationLoaderException
     """
     MSG = "ContextValidationLoader failed."
     ERR_CODE = "CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

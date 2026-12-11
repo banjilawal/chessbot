@@ -45,6 +45,7 @@ class BishopLoaderException(RankValidationLoaderException):
     """
     MSG = "BishopValidationLoader failed."
     ERR_CODE = "BISHOP_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

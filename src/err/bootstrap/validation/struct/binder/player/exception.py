@@ -17,11 +17,13 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# PLAYER_BINDER_VALIDATION_LOADER_FAILURE #======================#
-    "PlayerBinderLoaderException",
+    "PlayerBinderValidationLoaderException",
 ]
 
 # ======================# PLAYER_BINDER_VALIDATION_LOADER_FAILURE #======================#
-class PlayerBinderLoaderException(BinderValidationLoaderException):
+class PlayerBinderValidationLoaderException(
+    BinderValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class PlayerBinderLoaderException(BinderValidationLoaderException):
     """
     MSG = "PlayerBinderValidationLoader failed."
     ERR_CODE = "PLAYER_BINDER_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

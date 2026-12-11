@@ -10,7 +10,6 @@ version: 0.0.2
 # ============ ERR.BOOTSTRAP.FABRICATION.MODEL.VECTOR PACKAGE ===========#
 
 # Packages
-from .register import *
 
 # Modules
 from .exception import VectorBuildLoaderException
