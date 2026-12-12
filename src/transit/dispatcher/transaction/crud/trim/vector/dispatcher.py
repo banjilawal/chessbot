@@ -13,15 +13,15 @@ from typing import Optional, cast
 
 from artifcat import TrimResult
 from collection import VectorNodeChain
-from err import VectorChainTrimDispatcherException
-from operation import VectorChainTrimmer
-from request import VectorChainTrimRequest
+from err import VectorNodeChainTrimDispatcherException
+from operation import VectorNodeChainTrimmer
+from request import VectorNodeChainTrimRequest
 from transit import ChainTrimDispatcher
 
 from util import LoggingLevelRouter
 
 
-class VectorChainTrimDispatcher(ChainTrimDispatcher[VectorChainTrimRequest]):
+class VectorNodeChainTrimDispatcher(ChainTrimDispatcher[VectorNodeChainTrimRequest]):
     """
     Role
         -   Process Flow
@@ -30,7 +30,7 @@ class VectorChainTrimDispatcher(ChainTrimDispatcher[VectorChainTrimRequest]):
         1.  Distribute jobs between worker then forward the results to clients.
 
     Attributes:
-        worker: VectorChainTrimmer
+        worker: VectorNodeChainTrimmer
         
     Provides:
 
@@ -38,20 +38,20 @@ class VectorChainTrimDispatcher(ChainTrimDispatcher[VectorChainTrimRequest]):
         ChainTrimDispatcher
     """
     
-    def __init__(self, worker: Optional[VectorChainTrimmer] | None = None):
+    def __init__(self, worker: Optional[VectorNodeChainTrimmer] | None = None):
         """
         Args:
-            worker: Optional[VectorChainTrimmer]
+            worker: Optional[VectorNodeChainTrimmer]
         """
-        super().__init__(worker=worker or VectorChainTrimmer())
+        super().__init__(worker=worker or VectorNodeChainTrimmer())
         
     @property
-    def worker(self) -> VectorChainTrimmer:
-        return cast(VectorChainTrimmer, super().worker)
+    def worker(self) -> VectorNodeChainTrimmer:
+        return cast(VectorNodeChainTrimmer, super().worker)
         
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: VectorChainTrimRequest) -> TrimResult:
+    def execute(self, request: VectorNodeChainTrimRequest) -> TrimResult:
         """
         Search an VectorStack for context matches.
 
@@ -79,11 +79,11 @@ class VectorChainTrimDispatcher(ChainTrimDispatcher[VectorChainTrimRequest]):
         if result.is_failure:
             # Send the exception chain in the result.
             return TrimResult.failure(
-                VectorChainTrimDispatcherException(
+                VectorNodeChainTrimDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorChainTrimDispatcherException.MSG,
-                    err_code=VectorChainTrimDispatcherException.ERR_CODE,
+                    msg=VectorNodeChainTrimDispatcherException.MSG,
+                    err_code=VectorNodeChainTrimDispatcherException.ERR_CODE,
                     ex=result.exception
                 )
             )

@@ -16,7 +16,7 @@ from bootstrap import NodeAppendAuthorizationLoader
 from collection import VectorNodeChain
 from domain import VectorNode
 from err import (
-    VectorNodeAppendPermissionRequestNullException, VectorChainNullException,
+    VectorNodeAppendPermissionRequestNullException, VectorNodeChainNullException,
     VectorNodeAppendAuthorizationLoaderException
 )
 from microservice import VectorNodeValidationService
@@ -150,7 +150,7 @@ class VectorNodeAppendAuthorizationLoader(
         collection_validation = self.priming_validator.execute(
             candidate=applicant.collection,
             target_model=VectorNodeChain,
-            null_exception=VectorChainNullException()
+            null_exception=VectorNodeChainNullException()
         )
         # Handle the case that the collection is broken.
         if collection_validation.is_failure:

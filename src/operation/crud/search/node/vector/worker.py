@@ -55,7 +55,7 @@ class VectorNodeSearcher(NodeSearcher[VectorNodeSearchRequest]):
     @LoggingLevelRouter.monitor
     def execute(self, request: VectorNodeSearchRequest) -> SearchResult[List[VectorNode]]:
         """
-        Search an VectorChain for context matches.
+        Search an VectorNodeChain for context matches.
         
         Action:
             1.  Send an exception chain in the SearchResult if any of the following

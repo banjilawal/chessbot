@@ -13,14 +13,14 @@ from typing import Optional, cast
 
 from artifcat import TrimResult
 from collection import VectorNodeChain
-from err import VectorChainTrimMicroserviceException
+from err import VectorNodeChainTrimMicroserviceException
 from microservice import ChainTrimMicroservice
-from request import VectorChainTrimRequest
-from transit import VectorChainTrimDispatcher
+from request import VectorNodeChainTrimRequest
+from transit import VectorNodeChainTrimDispatcher
 from util import LoggingLevelRouter
 
 
-class VectorChainTrimMicroservice(ChainTrimMicroservice[VectorChainTrimRequest]):
+class VectorNodeChainTrimMicroservice(ChainTrimMicroservice[VectorNodeChainTrimRequest]):
     """
     Role:
         -   API
@@ -31,10 +31,10 @@ class VectorChainTrimMicroservice(ChainTrimMicroservice[VectorChainTrimRequest])
         2.  Maintain the trim-validation security lifecycle.
 
     Attributes:
-        dispatcher: VectorChainTrimDispatcher
+        dispatcher: VectorNodeChainTrimDispatcher
 
     Provides:
-        -   def execute(request: VectorChainTrimRequest) -> TrimResult[VectorChain]
+        -   def execute(request: VectorNodeChainTrimRequest) -> TrimResult[VectorNodeChain]
 
     Super Class:
         ChainTrimMicroservice
@@ -43,33 +43,33 @@ class VectorChainTrimMicroservice(ChainTrimMicroservice[VectorChainTrimRequest])
     
     def __init__(
             self,
-            dispatcher: Optional[VectorChainTrimDispatcher] | None = None,
+            dispatcher: Optional[VectorNodeChainTrimDispatcher] | None = None,
     ):
         """
         Args:
-            dispatcher: Optional[VectorChainTrimDispatcher]
+            dispatcher: Optional[VectorNodeChainTrimDispatcher]
         """
-        super().__init__(dispatcher=dispatcher or VectorChainTrimDispatcher())
+        super().__init__(dispatcher=dispatcher or VectorNodeChainTrimDispatcher())
         
     @property
-    def dispatcher(self) -> VectorChainTrimDispatcher:
-        return cast(VectorChainTrimDispatcher, super().dispatcher)
+    def dispatcher(self) -> VectorNodeChainTrimDispatcher:
+        return cast(VectorNodeChainTrimDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: VectorChainTrimRequest) -> TrimResult[VectorNodeChain]:
+    def execute(self, request: VectorNodeChainTrimRequest) -> TrimResult[VectorNodeChain]:
         """
-        Handles VectorChainTrimRequests.
+        Handles VectorNodeChainTrimRequests.
 
         Action:
             1.  Send an exception chain in the TrimResult if the request is
                 not fulfilled.
-            2.  Otherwise, send the VectorChain in the success result.
+            2.  Otherwise, send the VectorNodeChain in the success result.
         Args:
             request: VectorSearchRequest
         Result:
-            TrimResult[VectorChain]
+            TrimResult[VectorNodeChain]
         Raises:
-            VectorChainTrimMicroserviceException
+            VectorNodeChainTrimMicroserviceException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -79,11 +79,11 @@ class VectorChainTrimMicroservice(ChainTrimMicroservice[VectorChainTrimRequest])
         if result.is_failure:
             # Send an exception chain in the result.
             TrimResult.failure(
-                VectorChainTrimMicroserviceException(
+                VectorNodeChainTrimMicroserviceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorChainTrimMicroserviceException.MSG,
-                    err_code=VectorChainTrimMicroserviceException.ERR_CODE,
+                    msg=VectorNodeChainTrimMicroserviceException.MSG,
+                    err_code=VectorNodeChainTrimMicroserviceException.ERR_CODE,
                     ex=result.exception,
                 )
             )

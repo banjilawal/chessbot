@@ -15,7 +15,7 @@ from typing import Generic, TypeVar
 from collection import DataStruct
 from microservice import InsertionMicroservice, SearchMicroservice
 
-T = TypeVar("T", bound="T")
+T = TypeVar("T")
 
 class Repo(ABC, Generic[T]):
     """
@@ -34,19 +34,19 @@ class Repo(ABC, Generic[T]):
 
     Super Class:
     """
-    _data_struct: T
+    _data_struct: DataStruct[T]
     _searcher: SearchMicroservice
     _inserter: InsertionMicroservice
     
     def __init__(
             self,
-            data_struct: T,
+            data_struct: DataStruct[T],
             searcher: SearchMicroservice,
             inserter: InsertionMicroservice,
     ):
         """
         Args:
-            data_struct: T
+            data_struct: DataStruct[T]
             searcher: SearchMicroservice,
             inserter: InsertionMicroservice
         """
@@ -55,7 +55,7 @@ class Repo(ABC, Generic[T]):
         self._inserter = inserter
         
     @property
-    def data_struct(self) -> T:
+    def data_struct(self) -> DataStruct[T]:
         return self._data_struct
     
     @property

@@ -31,7 +31,7 @@ class VectorNodeRemovalRequest(
      Attributes:
          id: int
          context: VectorContext
-         collection: VectorChain
+         collection: VectorNodeChain
 
      Provides:
 
@@ -49,7 +49,7 @@ class VectorNodeRemovalRequest(
         Args:
             id: int
             context: VectorContext
-            collection: VectorChain
+            collection: VectorNodeChain
         """
         super().__init__(id=id, context=context, collection=collection)
         

@@ -14,7 +14,7 @@ from typing import Optional, cast
 from collection import VectorNodeChain
 from domain import VectorNode
 from microservice import (
-    VectorChainTrimMicroservice, VectorNodeDeletionMicroservice, VectorNodeInsertionMicroservice,
+    VectorNodeChainTrimMicroservice, VectorNodeDeletionMicroservice, VectorNodeInsertionMicroservice,
     VectorNodeSearchMicroservice
 )
 from repo import NodeRepo
@@ -32,7 +32,7 @@ class VectorRepo(NodeRepo[VectorNode]):
         data: VectorNodeChain
         searcher: VectorNodeSearchMicroservice
         inserter: VectorNodeInsertionMicroservice
-        trimmer: VectorChainTrimMicroservice
+        trimmer: VectorNodeChainTrimMicroservice
         deleter: VectorNodeDeletionMicroservice
         
     Provides:
@@ -46,7 +46,7 @@ class VectorRepo(NodeRepo[VectorNode]):
             data_struct: Optional[VectorNodeChain] | None = None,
             searcher: Optional[VectorNodeSearchMicroservice] | None = None,
             inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
-            trimmer: Optional[VectorChainTrimMicroservice] | None = None,
+            trimmer: Optional[VectorNodeChainTrimMicroservice] | None = None,
             deleter: Optional[VectorNodeDeletionMicroservice] | None = None,
     ):
         """
@@ -54,14 +54,14 @@ class VectorRepo(NodeRepo[VectorNode]):
             data_struct: Optional[VectorNodeChain]
             searcher: Optional[VectorNodeSearchMicroservice]
             inserter: Optional[VectorNodeInsertionMicroservice]
-            trimmer: Optional[VectorChainTrimMicroservice]
+            trimmer: Optional[VectorNodeChainTrimMicroservice]
             deleter: Optional[VectorNodeDeletionMicroservice]
         """
         super().__init__(
             data_struct=data_struct or VectorNodeChain(),
             searcher=searcher or VectorNodeSearchMicroservice(),
             inserter=inserter or VectorNodeInsertionMicroservice(),
-            trimmer=trimmer or VectorChainTrimMicroservice(),
+            trimmer=trimmer or VectorNodeChainTrimMicroservice(),
             deleter=deleter or VectorNodeDeletionMicroservice(),
         )
         
@@ -78,8 +78,8 @@ class VectorRepo(NodeRepo[VectorNode]):
         return cast(VectorNodeInsertionMicroservice, super().inserter)
     
     @property
-    def trimmer(self) -> VectorChainTrimMicroservice:
-        return cast(VectorChainTrimMicroservice, super().trimmer)
+    def trimmer(self) -> VectorNodeChainTrimMicroservice:
+        return cast(VectorNodeChainTrimMicroservice, super().trimmer)
     
     @property
     def deleter(self) -> VectorNodeDeletionMicroservice:

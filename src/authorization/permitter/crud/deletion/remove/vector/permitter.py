@@ -121,11 +121,11 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[VectorNodeRemovalPermissionR
                     cls_name=self.__class__.__name__,
                     msg=RemoveVectorNodePermitterException.MSG,
                     err_code=RemoveVectorNodePermitterException.ERR_CODE,
-                    ex=PoppingEmptyVectorChainException(
+                    ex=PoppingEmptyVectorNodeChainException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=PoppingEmptyVectorChainException.MSG,
-                        err_code=PoppingEmptyVectorChainException.ERR_CODE,
+                        msg=PoppingEmptyVectorNodeChainException.MSG,
+                        err_code=PoppingEmptyVectorNodeChainException.ERR_CODE,
                     )
                 )
             )

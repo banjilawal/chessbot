@@ -63,7 +63,7 @@ class VectorNodeRemover(NodeRemover[VectorNodeRemovalRequest]):
     @LoggingLevelRouter.monitor
     def execute(self, request: VectorNodeRemovalRequest) -> DeletionResult[VectorNode]:
         """
-        Search an VectorChain for context matches.
+        Search an VectorNodeChain for context matches.
         
         Action:
             1.  Send an exception chain in the SearchResult if any of the following

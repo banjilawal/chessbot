@@ -5,14 +5,50 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/artifcat/decision/crud/search/account/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/artifcat/decision/crud/search/vector/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/account/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/vector/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/permission/crud/search/account/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/permission/crud/search/vector/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/transaction/crud/search/account/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repo/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repo/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repo/account/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repo/model/account/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repo/account/repo.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repo/model/account/repo.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repo/model/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repo/model/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repo/model/repo.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repo/model/repo.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/search/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/crud/search/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/search/chain/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/search/chain/decision.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/search/chain/vector/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/search/chain/vector/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/crud/search/vector/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/search/stack/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/search/stack/account/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/search/stack/account/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/crud/search/account/decision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/crud/search/stack/decision.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/chain/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/chain/vector/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/chain/vector/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/vector/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/stack/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/stack/account/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/stack/account/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/search/account/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domain/context/node/vector/context.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/context/node/vector/context.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/repo/repo.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repo/repo.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repo/struct/repo.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repo/struct/repo.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/crud/search/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/crud/search/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/crud/search/chain/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/crud/search/chain/request.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/crud/search/chain/vector/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/crud/search/chain/vector/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/crud/search/vector/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/crud/search/stack/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/crud/search/stack/account/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/crud/search/stack/account/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/crud/search/account/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/crud/search/stack/request.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/crud/search/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/crud/search/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/crud/search/chain/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/crud/search/chain/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/crud/search/vector/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/crud/search/chain/vector/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/crud/search/vector/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/crud/search/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/crud/search/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/crud/search/stack/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/crud/search/stack/account/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/crud/search/stack/account/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/crud/search/account/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/crud/search/stack/request.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,61 +93,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="5.534917824128893E-20" />
-      <entry key="MS500" value="1.4084956005688704E-4" />
-      <entry key="S2" value="0.12335000339959414" />
-      <entry key="S5" value="0.5985808504032856" />
-      <entry key="S10" value="1.1663889681403063" />
-      <entry key="S30" value="2.821964081712034" />
-      <entry key="S60" value="4.924103728015725" />
-      <entry key="M2" value="8.504676284905136" />
-      <entry key="M5" value="19.924435869157897" />
-      <entry key="M10" value="54.27019023606866" />
-      <entry key="M15" value="94.5725873961531" />
-      <entry key="M30" value="184.67304756027085" />
-      <entry key="H1" value="270.03378810694636" />
-      <entry key="H2" value="341.3337564837064" />
-      <entry key="H4" value="441.54687117924743" />
-      <entry key="D1" value="2683.599233735494" />
-      <entry key="W1" value="24750.41755881044" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000346705898082" />
+      <entry key="S2" value="1.1364552682299935" />
+      <entry key="S5" value="1.4508126800467243" />
+      <entry key="S10" value="1.6714258561315636" />
+      <entry key="S30" value="1.8775135968775378" />
+      <entry key="S60" value="2.0487380064163045" />
+      <entry key="M2" value="2.9268949135547024" />
+      <entry key="M5" value="6.30744623867493" />
+      <entry key="M10" value="11.087888700233544" />
+      <entry key="M15" value="14.735435462193522" />
+      <entry key="M30" value="29.083492737431776" />
+      <entry key="H1" value="87.52617887883414" />
+      <entry key="H2" value="206.21047525167052" />
+      <entry key="H4" value="369.83512396629027" />
+      <entry key="D1" value="2602.053464102142" />
+      <entry key="W1" value="24603.668073765115" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000001453249" />
-      <entry key="MS500" value="1.010776257201774" />
-      <entry key="S2" value="1.3221936576212538" />
-      <entry key="S5" value="1.6356920714883" />
-      <entry key="S10" value="1.7973029986677866" />
-      <entry key="S30" value="1.9277847842086773" />
-      <entry key="S60" value="1.993353533335645" />
-      <entry key="M2" value="2.391934934797078" />
-      <entry key="M5" value="4.986157196938208" />
-      <entry key="M10" value="8.708793297333077" />
-      <entry key="M15" value="11.240415032122465" />
-      <entry key="M30" value="15.486049604441266" />
-      <entry key="H1" value="19.0524021144122" />
-      <entry key="H2" value="22.63958688790127" />
-      <entry key="H4" value="29.658289068013477" />
-      <entry key="D1" value="137.7568275161729" />
-      <entry key="W1" value="820.2160435532493" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.189303398869036E-207" />
+      <entry key="S2" value="3.5239394663705725E-52" />
+      <entry key="S5" value="4.770318014409843E-21" />
+      <entry key="S10" value="1.2963841987546346E-10" />
+      <entry key="S30" value="0.0012797218695692542" />
+      <entry key="S60" value="0.0793083680768864" />
+      <entry key="M2" value="0.7023990490752401" />
+      <entry key="M5" value="3.085787017266156" />
+      <entry key="M10" value="5.562503648447788" />
+      <entry key="M15" value="6.927454947494954" />
+      <entry key="M30" value="9.605637491063437" />
+      <entry key="H1" value="15.593555830012772" />
+      <entry key="H2" value="25.692676855888646" />
+      <entry key="H4" value="38.83996826963097" />
+      <entry key="D1" value="151.78232509525424" />
+      <entry key="W1" value="836.2937704395907" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="7.898444548352666E-6" />
-      <entry key="MS500" value="0.09571588676639405" />
-      <entry key="S2" value="0.7651102038597238" />
-      <entry key="S5" value="1.7129349696958027" />
-      <entry key="S10" value="2.5817606759375042" />
-      <entry key="S30" value="4.512630780638631" />
-      <entry key="S60" value="6.732055947150614" />
-      <entry key="M2" value="10.748360972530481" />
-      <entry key="M5" value="24.784500449586734" />
-      <entry key="M10" value="62.866151608878305" />
-      <entry key="M15" value="105.71108663743323" />
-      <entry key="M30" value="200.08190975538974" />
-      <entry key="H1" value="289.0349580300759" />
-      <entry key="H2" value="363.9402582436653" />
-      <entry key="H4" value="471.18071617999556" />
-      <entry key="D1" value="2821.334525310064" />
-      <entry key="W1" value="25570.614220325464" />
+      <entry key="MS100" value="1.855192084145135E-6" />
+      <entry key="MS500" value="0.07141359460175013" />
+      <entry key="S2" value="0.5810834647314822" />
+      <entry key="S5" value="1.1013824775728966" />
+      <entry key="S10" value="1.4537454941695818" />
+      <entry key="S30" value="1.7927612470878618" />
+      <entry key="S60" value="2.081662848585534" />
+      <entry key="M2" value="3.598905776081062" />
+      <entry key="M5" value="9.367491202448402" />
+      <entry key="M10" value="16.627058036378983" />
+      <entry key="M15" value="21.64205546509805" />
+      <entry key="M30" value="38.67028965315655" />
+      <entry key="H1" value="103.09646802327411" />
+      <entry key="H2" value="231.8779220326319" />
+      <entry key="H4" value="408.65170553612506" />
+      <entry key="D1" value="2753.814130466246" />
+      <entry key="W1" value="25439.942417596107" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -169,11 +205,11 @@
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\crud\search" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\crud\search" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\crud\search" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\permission\crud\search" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\transaction\crud\search" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\repo\model" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\bootstrap\authorization\crud\search\model" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\null\request" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\bootstrap\authorization\motion" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\request\permission\motion" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -994,7 +1030,7 @@
       <workItem from="1796666630451" duration="113771000" />
       <workItem from="1796837372724" duration="40695000" />
       <workItem from="1796913606436" duration="62780000" />
-      <workItem from="1797015157772" duration="35700000" />
+      <workItem from="1797015157772" duration="41914000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -3347,7 +3383,7 @@
           <option name="timeStamp" value="788" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/artifcat/decision/crud/search/stack/account/decision.py</url>
+          <url>file://$PROJECT_DIR$/src/artifcat/decision/crud/search/account/decision.py</url>
           <line>11</line>
           <option name="timeStamp" value="789" />
         </line-breakpoint>
@@ -3537,7 +3573,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/request/permission/crud/search/stack/__init__.py</url>
-          <line>12</line>
+          <line>11</line>
           <option name="timeStamp" value="847" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">

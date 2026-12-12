@@ -17,7 +17,7 @@ from collection import DataStruct
 from domain import Context, Model
 from request import CrudRequest
 
-T = TypeVar("T", bound="Model")
+T = TypeVar("T", bound="Context")
 
 class SearchRequest(CrudRequest[SearchResult], ABC, Generic[T]):
     """

@@ -16,7 +16,7 @@ from domain import VectorContext
 from request import ChainTrimRequest
 
 
-class VectorChainTrimRequest(
+class VectorNodeChainTrimRequest(
     ChainTrimRequest[
         VectorNodeChain
     ]
@@ -30,7 +30,7 @@ class VectorChainTrimRequest(
 
      Attributes:
         id: int
-        collection: VectorChain
+        collection: VectorNodeChain
         context: VectorContext
 
      Provides:
@@ -48,7 +48,7 @@ class VectorChainTrimRequest(
         """
         Args:
             id: int
-            collection: VectorChain
+            collection: VectorNodeChain
             context: VectorContext
         """
         super().__init__(id=id, collection=collection, context=context)
@@ -64,6 +64,6 @@ class VectorChainTrimRequest(
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, VectorChainTrimRequest):
+        if isinstance(other, VectorNodeChainTrimRequest):
             return self.id == other.id
         return False

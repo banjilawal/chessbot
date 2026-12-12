@@ -1,7 +1,7 @@
-# src/domain/context/struct/node/vector/context.py
+# src/domain/context/struct//vector/context.py
 
 """
-Module: domain.context.struct.node.vector.context
+Module: domain.context.struct.vector.context
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,16 +11,16 @@ from __future__ import annotations
 
 from typing import Any, Dict, Optional
 
-from domain import Context, Vector, VectorNode
+from domain import Context, Vector
 
 
-class VectorContext(Context[VectorNode]):
+class VectorContext(Context[Vector]):
         """
         Role:
             - Option Selector
     
         Responsibilities:
-            1.  Supply a Node attribute-value tuple used to search a NodeChain.
+            1.  Supply an  attribute-value tuple used to search a Chain.
     
         Attributes:
             x: Optional[int]
@@ -41,7 +41,6 @@ class VectorContext(Context[VectorNode]):
             self,
             x: Optional[int] | None = None,
             y: Optional[int] | None = None,
-            offset: Optional[int] | None = None,
             vector: Optional[Vector] | None = None,
         ):
             """
@@ -51,7 +50,7 @@ class VectorContext(Context[VectorNode]):
                 offset: Optional[int]
                 vector: Optional[Vector]
             """
-            super().__init__(offset=offset)
+            super().__init__()
             self._x = x
             self._y = y
             self._vector = vector
@@ -73,6 +72,5 @@ class VectorContext(Context[VectorNode]):
             return {
                 "x:": self._x,
                 "y": self._y,
-                "offset": self.offset,
                 "vector": self._vector,
             }

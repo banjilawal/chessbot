@@ -187,7 +187,7 @@ class OffsetTree(Computer[OffsetTreeRequest]):
             # --- Build a VectorNode from the destination vector. ---#
             content = cast(Vector, computation.payload)
             node = VectorNode(content=content)
-            # --- Create the VectorChain which will contains destination_node. ---#
+            # --- Create the VectorNodeChain which will contains destination_node. ---#
             chain = VectorNodeChain()
             insertion = self.inserter.execute(
                 request=AppendVectorNodeRequest(

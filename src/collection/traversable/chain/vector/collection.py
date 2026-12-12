@@ -37,11 +37,11 @@ class VectorNodeChain(NodeChain[VectorNode]):
     #     # Send the exception in the result.
     #     if search.is_failure:
     #         return SearchResult.failure(
-    #             VectorChainException(
+    #             VectorNodeChainException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=VectorChainException.MSG,
-    #                 err_code=VectorChainException.ERR_CODE,
+    #                 msg=VectorNodeChainException.MSG,
+    #                 err_code=VectorNodeChainException.ERR_CODE,
     #                 ex=search.exception
     #             )
     #         )
@@ -61,11 +61,11 @@ class VectorNodeChain(NodeChain[VectorNode]):
     #     if search.is_failure:
     #         # Send the exception in the result.
     #         return DeletionResult.failure(
-    #             VectorChainException(
+    #             VectorNodeChainException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=VectorChainException.MSG,
-    #                 err_code=VectorChainException.ERR_CODE,
+    #                 msg=VectorNodeChainException.MSG,
+    #                 err_code=VectorNodeChainException.ERR_CODE,
     #                 ex=search.exception
     #             )
     #         )
@@ -105,11 +105,11 @@ class VectorNodeChain(NodeChain[VectorNode]):
     #     if index_validation.is_failure:
     #         # Send the exception in the result.
     #         return InsertionResult.failure(
-    #             VectorChainException(
+    #             VectorNodeChainException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=VectorChainException.MSG,
-    #                 err_code=VectorChainException.ERR_CODE,
+    #                 msg=VectorNodeChainException.MSG,
+    #                 err_code=VectorNodeChainException.ERR_CODE,
     #                 ex=index_validation.exception
     #             )
     #         )
@@ -117,22 +117,22 @@ class VectorNodeChain(NodeChain[VectorNode]):
     #     if search.is_failure:
     #         # Send the exception in the result.
     #         return InsertionResult.failure(
-    #             VectorChainException(
+    #             VectorNodeChainException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=VectorChainException.MSG,
-    #                 err_code=VectorChainException.ERR_CODE,
+    #                 msg=VectorNodeChainException.MSG,
+    #                 err_code=VectorNodeChainException.ERR_CODE,
     #                 ex=search.exception
     #             )
     #         )
     #     if search.is_not_empty:
     #         # Send the exception in the result.
     #         return InsertionResult.failure(
-    #             VectorChainException(
+    #             VectorNodeChainException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=VectorChainException.MSG,
-    #                 err_code=VectorChainException.ERR_CODE,
+    #                 msg=VectorNodeChainException.MSG,
+    #                 err_code=VectorNodeChainException.ERR_CODE,
     #                 ex=search.exception
     #             )
     #         )
@@ -140,22 +140,22 @@ class VectorNodeChain(NodeChain[VectorNode]):
     #     if previous.is_failure:
     #         # Send the exception in the result.
     #         return InsertionResult.failure(
-    #             VectorChainException(
+    #             VectorNodeChainException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=VectorChainException.MSG,
-    #                 err_code=VectorChainException.ERR_CODE,
+    #                 msg=VectorNodeChainException.MSG,
+    #                 err_code=VectorNodeChainException.ERR_CODE,
     #                 ex=previous.exception
     #             )
     #         )
     #     if previous.is_empty:
     #         # Send the exception in the result.
     #         return InsertionResult.failure(
-    #             VectorChainException(
+    #             VectorNodeChainException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=VectorChainException.MSG,
-    #                 err_code=VectorChainException.ERR_CODE,
+    #                 msg=VectorNodeChainException.MSG,
+    #                 err_code=VectorNodeChainException.ERR_CODE,
     #                 ex=SearchResultEmptyException()
     #             )
     #         )
@@ -179,11 +179,11 @@ class VectorNodeChain(NodeChain[VectorNode]):
     #     if search.is_failure:
     #         # Send the exception in the result.
     #         return DeletionResult.failure(
-    #             VectorChainException(
+    #             VectorNodeChainException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=VectorChainException.MSG,
-    #                 err_code=VectorChainException.ERR_CODE,
+    #                 msg=VectorNodeChainException.MSG,
+    #                 err_code=VectorNodeChainException.ERR_CODE,
     #                 ex=search.exception
     #             )
     #         )

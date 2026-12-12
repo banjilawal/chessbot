@@ -9,12 +9,12 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from request import ChainTrimPermissionRequest, VectorChainTrimRequest
+from request import ChainTrimPermissionRequest, VectorNodeChainTrimRequest
 
 
-class VectorChainTrimPermissionRequest(
+class VectorNodeChainTrimPermissionRequest(
     ChainTrimPermissionRequest[
-        VectorChainTrimRequest
+        VectorNodeChainTrimRequest
     ]
 ):
     """
@@ -22,10 +22,10 @@ class VectorChainTrimPermissionRequest(
          -  Messaging
 
      Responsibilities:
-        1.  Provides a VectorChainTrimPermitter with job details.
+        1.  Provides a VectorNodeChainTrimPermitter with job details.
 
      Attributes:
-         authorization_applicant: : VectorChainTrimRequest
+         authorization_applicant: : VectorNodeChainTrimRequest
 
      Provides:
 
@@ -36,12 +36,12 @@ class VectorChainTrimPermissionRequest(
     def __init__(
             self,
             id: int,
-            authorization_applicant: VectorChainTrimRequest,
+            authorization_applicant: VectorNodeChainTrimRequest,
     ):
         """
         Args:
             id: int
-            authorization_applicant: VectorChainTrimRequest
+            authorization_applicant: VectorNodeChainTrimRequest
         """
         super().__init__(
             id=id, 

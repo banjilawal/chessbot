@@ -29,7 +29,7 @@ class AppendVectorNodeRequest(
      Attributes:
          id: int
          item: VectorNode
-         collection: VectorChain
+         collection: VectorNodeChain
          offset: int
 
      Provides:
@@ -49,7 +49,7 @@ class AppendVectorNodeRequest(
         Args:
             id: int
             item: VectorNode
-            collection: VectorChain
+            collection: VectorNodeChain
             offset: Optional[int]
         """
         super().__init__(id=id, item=item, collection=collection, offset=offset)

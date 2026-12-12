@@ -27,7 +27,7 @@ class VectorNodeTree(NodeTree[VectorNode]):
 
     Attributes:
         root: VectorNode
-        branches: Optional[List[VectorChain]]
+        branches: Optional[List[VectorNodeChain]]
 
     Provides:
 
@@ -39,7 +39,7 @@ class VectorNodeTree(NodeTree[VectorNode]):
         """
         Args:
             root: VectorNode
-            branches: Optional[List[VectorChain]]
+            branches: Optional[List[VectorNodeChain]]
         """
         super().__init__(root=root, branches=branches or [])
         

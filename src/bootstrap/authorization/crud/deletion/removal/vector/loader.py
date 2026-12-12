@@ -16,7 +16,7 @@ from bootstrap import NodeRemovalAuthorizationLoader
 from collection import VectorNodeChain
 from domain import VectorContext, VectorNode
 from err import (
-    PermissionRequestNullException, VectorChainNullException, VectorNodeRemovalAuthorizationLoaderException,
+    PermissionRequestNullException, VectorNodeChainNullException, VectorNodeRemovalAuthorizationLoaderException,
     VectorNodeRemovalRequestNullException
 )
 from microservice import VectorContextValidationService, VectorNodeValidationService
@@ -150,7 +150,7 @@ class VectorNodeRemovalAuthorizationLoader(
         collection_validation = self.priming_validator.execute(
             candidate=applicant.collection,
             target_model=VectorNodeChain,
-            null_exception=VectorChainNullException()
+            null_exception=VectorNodeChainNullException()
         )
         # Handle the case that the collection is broken.
         if collection_validation.is_failure:

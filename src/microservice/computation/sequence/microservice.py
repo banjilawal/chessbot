@@ -59,7 +59,7 @@ class VectorNodeSequenceMicroservice(
         Args:
             request: SequenceRequest
         Result:
-            ComputationResult[VectorChain]
+            ComputationResult[VectorNodeChain]
         Raises:
             VectorNodeSequenceMicroserviceException
         """

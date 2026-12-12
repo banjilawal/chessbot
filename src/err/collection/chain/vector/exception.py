@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# VECTOR_CHAIN_ERROR #======================#
-    "VectorChainException",
+    "VectorNodeChainException",
 ]
 
 # ======================# VECTOR_CHAIN_ERROR #======================#
-class VectorChainException(ChainException):
+class VectorNodeChainException(ChainException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a VectorChain encountered an error.
+        1.  Indicating a VectorNodeChain encountered an error.
 
     Attributes:
         msg: Optional[str]
@@ -43,7 +43,7 @@ class VectorChainException(ChainException):
     Super Class:
         ChainException
     """
-    MSG = "VectorChain Error."
+    MSG = "VectorNodeChain Error."
     ERR_CODE = "VECTOR_CHAIN_ERROR"
     
     def __init__(
