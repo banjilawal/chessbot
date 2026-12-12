@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import AppendVectorNodeDecision
 from authorization import AddNodePermitter
-from bootstrap import AddVectorNodeAuthorizationLoader
+from bootstrap import VectorNodeAppendAuthorizationLoader
 from request import AppendVectorNodePermissionRequest, AppendVectorNodeRequest
 from util import LoggingLevelRouter
 
@@ -24,14 +24,14 @@ class AddVectorNodePermitter(AddNodePermitter[AppendVectorNodePermissionRequest]
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a decision about an AddVectorNodePermissionRequest.
+        1.  Issue a decision about an AppendVectorNodePermissionRequest.
 
     Attributes:
         loader: AddAuthorizationLoader
         collision_manager: VectorCollisionManager
         
     Provides:
-        -   def execute(request: AddVectorNodePermissionRequest) -> AddVectorNodeDecision
+        -   def execute(request: AppendVectorNodePermissionRequest) -> AddVectorNodeDecision
 
     Super Class:
         AddPermitter
@@ -39,19 +39,19 @@ class AddVectorNodePermitter(AddNodePermitter[AppendVectorNodePermissionRequest]
 
     def __init__(
             self,
-            loader: Optional[AddVectorNodeAuthorizationLoader] | None = None,
+            loader: Optional[VectorNodeAppendAuthorizationLoader] | None = None,
     ):
         """
         Args:
             loader: Optional[AddAuthorizationLoader]
         """
         super().__init__(
-            loader=loader or AddVectorNodeAuthorizationLoader(),
+            loader=loader or VectorNodeAppendAuthorizationLoader(),
         )
     
     @property
-    def loader(self) -> AddVectorNodeAuthorizationLoader:
-        return cast(AddVectorNodeAuthorizationLoader, super().loader)
+    def loader(self) -> VectorNodeAppendAuthorizationLoader:
+        return cast(VectorNodeAppendAuthorizationLoader, super().loader)
     
 
     @LoggingLevelRouter.monitor

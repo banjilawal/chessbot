@@ -12,23 +12,23 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from artifcat import MethodResultType
-from err import AppendNodeAuthorizationLoaderException
+from err import NodeAppendAuthorizationLoaderException
 
 __all__ = [
-    # ======================# APPEND_VECTOR_NODE_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
-    "AppendVectorNodeRemovalAuthorizationLoaderException",
+    # ======================# VECTOR_NODE_APPEND_AUTHORIZATION_LOADER_FAILURE #======================#
+    "VectorNodeAppendAuthorizationLoaderException",
 ]
 
-# ======================# APPEND_VECTOR_NODE_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
-class AppendVectorNodeRemovalAuthorizationLoaderException(
-    AppendNodeAuthorizationLoaderException
+# ======================# VECTOR_NODE_APPEND_AUTHORIZATION_LOADER_FAILURE #======================#
+class VectorNodeAppendAuthorizationLoaderException(
+    NodeAppendAuthorizationLoaderException
 ):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an AppendVectorNodeAuthorizationLoader failed.
+        1.  Indicating that an VectorNodeAppendAuthorizationLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -45,8 +45,8 @@ class AppendVectorNodeRemovalAuthorizationLoaderException(
     Super Class:
         AppendNodeAuthorizationLoaderException
     """
-    MSG = "AppendVectorNodeAuthorizationLoader failed."
-    ERR_CODE = "APPEND_VECTOR_NODE_NODE_AUTHORIZATION_LOADER_FAILURE"
+    MSG = "VectorNodeAppendAuthorizationLoader failed."
+    ERR_CODE = "VECTOR_NODE_APPEND_AUTHORIZATION_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.INSERTION_RESULT
     
     def __init__(

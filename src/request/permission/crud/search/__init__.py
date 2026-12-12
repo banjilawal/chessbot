@@ -10,8 +10,8 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.CRUD.SEARCH PACKAGE ===========#
 
 # Packages
-from .model import *
-from .node import *
+from .chain import *
+from .stack import *
 
 # Modules
 from .request import SearchPermissionRequest

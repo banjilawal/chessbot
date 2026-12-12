@@ -15,15 +15,19 @@ from artifcat import AccountPushDecision
 from bootstrap import PushAuthorizationLoader
 from collection import AccountStack
 from domain import Account
-from err import AccountStackNullException
+from err import (
+    AccountPushAuthorizationLoaderException, AccountPushPermissionRequestNullException,
+    AccountPushRequestNullException, AccountStackNullException
+)
 from microservice import AccountValidationService
-from request import AccountPushPermissionRequest, AccountPushRequest, AccountValidationRequest
-from transit import AccountCarrier
-from util import IdFactory, LoggingLevelRouter
+from request import AccountPushPermissionRequest, AccountPushRequest
+from util import LoggingLevelRouter
 
 
 class AccountPushAuthorizationLoader(
-    PushAuthorizationLoader[AccountPushPermissionRequest]
+    PushAuthorizationLoader[
+        AccountPushPermissionRequest
+    ]
 ):
     """
     Role:
@@ -39,8 +43,6 @@ class AccountPushAuthorizationLoader(
         InsertionAuthorizationLoader
     """
     
-    _validation_service: AccountValidationService
-    
     def __init__(
             self,
             validation_service: Optional[AccountValidationService] | None = None,
@@ -49,8 +51,11 @@ class AccountPushAuthorizationLoader(
         Args:
             validation_service: Optional[AccountValidationService]
         """
-        super().__init__()
-        self._validation_service = validation_service or AccountValidationService()
+        super().__init__(validation_service=validation_service or AccountValidationService())
+        
+    @property
+    def validation_service(self) -> AccountValidationService:
+        return cast(AccountValidationService, super().validation_service)
     
     
     @LoggingLevelRouter.monitor
@@ -71,24 +76,25 @@ class AccountPushAuthorizationLoader(
         Returns:
            Decision
         Raises:
-            AccountPushPermissionLoaderException
+            AccountPushAuthorizationLoaderException
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that priming is not completed.
+        # --- RUN_THE_EXECUTION_PRIMING ---#
         priming = self.priming_validator.execute(
             candidate=candidate,
             target_model=AccountPushPermissionRequest,
-            null_exception=AccountPermissionRequestNullException()
+            null_exception=AccountPushPermissionRequestNullException()
         )
+        # Handle the case that priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return AccountPushDecision.denial(
-                exception=AccountPushPermissionLoaderException(
+                exception=AccountPushAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AccountPushPermissionLoaderException.MSG,
-                    err_code=AccountPushPermissionLoaderException.ERR_CODE,
+                    msg=AccountPushAuthorizationLoaderException.MSG,
+                    err_code=AccountPushAuthorizationLoaderException.ERR_CODE,
                     ex=priming.exception
                 )
             )
@@ -97,27 +103,13 @@ class AccountPushAuthorizationLoader(
             AccountPushPermissionRequest,
             priming.payload,
         )
-        # Handle the case that the permission_form does not have an id.
-        permission_id_validation = self.identity_service.validate_id(
-            candidate=permission_form.id
-        )
-        if permission_id_validation.is_failure:
-            # Send an exception chain in the denial.
-            return AccountPushDecision.denial(
-                exception=AccountPushAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AccountPushAuthorizationLoaderException.MSG,
-                    err_code=AccountPushAuthorizationLoaderException.ERR_CODE,
-                    ex=permission_id_validation.exception,
-                )
-            )
-        # Handle the case that the applicant signature is wrong.
+        # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant,
             target_model=AccountPushRequest,
             null_exception=AccountPushRequestNullException()
         )
+        # Handle the case that the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return AccountPushDecision.denial(
@@ -129,49 +121,38 @@ class AccountPushAuthorizationLoader(
                     ex=applicant_signature.exception,
                 )
             )
-        # --- Get the permission_request for type checking the applicant. ---#
+        # --- Cast applicant transaction to inspect its fields. ---#
         applicant = cast(AccountPushRequest, applicant_signature.payload)
         
-        # --- PROCESS_THE_TRANSACTION_ID_ATTRIBUTE. ---#
-        transaction_id_validation = self.identity_service.validate_id(applicant.id)
-        # Handle the case that the id is not a number.
-        if transaction_id_validation.is_failure:
-            # Send an exception chain in the denial.
-            return AccountPushDecision.denial(
-                exception=AccountPushAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AccountPushAuthorizationLoaderException.MSG,
-                    err_code=AccountPushAuthorizationLoaderException.ERR_CODE,
-                    ex=transaction_id_validation.exception,
+        # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
+        values = []
+        for value in [permission_form.id, applicant.id]:
+            # Handle the case that either id is unsafe.
+            id_validation = self.identity_service.validate_id(value)
+            if id_validation.is_failure:
+                # Send the exception chain in the denial.
+                return AccountPushDecision.denial(
+                    exception=AccountPushAuthorizationLoaderException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=AccountPushAuthorizationLoaderException.MSG,
+                        err_code=AccountPushAuthorizationLoaderException.ERR_CODE,
+                        ex=id_validation.exception
+                    )
                 )
-            )
-        # --- PROCESS_THE_ACCOUNT_PUSH_ITEM_ATTRIBUTE. ---#
-        item_validation = self._validation_service.extract_concrete_item(
-            request=AccountValidationRequest(
-                item=AccountCarrier(concrete=applicant.item),
-                id=IdFactory.next_id("Request")
-            )
-        )
-        # Handle the case that the applicant is not Account.
-        if item_validation.is_failure:
-            # Send an exception chain in the denial.
-            return AccountPushDecision.denial(
-                exception=AccountPushAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AccountPushAuthorizationLoaderException.MSG,
-                    err_code=AccountPushAuthorizationLoaderException.ERR_CODE,
-                    ex=item_validation.exception,
-                )
-            )
-        # --- PROCESS_THE_ACCOUNT_PUSH_COLLECTION_ATTRIBUTE. ---#
+            values.append(cast(int, id_validation.payload))
+        # --- Log the ids. ---#
+        id_table = {
+            "permission_id": values[0],
+            "transaction_id": values[1],
+        }
+        # --- PROCESS_THE_TARGET_COLLECTION_ATTRIBUTE. ---#
         collection_validation = self.priming_validator.execute(
             candidate=applicant.collection,
             target_model=AccountStack,
             null_exception=AccountStackNullException()
         )
-        # Handle the case that the account_push collection is not safe.
+        # Handle the case that the collection is broken.
         if collection_validation.is_failure:
             # Send an exception chain in the denial.
             return AccountPushDecision.denial(
@@ -183,23 +164,26 @@ class AccountPushAuthorizationLoader(
                     ex=collection_validation.exception
                 )
             )
+        # --- PROCESS_THE_INSERTION_ITEM_ATTRIBUTE. ---#
+        item_validation = self._validation_service.concrete_extractor.execute(
+            applicant.item
+        )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         item = cast(Account, item_validation.payload)
         collection = cast(AccountStack, collection_validation.payload)
-        transaction_id = cast(int, transaction_id_validation.payload)
-        permission_id = cast(int, permission_id_validation.payload)
         
-        # --- Prepare a transaction approval. ---#
+        # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = AccountPushRequest(
             item=item,
             collection=collection,
-            id=transaction_id,
+            id=id_table["applicant_id"],
         )
         permission_request = AccountPushPermissionRequest(
-            id=permission_id,
+            id=id_table["permission_id"],
             authorization_applicant=approved_applicant,
         )
-        # --- Forward the approval. ---#
+        
+        # --- FORWARD_THE_APPROVAL. ---#
         return AccountPushDecision.grant(
             transaction_request=approved_applicant,
             permission_request=permission_request,

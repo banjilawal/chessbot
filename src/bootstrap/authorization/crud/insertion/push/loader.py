@@ -15,6 +15,8 @@ from typing import Any, Generic, TypeVar
 from artifcat import PushDecision
 from bootstrap import InsertionAuthorizationLoader
 from exchange import PushPermissionRequest
+
+from microservice import ValidationService
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="PushPermissionRequest")
@@ -38,8 +40,8 @@ class PushAuthorizationLoader(
         InsertionAuthorizationLoader
     """
     
-    def __init__(self):
-        super().__init__()
+    def __init__(self, validation_service: ValidationService):
+        super().__init__(validation_service=validation_service)
     
     @abstractmethod
     @LoggingLevelRouter.monitor

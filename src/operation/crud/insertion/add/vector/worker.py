@@ -75,7 +75,7 @@ class VectorNodeAdder(NodeAdder[AppendVectorNodeRequest]):
         decision = self.permitter.execute(
             candidate=AppendVectorNodePermissionRequest(
                 authorization_applicant=request,
-                id=IdFactory.next_id(class_name="AddVectorNodePermissionRequest"),
+                id=IdFactory.next_id(class_name="AppendVectorNodePermissionRequest"),
             )
         )
         if decision.request_is_denied:

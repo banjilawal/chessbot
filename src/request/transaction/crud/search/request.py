@@ -14,10 +14,10 @@ from typing import Generic, TypeVar
 
 from artifcat import SearchResult
 from collection import DataStruct
-from domain import Context
+from domain import Context, Model
 from request import CrudRequest
 
-T = TypeVar("T")
+T = TypeVar("T", bound="Model")
 
 class SearchRequest(CrudRequest[SearchResult], ABC, Generic[T]):
     """
@@ -36,7 +36,6 @@ class SearchRequest(CrudRequest[SearchResult], ABC, Generic[T]):
      Super Class:
         CrudRequest
      """
-    pass
     
     _context: Context[T]
     _collection: DataStruct[T]

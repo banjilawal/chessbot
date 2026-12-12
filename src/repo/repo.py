@@ -15,7 +15,7 @@ from typing import Generic, TypeVar
 from collection import DataStruct
 from microservice import InsertionMicroservice, SearchMicroservice
 
-T = TypeVar("T", bound="DataStruct")
+T = TypeVar("T", bound="T")
 
 class Repo(ABC, Generic[T]):
     """

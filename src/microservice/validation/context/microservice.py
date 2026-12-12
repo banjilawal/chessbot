@@ -14,7 +14,7 @@ from typing import Generic, TypeVar
 
 from artifcat import ValidationResult
 from domain import Context, ContextBlueprint
-from microservice import ContextValidationService
+from microservice import ValidationService
 from production import ContextBlueprintExtractor, ContextExtractor
 from request import ContextValidationRequest
 from util import LoggingLevelRouter
@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="Context")
 
 class ContextValidationService(
-    ContextValidationService[T], ABC, Generic[T]
+    ValidationService[T], ABC, Generic[T]
 ):
     """
     Role

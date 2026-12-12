@@ -14,6 +14,7 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import InsertionDecision
 from bootstrap import CrudAuthorizationLoader
+from microservice import ValidationService
 from request import InsertionPermissionRequest
 
 from util import LoggingLevelRouter
@@ -31,6 +32,7 @@ class InsertionAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a CrudAuthorization module.
         
     Attributes:
+        validation_service: ValidationService
 
     Provides:
         -   def execute(candidate: Any) -> InsertionDecision
@@ -38,9 +40,15 @@ class InsertionAuthorizationLoader(
     Super Class:
         CrudAuthorizationLoader
     """
+    _validation_service: ValidationService
     
-    def __init__(self):
+    def __init__(self, validation_service: ValidationService):
         super().__init__()
+        self._validation_service = validation_service
+        
+    @property
+    def validation_service(self) -> ValidationService:
+        return self._validation_service
 
     
     @abstractmethod

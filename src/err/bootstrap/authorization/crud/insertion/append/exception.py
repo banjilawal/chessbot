@@ -16,12 +16,12 @@ from artifcat import MethodResultType
 from err import InsertionAuthorizationLoaderException
 
 __all__ = [
-    # ======================# APPEND_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
-    "AppendNodeAuthorizationLoaderException",
+    # ======================# NODE_APPEND_AUTHORIZATION_LOADER_FAILURE #======================#
+    "NodeAppendAuthorizationLoaderException",
 ]
 
-# ======================# APPEND_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
-class AppendNodeAuthorizationLoaderException(
+# ======================# NODE_APPEND_AUTHORIZATION_LOADER_FAILURE #======================#
+class NodeAppendAuthorizationLoaderException(
     InsertionAuthorizationLoaderException
 ):
     """
@@ -29,7 +29,7 @@ class AppendNodeAuthorizationLoaderException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an AppendNodeAuthorizationLoader failed.
+        1.  Indicating that an NodeAppendAuthorizationLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -46,8 +46,8 @@ class AppendNodeAuthorizationLoaderException(
     Super Class:
         InsertionAuthorizationLoaderException
     """
-    MSG = "AppendNodeAuthorizationLoader failed."
-    ERR_CODE = "APPEND_NODE_AUTHORIZATION_LOADER_FAILURE"
+    MSG = "NodeAppendAuthorizationLoader failed."
+    ERR_CODE = "NODE_APPEND_AUTHORIZATION_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.INSERTION_RESULT
     
     def __init__(

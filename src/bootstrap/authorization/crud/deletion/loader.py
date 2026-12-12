@@ -39,19 +39,17 @@ class DeletionAuthorizationLoader(
     Super Class:
         CrudAuthorizationLoader
     """
-    _validation_service: ContextValidationService
     
     def __init__(self, validation_service: ContextValidationService):
         """
         Args:
-            validation_service: ValidationMicroservice
+            validation_service: ContextValidationService
         """
         super().__init__(validation_service=validation_service)
-        self._validation_service = validation_service
         
     @property
     def validation_service(self) -> ContextValidationService:
-        return self._validation_service
+        return cast(ContextValidationService, super().validation_service)
     
     @abstractmethod
     @LoggingLevelRouter.monitor
