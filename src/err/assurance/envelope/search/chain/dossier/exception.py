@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# DOSSIER_NODE_CONTEXT_ENVELOPE_CONSUMER_FAILURE #======================#
-    "DossierNodeContextEnvelopeConsumerException",
+    "DossierContextEnvelopeConsumerException",
 ]
 
 # ======================# DOSSIER_NODE_CONTEXT_ENVELOPE_CONSUMER_FAILURE #======================#
-class DossierNodeContextEnvelopeConsumerException(ChainContextEnvelopeConsumerException):
+class DossierContextEnvelopeConsumerException(ChainContextEnvelopeConsumerException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating assurance by a DossierNodeContextEnvelopConsumer failed.
+        1.  Indicating assurance by a DossierContextEnvelopConsumer failed.
 
     Attributes:
             msg: Optional[str]
@@ -44,7 +44,7 @@ class DossierNodeContextEnvelopeConsumerException(ChainContextEnvelopeConsumerEx
     Super Class:
         ContextEnvelopeConsumerException
     """
-    MSG = "DossierNodeContextEnvelopConsumer failed."
+    MSG = "DossierContextEnvelopConsumer failed."
     ERR_CODE = "DOSSIER_NODE_CONTEXT_ENVELOPE_CONSUMER_FAILURE"
     
     def __init__(

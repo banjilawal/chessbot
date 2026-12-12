@@ -17,20 +17,20 @@ from err import BuilderException
 
 __all__ = [
     # ======================# NODE_CONTEXT_BUILDER_FAILURE #======================#
-    "NodeContextBuilderException",
+    "ContextBuilderException",
 ]
 
 from err import ContextBuilderException
 
 
 # ======================# NODE_CONTEXT_BUILDER_FAILURE #======================#
-class NodeContextBuilderException(ContextBuilderException):
+class ContextBuilderException(ContextBuilderException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a NodeContext build failed.
+        1.  Indicating a Context build failed.
 
     Build Failed.s:
             msg: Optional[str]
@@ -46,7 +46,7 @@ class NodeContextBuilderException(ContextBuilderException):
     Super Class:
         ContextBuilderException
     """
-    MSG = "NodeContext build failed."
+    MSG = "Context build failed."
     ERR_CODE = "NODE_CONTEXT_BUILDER_FAILURE"
     
     def __init__(

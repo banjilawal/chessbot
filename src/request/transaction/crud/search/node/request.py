@@ -13,7 +13,7 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from collection import NodeChain
-from domain import Node, NodeContext
+from domain import Node, Context
 from request import SearchRequest
 
 T = TypeVar("T", bound="Node")
@@ -37,7 +37,7 @@ class NodeSearchRequest(SearchRequest[T], ABC, Generic[T]):
         SearchRequest
      """
     
-    def __init__(self, id: int, context: NodeContext[T], collection: NodeChain[T]):
+    def __init__(self, id: int, context: Context[T], collection: NodeChain[T]):
         """
         Args:
             id: int

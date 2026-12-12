@@ -13,7 +13,6 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from domain import VectorNode, VectorNodeBlueprint
-from err import VectorNodeValidationServiceException
 from microservice import NodeValidationService
 from production import VectorNodeBlueprintExtractor, VectorNodeExtractor
 from request import VectorNodeValidationRequest

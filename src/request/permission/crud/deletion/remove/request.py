@@ -17,7 +17,7 @@ from request import DeletionPermissionRequest, NodeRemovalRequest
 T = TypeVar("T", bound="NodeRemovalRequest")
 
 
-class RemoveNodePermissionRequest(
+class NodeRemovalPermissionRequest(
     DeletionPermissionRequest[T], ABC, Generic[T]
 ):
     """
@@ -59,6 +59,6 @@ class RemoveNodePermissionRequest(
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, RemoveNodePermissionRequest):
+        if isinstance(other, NodeRemovalPermissionRequest):
             return self.id == other.id
         return False

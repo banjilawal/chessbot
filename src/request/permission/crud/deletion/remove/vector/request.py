@@ -9,11 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from request import RemoveNodePermissionRequest, VectorNodeRemovalRequest
+from request import NodeRemovalPermissionRequest, VectorNodeRemovalRequest
 
 
-class RemoveVectorNodePermissionRequest(
-    RemoveNodePermissionRequest[VectorNodeRemovalRequest]
+class VectorNodeRemovalPermissionRequest(
+    NodeRemovalPermissionRequest[VectorNodeRemovalRequest]
 ):
     """
      Role:

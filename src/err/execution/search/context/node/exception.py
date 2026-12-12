@@ -17,20 +17,20 @@ from err import SearchRouteCoverageException
 
 __all__ = [
     # ======================# MISSING_NODE_CONTEXT_SEARCH_ROUTE #======================#
-    "NodeContextSearchRouteMissingException",
+    "ContextSearchRouteMissingException",
 ]
 
 from err import ContextSearchRouteCoverageException
 
 
 # ======================# MISSING_NODE_CONTEXT_SEARCH_ROUTE #======================#
-class NodeContextSearchRouteMissingException(ContextSearchRouteCoverageException):
+class ContextSearchRouteMissingException(ContextSearchRouteCoverageException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that a NodeContext search route is missing.
+        1.  Indicating that a Context search route is missing.
 
     Attributes:
             msg: Optional[str]
@@ -47,7 +47,7 @@ class NodeContextSearchRouteMissingException(ContextSearchRouteCoverageException
     Super Class:
         ContextSearchRouteMissingException
     """
-    MSG = "A NodeContext attribute missing a search path."
+    MSG = "A Context attribute missing a search path."
     ERR_CODE = "MISSING_NODE_CONTEXT_SEARCH_ROUTE"
     
     def __init__(

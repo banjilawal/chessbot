@@ -13,15 +13,15 @@ import sys
 from typing import Optional
 
 from domain.struct.node import (
-    DiscoveryStatus, ArenaNodeContextFlagsException, SquareNode, NodeContext, NodeContextAttackException,
-    NodeContextAttackRouteException, NodeValidator, ZeroNodeContextFlagsException
+    DiscoveryStatus, ArenaContextFlagsException, SquareNode, Context, ContextAttackException,
+    ContextAttackRouteException, NodeValidator, ZeroContextFlagsException
 )
 from logic.square import Square, SquareService
 from system import Attack, AttackResult, NumberValidator
 
 
 
-class NodeContextAttack(Attack[NodeContext]):
+class ContextAttack(Attack[Context]):
     """
     Role
         - Transaction Worker
@@ -58,7 +58,7 @@ class NodeContextAttack(Attack[NodeContext]):
             square_service: SquareService = SquareService(),
             node_validator: NodeValidator = NodeValidator(),
             number_validator: NumberValidator = NumberValidator(),
-    ) -> AttackResult[NodeContext]:
+    ) -> AttackResult[Context]:
         """
         # ACTION:
             1.  If one-and-only-one context attribute is not null send an exception chain in the AttackResult.
@@ -77,16 +77,16 @@ class NodeContextAttack(Attack[NodeContext]):
                 *   square_validator (SquareService)
                 *   number_validation (IdentityService)
             # RETURNS:
-                *   AttackResult[NodeContext] containing either:
+                *   AttackResult[Context] containing either:
                         - On failure: Exception.
-                        - On success: NodeContext in the payload.
+                        - On success: Context in the payload.
             Raises:
-                *   ZeroNodeContextFlagsException
-                *   NodeContextAttackException
-                *   ArenaNodeContextFlagsException
-                *   NodeContextAttackRouteException
+                *   ZeroContextFlagsException
+                *   ContextAttackException
+                *   ArenaContextFlagsException
+                *   ContextAttackRouteException
             """
-        method = "NodeContextAttack.attack"
+        method = "ContextAttack.attack"
 
         # --- Count how many optional parameters are not-null. only one should be not null. ---#
         params = [priority, square,predecessor, discovery_status,]
@@ -96,10 +96,10 @@ class NodeContextAttack(Attack[NodeContext]):
         if param_count == 0:
             # Send the exception chain on failure.
             return AttackResult.failure(
-                NodeContextAttackException(
-                    msg=f"{method}: {NodeContextAttackException.MSG}",
-                    ex=ZeroNodeContextFlagsException(
-                        f"{method}: {ZeroNodeContextFlagsException.MSG}"
+                ContextAttackException(
+                    msg=f"{method}: {ContextAttackException.MSG}",
+                    ex=ZeroContextFlagsException(
+                        f"{method}: {ZeroContextFlagsException.MSG}"
                     )
                 )
             )
@@ -107,16 +107,16 @@ class NodeContextAttack(Attack[NodeContext]):
         if param_count > 1:
             # Send the exception chain on failure.
             return AttackResult.failure(
-                NodeContextAttackException(
-                    msg=f"{method}: {NodeContextAttackException.MSG}",
-                    ex=ArenaNodeContextFlagsException(
-                        f"{method}: {ArenaNodeContextFlagsException.MSG}"
+                ContextAttackException(
+                    msg=f"{method}: {ContextAttackException.MSG}",
+                    ex=ArenaContextFlagsException(
+                        f"{method}: {ArenaContextFlagsException.MSG}"
                     )
                 )
             )
         # --- Route to the appropriate validation/attack branch. ---#
         
-        # Attack the priority NodeContext if its flag is enabled.
+        # Attack the priority Context if its flag is enabled.
         if priority is not None:
             validation = number_validator.execute(
                 request=priority,
@@ -126,60 +126,60 @@ class NodeContextAttack(Attack[NodeContext]):
             if validation.is_failure:
                 # Send the exception chain on failure.
                 return AttackResult.failure(
-                    NodeContextAttackException(
-                        msg=f"{method}: {NodeContextAttackException.MSG}",
+                    ContextAttackException(
+                        msg=f"{method}: {ContextAttackException.MSG}",
                         ex=validation.exception
                     )
                 )
-            # On validation success return an id_NodeContext in the AttackResult.
-            return AttackResult.success(NodeContext(priority=priority))
+            # On validation success return an id_Context in the AttackResult.
+            return AttackResult.success(Context(priority=priority))
         
-        # Attack the square NodeContext if its flag is enabled.
+        # Attack the square Context if its flag is enabled.
         if square is not None:
             validation = square_service.execute.execute(request=square)
             if validation.is_failure:
                 # Send the exception chain on failure.
                 return AttackResult.failure(
-                    NodeContextAttackException(
-                        msg=f"{method}: {NodeContextAttackException.MSG}",
+                    ContextAttackException(
+                        msg=f"{method}: {ContextAttackException.MSG}",
                         ex=validation.exception
                     )
                 )
-            # On validation success return a square_NodeContext in the AttackResult.
-            return AttackResult.success(NodeContext(square=square))
+            # On validation success return a square_Context in the AttackResult.
+            return AttackResult.success(Context(square=square))
         
-        # Attack the predecessor NodeContext if its flag is enabled.
+        # Attack the predecessor Context if its flag is enabled.
         if predecessor is not None:
             validation = node_validator.execute(request=predecessor)
             if validation.is_failure:
                 # Send the exception chain on failure.
                 return AttackResult.failure(
-                    NodeContextAttackException(
-                        msg=f"{method}: {NodeContextAttackException.MSG}",
+                    ContextAttackException(
+                        msg=f"{method}: {ContextAttackException.MSG}",
                         ex=validation.exception
                     )
                 )
-            # On validation success return a predecessor_NodeContext in the AttackResult.
-            return AttackResult.success(NodeContext(predecessor=predecessor))
+            # On validation success return a predecessor_Context in the AttackResult.
+            return AttackResult.success(Context(predecessor=predecessor))
         
-        # Attack the discovery_status NodeContext if its flag is enabled.
+        # Attack the discovery_status Context if its flag is enabled.
         if discovery_status is not None:
             validation = node_validator.execute_discovery_status(candidate=discovery_status)
             if validation.is_failure:
                 # Send the exception chain on failure.
                 return AttackResult.failure(
-                    NodeContextAttackException(
-                        msg=f"{method}: {NodeContextAttackException.MSG}",
+                    ContextAttackException(
+                        msg=f"{method}: {ContextAttackException.MSG}",
                         ex=validation.exception
                     )
                 )
-            # On validation success return a predecessor_NodeContext in the AttackResult.
-            return AttackResult.success(NodeContext(discovery_status=discovery_status))
+            # On validation success return a predecessor_Context in the AttackResult.
+            return AttackResult.success(Context(discovery_status=discovery_status))
         
         # Return the exception chain if there is no attack route for the context.
         return AttackResult.failure(
-            NodeContextAttackException(
-                msg=f"{method}: {NodeContextAttackException.MSG}",
-                ex=NodeContextAttackRouteException(f"{method}: {NodeContextAttackRouteException.MSG}")
+            ContextAttackException(
+                msg=f"{method}: {ContextAttackException.MSG}",
+                ex=ContextAttackRouteException(f"{method}: {ContextAttackRouteException.MSG}")
             )
         )

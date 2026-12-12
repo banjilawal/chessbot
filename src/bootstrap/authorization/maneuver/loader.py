@@ -18,17 +18,16 @@ from err import (
     ManeuverAuthorizationLoaderException, ManeuverPermissionRequestNullException,
     ManeuverRequestNullException
 )
-
-from exchange import (
-    ManeuverPermissionRequest, ManeuverRequest, PathValidationRequest,
-    PathValidationService, TokenValidationRequest, TokenValidationService
-)
+from microservice import PathValidationService, TokenValidationService
+from request import ManeuverPermissionRequest, ManeuverRequest, PathValidationRequest, TokenValidationRequest
 from transit import PathCarrier, TokenCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
 class ManeuverAuthorizationLoader(
-    AuthorizationLoader[ManeuverPermissionRequest]
+    AuthorizationLoader[
+        ManeuverPermissionRequest
+    ]
 ):
     """
     Role:

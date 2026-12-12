@@ -13,7 +13,7 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from collection import NodeChain
-from domain import NodeContext
+from domain import Context
 from request import TrimRequest
 
 T = TypeVar("T", bound="NodeChain")
@@ -29,7 +29,7 @@ class ChainTrimRequest(TrimRequest[T], ABC, Generic[T]):
      Attributes:
         id: int
         collection: T
-        context: NodeContext[T]
+        context: Context[T]
 
 
      Provides:
@@ -38,12 +38,12 @@ class ChainTrimRequest(TrimRequest[T], ABC, Generic[T]):
         TrimRequest
      """
     
-    def __init__(self, id: int, collection: T, context: NodeContext):
+    def __init__(self, id: int, collection: T, context: Context):
         """
         Args:
             id: int
             collection: Chain[T]
-            context: NodeContext[T]
+            context: Context[T]
         """
         super().__init__(id=id, collection=collection, context=context)
         

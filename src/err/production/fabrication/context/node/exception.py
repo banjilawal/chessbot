@@ -14,17 +14,17 @@ from err import ContextBuildProductionException
 
 __all__ = [
     # ======================# NODE_CONTEXT_BUILD_PRODUCTION_FAILURE #======================#
-    "NodeContextBuildProductionException",
+    "ContextBuildProductionException",
 ]
 
 # ======================# NODE_CONTEXT_BUILD_PRODUCTION_FAILURE #======================#
-class NodeContextBuildProductionException(ContextBuildProductionException):
+class ContextBuildProductionException(ContextBuildProductionException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in an NodeContextBuildProduction.
+        1.  Indicating an error occurred in an ContextBuildProduction.
 
     Attributes:
         msg: Optional[str]
@@ -41,7 +41,7 @@ class NodeContextBuildProductionException(ContextBuildProductionException):
     Super Class:
         ContextBuildProduction
     """
-    MSG = "Error in NodeContextBuildProduction."
+    MSG = "Error in ContextBuildProduction."
     ERR_CODE = "NODE_CONTEXT_BUILD_PRODUCTION_FAILURE"
     
     def __init__(

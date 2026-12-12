@@ -14,4 +14,4 @@ from .dossier import *
 from .vector import *
 
 # Modules
-from .context import NodeContext
+from .context import Context

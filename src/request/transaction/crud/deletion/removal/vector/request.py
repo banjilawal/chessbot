@@ -1,7 +1,7 @@
-# src/request/transaction/crud/deletion/node/vector/request.py
+# src/request/transaction/crud/deletion/removal/vector/request.py
 
 """
-Module: request.transaction.crud.deletion.node.vector.request
+Module: request.transaction.crud.deletion.removal.vector.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,13 +12,13 @@ from __future__ import annotations
 from typing import cast
 
 from collection import VectorNodeChain
-from domain import VectorNode, VectorNodeContext
+from domain import VectorContext
 from request import NodeRemovalRequest
 
 
 class VectorNodeRemovalRequest(
     NodeRemovalRequest[
-        VectorNode
+        VectorContext
     ]
 ):
     """
@@ -30,7 +30,7 @@ class VectorNodeRemovalRequest(
 
      Attributes:
          id: int
-         context: VectorNodeContext
+         context: VectorContext
          collection: VectorChain
 
      Provides:
@@ -42,20 +42,20 @@ class VectorNodeRemovalRequest(
     def __init__(
             self,
             id: int,
-            context: VectorNodeContext,
+            context: VectorContext,
             collection: VectorNodeChain,
     ):
         """
         Args:
             id: int
-            context: VectorNodeContext
+            context: VectorContext
             collection: VectorChain
         """
         super().__init__(id=id, context=context, collection=collection)
         
     @property
-    def context(self) -> VectorNodeContext:
-        return cast(VectorNodeContext, super().context)
+    def context(self) -> VectorContext:
+        return cast(VectorContext, super().context)
     
     @property
     def collection(self) -> VectorNodeChain:

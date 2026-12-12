@@ -73,7 +73,7 @@ class AddVectorNodeAuthorizationLoader(
         Returns:
            Decision
         Raises:
-            AddVectorNodePermissionLoaderException
+            AddVectorNodeRemovalAuthorizationLoaderException
         """
         method = f"{self.__class__.__name__}.execution"
         
@@ -86,11 +86,11 @@ class AddVectorNodeAuthorizationLoader(
         if priming.is_failure:
             # Send the exception chain in the denial.
             return AppendVectorNodeDecision.denial(
-                exception=AddVectorNodePermissionLoaderException(
+                exception=AddVectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AddVectorNodePermissionLoaderException.MSG,
-                    err_code=AddVectorNodePermissionLoaderException.ERR_CODE,
+                    msg=AddVectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=AddVectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=priming.exception
                 )
             )
@@ -106,11 +106,11 @@ class AddVectorNodeAuthorizationLoader(
         if permission_id_validation.is_failure:
             # Send an exception chain in the denial.
             return AppendVectorNodeDecision.denial(
-                exception=AddVectorNodeAuthorizationLoaderException(
+                exception=AddVectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AddVectorNodeAuthorizationLoaderException.MSG,
-                    err_code=AddVectorNodeAuthorizationLoaderException.ERR_CODE,
+                    msg=AddVectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=AddVectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=permission_id_validation.exception,
                 )
             )
@@ -123,11 +123,11 @@ class AddVectorNodeAuthorizationLoader(
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return AppendVectorNodeDecision.denial(
-                exception=AddVectorNodeAuthorizationLoaderException(
+                exception=AddVectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AddVectorNodeAuthorizationLoaderException.MSG,
-                    err_code=AddVectorNodeAuthorizationLoaderException.ERR_CODE,
+                    msg=AddVectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=AddVectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=applicant_signature.exception,
                 )
             )
@@ -140,11 +140,11 @@ class AddVectorNodeAuthorizationLoader(
         if transaction_id_validation.is_failure:
             # Send an exception chain in the denial.
             return AppendVectorNodeDecision.denial(
-                exception=AddVectorNodeAuthorizationLoaderException(
+                exception=AddVectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AddVectorNodeAuthorizationLoaderException.MSG,
-                    err_code=AddVectorNodeAuthorizationLoaderException.ERR_CODE,
+                    msg=AddVectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=AddVectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=transaction_id_validation.exception,
                 )
             )
@@ -159,11 +159,11 @@ class AddVectorNodeAuthorizationLoader(
         if item_validation.is_failure:
             # Send an exception chain in the denial.
             return AppendVectorNodeDecision.denial(
-                exception=AddVectorNodeAuthorizationLoaderException(
+                exception=AddVectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AddVectorNodeAuthorizationLoaderException.MSG,
-                    err_code=AddVectorNodeAuthorizationLoaderException.ERR_CODE,
+                    msg=AddVectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=AddVectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=item_validation.exception,
                 )
             )
@@ -177,11 +177,11 @@ class AddVectorNodeAuthorizationLoader(
         if collection_validation.is_failure:
             # Send an exception chain in the denial.
             return AppendVectorNodeDecision.denial(
-                exception=AddVectorNodeAuthorizationLoaderException(
+                exception=AddVectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AddVectorNodeAuthorizationLoaderException.MSG,
-                    err_code=AddVectorNodeAuthorizationLoaderException.ERR_CODE,
+                    msg=AddVectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=AddVectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=collection_validation.exception
                 )
             )

@@ -12,50 +12,50 @@ from __future__ import annotations
 from typing import Any, cast
 
 from artifcat import BuildResult
-from fabrication import ChainContextBuilder, VectorNodeContextBuilder
-from domain import VectorNodeContext
-from err import VectorNodeContextBuilderException
+from fabrication import ChainContextBuilder, VectorContextBuilder
+from domain import VectorContext
+from err import VectorContextBuilderException
 
 from util import LoggingLevelRouter
 
 
-class VectorNodeContextBuilder(
-    ChainContextBuilder[VectorNodeContext]
+class VectorContextBuilder(
+    ChainContextBuilder[VectorContext]
 ):
     """
     Role
         -   Integrity Maintenance
 
     Responsibilities:
-        1.  Ensure a VectorNodeContext instance is safe before use.
+        1.  Ensure a VectorContext instance is safe before use.
 
     Attributes:
-        builder: VectorNodeContextChecker
+        builder: VectorContextChecker
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[VectorNodeContext]
+        -   def execute(self, candidate: Any) -> BuildResult[VectorContext]
 
     Super Class:
         ContextBuilder
     """
     
-    def __init__(self, builder: VectorNodeContextBuilder):
+    def __init__(self, builder: VectorContextBuilder):
         """
         Args:
-            builder: VectorNodeContextChecker
+            builder: VectorContextChecker
         """
         super().__init__(builder=builder)
     
     
     @property
-    def worker(self) -> VectorNodeContextBuilder:
-        return cast(VectorNodeContextBuilder, super().worker)
+    def worker(self) -> VectorContextBuilder:
+        return cast(VectorContextBuilder, super().worker)
     
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> BuildResult[VectorNodeContext]:
+    def execute(self, candidate: Any) -> BuildResult[VectorContext]:
         """
-        Certify a candidate is a VectorNodeContext that is safe to use.
+        Certify a candidate is a VectorContext that is safe to use.
 
         Action:
             1.  Send an exception chain in the BuildResult if builder
@@ -64,9 +64,9 @@ class VectorNodeContextBuilder(
         Args:
             candidate: Any
         Returns:
-            BuildResult[VectorNodeContext]
+            BuildResult[VectorContext]
         Raises:
-            VectorNodeContextBuilderException
+            VectorContextBuilderException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -75,16 +75,16 @@ class VectorNodeContextBuilder(
         if build.is_failure:
             # Send the exception chain on failure.
             return BuildResult.failure(
-                VectorNodeContextBuilderException(
+                VectorContextBuilderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeContextBuilderException.MSG,
-                    err_code=VectorNodeContextBuilderException.ERR_CODE,
+                    msg=VectorContextBuilderException.MSG,
+                    err_code=VectorContextBuilderException.ERR_CODE,
                     ex=build.exception
                 )
             )
         # --- Otherwise, cast and forward the work product to the caller. ---#
-        context = cast(VectorNodeContext, build.payload)
+        context = cast(VectorContext, build.payload)
         return BuildResult.success(context)
 
         

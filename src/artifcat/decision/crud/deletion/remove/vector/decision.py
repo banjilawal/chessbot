@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from artifcat import Permission, RemoveNodeDecision
-from request import RemoveVectorNodePermissionRequest, VectorNodeRemovalRequest
+from artifcat import Permission, NodeRemovalDecision
+from request import VectorNodeRemovalPermissionRequest, VectorNodeRemovalRequest
 
 
-class RemoveVectorNodeDecision(
-    RemoveNodeDecision[
-        RemoveVectorNodePermissionRequest,
+class VectorNodeRemovalDecision(
+    NodeRemovalDecision[
+        VectorNodeRemovalPermissionRequest,
         VectorNodeRemovalRequest
     ]
 ):
@@ -42,7 +42,7 @@ class RemoveVectorNodeDecision(
             self,
             permission: Permission,
             transaction_request: Optional[VectorNodeRemovalRequest] | None = None,
-            permission_request: Optional[RemoveVectorNodePermissionRequest] | None = None,
+            permission_request: Optional[VectorNodeRemovalPermissionRequest] | None = None,
             exception: Optional[Exception] | None = None,
     ):
         """
@@ -64,5 +64,5 @@ class RemoveVectorNodeDecision(
         return super().transaction_request
     
     @property
-    def permission_request(self) -> Optional[RemoveVectorNodePermissionRequest]:
+    def permission_request(self) -> Optional[VectorNodeRemovalPermissionRequest]:
         return super().permission_request

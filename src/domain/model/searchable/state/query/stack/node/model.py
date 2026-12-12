@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from domain.model import Node, NodeContext
+from domain.model import Node, Context
 from domain.model import StackQuery
 from collection import VertexStackService
 
@@ -29,7 +29,7 @@ class NodeQuery(StackQuery[Node]):
 
     Attributes:
         stack: NodeStackService
-        context: NodeContext
+        context: Context
 
     Provides:
 
@@ -37,5 +37,5 @@ class NodeQuery(StackQuery[Node]):
         StackQuery
     """
     stack: VertexStackService
-    context: NodeContext
+    context: Context
 

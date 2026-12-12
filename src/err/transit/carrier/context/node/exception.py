@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# NODE_CONTEXT_CARRIER_ERROR #======================#
-    "NodeContextCarrierException",
+    "ContextCarrierException",
 ]
 
 # ======================# NODE_CONTEXT_CARRIER_ERROR #======================#
-class NodeContextCarrierException(ContextCarrierException):
+class ContextCarrierException(ContextCarrierException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a NodeContextCarrier encountered an error.
+        1.  Indicating a ContextCarrier encountered an error.
 
     Attributes:
         msg: Optional[str]
@@ -44,7 +44,7 @@ class NodeContextCarrierException(ContextCarrierException):
     Super Class:
         ContextCarrierException
     """
-    MSG = "NodeContextCarrier error."
+    MSG = "ContextCarrier error."
     ERR_CODE = "NODE_CONTEXT_CARRIER_ERROR"
     
     def __init__(

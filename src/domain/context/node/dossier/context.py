@@ -15,7 +15,7 @@ from domain import StructContext, Dossier, Square, Token
 from artifcat.report import Decision
 
 
-class DossierNodeContext(StructContext[Dossier]):
+class DossierContext(StructContext[Dossier]):
     """
     Role:
         - Option Selector
@@ -34,7 +34,7 @@ class DossierNodeContext(StructContext[Dossier]):
         - to_dict() -> Dict[str, Any]
 
     Super Class:
-        NodeContext
+        Context
     """
     _token: Optional[Token]
     _source: Optional[Square]

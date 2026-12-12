@@ -11,14 +11,14 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import RemoveVectorNodeDecision
+from artifcat import VectorNodeRemovalDecision
 from authorization import RemoveNodePermitter
-from bootstrap import RemoveVectorNodeAuthorizationLoader
-from request import RemoveVectorNodePermissionRequest, VectorNodeRemovalRequest
+from bootstrap import VectorNodeRemovalPermissionRequest
+from request import VectorNodeRemovalPermissionRequest, VectorNodeRemovalRequest
 from util import LoggingLevelRouter
 
 
-class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRequest]):
+class RemoveVectorNodePermitter(RemoveNodePermitter[VectorNodeRemovalPermissionRequest]):
     """
     Role:
         -   Permission Authorization
@@ -39,23 +39,23 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
 
     def __init__(
             self,
-            loader: Optional[RemoveVectorNodeAuthorizationLoader] | None = None,
+            loader: Optional[VectorNodeRemovalPermissionRequest] | None = None,
     ):
         """
         Args:
             loader: Optional[RemoveAuthorizationLoader]
         """
         super().__init__(
-            loader=loader or RemoveVectorNodeAuthorizationLoader(),
+            loader=loader or VectorNodeRemovalPermissionRequest(),
         )
     
     @property
-    def loader(self) -> RemoveVectorNodeAuthorizationLoader:
-        return cast(RemoveVectorNodeAuthorizationLoader, super().loader)
+    def loader(self) -> VectorNodeRemovalPermissionRequest:
+        return cast(VectorNodeRemovalPermissionRequest, super().loader)
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> RemoveVectorNodeDecision:
+    def execute(self, candidate: Any) -> VectorNodeRemovalDecision:
         """
         Grant permission for a stack remove.
         
@@ -77,7 +77,7 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
-            return RemoveVectorNodeDecision.denial(
+            return VectorNodeRemovalDecision.denial(
                 exception=RemoveVectorNodePermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -87,7 +87,7 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
                 )
             )
         # --- Extract the transaction_request for processing. ---#
-        permission_form = cast(RemoveVectorNodePermissionRequest, bootstrap.permission_request)
+        permission_form = cast(VectorNodeRemovalPermissionRequest, bootstrap.permission_request)
         applicant = cast(VectorNodeRemovalRequest, bootstrap.transaction_request)
         
         # Get the ids
@@ -99,7 +99,7 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
         
         if context.vector is None:
             # Send the exception chain in the denial.
-            return RemoveVectorNodeDecision.denial(
+            return VectorNodeRemovalDecision.denial(
                 exception=RemoveVectorNodePermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -115,7 +115,7 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
             )
         if collection.is_empty:
             # Send the exception chain in the denial.
-            return RemoveVectorNodeDecision.denial(
+            return VectorNodeRemovalDecision.denial(
                 exception=RemoveVectorNodePermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -136,12 +136,12 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[RemoveVectorNodePermissionRe
             context=context,
             collection=collection,
         )
-        permission_request = RemoveVectorNodePermissionRequest(
+        permission_request = VectorNodeRemovalPermissionRequest(
             id=form_id,
             authorization_applicant=transaction_request,
         )
         # --- Forward the approval. ---#
-        return RemoveVectorNodeDecision.grant(
+        return VectorNodeRemovalDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
         )

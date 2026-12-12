@@ -15,7 +15,7 @@ from artifcat import VectorNodeSearchDecision
 from bootstrap import NodeSearchAuthorizationLoader
 
 from collection import VectorNodeChain
-from domain import VectorNodeContext
+from domain import VectorContext
 from err import (
     VectorNodeSearchAuthorizationLoaderException, VectorNodeSearchPermissionRequestNullException,
     VectorNodeSearchRequestNullException, VectorChainNullException,
@@ -24,7 +24,7 @@ from request import VectorNodeSearchPermissionRequest, VectorNodeSearchRequest
 from util import IdFactory, LoggingLevelRouter
 
 
-class VectorNodeNodeSearchAuthorizationLoader(
+class VectorNodeSearchAuthorizationLoader(
     NodeSearchAuthorizationLoader[VectorNodeSearchPermissionRequest]
 ):
     """
@@ -35,24 +35,24 @@ class VectorNodeNodeSearchAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a CrudAuthorization module.
 
     Attributes:
-        validation_service: VectorNodeContextValidationService
+        validation_service: VectorContextValidationService
 
     Super Class:
         SearchAuthorizationLoader
     """
     
-    _validation_service: VectorNodeContextValidationService
+    _validation_service: VectorContextValidationService
     
     def __init__(
             self,
-            validation_service: Optional[VectorNodeContextValidationService] | None = None,
+            validation_service: Optional[VectorContextValidationService] | None = None,
     ):
         """
         Args:
-            validation_service: Optional[VectorNodeContextValidationService]
+            validation_service: Optional[VectorContextValidationService]
         """
         super().__init__()
-        self._validation_service = validation_service or VectorNodeContextValidationService()
+        self._validation_service = validation_service or VectorContextValidationService()
     
     
     @LoggingLevelRouter.monitor
@@ -150,8 +150,8 @@ class VectorNodeNodeSearchAuthorizationLoader(
             )
         # --- PROCESS_THE_VECTORNODE_CANDIDATE_ATTRIBUTE. ---#
         context_validation = self._validation_service.extract_node(
-            request=VectorNodeContextValidationRequest(
-                item=VectorNodeContextCarrier(node=applicant.context),
+            request=VectorContextValidationRequest(
+                item=VectorContextCarrier(node=applicant.context),
                 id=IdFactory.next_id("Request")
             )
         )
@@ -186,7 +186,7 @@ class VectorNodeNodeSearchAuthorizationLoader(
                 )
             )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        context = cast(VectorNodeContext, context_validation.payload)
+        context = cast(VectorContext, context_validation.payload)
         collection = cast(VectorNodeChain, collection_validation.payload)
         transaction_id = cast(int, transaction_id_validation.payload)
         permission_id = cast(int, permission_id_validation.payload)

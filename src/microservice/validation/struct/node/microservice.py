@@ -14,7 +14,7 @@ from typing import Generic, TypeVar
 
 from artifcat import ValidationResult
 from domain import Node, NodeBlueprint
-from microservice import NodeValidationService
+from microservice import StructValidationService
 from production import NodeBlueprintExtractor, NodeExtractor
 from request import NodeValidationRequest
 from util import LoggingLevelRouter
@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="Node")
 
 class NodeValidationService(
-    NodeValidationService[T], ABC, Generic[T]
+    StructValidationService[T], ABC, Generic[T]
 ):
     """
     Role

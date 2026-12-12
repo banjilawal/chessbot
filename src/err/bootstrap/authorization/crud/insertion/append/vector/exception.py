@@ -16,11 +16,11 @@ from err import AppendNodeAuthorizationLoaderException
 
 __all__ = [
     # ======================# APPEND_VECTOR_NODE_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
-    "AppendVectorNodeAuthorizationLoaderException",
+    "AppendVectorNodeRemovalAuthorizationLoaderException",
 ]
 
 # ======================# APPEND_VECTOR_NODE_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
-class AppendVectorNodeAuthorizationLoaderException(
+class AppendVectorNodeRemovalAuthorizationLoaderException(
     AppendNodeAuthorizationLoaderException
 ):
     """

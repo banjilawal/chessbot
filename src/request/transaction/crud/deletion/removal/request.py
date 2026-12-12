@@ -1,7 +1,7 @@
-# src/request/transaction/crud/deletion/node/request.py
+# src/request/transaction/crud/deletion/removal/request.py
 
 """
-Module: request.transaction.crud.deletion.node.request
+Module: request.transaction.crud.deletion.removal.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,10 +13,10 @@ from abc import ABC
 from typing import Generic, TypeVar, cast
 
 from collection import NodeChain
-from domain import Node, NodeContext
+from domain import Context
 from request import DeletionRequest
 
-T = TypeVar("T", bound="Node")
+T = TypeVar("T", bound="Context")
 
 class NodeRemovalRequest(DeletionRequest[T], ABC, Generic[T]):
     """
@@ -24,11 +24,11 @@ class NodeRemovalRequest(DeletionRequest[T], ABC, Generic[T]):
          -  Messaging
 
      Responsibilities:
-         1. Provide job details to a NodeNoder
+         1. Provide job details to a NodeRemover
 
      Attributes:
          id: int
-         context: NodeContext[T]
+         context: Context[T]
          collection: Chain[T]
 
      Provides:
@@ -40,13 +40,13 @@ class NodeRemovalRequest(DeletionRequest[T], ABC, Generic[T]):
     def __init__(
             self, 
             id: int, 
-            context: NodeContext[T], 
+            context: Context[T], 
             collection: NodeChain[T],
     ):
         """
         Args:
             id: int
-            context: NodeContext[T]
+            context: Context[T]
             collection: Chain[T]
         """
         super().__init__(id=id, context=context, collection=collection)

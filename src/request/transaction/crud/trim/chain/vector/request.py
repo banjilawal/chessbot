@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import cast
 
 from collection import VectorNodeChain
-from domain import VectorNodeContext
+from domain import VectorContext
 from request import ChainTrimRequest
 
 
@@ -31,7 +31,7 @@ class VectorChainTrimRequest(
      Attributes:
         id: int
         collection: VectorChain
-        context: VectorNodeContext
+        context: VectorContext
 
      Provides:
 
@@ -43,13 +43,13 @@ class VectorChainTrimRequest(
             self,
             id: int,
             collection: VectorNodeChain,
-            context: VectorNodeContext,
+            context: VectorContext,
     ):
         """
         Args:
             id: int
             collection: VectorChain
-            context: VectorNodeContext
+            context: VectorContext
         """
         super().__init__(id=id, collection=collection, context=context)
     
@@ -58,8 +58,8 @@ class VectorChainTrimRequest(
         return cast(VectorNodeChain, super().collection)
         
     @property
-    def context(self) -> VectorNodeContext:
-        return cast(VectorNodeContext, super().context)
+    def context(self) -> VectorContext:
+        return cast(VectorContext, super().context)
         
     def __eq__(self, other):
         if other is self: return True

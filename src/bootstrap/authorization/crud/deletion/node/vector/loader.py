@@ -9,21 +9,26 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from typing import Any, Optional, cast
 
-from artifcat import RemoveVectorNodeDecision
-from bootstrap import RemoveNodeAuthorizationLoader
+from artifcat import VectorNodeRemovalDecision
+from bootstrap import NodeRemovalAuthorizationLoader
 from collection import VectorNodeChain
-from domain import VectorNodeContext
+from domain import VectorContext, VectorNode
 from err import (
-    RemoveVectorNodePermissionLoaderException, VectorChainNullException
+    PermissionRequestNullException, VectorChainNullException, VectorNodeRemovalAuthorizationLoaderException,
+    VectorNodeRemovalRequestNullException
 )
-from request import RemoveVectorNodePermissionRequest, VectorNodeRemovalRequest
+from microservice import VectorContextValidationService, VectorNodeValidationService
+from request import VectorNodeRemovalPermissionRequest, VectorNodeRemovalRequest
+
 from util import IdFactory, LoggingLevelRouter
 
 
-class RemoveVectorNodeAuthorizationLoader(
-    RemoveNodeAuthorizationLoader[RemoveVectorNodePermissionRequest]
+class VectorNodeRemovalAuthorizationLoader(
+    NodeRemovalAuthorizationLoader[
+        VectorNodeRemovalPermissionRequest
+    ]
 ):
     """
     Role:
@@ -33,28 +38,28 @@ class RemoveVectorNodeAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a CrudAuthorization module.
 
     Attributes:
-        validation_service: VectorNodeContextValidationService
+        validation_service: VectorContextValidationService
 
     Super Class:
-        RemoveNodeAuthorizationLoader
+        NodeAuthorizationLoader
     """
     
     def __init__(
             self,
-            validation_service: Optional[VectorNodeContextValidationService] | None = None,
+            validation_service: Optional[VectorContextValidationService] | None = None,
     ):
         """
         Args:
-            validation_service: Optional[VectorNodeContextValidationService]
+            validation_service: Optional[VectorContextValidationService]
         """
-        super().__init__(validation_service=validation_service or VectorNodeContextValidationService())
+        super().__init__(validation_service=validation_service or VectorContextValidationService())
     
     @property
-    def validation_service(self) -> VectorNodeContextValidationService:
-        return cast(VectorNodeContextValidationService, super().validation_service)
+    def validation_service(self) -> VectorContextValidationService:
+        return cast(VectorContextValidationService, super().validation_service)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: RemoveVectorNodePermissionRequest) -> RemoveVectorNodeDecision:
+    def execute(self, candidate: Any) -> VectorNodeRemovalDecision:
         """
         Checks if the Request is the right type.
 
@@ -67,105 +72,103 @@ class RemoveVectorNodeAuthorizationLoader(
                     -   Validating transaction_request.item fails.
             2.  Otherwise, send an approval.
         Args:
-            candidate: RemoveVectorNodePermissionRequest
+            candidate: VectorNodeRemovalPermissionRequest
         Returns:
            Decision
         Raises:
-            RemoveVectorNodePermissionLoaderException
+            VectorNodeRemovalAuthorizationLoaderException
         """
         method = f"{self.__class__.__name__}.execution"
         
         # Handle the case that priming is not completed.
         priming = self.priming_validator.execute(
             candidate=candidate,
-            target_model=RemoveVectorNodePermissionRequest,
+            target_model=VectorNodeRemovalPermissionRequest,
             null_exception=PermissionRequestNullException()
         )
         if priming.is_failure:
             # Send the exception chain in the denial.
-            return RemoveVectorNodeDecision.denial(
-                exception=RemoveVectorNodePermissionLoaderException(
+            return VectorNodeRemovalDecision.denial(
+                exception=VectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=RemoveVectorNodePermissionLoaderException.MSG,
-                    err_code=RemoveVectorNodePermissionLoaderException.ERR_CODE,
+                    msg=VectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=VectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=priming.exception
                 )
             )
         # --- Cast the candidate to a permission_request for additional processing. ---#
-        permission_request = cast(
-            RemoveVectorNodePermissionRequest,
+        form = cast(
+            VectorNodeRemovalPermissionRequest,
             priming.payload,
         )
         # Handle the case that permission_request.payload gets flagged.
         permission_payload_validation = self.priming_validator.execute(
-            candidate=permission_request.authorization_applicant,
+            candidate=form.authorization_applicant,
             target_model=VectorNodeRemovalRequest,
-            null_exception=CrudRequestNullException()
+            null_exception=VectorNodeRemovalRequestNullException()
         )
         if permission_payload_validation.is_failure:
             # Send the exception chain in the denial.
-            return RemoveVectorNodeDecision.denial(
-                exception=RemoveVectorNodePermissionLoaderException(
+            return VectorNodeRemovalDecision.denial(
+                exception=VectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=RemoveVectorNodePermissionLoaderException.MSG,
-                    err_code=RemoveVectorNodePermissionLoaderException.ERR_CODE,
+                    msg=VectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=VectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=permission_payload_validation.exception
                 )
             )
-        # --- Cast permission_payload to an RemoveVectorNodeRequest for field validation. ---#
-        transaction_request = cast(
-            VectorNodeRemovalRequest,
-            permission_payload_validation.payload,
-        )
+        # --- Cast permission_payload to an VectorNodeRemovalRequest for field validation. ---#
+        applicant = cast(VectorNodeRemovalRequest, permission_payload_validation.payload)
         # Handle the case that the collection has an error.
         collection_validation = self.priming_validator.execute(
-            candidate=transaction_request.collection,
+            candidate=applicant.collection,
             target_model=VectorNodeChain,
             null_exception=VectorChainNullException(),
         )
         if collection_validation.is_failure:
             # Send the exception chain in the denial.
-            return RemoveVectorNodeDecision.denial(
-                exception=RemoveVectorNodePermissionLoaderException(
+            return VectorNodeRemovalDecision.denial(
+                exception=VectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=RemoveVectorNodePermissionLoaderException.MSG,
-                    err_code=RemoveVectorNodePermissionLoaderException.ERR_CODE,
+                    msg=VectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=VectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=collection_validation.exception
                 )
             )
         # Handle the case that the transaction_request.item is not a valid vector.
-        context_validation = self.validation_service.concrete_extractor(
-            request=VectorNodeContextValidationRequest(
-                item=VectorNodeContextCarrier(model=transaction_request.context),
-                id=IdFactory.next_id(class_name="Request")
-            )
+        context_validation = self.validation_service.concrete_extractor.execute(
+            candidate=applicant.context
         )
         if context_validation.is_failure:
             # Send the exception chain in the denial.
-            return RemoveVectorNodeDecision.denial(
-                exception=RemoveVectorNodePermissionLoaderException(
+            return VectorNodeRemovalDecision.denial(
+                exception=VectorNodeRemovalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=RemoveVectorNodePermissionLoaderException.MSG,
-                    err_code=RemoveVectorNodePermissionLoaderException.ERR_CODE,
+                    msg=VectorNodeRemovalAuthorizationLoaderException.MSG,
+                    err_code=VectorNodeRemovalAuthorizationLoaderException.ERR_CODE,
                     ex=context_validation.exception,
                 )
             )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        context = cast(VectorNodeContext, context_validation.payload)
-        chain = cast(VectorNodeChain, collection_validation.payload)
+        context = cast(VectorContext, context_validation.payload)
+        collection = cast(VectorNodeChain, collection_validation.payload)
         
         # --- Prepare an approval of the transaction. ---#
         transaction_request = VectorNodeRemovalRequest(
-            id=transaction_request.id,
+            id=applicant.id,
             context=context,
-            collection=chain,
+            collection=collection,
+        )
+        permission_request = VectorNodeRemovalPermissionRequest(
+            id=form.id,
+            authorization_applicant=transaction_request,
         )
         # --- Forward the approval. ---#
-        return RemoveVectorNodeDecision.grant(
-            permission_request=candidate,
+        return VectorNodeRemovalDecision.grant(
+            permission_request=permission_request,
             transaction_request=transaction_request,
         )

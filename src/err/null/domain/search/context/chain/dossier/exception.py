@@ -18,17 +18,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# DOSSIER_NODE_CONTEXT_NULL_ERROR #======================#
-    "DossierNodeContextNullException",
+    "DossierContextNullException",
 ]
 
 # ======================# DOSSIER_NODE_CONTEXT_NULL_ERROR #======================#
-class DossierNodeContextNullException(ChainContextNullException):
+class DossierContextNullException(ChainContextNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required DossierNodeContext is null.
+        1.  Indicating a required DossierContext is null.
 
     Cannot Be Null.s:
             msg: Optional[str]
@@ -45,7 +45,7 @@ class DossierNodeContextNullException(ChainContextNullException):
     Super Class:
         ChainContextNullException
     """
-    MSG = "DossierNodeContext cannot be null."
+    MSG = "DossierContext cannot be null."
     ERR_CODE = "DOSSIER_NODE_CONTEXT_NULL_ERROR"
     
     def __init__(

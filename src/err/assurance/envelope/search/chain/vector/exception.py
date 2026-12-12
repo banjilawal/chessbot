@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# VECTOR_NODE_CONTEXT_ENVELOPE_CONSUMER_FAILURE #======================#
-    "VectorNodeContextEnvelopeConsumerException",
+    "VectorContextEnvelopeConsumerException",
 ]
 
 # ======================# VECTOR_NODE_CONTEXT_ENVELOPE_CONSUMER_FAILURE #======================#
-class VectorNodeContextEnvelopeConsumerException(ChainContextEnvelopeConsumerException):
+class VectorContextEnvelopeConsumerException(ChainContextEnvelopeConsumerException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating assurance by a VectorNodeContextEnvelopConsumer failed.
+        1.  Indicating assurance by a VectorContextEnvelopConsumer failed.
 
     Attributes:
             msg: Optional[str]
@@ -44,7 +44,7 @@ class VectorNodeContextEnvelopeConsumerException(ChainContextEnvelopeConsumerExc
     Super Class:
         ContextEnvelopeConsumerException
     """
-    MSG = "VectorNodeContextEnvelopConsumer failed."
+    MSG = "VectorContextEnvelopConsumer failed."
     ERR_CODE = "VECTOR_NODE_CONTEXT_ENVELOPE_CONSUMER_FAILURE"
     
     def __init__(

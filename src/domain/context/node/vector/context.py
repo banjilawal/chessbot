@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from typing import Any, Dict, Optional
 
-from domain import NodeContext, Vector, VectorNode
+from domain import Context, Vector, VectorNode
 
 
-class VectorNodeContext(NodeContext[VectorNode]):
+class VectorContext(Context[VectorNode]):
         """
         Role:
             - Option Selector
@@ -30,7 +30,7 @@ class VectorNodeContext(NodeContext[VectorNode]):
             - to_dict() -> Dict[str, Any]
     
         Super Class:
-            NodeContext
+            Context
         """
         _x: Optional[int]
         _y: Optional[int]

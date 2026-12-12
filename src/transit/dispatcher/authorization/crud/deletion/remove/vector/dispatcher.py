@@ -11,17 +11,17 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import RemoveVectorNodeDecision
+from artifcat import VectorNodeRemovalDecision
 from authorization import RemoveVectorNodePermitter
 
 from err import RemoveVectorNodePermissionDispatcherException
-from request import RemoveVectorNodePermissionRequest, VectorNodeRemovalRequest
+from request import VectorNodeRemovalPermissionRequest, VectorNodeRemovalRequest
 from transit import RemoveNodePermissionDispatcher
 from util import LoggingLevelRouter
 
 
 class RemoveVectorNodePermissionDispatcher(
-    RemoveNodePermissionDispatcher[RemoveVectorNodePermissionRequest]
+    RemoveNodePermissionDispatcher[VectorNodeRemovalPermissionRequest]
 ):
     """
     Role
@@ -53,7 +53,7 @@ class RemoveVectorNodePermissionDispatcher(
         return cast(RemoveVectorNodePermitter, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> RemoveVectorNodeDecision:
+    def execute(self, candidate: Any) -> VectorNodeRemovalDecision:
         """
         Make a decision about an RemoveVectorNodeRequest.
         
@@ -77,7 +77,7 @@ class RemoveVectorNodePermissionDispatcher(
         decision = self.permitter.execute(candidate)
         if decision.request_is_denied:
             # Send the exception chain in the denial.
-            return RemoveVectorNodeDecision.denial(
+            return VectorNodeRemovalDecision.denial(
                 exception=RemoveVectorNodePermissionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -87,11 +87,11 @@ class RemoveVectorNodePermissionDispatcher(
                 )
             )
         # --- Extract the requests for removeitional processing. ---#
-        permission_request = cast(RemoveVectorNodePermissionRequest, decision.permission_request)
+        permission_request = cast(VectorNodeRemovalPermissionRequest, decision.permission_request)
         transaction_request = cast(VectorNodeRemovalRequest, decision.transaction_request)
 
         # --- Prepare and forward the transaction approval. ---#
-        return RemoveVectorNodeDecision.grant(
+        return VectorNodeRemovalDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
         )

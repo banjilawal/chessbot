@@ -17,17 +17,17 @@ from err import ContextCarrierNullException
 
 __all__ = [
     # ======================# NODE_CONTEXT_CARRIER_NULL_ERROR #======================#
-    "NodeContextCarrierNullException",
+    "ContextCarrierNullException",
 ]
 
 # ======================# NODE_CONTEXT_CARRIER_NULL_ERROR #======================#
-class NodeContextCarrierNullException(ContextCarrierNullException):
+class ContextCarrierNullException(ContextCarrierNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required NodeContextCarrier is null.
+        1.  Indicating a required ContextCarrier is null.
 
     Attributes:
         msg: Optional[str]
@@ -44,7 +44,7 @@ class NodeContextCarrierNullException(ContextCarrierNullException):
     Super Class:
         ContextCarrierNullException
     """
-    MSG = "NodeContextCarrier cannot be null."
+    MSG = "ContextCarrier cannot be null."
     ERR_CODE = "NODE_CONTEXT_CARRIER_NULL_ERROR"
     
     def __init__(

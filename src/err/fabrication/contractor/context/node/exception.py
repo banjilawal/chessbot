@@ -17,20 +17,20 @@ from err import SubcontractorException
 
 __all__ = [
     # ======================# NODE_CONTEXT_SUBCONTRACTOR_FAILURE #======================#
-    "NodeContextSubcontractorException",
+    "ContextSubcontractorException",
 ]
 
 from err import ContextSubcontractorException
 
 
 # ======================# NODE_CONTEXT_SUBCONTRACTOR_FAILURE #======================#
-class NodeContextSubcontractorException(ContextSubcontractorException):
+class ContextSubcontractorException(ContextSubcontractorException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a NodeContextSubcontractor failed.
+        1.  Indicating a ContextSubcontractor failed.
 
    Subcontractor failed.s:
             msg: Optional[str]
@@ -46,7 +46,7 @@ class NodeContextSubcontractorException(ContextSubcontractorException):
     Super Class:
         ContextSubcontractorException
     """
-    MSG = "NodeContextSubcontractor failed."
+    MSG = "ContextSubcontractor failed."
     ERR_CODE = "NODE_CONTEXT_SUBCONTRACTOR_FAILURE"
     
     def __init__(

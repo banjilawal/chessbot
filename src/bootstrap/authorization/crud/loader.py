@@ -14,12 +14,14 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import CrudDecision
 from bootstrap import AuthorizationLoader
-from exchange import CrudPermissionRequest
+from request import CrudPermissionRequest
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="CrudPermissionRequest")
 
-class CrudAuthorizationLoader(AuthorizationLoader[T], ABC, Generic[T]):
+class CrudAuthorizationLoader(
+    AuthorizationLoader[T], ABC, Generic[T]
+):
     """
     Role:
         -   Process Bootstrapper
