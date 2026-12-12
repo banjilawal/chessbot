@@ -10,5 +10,7 @@ version: 0.0.2
 # =========== REPO.CHAIN PACKAGE ===========#
 
 # Packages
+from .vector import *
 
 # Modules
+from .repo import NodeRepo

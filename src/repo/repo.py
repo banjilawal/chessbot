@@ -34,29 +34,29 @@ class Repo(ABC, Generic[T]):
 
     Super Class:
     """
-    _data: T
+    _data_struct: T
     _searcher: SearchMicroservice
     _inserter: InsertionMicroservice
     
     def __init__(
             self,
-            data: T,
+            data_struct: T,
             searcher: SearchMicroservice,
             inserter: InsertionMicroservice,
     ):
         """
         Args:
-            data: T
+            data_struct: T
             searcher: SearchMicroservice,
             inserter: InsertionMicroservice
         """
-        self._data = data
+        self._data_struct = data_struct
         self._searcher = searcher
         self._inserter = inserter
         
     @property
-    def data(self) -> T:
-        return self._data
+    def data_struct(self) -> T:
+        return self._data_struct
     
     @property
     def searcher(self) -> SearchMicroservice:

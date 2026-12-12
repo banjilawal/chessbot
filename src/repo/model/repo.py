@@ -1,7 +1,7 @@
-# src/repo/repo.py
+# src/repo/model/repo.py
 
 """
-Module: repo.repo
+Module: repo.model.repo
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,12 +12,14 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from collection import DataStruct
+from collection import Stack
+from domain import Model
 from microservice import InsertionMicroservice, SearchMicroservice
+from repo import Repo
 
-T = TypeVar("T", bound="T")
+T = TypeVar("T", bound="Model")
 
-class Repo(ABC, Generic[T]):
+class ModelRepo(Repo[T], ABC, Generic[T]):
     """
     Role:
         -   Collection
@@ -26,43 +28,27 @@ class Repo(ABC, Generic[T]):
         1.  Wrapper for DataStructs which provides Insertion and Search services.
 
     Attributes:
-        data: T
-        searcher: SearchMicroservice,
-        inserter: InsertionMicroservice
+        data_struct: Stack[T]
 
     Provides:
 
     Super Class:
+        Repo
     """
-    _data: T
-    _searcher: SearchMicroservice
-    _inserter: InsertionMicroservice
     
     def __init__(
             self,
-            data: T,
-            searcher: SearchMicroservice,
-            inserter: InsertionMicroservice,
+            data_struct: Stack[T],
+            searcher: SearchMicroservice[T],
+            inserter: InsertionMicroservice[T],
     ):
         """
         Args:
-            data: T
-            searcher: SearchMicroservice,
-            inserter: InsertionMicroservice
+            data_struct: Stack[T]
+            searcher: SearchMicroservice[T]
+            inserter: InsertionMicroservice[T]
         """
-        self._data = data
-        self._searcher = searcher
-        self._inserter = inserter
+        super().__init__(data_struct=data_struct, searcher=searcher, inserter=inserter)
         
-    @property
-    def data(self) -> T:
-        return self._data
-    
-    @property
-    def searcher(self) -> SearchMicroservice:
-        return self._searcher
-    
-    @property
-    def inserter(self) -> InsertionMicroservice:
-        return self._inserter
+
     
