@@ -136,8 +136,8 @@ class VectorAdditionAuthorizationLoader(
             "transaction_id": values[1],
         }
         
-        numbers = []
         # --- PROCESS_THE_VECTOR_ATTRIBUTES. ---#
+        numbers = []
         for quantity in [applicant.u, applicant.v]:
             # Handle the case that either quantity is unsafe.
             quantity_validation = self._vector_validation_service.concrete_extractor.execute(
