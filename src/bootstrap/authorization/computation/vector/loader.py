@@ -1,4 +1,4 @@
-# src/bootstrap/authorization/vectorloader.py
+# src/bootstrap/authorization/vector/loader.py
 
 """
 Module: bootstrap.authorization.vector.loader
@@ -64,6 +64,6 @@ class VectorAuthorizationLoader(
         Returns:
            ComputationDecision
         Raises:
-            ComputationAuthorizationLoader
+            ComputationAuthorizationLoaderException
         """
         pass

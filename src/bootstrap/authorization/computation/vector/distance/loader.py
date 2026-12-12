@@ -1,4 +1,4 @@
-# src/bootstrap/authorization/vectordistance/loader.py
+# src/bootstrap/authorization/vector/distance/loader.py
 
 """
 Module: bootstrap.authorization.vector.distance.loader

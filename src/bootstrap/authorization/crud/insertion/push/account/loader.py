@@ -166,8 +166,20 @@ class AccountPushAuthorizationLoader(
             )
         # --- PROCESS_THE_INSERTION_ITEM_ATTRIBUTE. ---#
         item_validation = self._validation_service.concrete_extractor.execute(
-            applicant.item
+            candidate=applicant.item
         )
+        # Handle the case that applicant.item is unsafe.
+        if item_validation.is_failure:
+            # Send an exception chain in the denial.
+            return ScalarProductDecision.denial(
+                exception=ScalarProductAuthorizationLoaderException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=AccountPushAuthorizationLoaderException.MSG,
+                    err_code=AccountPushAuthorizationLoaderException.ERR_CODE,
+                    ex=item_validation.exception,
+                )
+            )
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         item = cast(Account, item_validation.payload)
         collection = cast(AccountStack, collection_validation.payload)

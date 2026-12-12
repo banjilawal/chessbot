@@ -1,7 +1,7 @@
-# src/bootstrap/authorization/loader.py
+# src/bootstrap/authorization/computation/loader.py
 
 """
-Module: bootstrap.authorization.loader
+Module: bootstrap.computation.authorization.loader
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -69,6 +69,6 @@ class ComputationAuthorizationLoader(
         Returns:
            ComputationDecision
         Raises:
-            ComputationAuthorizationLoader
+            ComputationAuthorizationLoaderException
         """
         pass

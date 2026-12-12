@@ -1,4 +1,4 @@
-# src/bootstrap/authorization/vectoraddition/loader.py
+# src/bootstrap/authorization/vector/addition/loader.py
 
 """
 Module: bootstrap.authorization.vector.addition.loader
@@ -9,16 +9,18 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, List, Optional, cast
+from typing import Any, cast
 
 from artifcat import VectorAdditionDecision
 from bootstrap import VectorAuthorizationLoader
-
 from domain import Vector
-from microservice import VectorValidationService
-from request import VectorAdditionPermissionRequest, VectorAdditionRequest, VectorValidationRequest
-from transit import VectorCarrier
-from util import IdFactory, LoggingLevelRouter
+from err import (
+    VectorAdditionAuthorizationLoaderException, VectorAdditionPermissionRequestNullException,
+    VectorAdditionRequestNullException
+)
+from request import VectorAdditionPermissionRequest, VectorAdditionRequest
+from util import LoggingLevelRouter
+
 
 class VectorAdditionAuthorizationLoader(
     VectorAuthorizationLoader[
@@ -69,12 +71,13 @@ class VectorAdditionAuthorizationLoader(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that priming is not completed.
+        # --- RUN_THE_EXECUTION_PRIMING ---#
         priming = self.priming_validator.execute(
             candidate=candidate,
             target_model=VectorAdditionPermissionRequest,
             null_exception=VectorAdditionPermissionRequestNullException()
         )
+        # Handle the case that priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return VectorAdditionDecision.denial(
@@ -87,31 +90,15 @@ class VectorAdditionAuthorizationLoader(
                 )
             )
         # --- Cast the candidate to a permission_form for additional processing. ---#
-        permission_form = cast(
-            VectorAdditionPermissionRequest,
-            priming.payload,
-        )
-        # Handle the case that the permissio_form does not have an id.
-        permission_id_validation = self.identity_service.validate_id(
-            candidate=permission_form.id
-        )
-        if permission_id_validation.is_failure:
-            # Send an exception chain in the denial.
-            return VectorAdditionDecision.denial(
-                exception=VectorAdditionAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=VectorAdditionAuthorizationLoaderException.MSG,
-                    err_code=VectorAdditionAuthorizationLoaderException.ERR_CODE,
-                    ex=permission_id_validation.exception,
-                )
-            )
-        # Handle the case that the applicant signature is wrong.
+        permission_form = cast(VectorAdditionPermissionRequest, priming.payload)
+
+        # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant,
             target_model=VectorAdditionRequest,
             null_exception=VectorAdditionRequestNullException()
         )
+        # Handle the case that the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return VectorAdditionDecision.denial(
@@ -123,62 +110,72 @@ class VectorAdditionAuthorizationLoader(
                     ex=applicant_signature.exception,
                 )
             )
-        # --- Get the permission_request for type checking the applicant. ---#
+        # --- Cast applicant transaction to inspect its fields. ---#
         applicant = cast(VectorAdditionRequest, applicant_signature.payload)
         
-        # --- PROCESS_THE_APPLICANT_ID_ATTRIBUTE. ---#
-        transaction_id_validation = self.identity_service.validate_id(applicant.id)
-        # Handle the case that the id is not a number.
-        if transaction_id_validation.is_failure:
-            # Send an exception chain in the denial.
-            return VectorAdditionDecision.denial(
-                exception=VectorAdditionAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=VectorAdditionAuthorizationLoaderException.MSG,
-                    err_code=VectorAdditionAuthorizationLoaderException.ERR_CODE,
-                    ex=transaction_id_validation.exception,
-                )
-            )
-        # --- PROCESS_THE_VECTTOR_CANDIDATE_ATTRIBUTE. ---#
-        vectors: List[Vector] = []
-        for candidate in [applicant.u, applicant.v]:
-            validation = self.vector_validation_service.extract_concrete_item(
-                request=VectorValidationRequest(
-                    item=VectorCarrier(model=candidate),
-                    id=IdFactory.next_id("ValidationRequest")
-                )
-            )
-            # Handle the case that the applicant is not Vector.
-            if validation.is_failure:
-                # Send an exception chain in the denial.
+        # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
+        values = []
+        for value in [permission_form.id, applicant.id]:
+            # Handle the case that either id is unsafe.
+            id_validation = self.identity_service.validate_id(value)
+            if id_validation.is_failure:
+                # Send the exception chain in the denial.
                 return VectorAdditionDecision.denial(
                     exception=VectorAdditionAuthorizationLoaderException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
                         msg=VectorAdditionAuthorizationLoaderException.MSG,
                         err_code=VectorAdditionAuthorizationLoaderException.ERR_CODE,
-                        ex=validation.exception,
+                        ex=id_validation.exception
                     )
                 )
-            vectors.append(cast(Vector, validation.payload))
-        # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        u = vectors[0]
-        v = vectors[1]
-        transaction_id = cast(int, transaction_id_validation.payload)
-        permission_id = cast(int, permission_id_validation.payload)
+            values.append(cast(int, id_validation.payload))
+        # --- Log the ids. ---#
+        id_table = {
+            "permission_id": values[0],
+            "transaction_id": values[1],
+        }
         
-        # --- Prepare a transaction approval. ---#
+        numbers = []
+        # --- PROCESS_THE_VECTOR_ATTRIBUTES. ---#
+        for quantity in [applicant.u, applicant.v]:
+            # Handle the case that either quantity is unsafe.
+            quantity_validation = self._vector_validation_service.concrete_extractor.execute(
+                candidate=quantity
+            )
+            if quantity_validation.is_failure:
+                # Send the exception chain in the denial.
+                return VectorAdditionDecision.denial(
+                    exception=VectorAdditionAuthorizationLoaderException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=VectorAdditionAuthorizationLoaderException.MSG,
+                        err_code=VectorAdditionAuthorizationLoaderException.ERR_CODE,
+                        ex=quantity_validation.exception
+                    )
+                )
+            numbers.append(cast(Vector, quantity_validation.payload))
+        # --- Log the ids. ---#
+        vector_table = {
+            "u": numbers[0],
+            "v": numbers[1],
+        }
+        # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
+        u = vector_table["u"]
+        v = vector_table["v"]
+        
+        # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = VectorAdditionRequest(
             u=u,
             v=v,
-            id=transaction_id,
+            id=id_table["applicant_id"],
         )
         permission_request = VectorAdditionPermissionRequest(
-            id=permission_id,
+            id=id_table["permission_id"],
             authorization_applicant=approved_applicant,
         )
-        # --- Forward the approval. ---#
+        
+        # --- FORWARD_THE_APPROVAL. ---#
         return VectorAdditionDecision.grant(
             transaction_request=approved_applicant,
             permission_request=permission_request,

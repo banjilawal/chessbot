@@ -1,4 +1,4 @@
-# src/bootstrap/authorization/vectorcomputation/addition/__init__.py
+# src/bootstrap/authorization/vector/computation/addition/__init__.py
 
 """
 Module: bootstrap.authorization.vector.computation.addition.__init__

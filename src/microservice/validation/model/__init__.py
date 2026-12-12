@@ -14,6 +14,7 @@ from .account import *
 from .maneuver import *
 from .path import *
 from .rank import *
+from .scalar import *
 from .square import *
 from .token import *
 from .vector import *

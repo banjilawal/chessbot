@@ -1,4 +1,4 @@
-# src/bootstrap/authorization/vectorcomputation/distance/__init__.py
+# src/bootstrap/authorization/vector/computation/distance/__init__.py
 
 """
 Module: bootstrap.authorization.vector.computation.distance.__init__

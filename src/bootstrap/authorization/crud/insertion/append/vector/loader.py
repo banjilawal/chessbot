@@ -166,7 +166,7 @@ class VectorNodeAppendAuthorizationLoader(
             )
         # --- PROCESS_THE_INSERTION_ITEM_ATTRIBUTE. ---#
         item_validation = self._validation_service.concrete_extractor.execute(
-            applicant.item
+            candidate=applicant.item
         )
         # Handle the case that the applicant is not Vector.
         if item_validation.is_failure:
