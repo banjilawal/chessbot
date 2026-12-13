@@ -1,7 +1,7 @@
 # src/bootstrap/authorization/computation/loader.py
 
 """
-Module: bootstrap.computation.authorization.loader
+Module: bootstrap.authorization.computation.loader
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -37,7 +37,7 @@ class ComputationAuthorizationLoader(
         -   def execute(candidate: Any) -> ComputationDecision
 
     Super Class:
-        AuthorizationLoader
+        ComputationAuthorizationLoader
     """
     _number_validator: NumberValidator
     

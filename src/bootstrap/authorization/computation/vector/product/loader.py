@@ -1,7 +1,7 @@
-# src/bootstrap/authorization/vector/product/loader.py
+# src/bootstrap/authorization/computation/vector/product/loader.py
 
 """
-Module: bootstrap.authorization.vector.product.loader
+Module: bootstrap.authorization.computation.vector.product.loader
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -36,30 +36,30 @@ class ScalarProductAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a ModelAuthorizer
         
     Attributes:
+        scalar_validator: ScalarValidationService
 
     Provides:
         -   def execute(candidate: Any) -> ProductDecision
 
     Super Class:
-        VectorComputationAuthorizationLoader
+        VectorAuthorizationLoader
     """
-    
-    _scalar_validation_service: ScalarValidationService
+    _scalar_validator: ScalarValidationService
     
     def __init__(
             self,
-            scalar_validation_service: Optional[ScalarValidationService] | None = None,
+            scalar_validator: Optional[ScalarValidationService] | None = None,
     ):
         """
         Args:
-            scalar_validation_service: Optional[ScalarValidationService]
+            scalar_validator: Optional[ScalarValidationService]
         """
         super().__init__()
-        self._scalar_validation_service = scalar_validation_service or ScalarValidationService()
+        self._scalar_validator = scalar_validator or ScalarValidationService()
         
     @property
-    def scalar_validation_service(self) -> ScalarValidationService:
-        return self._scalar_validation_service
+    def scalar_validator(self) -> ScalarValidationService:
+        return self._scalar_validator
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ScalarProductDecision:
@@ -77,7 +77,7 @@ class ScalarProductAuthorizationLoader(
         Args:
             candidate: ScalarProductPermissionRequest
         Returns:
-           Decision
+           ScalarProductDecision
         Raises:
             ScalarProductAuthorizationLoaderException
         """
@@ -151,7 +151,7 @@ class ScalarProductAuthorizationLoader(
         }
         
         # --- PROCESS_THE_VECTOR_ATTRIBUTE. ---#
-        vector_validation = self._vector_validation_service.concrete_extractor.execute(
+        vector_validation = super().vector_validator.concrete_extractor.execute(
             candidate=applicant.vector
         )
         # Handle the case that applicant.vector is unsafe.
@@ -167,7 +167,7 @@ class ScalarProductAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_SCALAR_ATTRIBUTE. ---#
-        scalar_validation = self._scalar_validation_service.concrete_extractor.execute(
+        scalar_validation = self._scalar_validator.concrete_extractor.execute(
             candidate=applicant.scalar
         )
         # Handle the case that applicant.scalar is unsafe.

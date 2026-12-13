@@ -28,7 +28,7 @@ class VectorPermitterException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an VectorComputationPermitter failed.
+        1.  Indicating that an VectorPermitter failed.
 
     Attributes:
             msg: Optional[str]
@@ -45,7 +45,7 @@ class VectorPermitterException(
     Super Class:
         ComputationPermitterException
     """
-    MSG = "VectorComputationPermitter failed."
+    MSG = "VectorPermitter failed."
     ERR_CODE = "VECTOR_COMPUTATION_PERMITTER__FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.COMPUTATION_RESULT
     

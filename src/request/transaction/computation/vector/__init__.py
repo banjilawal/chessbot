@@ -15,4 +15,4 @@ from .distance import *
 from .product import *
 
 # Modules
-from .request import VectorComputationRequest
+from .request import VectorRequest

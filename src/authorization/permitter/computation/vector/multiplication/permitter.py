@@ -16,7 +16,7 @@ from bootstrap import ScalarProductAuthorizationLoader
 from util import LoggingLevelRouter
 
 
-class ScalarProductPermitter(VectorComputationPermitter[ScalarProductPermissionRequest]):
+class ScalarProductPermitter(VectorPermitter[ScalarProductPermissionRequest]):
     """
     Role:
         -   Permission Authorization
@@ -32,7 +32,7 @@ class ScalarProductPermitter(VectorComputationPermitter[ScalarProductPermissionR
         -   def execute(candidate: Any) -> ScalarDecision
 
     Super Class:
-        VectorComputationPermitter
+        VectorPermitter
     """
     
     def __init__(self, loader: ScalarProductAuthorizationLoader):

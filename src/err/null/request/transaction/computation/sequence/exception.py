@@ -13,7 +13,7 @@ from typing import Any, Optional
 
 
 from artifcat import MethodResultType
-from err import ComputationRequestNullException, TransactionRequestNullException
+from err import ComputationRequestNullException
 
 __all__ = [
     # ======================# SEQUENCE_REQUEST_NULL_ERROR #======================#

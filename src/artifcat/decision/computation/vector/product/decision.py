@@ -11,13 +11,14 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from artifcat import Permission, VectorComputationDecision
+from artifcat import Permission, VectorDecision
 from request import ScalarProductPermissionRequest, ScalarProductRequest
 
 
 class ScalarProductDecision(
-    VectorComputationDecision[
-        ScalarProductPermissionRequest, ScalarProductRequest
+    VectorDecision[
+        ScalarProductPermissionRequest,
+        ScalarProductRequest,
     ]
 ):
     """
@@ -32,7 +33,7 @@ class ScalarProductDecision(
     Provides:
 
     Super Class:
-        VectorComputationDecision
+        VectorDecision
     """
     
     def __init__(

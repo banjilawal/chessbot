@@ -1,7 +1,7 @@
-# src/err/capacity/empty/domain/exception.py
+# src/err/assurance/empty/domain/struct/node/vector/exception.py
 
 """
-Module: err.capacity.empty.domain.exception
+Module: err.assurance.empty.domain.struct.node.vector.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -12,21 +12,21 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from artifcat import MethodResultType
-from err import EmptyItemException, EmptyItemException
+from err import EmptyNodeException
 
 __all__ = [
-    # ======================# EMPTY_DOMAIN_ERROR #======================#
-    "EmptyItemException",
+    # ======================# EMPTY_VECTOR_NODE_ERROR #======================#
+    "EmptyVectorNodeException",
 ]
 
-# ======================# EMPTY_DOMAIN_ERROR #======================#
-class EmptyItemException(EmptyItemException):
+# ======================# EMPTY_VECTOR_NODE_ERROR #======================#
+class EmptyVectorNodeException(EmptyNodeException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required Domain is empty.
+        1.  Indicating a VectorNode is empty.
 
     Attributes:
         msg: Optional[str]
@@ -37,14 +37,14 @@ class EmptyItemException(EmptyItemException):
         cls_mthd: Optional[str]
         err_code: Optional[str]
         mthd_rslt_type: Optional[MethodResultType]
-        
+
     Provides:
 
     Super Class:
-        EmptyItemException
+       EmptyNodeException
     """
-    MSG = "Domain cannot be empty."
-    ERR_CODE = "EMPTY_DOMAIN_ERROR"
+    MSG = "VectorNode cannot be empty."
+    ERR_CODE = "EMPTY_VECTOR_NODE_ERROR"
     
     def __init__(
             self,

@@ -165,7 +165,7 @@ class AccountPushAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_INSERTION_ITEM_ATTRIBUTE. ---#
-        item_validation = self._validation_service.concrete_extractor.execute(
+        item_validation = self._validator.concrete_extractor.execute(
             candidate=applicant.item
         )
         # Handle the case that applicant.item is unsafe.

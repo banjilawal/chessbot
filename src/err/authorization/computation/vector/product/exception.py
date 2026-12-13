@@ -43,7 +43,7 @@ class ScalarProductPermitterException(
     Provides:
 
     Super Class:
-        VectorComputationPermitterException
+        VectorPermitterException
     """
     MSG = "ScalarProductPermitter failed."
     ERR_CODE = "VECTOR_PRODUCT_PERMITTER__FAILURE"

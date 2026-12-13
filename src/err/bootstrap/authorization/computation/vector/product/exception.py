@@ -43,7 +43,7 @@ class ScalarProductAuthorizationLoaderException(
     Provides:
 
     Super Class:
-        VectorComputationAuthorizationLoaderException
+        VectorAuthorizationLoaderException
     """
     MSG = "ScalarProductAuthorizationLoader failed."
     ERR_CODE = "VECTOR_PRODUCT_AUTHORIZATION_LOADER_FAILURE"

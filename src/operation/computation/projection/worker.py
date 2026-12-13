@@ -13,7 +13,7 @@ from abc import abstractmethod
 from typing import Generic, Optional, TypeVar
 
 from artifcat import ComputationResult
-from controller import VectorComputationController
+from controller import VectorController
 from fabrication import VectorBuilder
 from operation import Computer
 from request import ProjectionRequest
@@ -31,7 +31,7 @@ class SpaceProjector(Computer[T], Generic[T]):
 
     Attributes:
         vector_builder: VectorBuilder
-        compute: VectorComputationController
+        compute: VectorController
         permitter: SpaceProjectionPermissionDispatcher
 
     Provides:
@@ -41,30 +41,30 @@ class SpaceProjector(Computer[T], Generic[T]):
         Computer
     """
     _vector_builder: VectorBuilder
-    _compute: VectorComputationController
+    _compute: VectorController
 
     
     def __init__(
             self,
             permitter: SpaceProjectionPermissionDispatcher,
             vector_builder: Optional[VectorBuilder] | None = None,
-            compute: Optional[VectorComputationController] | None = None,
+            compute: Optional[VectorController] | None = None,
     ):
         """
         Args:
             vector_builder: Optional[VectorBuilder]
-            compute: Optional[VectorComputationController]
+            compute: Optional[VectorController]
         """
         super().__init__(permitter=permitter)
         self._vector_builder = vector_builder or VectorBuilder()
-        self._compute = compute or VectorComputationController()
+        self._compute = compute or VectorController()
         
     @property
     def vector_builder(self) -> VectorBuilder:
         return self._vector_builder
     
     @property
-    def compute(self) -> VectorComputationController:
+    def compute(self) -> VectorController:
         return self._compute
     
     @abstractmethod

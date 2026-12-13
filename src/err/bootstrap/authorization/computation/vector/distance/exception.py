@@ -43,7 +43,7 @@ class DistanceAuthorizationLoaderException(
     Provides:
 
     Super Class:
-        VectorComputationAuthorizationLoaderException
+        VectorAuthorizationLoaderException
     """
     MSG = "VectordistanceAuthorizationLoader failed."
     ERR_CODE = "VECTOR_distance_AUTHORIZATION_LOADER_FAILURE"

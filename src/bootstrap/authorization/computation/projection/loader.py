@@ -16,7 +16,6 @@ from artifcat import ProjectionDecision
 from bootstrap import ComputationAuthorizationLoader
 from microservice import VectorNodeValidationService
 from request import ProjectionPermissionRequest
-
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="ProjectionPermissionRequest")
@@ -29,10 +28,10 @@ class ProjectionAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ComputationAuthorization module.
+        1.  Ensure the correct Request type is loaded into a ProjectionAuthorization module.
 
     Attributes:
-        node_validation_service: VectorNodeValidationService
+        node_validator: VectorNodeValidationService
 
     Provides:
         -   def execute(candidate: Any) -> ProjectionDecision
@@ -40,22 +39,22 @@ class ProjectionAuthorizationLoader(
     Super Class:
         ComputationAuthorizationLoader
     """
-    _node_validation_service: VectorNodeValidationService
+    _node_validator: VectorNodeValidationService
     
     def __init__(
             self,
-            node_validation_service: Optional[VectorNodeValidationService] | None = None,
+            node_validator: Optional[VectorNodeValidationService] | None = None,
     ):
         """
         Args:
-            node_validation_service: Optional[VectorNodeValidationService]
+            node_validator: Optional[VectorNodeValidationService]
         """
         super().__init__()
-        self._node_validation_service = node_validation_service or VectorNodeValidationService()
+        self._node_validator = node_validator or VectorNodeValidationService()
         
     @property
-    def node_validation_service(self) -> VectorNodeValidationService:
-        return self._node_validation_service
+    def node_validator(self) -> VectorNodeValidationService:
+        return self._node_validator
     
     @abstractmethod
     @LoggingLevelRouter.monitor
@@ -71,7 +70,7 @@ class ProjectionAuthorizationLoader(
         Args:
             candidate: Any
         Returns:
-           ComputationDecision
+           ProjectionDecision
         Raises:
             ProjectionAuthorizationLoaderException
         """

@@ -15,4 +15,4 @@ from .distance import *
 from .product import *
 
 # Modules
-from .microservice import VectorComputationMicroservice
+from .microservice import VectorMicroservice

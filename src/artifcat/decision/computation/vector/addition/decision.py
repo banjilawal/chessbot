@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from artifcat import VectorComputationDecision, Permission
+from artifcat import VectorDecision, Permission
 from request import VectorAdditionPermissionRequest, VectorAdditionRequest
 
 
 class VectorAdditionDecision(
-    VectorComputationDecision[
+    VectorDecision[
         VectorAdditionPermissionRequest, VectorAdditionRequest
     ]
 ):
@@ -34,7 +34,7 @@ class VectorAdditionDecision(
     Provides:
 
     Super Class:
-        VectorComputationDecision
+        VectorDecision
     """
     
     def __init__(

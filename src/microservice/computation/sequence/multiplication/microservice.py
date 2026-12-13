@@ -19,7 +19,7 @@ from transit import ScalarProductDispatcher
 from util import LoggingLevelRouter
 
 
-class ScalarProductMicroservice(VectorComputationMicroservice[ScalarProductRequest]):
+class ScalarProductMicroservice(VectorMicroservice[ScalarProductRequest]):
     """
     Role:
         -   API

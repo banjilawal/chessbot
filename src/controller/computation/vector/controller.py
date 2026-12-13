@@ -16,7 +16,7 @@ from microservice import (
     EuclideanDistanceMicroservice, ScalarProductMicroservice, VectorAdditionMicroservice
 )
 
-class VectorComputationController(ComputationController):
+class VectorController(ComputationController):
     _addition: VectorAdditionMicroservice
     _euclidean: EuclideanDistanceMicroservice
     _product: ScalarProductMicroservice

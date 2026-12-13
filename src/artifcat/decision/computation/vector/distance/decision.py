@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from artifcat import VectorComputationDecision, Permission
+from artifcat import VectorDecision, Permission
 from request import DistancePermissionRequest, DistanceRequest
 
 
 class DistanceDecision(
-    VectorComputationDecision[
+    VectorDecision[
         DistancePermissionRequest, DistanceRequest
     ]
 ):
@@ -33,7 +33,7 @@ class DistanceDecision(
         -   def do_nothing() -> DistanceDecision
         
     Super Class:
-        VectorComputationDecision
+        VectorDecision
     """
     
     def __init__(

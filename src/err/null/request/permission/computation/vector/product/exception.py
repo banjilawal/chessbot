@@ -43,7 +43,7 @@ class ScalarProductPermissionRequestNullException(
     Provides:
 
     Super Class:
-        VectorComputationPermissionRequestNullException
+        VectorPermissionRequestNullException
     """
     MSG = "ScalarProductPermissionRequest cannot be null."
     ERR_CODE = "VECTOR_PRODUCT_AUTHORIZATION_LOADER_FAILURE"

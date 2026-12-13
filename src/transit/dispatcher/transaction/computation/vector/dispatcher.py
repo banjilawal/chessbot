@@ -13,13 +13,13 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
-from request import VectorComputationRequest
+from request import VectorRequest
 from transit import ComputationDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorComputationRequest")
+T = TypeVar("T", bound="VectorRequest")
 
-class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
+class VectorDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     """
     Role
         -   Performance Management
@@ -55,6 +55,6 @@ class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         Returns:
             ComputationResult
         Raises:
-            VectorComputationDispatcherException
+            VectorDispatcherException
         """
         pass

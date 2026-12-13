@@ -40,15 +40,15 @@ class InsertionAuthorizationLoader(
     Super Class:
         CrudAuthorizationLoader
     """
-    _validation_service: ValidationService
+    _validator: ValidationService
     
     def __init__(self, validation_service: ValidationService):
         super().__init__()
-        self._validation_service = validation_service
+        self._validator = validation_service
         
     @property
     def validation_service(self) -> ValidationService:
-        return self._validation_service
+        return self._validator
 
     
     @abstractmethod

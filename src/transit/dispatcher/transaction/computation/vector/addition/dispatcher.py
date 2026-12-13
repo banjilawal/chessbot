@@ -15,12 +15,12 @@ from artifcat import ComputationResult
 from domain import Vector
 from operation import VectorAddition
 from request import VectorAdditionRequest
-from transit import VectorComputationDispatcher
+from transit import VectorDispatcher
 from util import LoggingLevelRouter
 
 
 
-class VectorAdditionDispatcher(VectorComputationDispatcher[VectorAdditionRequest]):
+class VectorAdditionDispatcher(VectorDispatcher[VectorAdditionRequest]):
     """
     Role
         -   Performance Management

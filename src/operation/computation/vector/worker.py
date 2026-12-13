@@ -13,14 +13,14 @@ from abc import ABC, abstractmethod
 from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import ComputationResult
-from controller import VectorComputationController
+from controller import VectorController
 from fabrication import VectorBuilder
 from operation import Computer
-from request import VectorComputationRequest
+from request import VectorRequest
 from transit import VectorPermissionDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorComputationRequest")
+T = TypeVar("T", bound="VectorRequest")
 
 
 class VectorComputer(Computer[T], ABC, Generic[T]):
@@ -34,7 +34,7 @@ class VectorComputer(Computer[T], ABC, Generic[T]):
     Attributes:
         vector_builder: VectorBuilder
         permitter: VectorPermissionDispatcher
-        compute: VectorComputationController
+        compute: VectorController
         
     Provides:
         -   def execute(request: T) -> ComputationResult
@@ -43,30 +43,30 @@ class VectorComputer(Computer[T], ABC, Generic[T]):
         Computer
     """
     _vector_builder: VectorBuilder
-    _compute: VectorComputationController
+    _compute: VectorController
     
     def __init__(
             self,
             permitter: VectorPermissionDispatcher,
             vector_builder: Optional[VectorBuilder] | None = None,
-            compute: Optional[VectorComputationController] | None = None,
+            compute: Optional[VectorController] | None = None,
     ):
         """
         Args:
             permitter: VectorPermissionDispatcher
             vector_builder: Optional[VectorBuilder]
-            compute: Optional[VectorComputationController]
+            compute: Optional[VectorController]
         """
         super().__init__(permitter=permitter)
         self._vector_builder = vector_builder or VectorBuilder()
-        self._compute = compute or VectorComputationController()
+        self._compute = compute or VectorController()
     
     @property
     def vector_builder(self) -> VectorBuilder:
         return self._vector_builder
     
     @property
-    def compute(self) -> VectorComputationController:
+    def compute(self) -> VectorController:
         return self._compute
     
     @abstractmethod

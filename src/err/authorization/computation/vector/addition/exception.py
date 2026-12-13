@@ -43,7 +43,7 @@ class VectorAdditionPermitterException(
     Provides:
 
     Super Class:
-        VectorComputationPermitterException
+        VectorPermitterException
     """
     MSG = "VectorAdditionPermitter failed."
     ERR_CODE = "VECTOR_ADDITION_PERMITTER__FAILURE"

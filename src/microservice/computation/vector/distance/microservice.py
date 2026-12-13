@@ -14,7 +14,7 @@ from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
 from domain import Scalar
-from microservice import VectorComputationMicroservice
+from microservice import VectorMicroservice
 from request import DistanceRequest
 from transit import DistanceDispatcher
 from util import LoggingLevelRouter
@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="DistanceRequest")
 
 
-class DistanceMicroservice(VectorComputationMicroservice[T], ABC, Generic[T]):
+class DistanceMicroservice(VectorMicroservice[T], ABC, Generic[T]):
     """
     Role:
         -   API
@@ -39,7 +39,7 @@ class DistanceMicroservice(VectorComputationMicroservice[T], ABC, Generic[T]):
         -   def execute(request: T) -> ComputationResult[Scalar]
 
     Super Class:
-        VectorComputationMicroservice
+        VectorMicroservice
     """
     
     def __init__(self, dispatcher: DistanceDispatcher[T]):

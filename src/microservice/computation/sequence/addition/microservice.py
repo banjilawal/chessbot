@@ -13,13 +13,13 @@ from typing import Optional, cast
 
 from artifcat import ComputationResult
 from domain import Vector
-from microservice import VectorComputationMicroservice
+from microservice import VectorMicroservice
 from request import VectorAdditionRequest
 from transit import VectorAdditionDispatcher
 from util import LoggingLevelRouter
 
 
-class VectorAdditionMicroservice(VectorComputationMicroservice[VectorAdditionRequest]):
+class VectorAdditionMicroservice(VectorMicroservice[VectorAdditionRequest]):
     """
     Role:
         -   API
@@ -36,7 +36,7 @@ class VectorAdditionMicroservice(VectorComputationMicroservice[VectorAdditionReq
         -   def execute(request: VectorAdditionRequest) -> ComputationResult[Vector]
 
     Super Class:
-        VectorComputationMicroservice
+        VectorMicroservice
     """
     
     def __init__(self, dispatcher: Optional[VectorAdditionDispatcher] | None = None):

@@ -67,7 +67,7 @@ class DistancePermissionDispatcher(
         Returns:
             DistanceDecision
         Raises:
-            DistanceVectorComputationPermissionException
+            DistancePermissionException
         """
         method = f"{self.__class__.__name__}.execution"
         
@@ -76,11 +76,11 @@ class DistancePermissionDispatcher(
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return DistanceDecision.denial(
-                exception=DistanceVectorComputationPermissionException(
+                exception=DistancePermissionException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=DistanceVectorComputationPermissionException.MSG,
-                    err_code=DistanceVectorComputationPermissionException.ERR_CODE,
+                    msg=DistancePermissionException.MSG,
+                    err_code=DistancePermissionException.ERR_CODE,
                     ex=decision.exception,
                 )
             )

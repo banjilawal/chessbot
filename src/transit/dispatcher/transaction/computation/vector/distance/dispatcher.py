@@ -15,12 +15,12 @@ from typing import Generic, TypeVar
 from artifcat import ComputationResult
 from operation import DistanceComputer
 from request import DistanceRequest
-from transit import VectorComputationDispatcher
+from transit import VectorDispatcher
 from util import LoggingLevelRouter
 
 T =TypeVar("T", bound="DistanceRequest")
 
-class DistanceDispatcher(VectorComputationDispatcher[T], ABC, Generic[T]):
+class DistanceDispatcher(VectorDispatcher[T], ABC, Generic[T]):
     """
     Role
         -   Performance Management
@@ -35,7 +35,7 @@ class DistanceDispatcher(VectorComputationDispatcher[T], ABC, Generic[T]):
         -   def  execute(request: T) -> ComputationResult
 
     Super Class:
-        VectorComputationDispatcher
+        VectorDispatcher
     """
     
     def __init__(self, worker: DistanceComputer[T]):

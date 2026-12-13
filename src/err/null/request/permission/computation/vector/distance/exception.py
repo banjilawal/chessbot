@@ -43,7 +43,7 @@ class DistancePermissionRequestNullException(
     Provides:
 
     Super Class:
-        VectorComputationPermissionRequestNullException
+        VectorPermissionRequestNullException
     """
     MSG = "VectordistancePermissionRequest cannot be null."
     ERR_CODE = "VECTOR_distance_AUTHORIZATION_LOADER_FAILURE"

@@ -10,10 +10,10 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import Scalar, Vector
-from request import VectorComputationRequest
+from request import VectorRequest
 
 
-class ScalarProductRequest(VectorComputationRequest[Vector]):
+class ScalarProductRequest(VectorRequest[Vector]):
     """
      Role:
          -  Messaging
@@ -28,7 +28,7 @@ class ScalarProductRequest(VectorComputationRequest[Vector]):
      Provides:
 
      Super Class:
-        VectorComputationRequest
+        VectorRequest
      """
     
     _vector: Vector

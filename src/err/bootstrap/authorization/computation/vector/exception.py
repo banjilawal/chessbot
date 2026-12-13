@@ -28,7 +28,7 @@ class VectorAuthorizationLoaderException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an VectorComputationAuthorizationLoader failed.
+        1.  Indicating that an VectorAuthorizationLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -45,7 +45,7 @@ class VectorAuthorizationLoaderException(
     Super Class:
         ComputationAuthorizationLoaderException
     """
-    MSG = "VectorComputationAuthorizationLoader failed."
+    MSG = "VectorAuthorizationLoader failed."
     ERR_CODE = "VECTOR_COMPUTATION_AUTHORIZATION_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.COMPUTATION_RESULT
     

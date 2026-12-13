@@ -43,7 +43,7 @@ class VectorAdditionAuthorizationLoaderException(
     Provides:
 
     Super Class:
-        VectorComputationAuthorizationLoaderException
+        VectorAuthorizationLoaderException
     """
     MSG = "VectorAdditionAuthorizationLoader failed."
     ERR_CODE = "VECTOR_ADDITION_AUTHORIZATION_LOADER_FAILURE"

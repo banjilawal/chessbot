@@ -14,11 +14,15 @@ from typing import Any, Optional, cast
 from artifcat import AxisProjectionDecision
 from bootstrap import ProjectionAuthorizationLoader
 from domain import Vector, VectorNode
+from err import (
+    AxisProjectionAuthorizationLoaderException, AxisProjectionPermissionRequestNullException,
+    AxisProjectionRequestNullException, EmptyVectorNodeException
+)
 from microservice import VectorValidationService
 from request import (
-    AxisProjectionPermissionRequest, AxisProjectionRequest, VectorNodeValidationRequest, VectorValidationRequest
+    AxisProjectionPermissionRequest, AxisProjectionRequest, VectorNodeValidationRequest
 )
-from transit import VectorCarrier, VectorNodeCarrier
+from transit import VectorNodeCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -35,31 +39,29 @@ class AxisProjectionAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a ModelAuthorizer
         
     Attributes:
-        vector_validation_service: VectorValidationService
+        vector_validator: VectorValidationService
         
     Provides:
-        -   def execute(candidate: Any) -> AxisDecision
+        -   def execute(candidate: Any) -> AxisProjectionDecision
 
     Super Class:
         ProjectionAuthorizationLoader
     """
-
-    _vector_validation_service: VectorValidationService
+    _vector_validator: VectorValidationService
+    
     
     def __init__(
             self,
-            vector_validation_service: Optional[VectorValidationService] | None = None,
+            vector_validator: Optional[VectorValidationService] | None = None,
     ):
         """
         Args:
-            vector_validation_service: Optional[VectorValidationService]
+            vector_validator: Optional[VectorValidationService]
+            
         """
         super().__init__()
-        self._vector_validation_service = vector_validation_service or VectorValidationService()
-        
-    @property
-    def vector_validation_service(self) -> VectorValidationService:
-        return self._vector_validation_service
+        self._vector_validator = vector_validator or VectorValidationService()
+
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> AxisProjectionDecision:
@@ -73,9 +75,10 @@ class AxisProjectionAuthorizationLoader(
                     -   The bundled transaction_request is null or the wrong type.
                     -   Validating either
                             -   axis_projection_request.node
-                            -   axis_projection_request.delta
+                            -   axis_projection_request.x_step
+                            -   axis_prjection_request.slope
                         fails.
-                    -   The node is empty..
+                    -   The node is empty.
             2.  Otherwise, send an approval.
         Args:
             candidate: Any
@@ -86,12 +89,13 @@ class AxisProjectionAuthorizationLoader(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that priming is not completed.
+        # --- RUN_THE_EXECUTION_PRIMING ---#
         priming = self.priming_validator.execute(
             candidate=candidate,
             target_model=AxisProjectionPermissionRequest,
             null_exception=AxisProjectionPermissionRequestNullException()
         )
+        # Handle the case that priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return AxisProjectionDecision.denial(
@@ -105,28 +109,14 @@ class AxisProjectionAuthorizationLoader(
             )
         # --- Cast the candidate to a permission_form for additional processing. ---#
         permission_form = cast(AxisProjectionPermissionRequest, priming.payload)
-        
-        # Handle the case that the permissio_form does not have an id.
-        permission_id_validation = self.identity_service.validate_id(
-            candidate=permission_form.id
-        )
-        if permission_id_validation.is_failure:
-            # Send an exception chain in the denial.
-            return AxisProjectionDecision.denial(
-                exception=AxisProjectionAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AxisProjectionAuthorizationLoaderException.MSG,
-                    err_code=AxisProjectionAuthorizationLoaderException.ERR_CODE,
-                    ex=permission_id_validation.exception,
-                )
-            )
-        # Handle the case that the applicant signature is wrong.
+
+        # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant,
             target_model=AxisProjectionRequest,
             null_exception=AxisProjectionRequestNullException()
         )
+        # Handle the case that the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return AxisProjectionDecision.denial(
@@ -138,13 +128,38 @@ class AxisProjectionAuthorizationLoader(
                     ex=applicant_signature.exception,
                 )
             )
-        # --- Get the permission_request for type checking the applicant. ---#
+        # --- Cast applicant transaction to inspect its fields. ---#
         applicant = cast(AxisProjectionRequest, applicant_signature.payload)
         
-        # --- PROCESS_THE_APPLICANT_ID_ATTRIBUTE. ---#
-        transaction_id_validation = self.identity_service.validate_id(applicant.id)
-        # Handle the case that the id is not a number.
-        if transaction_id_validation.is_failure:
+        # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
+        values = []
+        for value in [permission_form.id, applicant.id]:
+            # Handle the case that either id is unsafe.
+            id_validation = self.identity_service.validate_id(value)
+            if id_validation.is_failure:
+                # Send the exception chain in the denial.
+                return AxisProjectionDecision.denial(
+                    exception=AxisProjectionAuthorizationLoaderException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=AxisProjectionAuthorizationLoaderException.MSG,
+                        err_code=AxisProjectionAuthorizationLoaderException.ERR_CODE,
+                        ex=id_validation.exception
+                    )
+                )
+            values.append(cast(int, id_validation.payload))
+        # --- Log the ids. ---#
+        id_table = {
+            "permission_id": values[0],
+            "transaction_id": values[1],
+        }
+        
+        # --- PROCESS_THE_ORIGIN_ATTRIBUTE. ---#
+        origin_validation = super().node_validator.concrete_extractor.execute(
+            candidate=applicant.origin,
+        )
+        # Handle the case that applicant.origin is unsafe.
+        if origin_validation.is_failure:
             # Send an exception chain in the denial.
             return AxisProjectionDecision.denial(
                 exception=AxisProjectionAuthorizationLoaderException(
@@ -152,36 +167,14 @@ class AxisProjectionAuthorizationLoader(
                     cls_name=self.__class__.__name__,
                     msg=AxisProjectionAuthorizationLoaderException.MSG,
                     err_code=AxisProjectionAuthorizationLoaderException.ERR_CODE,
-                    ex=transaction_id_validation.exception,
+                    ex=origin_validation.exception,
                 )
             )
-        # --- PROCESS_THE_VECTTOR_NODE_CANDIDATE_ATTRIBUTE. ---#
-        node_validation = self.node_validation_service.concrete_extractor(
-            request=VectorNodeValidationRequest(
-                item=VectorNodeCarrier(model=applicant.origin),
-                id=IdFactory.next_id(class_name="Request")
-            )
+        # --- PROCESS_THE_DELTA_ATTRIBUTES. ---#
+        delta_validation = self._vector_validator.concrete_extractor.execute(
+            candidate=applicant.delta,
         )
-        # Handle the case that the node is flagged.
-        if node_validation.is_failure:
-            # Send an exception chain in the denial.
-            return AxisProjectionDecision.denial(
-                exception=AxisProjectionAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=AxisProjectionAuthorizationLoaderException.MSG,
-                    err_code=AxisProjectionAuthorizationLoaderException.ERR_CODE,
-                    ex=node_validation.exception,
-                )
-            )
-        # --- PROCESS_THE_DELTA_CANDIDATE_ATTRIBUTE. ---#
-        delta_validation = self.vector_validation_service.extract_concrete_item(
-            request=VectorValidationRequest(
-                item=VectorCarrier(model=applicant.delta),
-                id=IdFactory.next_id(class_name="Request")
-            )
-        )
-        # Handle the case that the delta is flagged.
+        # Handle the case that applicant.delta is unsafe.
         if delta_validation.is_failure:
             # Send an exception chain in the denial.
             return AxisProjectionDecision.denial(
@@ -193,14 +186,13 @@ class AxisProjectionAuthorizationLoader(
                     ex=delta_validation.exception,
                 )
             )
+
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        node = cast(VectorNode, node_validation.payload)
         delta = cast(Vector, delta_validation.payload)
-        transaction_id = cast(int, transaction_id_validation.payload)
-        permission_id = cast(int, permission_id_validation.payload)
+        origin = cast(VectorNode, origin_validation.payload)
         
-        # Handle the case that the node is empty.
-        if node.is_empty:
+        # Handle the case that the origin does not contain a Vector.
+        if origin.is_empty:
             # Send an exception chain in the denial.
             return AxisProjectionDecision.denial(
                 exception=AxisProjectionAuthorizationLoaderException(
@@ -216,17 +208,19 @@ class AxisProjectionAuthorizationLoader(
                     )
                 )
             )
-        # --- Prepare a transaction approval. ---#
+          
+        # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = AxisProjectionRequest(
-            origin=node,
+            origin=origin,
             delta=delta,
-            id=transaction_id,
+            id=id_table["transaction_id"],
         )
         permission_request = AxisProjectionPermissionRequest(
-            id=permission_id,
+            id=id_table["permission_id"],
             authorization_applicant=approved_applicant,
         )
-        # --- Forward the approval. ---#
+        
+        # --- FORWARD_THE_APPROVAL. ---#
         return AxisProjectionDecision.grant(
             transaction_request=approved_applicant,
             permission_request=permission_request,

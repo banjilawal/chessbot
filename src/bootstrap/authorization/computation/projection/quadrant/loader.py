@@ -9,21 +9,24 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, Optional, cast
+from typing import Any, cast
 
 from artifcat import QuadrantProjectionDecision
 from bootstrap import ProjectionAuthorizationLoader
-from domain import Vector, VectorNode
-from microservice import VectorValidationService
-from request import (
-    QuadrantProjectionPermissionRequest, QuadrantProjectionRequest, VectorNodeValidationRequest
+from domain import VectorNode
+from err import (
+    EmptyVectorNodeException, QuadrantProjectionAuthorizationLoaderException,
+    QuadrantProjectionPermissionRequestNullException,
+    QuadrantProjectionRequestNullException
 )
-from transit import VectorNodeCarrier
-from util import IdFactory, LoggingLevelRouter
+from request import QuadrantProjectionPermissionRequest, QuadrantProjectionRequest
+from util import LoggingLevelRouter
 
 
 class QuadrantProjectionAuthorizationLoader(
-    ProjectionAuthorizationLoader[QuadrantProjectionPermissionRequest]
+    ProjectionAuthorizationLoader[
+        QuadrantProjectionPermissionRequest
+    ]
 ):
     """
     Role:
@@ -33,7 +36,6 @@ class QuadrantProjectionAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a ModelAuthorizer
         
     Attributes:
-        vector_validation_service: VectorValidationService
         
     Provides:
         -   def execute(candidate: Any) -> QuadrantProjectionDecision
@@ -73,12 +75,13 @@ class QuadrantProjectionAuthorizationLoader(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that priming is not completed.
+        # --- RUN_THE_EXECUTION_PRIMING ---#
         priming = self.priming_validator.execute(
             candidate=candidate,
             target_model=QuadrantProjectionPermissionRequest,
             null_exception=QuadrantProjectionPermissionRequestNullException()
         )
+        # Handle the case that priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return QuadrantProjectionDecision.denial(
@@ -92,28 +95,14 @@ class QuadrantProjectionAuthorizationLoader(
             )
         # --- Cast the candidate to a permission_form for additional processing. ---#
         permission_form = cast(QuadrantProjectionPermissionRequest, priming.payload)
-        
-        # Handle the case that the permissio_form does not have an id.
-        permission_id_validation = self.identity_service.validate_id(
-            candidate=permission_form.id
-        )
-        if permission_id_validation.is_failure:
-            # Send an exception chain in the denial.
-            return QuadrantProjectionDecision.denial(
-                exception=QuadrantProjectionAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=QuadrantProjectionAuthorizationLoaderException.MSG,
-                    err_code=QuadrantProjectionAuthorizationLoaderException.ERR_CODE,
-                    ex=permission_id_validation.exception,
-                )
-            )
-        # Handle the case that the applicant signature is wrong.
+
+        # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
-            candidate=permission_form.authorization_applicant.,
+            candidate=permission_form.authorization_applicant,
             target_model=QuadrantProjectionRequest,
             null_exception=QuadrantProjectionRequestNullException()
         )
+        # Handle the case that the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return QuadrantProjectionDecision.denial(
@@ -125,32 +114,38 @@ class QuadrantProjectionAuthorizationLoader(
                     ex=applicant_signature.exception,
                 )
             )
-        # --- Get the permission_request for type checking the applicant. ---#
+        # --- Cast applicant transaction to inspect its fields. ---#
         applicant = cast(QuadrantProjectionRequest, applicant_signature.payload)
         
-        # --- PROCESS_THE_APPLICANT_ID_ATTRIBUTE. ---#
-        transaction_id_validation = self.identity_service.validate_id(applicant.id)
-        # Handle the case that the id is not a number.
-        if transaction_id_validation.is_failure:
-            # Send an exception chain in the denial.
-            return QuadrantProjectionDecision.denial(
-                exception=QuadrantProjectionAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=QuadrantProjectionAuthorizationLoaderException.MSG,
-                    err_code=QuadrantProjectionAuthorizationLoaderException.ERR_CODE,
-                    ex=transaction_id_validation.exception,
+        # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
+        values = []
+        for value in [permission_form.id, applicant.id]:
+            # Handle the case that either id is unsafe.
+            id_validation = self.identity_service.validate_id(value)
+            if id_validation.is_failure:
+                # Send the exception chain in the denial.
+                return QuadrantProjectionDecision.denial(
+                    exception=QuadrantProjectionAuthorizationLoaderException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=QuadrantProjectionAuthorizationLoaderException.MSG,
+                        err_code=QuadrantProjectionAuthorizationLoaderException.ERR_CODE,
+                        ex=id_validation.exception
+                    )
                 )
-            )
-        # --- PROCESS_THE_VECTTOR_NODE_CANDIDATE_ATTRIBUTE. ---#
-        node_validation = self.node_validation_service.concrete_extractor(
-            request=VectorNodeValidationRequest(
-                item=VectorNodeCarrier(model=applicant.origin),
-                id=IdFactory.next_id(class_name="Request")
-            )
+            values.append(cast(int, id_validation.payload))
+        # --- Log the ids. ---#
+        id_table = {
+            "permission_id": values[0],
+            "transaction_id": values[1],
+        }
+        
+        # --- PROCESS_THE_ORIGIN_ATTRIBUTE. ---#
+        origin_validation = super().node_validator.concrete_extractor.execute(
+            candidate=applicant.origin,
         )
-        # Handle the case that the node is flagged.
-        if node_validation.is_failure:
+        # Handle the case that applicant.origin is unsafe.
+        if origin_validation.is_failure:
             # Send an exception chain in the denial.
             return QuadrantProjectionDecision.denial(
                 exception=QuadrantProjectionAuthorizationLoaderException(
@@ -158,13 +153,15 @@ class QuadrantProjectionAuthorizationLoader(
                     cls_name=self.__class__.__name__,
                     msg=QuadrantProjectionAuthorizationLoaderException.MSG,
                     err_code=QuadrantProjectionAuthorizationLoaderException.ERR_CODE,
-                    ex=node_validation.exception,
+                    ex=origin_validation.exception,
                 )
             )
         # --- PROCESS_THE_SLOPE_AND_STEP_ATTRIBUTES. ---#
-        line_properties = []
+        lines = []
         for number in [applicant.x_step, applicant.slope]:
-            number_validation = self.number_validator.execute(candidate=number)
+            number_validation = self.number_validator.execute(
+                candidate=number
+            )
             # Handle the case that the number is flagged.
             if number_validation.is_failure:
                 # Send an exception chain in the denial.
@@ -177,16 +174,18 @@ class QuadrantProjectionAuthorizationLoader(
                         ex=number_validation.exception,
                     )
                 )
-            line_properties.append(cast(int, number_validation.payload))
+            lines.append(cast(int, number_validation.payload))
+        function_table = {
+            "slope": lines[0],
+            "x_step": lines[1],
+        }
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        node = cast(VectorNode, node_validation.payload)
-        x_step = line_properties[0]
-        slope = line_properties[1]
-        transaction_id = cast(int, transaction_id_validation.payload)
-        permission_id = cast(int, permission_id_validation.payload)
+        slope = function_table["slope"]
+        x_step = function_table["x_step"]
+        origin = cast(VectorNode, origin_validation.payload)
         
-        # Handle the case that the node is empty.
-        if node.is_empty:
+        # Handle the case that the origin does not contain a Vector.
+        if origin.is_empty:
             # Send an exception chain in the denial.
             return QuadrantProjectionDecision.denial(
                 exception=QuadrantProjectionAuthorizationLoaderException(
@@ -202,18 +201,20 @@ class QuadrantProjectionAuthorizationLoader(
                     )
                 )
             )
-        # --- Prepare a transaction approval. ---#
+          
+        # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = QuadrantProjectionRequest(
-            origin=node,
-            x_step=x_step,
+            origin=origin,
             slope=slope,
-            id=transaction_id,
+            x_step=x_step,
+            id=id_table["transaction_id"],
         )
         permission_request = QuadrantProjectionPermissionRequest(
-            id=permission_id,
+            id=id_table["permission_id"],
             authorization_applicant=approved_applicant,
         )
-        # --- Forward the approval. ---#
+        
+        # --- FORWARD_THE_APPROVAL. ---#
         return QuadrantProjectionDecision.grant(
             transaction_request=approved_applicant,
             permission_request=permission_request,

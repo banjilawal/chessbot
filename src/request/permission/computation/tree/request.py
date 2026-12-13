@@ -18,7 +18,7 @@ from request import ComputationPermissionRequest, TreeRequest
 T = TypeVar("T", bound="TreeRequest")
 
 class TreePermissionRequest(
-    ComputationPermissionRequest[T], ABC, Generic[T]
+    ComputationPermissionRequest[T], Generic[T]
 ):
     """
      Role:

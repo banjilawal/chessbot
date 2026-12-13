@@ -43,7 +43,7 @@ class DistancePermitterException(
     Provides:
 
     Super Class:
-        VectorComputationPermitterException
+        VectorPermitterException
     """
     MSG = "VectordistancePermitter failed."
     ERR_CODE = "VECTOR_distance_PERMITTER__FAILURE"

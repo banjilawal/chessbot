@@ -15,4 +15,4 @@ from .distance import *
 from .product import *
 
 # Modules
-from .decision import VectorComputationDecision
+from .decision import VectorDecision

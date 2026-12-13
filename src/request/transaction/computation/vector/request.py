@@ -17,7 +17,7 @@ from request import ComputationRequest
 
 T = TypeVar("T", bound="Model")
 
-class VectorComputationRequest(ComputationRequest[T], ABC, Generic[T]):
+class VectorRequest(ComputationRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -44,6 +44,6 @@ class VectorComputationRequest(ComputationRequest[T], ABC, Generic[T]):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, VectorComputationRequest):
+        if isinstance(other, VectorRequest):
             return self.id == other.id
         return False

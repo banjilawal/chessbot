@@ -1,7 +1,7 @@
-# src/bootstrap/authorization/vector/distance/loader.py
+# src/bootstrap/authorization/computation/vector/distance/loader.py
 
 """
-Module: bootstrap.authorization.vector.distance.loader
+Module: bootstrap.authorization.computation.vector.distance.loader
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -14,7 +14,10 @@ from typing import Any, Optional, cast
 from artifcat import DistanceDecision
 from bootstrap import VectorAuthorizationLoader
 from domain import Vector
-from err import DistanceAuthorizationLoaderException, DistancePermissionRequestNullException
+from err import (
+    DistanceAuthorizationLoaderException, DistancePermissionRequestNullException,
+    DistanceRequestNullException
+)
 from microservice import VectorValidationService
 from request import DistancePermissionRequest, DistanceRequest
 from util import LoggingLevelRouter
@@ -41,7 +44,7 @@ class DistanceAuthorizationLoader(
     Super Class:
         DistanceAuthorizationLoader
     """
-    _validation_service: VectorValidationService
+    _validator: VectorValidationService
     
     def __init__(
             self,
@@ -52,7 +55,7 @@ class DistanceAuthorizationLoader(
             validation_service: Optional[VectorValidationService]
         """
         super().__init__()
-        self._validation_service = validation_service or VectorValidationService()
+        self._validator = validation_service or VectorValidationService()
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> DistanceDecision:
@@ -97,7 +100,6 @@ class DistanceAuthorizationLoader(
         # --- Cast the candidate to a permission_form for additional processing. ---#
         permission_form = cast(DistancePermissionRequest, priming.payload)
 
-        
         # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant.vector_applicant,
@@ -120,7 +122,7 @@ class DistanceAuthorizationLoader(
         applicant = cast(DistanceRequest, applicant_signature.payload)
         
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
-        values = []
+        items = []
         for value in [permission_form.id, applicant.id]:
             # Handle the case that either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
@@ -135,18 +137,18 @@ class DistanceAuthorizationLoader(
                         ex=id_validation.exception
                     )
                 )
-            values.append(cast(int, id_validation.payload))
+            items.append(cast(int, id_validation.payload))
         # --- Log the ids. ---#
         id_table = {
-            "permission_id": values[0],
-            "transaction_id": values[1],
+            "permission_id": items[0],
+            "transaction_id": items[1],
         }
         
         # --- PROCESS_THE_VECTOR_ATTRIBUTES. ---#
-        numbers = []
+        values = []
         for quantity in [applicant.u, applicant.v]:
             # Handle the case that either quantity is unsafe.
-            quantity_validation = self._vector_validation_service.concrete_extractor.execute(
+            quantity_validation = super().vector_validator.concrete_extractor.execute(
                 candidate=quantity
             )
             if quantity_validation.is_failure:
@@ -160,11 +162,11 @@ class DistanceAuthorizationLoader(
                         ex=quantity_validation.exception
                     )
                 )
-            numbers.append(cast(Vector, quantity_validation.payload))
+            values.append(cast(Vector, quantity_validation.payload))
         # --- Log the ids. ---#
         vector_table = {
-            "u": numbers[0],
-            "v": numbers[1],
+            "u": values[0],
+            "v": values[1],
         }
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         u = vector_table["u"]

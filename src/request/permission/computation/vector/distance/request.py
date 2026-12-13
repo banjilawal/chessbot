@@ -32,7 +32,7 @@ class DistancePermissionRequest(
      Provides:
 
      Super Class:
-        VectorComputationPermissionReques
+        VectorPermissionReques
      """
     
     def __init__(

@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
+
 from typing import Generic, TypeVar
 
 from domain import VectorNode
@@ -17,7 +17,7 @@ from request import ComputationRequest
 
 T = TypeVar("T")
 
-class TreeRequest(ComputationRequest[T], ABC, Generic[T]):
+class TreeRequest(ComputationRequest[T], Generic[T]):
     """
      Role:
          -  Messaging

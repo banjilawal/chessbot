@@ -28,7 +28,7 @@ class VectorPermissionRequestNullException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an VectorComputationPermissionRequest is null.
+        1.  Indicating that an VectorPermissionRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -45,7 +45,7 @@ class VectorPermissionRequestNullException(
     Super Class:
         ComputationPermissionRequestNullException
     """
-    MSG = "VectorComputationPermissionRequest cannot be null."
+    MSG = "VectorPermissionRequest cannot be null."
     ERR_CODE = "VECTOR_COMPUTATION_AUTHORIZATION_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.COMPUTATION_RESULT
     

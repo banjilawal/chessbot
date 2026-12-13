@@ -13,9 +13,9 @@ from abc import ABC
 from typing import Generic
 from typing_extensions import TypeVar
 
-from request import ComputationPermissionRequest, VectorComputationRequest
+from request import ComputationPermissionRequest, VectorRequest
 
-T = TypeVar("T", bound="VectorComputationRequest")
+T = TypeVar("T", bound="VectorRequest")
 
 class VectorPermissionRequest(
     ComputationPermissionRequest[T], ABC, Generic[T]

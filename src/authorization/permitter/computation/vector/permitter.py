@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="VectorPermissionRequest")
 
-class VectorComputationPermitter(ComputationPermitter[T], ABC, Generic[T]):
+class VectorPermitter(ComputationPermitter[T], ABC, Generic[T]):
     """
     Role:
         -   Permission Authorization

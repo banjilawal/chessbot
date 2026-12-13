@@ -12,8 +12,8 @@ from __future__ import annotations
 from abc import ABC
 from typing import Any, Generic, TypeVar
 
-from artifcat import VectorComputationDecision
-from authorization import VectorComputationPermitter
+from artifcat import VectorDecision
+from authorization import VectorPermitter
 from request import VectorPermissionRequest
 from transit import ComputationPermissionDispatcher
 from util import LoggingLevelRouter
@@ -27,35 +27,35 @@ class VectorPermissionDispatcher(ComputationPermissionDispatcher[T], ABC, Generi
         -   Authorization Process Flow
 
     Responsibilities:
-        1.  Distribute jobs between VectorComputationPermitters then send the results
+        1.  Distribute jobs between VectorPermitters then send the results
             back to clients.
 
     Attributes:
-        permitter: VectorComputationPermitter[T]
+        permitter: VectorPermitter[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> VectorComputationDecision
+        -   def  execute(candidate: Any) -> VectorDecision
 
     Super Class:
        ComputationPermissionDispatcher
     """
     
-    def __init__(self, permitter: VectorComputationPermitter[T]):
+    def __init__(self, permitter: VectorPermitter[T]):
         """
         Args:
-             permitter: VectorComputationPermitter[T]
+             permitter: VectorPermitter[T]
         """
         super().__init__(permitter=permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> VectorComputationDecision:
+    def execute(self, candidate: Any) -> VectorDecision:
         """
-        Make a decision about a VectorComputationRequest.
+        Make a decision about a VectorRequest.
         
         Args:
             candidate: Any
         Returns:
-            VectorComputationDecision
+            VectorDecision
         Raises:
             VectorPermissionDispatcherException
         """

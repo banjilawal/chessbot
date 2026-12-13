@@ -37,7 +37,12 @@ class AxisProjectionRequest(ProjectionRequest, Generic[T]):
      """
     _delta: Vector
     
-    def __init__(self, id: int, origin: VectorNode, delta: Vector):
+    def __init__(
+            self,
+            id: int,
+            origin: VectorNode,
+            delta: Vector,
+    ):
         """
         Args:
             id: int

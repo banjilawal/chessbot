@@ -1,7 +1,7 @@
-# src/bootstrap/authorization/vector/addition/loader.py
+# src/bootstrap/authorization/computation/vector/addition/loader.py
 
 """
-Module: bootstrap.authorization.vector.addition.loader
+Module: bootstrap.authorization.computation.vector.addition.loader
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -37,10 +37,10 @@ class VectorAdditionAuthorizationLoader(
     Attributes:
 
     Provides:
-        -   def execute(candidate: Any) -> AdditionDecision
+        -   def execute(candidate: Any) -> VectorAdditionDecision
 
     Super Class:
-        VectorComputationAuthorizationLoader
+        VectorAuthorizationLoader
     """
     
     def __init__(self):
@@ -140,7 +140,7 @@ class VectorAdditionAuthorizationLoader(
         numbers = []
         for quantity in [applicant.u, applicant.v]:
             # Handle the case that either quantity is unsafe.
-            quantity_validation = self._vector_validation_service.concrete_extractor.execute(
+            quantity_validation = super().vector_validator.concrete_extractor.execute(
                 candidate=quantity
             )
             if quantity_validation.is_failure:

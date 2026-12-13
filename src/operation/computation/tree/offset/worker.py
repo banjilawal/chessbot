@@ -13,7 +13,7 @@ from typing import List, Optional, cast
 
 from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorNodeTree
-from controller import VectorComputationController
+from controller import VectorController
 from domain import Vector, VectorNode
 from err import VectorNullException
 from microservice import VectorNodeInsertionMicroservice
@@ -34,7 +34,7 @@ class OffsetTree(Computer[OffsetTreeRequest]):
         1.  Executes a ComputationRequest
 
     Attributes:
-        compute: VectorComputationController
+        compute: VectorController
         inserter: VectorNodeInsertionMicroservice
         permitter: OffsetTreePermissionDispatcher
         
@@ -44,27 +44,27 @@ class OffsetTree(Computer[OffsetTreeRequest]):
     Super Class:
         Computer
     """
-    _compute: VectorComputationController
+    _compute: VectorController
     _inserter: VectorNodeInsertionMicroservice
     
     def __init__(
             self,
-            compute: Optional[VectorComputationController] | None = None,
+            compute: Optional[VectorController] | None = None,
             permitter: Optional[OffsetTreePermissionDispatcher] | None = None,
             inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
     ):
         """
         Args:
-            compute: Optional[VectorComputationController]
+            compute: Optional[VectorController]
             permitter: Optional[OffsetTreePermissionDispatcher]
             inserter: Optional[VectorNodeInsertionMicroservice]
         """
         super().__init__(permitter=permitter or OffsetTreePermissionDispatcher())
-        self._compute = compute or VectorComputationController()
+        self._compute = compute or VectorController()
         self._inserter = inserter or VectorNodeInsertionMicroservice()
     
     @property
-    def compute(self) -> VectorComputationController:
+    def compute(self) -> VectorController:
         return self._compute
     
     @property

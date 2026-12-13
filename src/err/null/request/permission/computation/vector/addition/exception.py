@@ -43,7 +43,7 @@ class VectorAdditionPermissionRequestNullException(
     Provides:
 
     Super Class:
-        VectorComputationPermissionRequestNullException
+        VectorPermissionRequestNullException
     """
     MSG = "VectorAdditionPermissionRequest cannot be null."
     ERR_CODE = "VECTOR_ADDITION_AUTHORIZATION_LOADER_FAILURE"

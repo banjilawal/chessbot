@@ -12,12 +12,12 @@ from __future__ import annotations
 from typing import Any, cast
 
 
-from authorization import VectorComputationPermitter
+from authorization import VectorPermitter
 from bootstrap import DistanceAuthorizationLoader
 from util import LoggingLevelRouter
 
 
-class DistancePermitter(VectorComputationPermitter[DistancePermissionRequest]):
+class DistancePermitter(VectorPermitter[DistancePermissionRequest]):
     """
     Role:
         -   Permission Authorization
@@ -33,7 +33,7 @@ class DistancePermitter(VectorComputationPermitter[DistancePermissionRequest]):
         -   def execute(candidate: Any) -> ScalarDecision
 
     Super Class:
-        VectorComputationPermitter
+        VectorPermitter
     """
     
     def __init__(self, loader: DistanceAuthorizationLoader):

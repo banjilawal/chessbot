@@ -15,12 +15,12 @@ from artifcat import ComputationResult
 from domain import Vector
 from operation import ScalarProduct
 from request import ScalarProductRequest
-from transit import VectorComputationDispatcher
+from transit import VectorDispatcher
 from util import LoggingLevelRouter
 
 
 
-class ScalarProductDispatcher(VectorComputationDispatcher[ScalarProductRequest]):
+class ScalarProductDispatcher(VectorDispatcher[ScalarProductRequest]):
     """
     Role
         -   Performance Management
@@ -35,7 +35,7 @@ class ScalarProductDispatcher(VectorComputationDispatcher[ScalarProductRequest])
         -   def  execute(request: ScalarProductRequest) -> ComputationResult
 
     Super Class:
-        VectorComputationDispatcher
+        VectorDispatcher
     """
     
     def __init__(self, worker: Optional[ScalarProduct] | None = None):
