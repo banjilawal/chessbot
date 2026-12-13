@@ -13,23 +13,20 @@ from typing import Any, Optional, cast
 
 from artifcat import OffsetTreeDecision
 from bootstrap import TreeAuthorizationLoader
+from collection import VectorBasis
 from domain import Vector, VectorNode
 from err import (
-    OffsetTreeAuthorizationLoaderException, OffsetTreePermissionRequestNullException,
-    OffsetTreeRequestNullException, EmptyVectorNodeException
+    EmptyVectorBasisException, EmptyVectorNodeException, OffsetTreeAuthorizationLoaderException,
+    OffsetTreePermissionRequestNullException,
+    OffsetTreeRequestNullException
 )
 from microservice import VectorValidationService
-from request import (
-    OffsetTreePermissionRequest, OffsetTreeRequest, VectorNodeValidationRequest
-)
-from transit import VectorNodeCarrier
-from util import IdFactory, LoggingLevelRouter
+from request import OffsetTreePermissionRequest, OffsetTreeRequest
+from util import LoggingLevelRouter
 
 
 class OffsetTreeAuthorizationLoader(
-    TreeAuthorizationLoader[
-        OffsetTreePermissionRequest
-    ]
+    TreeAuthorizationLoader
 ):
     """
     Role:
@@ -57,7 +54,6 @@ class OffsetTreeAuthorizationLoader(
         """
         Args:
             vector_validator: Optional[VectorValidationService]
-            
         """
         super().__init__()
         self._vector_validator = vector_validator or VectorValidationService()
@@ -154,12 +150,12 @@ class OffsetTreeAuthorizationLoader(
             "transaction_id": values[1],
         }
         
-        # --- PROCESS_THE_ORIGIN_ATTRIBUTE. ---#
-        origin_validation = super().node_validator.concrete_extractor.execute(
-            candidate=applicant.origin,
+        # --- PROCESS_THE_ROOT_ATTRIBUTE. ---#
+        root_validation = super().vector_node_validator.concrete_extractor.execute(
+            candidate=applicant.root,
         )
-        # Handle the case that applicant.origin is unsafe.
-        if origin_validation.is_failure:
+        # Handle the case that applicant.root is unsafe.
+        if root_validation.is_failure:
             # Send an exception chain in the denial.
             return OffsetTreeDecision.denial(
                 exception=OffsetTreeAuthorizationLoaderException(
@@ -167,32 +163,72 @@ class OffsetTreeAuthorizationLoader(
                     cls_name=self.__class__.__name__,
                     msg=OffsetTreeAuthorizationLoaderException.MSG,
                     err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
-                    ex=origin_validation.exception,
+                    ex=root_validation.exception,
                 )
             )
-        # --- PROCESS_THE_DELTA_ATTRIBUTES. ---#
-        delta_validation = self._vector_validator.concrete_extractor.execute(
-            candidate=applicant.delta,
+        # --- PROCESS_BASIS_ATTRIBUTE. ---#
+        basis_validation = self.priming_validator.execute(
+            candidate=applicant.basis,
+            target_model=VectorBasis,
+            null_exception=VectorBasisNullException()
         )
-        # Handle the case that applicant.delta is unsafe.
-        if delta_validation.is_failure:
-            # Send an exception chain in the denial.
+        # Handle the case that the basis is broken.
+        if basis_validation.is_failure:
+            # Send the exception stack in the denial.
             return OffsetTreeDecision.denial(
                 exception=OffsetTreeAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
                     msg=OffsetTreeAuthorizationLoaderException.MSG,
                     err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
-                    ex=delta_validation.exception,
+                    ex=basis_validation.exception
                 )
             )
+        # --- Cast basis for additional processing. ---#
+        basis = cast(VectorBasis, basis_validation.payload)
+        
+        # Handle the case that applicant.basis is empty.
+        if basis.is_empty:
+            # Send the exception chain in the denial.
+            return OffsetTreeDecision.denial(
+                exception=OffsetTreeAuthorizationLoaderException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=OffsetTreeAuthorizationLoaderException.MSG,
+                    err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
+                    ex=EmptyVectorBasisException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=EmptyVectorBasisException.MSG,
+                        err_code=EmptyVectorBasisException.ERR_CODE,
+                    )
+                )
+            )
+        # --- PROCESS_BASIS_ITEMS. ---#    
+        vectors = []
+        for item in basis.items:
+            # Handle the case that either quantity is unsafe.
+            item_validation = self._vector_validator.concrete_extractor.execute(
+                candidate=item
+            )
+            if item_validation.is_failure:
+                # Send the exception chain in the denial.
+                return OffsetTreeDecision.denial(
+                    exception=OffsetTreeAuthorizationLoaderException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=OffsetTreeAuthorizationLoaderException.MSG,
+                        err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
+                        ex=item_validation.exception
+                    )
+                )
+            vectors.append(cast(Vector, item_validation.payload))
 
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        delta = cast(Vector, delta_validation.payload)
-        origin = cast(VectorNode, origin_validation.payload)
+        root = cast(VectorNode, root_validation.payload)
         
-        # Handle the case that the origin does not contain a Vector.
-        if origin.is_empty:
+        # Handle the case that the root does not contain a Vector.
+        if root.is_empty:
             # Send an exception chain in the denial.
             return OffsetTreeDecision.denial(
                 exception=OffsetTreeAuthorizationLoaderException(
@@ -211,8 +247,8 @@ class OffsetTreeAuthorizationLoader(
           
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = OffsetTreeRequest(
-            origin=origin,
-            delta=delta,
+            root=root,
+            basis=basis,
             id=id_table["transaction_id"],
         )
         permission_request = OffsetTreePermissionRequest(

@@ -12,13 +12,13 @@ version: 0.0.2
 # Packages
 from .blueprint import *
 from .carrier import *
+from .collection import *
 from .domain import *
 from .graph import *
 from .primitive import *
 from .query import *
 from .request import *
 from .search import *
-from .stack import *
 
 # Modules
 from .exception import EmptyItemException

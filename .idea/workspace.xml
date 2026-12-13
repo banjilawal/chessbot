@@ -5,91 +5,94 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/axis/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/axis/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/domain/struct/node/vector/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/arena/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/arena/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/attack/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/attack/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/board/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/board/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/coord/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/coord/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/game/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/game/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/maneuver/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/maneuver/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/path/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/path/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/player/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/player/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/square/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/square/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/team/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/team/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/token/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/token/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/vector/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/basis/vector/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/arena/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/arena/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/attack/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/attack/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/board/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/board/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/coord/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/coord/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/game/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/game/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/maneuver/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/maneuver/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/path/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/path/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/player/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/player/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/square/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/square/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/team/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/team/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/token/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/token/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/vector/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/chain/vector/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/arena/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/arena/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/attack/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/attack/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/board/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/board/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/coord/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/coord/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/game/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/game/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/maneuver/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/maneuver/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/path/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/path/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/player/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/player/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/square/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/square/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/team/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/team/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/token/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/token/exception.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/vector/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/err/capacity/empty/collection/stack/vector/exception.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/addition/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/addition/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/distance/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/distance/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/product/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/vector/product/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/addition/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/addition/permitter.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/distance/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/distance/permitter.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/multiplication/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/multiplication/permitter.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/permitter.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/axis/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/axis/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/quadrant/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/projection/quadrant/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axis/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axis/loader.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/quadrant/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/quadrant/loader.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/addition/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/addition/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/addition/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/addition/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/distance/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/distance/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/distance/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/distance/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/product/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/product/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/product/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/vector/product/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/insertion/append/vector/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/insertion/append/vector/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/insertion/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/insertion/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/insertion/push/account/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/insertion/push/account/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/crud/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/crud/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/maneuver/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/maneuver/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/promotion/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/promotion/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controller/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/computation/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controller/computation/vector/controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/computation/vector/controller.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/computation/vector/addition/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/addition/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/computation/vector/distance/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/distance/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/computation/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/authorization/computation/vector/product/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/vector/product/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/bootstrap/authorization/computation/vector/addition/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/bootstrap/authorization/computation/vector/addition/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/bootstrap/authorization/computation/vector/distance/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/bootstrap/authorization/computation/vector/distance/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/bootstrap/authorization/computation/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/bootstrap/authorization/computation/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/bootstrap/authorization/computation/vector/product/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/bootstrap/authorization/computation/vector/product/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/capacity/empty/domain/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/capacity/empty/domain/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/capacity/empty/domain/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/capacity/empty/domain/struct/node/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/capacity/empty/domain/struct/node/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/capacity/empty/domain/struct/node/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/permission/computation/vector/addition/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/permission/computation/vector/addition/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/permission/computation/vector/distance/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/permission/computation/vector/distance/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/permission/computation/vector/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/permission/computation/vector/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/err/null/request/permission/computation/vector/product/exception.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/null/request/permission/computation/vector/product/exception.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/addition/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/addition/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/distance/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/distance/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/multiplication/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/multiplication/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/addition/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/addition/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/distance/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/distance/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/product/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/product/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/projection/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/projection/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/tree/offset/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/tree/offset/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/vector/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/vector/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/vector/distance/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/vector/distance/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/vector/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/vector/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/projection/axis/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/vector/add/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/vector/add/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/vector/distance/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/vector/distance/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/vector/product/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/vector/product/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/vector/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/vector/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/vector/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/vector/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/vector/distance/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/vector/distance/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/addition/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/addition/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/distance/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/distance/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/multiplication/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/multiplication/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/offset/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/offset/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/collection/traversable/tree/collection.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/collection/traversable/tree/collection.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/capacity/empty/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/capacity/empty/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/pawn/generator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/generator/pawn/generator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/tree/offset/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/tree/offset/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/transaction/computation/tree/offset/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/transaction/computation/tree/offset/request.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -136,59 +139,59 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000000006342" />
-      <entry key="S5" value="1.0000139519933384" />
-      <entry key="S10" value="1.004848021486519" />
-      <entry key="S30" value="1.3680043140199578" />
-      <entry key="S60" value="2.3515931027055617" />
-      <entry key="M2" value="3.9253133505835356" />
-      <entry key="M5" value="7.721581832006464" />
-      <entry key="M10" value="12.668953887836986" />
-      <entry key="M15" value="15.812478704707111" />
-      <entry key="M30" value="23.117151119740754" />
-      <entry key="H1" value="44.1409426971805" />
-      <entry key="H2" value="94.49142683776506" />
-      <entry key="H4" value="196.81459932142315" />
-      <entry key="D1" value="2027.2152561841694" />
-      <entry key="W1" value="23447.7600988504" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000000004" />
+      <entry key="S30" value="1.0000223748026147" />
+      <entry key="S60" value="1.0108306034384393" />
+      <entry key="M2" value="1.2857476579475153" />
+      <entry key="M5" value="4.2888534075734634" />
+      <entry key="M10" value="10.970420635546342" />
+      <entry key="M15" value="16.837394824274174" />
+      <entry key="M30" value="36.39630732205247" />
+      <entry key="H1" value="88.74378129228532" />
+      <entry key="H2" value="183.5587747153023" />
+      <entry key="H4" value="326.29184026504777" />
+      <entry key="D1" value="2144.3431206261353" />
+      <entry key="W1" value="23468.847983678545" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="5.5813234269324996E-247" />
-      <entry key="S2" value="3.685329663702425E-62" />
-      <entry key="S5" value="3.926848018383044E-25" />
-      <entry key="S10" value="8.814930104866722E-13" />
-      <entry key="S30" value="1.5202259741189857E-4" />
-      <entry key="S60" value="0.0174886379765184" />
-      <entry key="M2" value="0.20144338199637835" />
-      <entry key="M5" value="1.1994074261657601" />
-      <entry key="M10" value="2.548161674578797" />
-      <entry key="M15" value="3.354545918360491" />
-      <entry key="M30" value="4.555094175506553" />
-      <entry key="H1" value="5.818843926433361" />
-      <entry key="H2" value="7.533326293872956" />
-      <entry key="H4" value="11.490522025520136" />
-      <entry key="D1" value="108.37812625938795" />
-      <entry key="W1" value="798.3800494647335" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="5.49050197346895E-110" />
+      <entry key="S5" value="3.348064198973503E-44" />
+      <entry key="S10" value="3.0839167377732054E-22" />
+      <entry key="S30" value="1.396380628906974E-7" />
+      <entry key="S60" value="6.467539637641426E-4" />
+      <entry key="M2" value="0.04424760518917215" />
+      <entry key="M5" value="0.5881254316754406" />
+      <entry key="M10" value="1.4750136187669365" />
+      <entry key="M15" value="2.056215423935415" />
+      <entry key="M30" value="3.3051146981204105" />
+      <entry key="H1" value="5.883800077059711" />
+      <entry key="H2" value="10.173700652286144" />
+      <entry key="H4" value="16.315510206674862" />
+      <entry key="D1" value="111.52783434113348" />
+      <entry key="W1" value="801.2603260848277" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9460576467255959" />
-      <entry key="MS500" value="0.9889709163809315" />
-      <entry key="S2" value="0.9972312513521518" />
-      <entry key="S5" value="0.9988981003457895" />
-      <entry key="S10" value="1.0030281124639928" />
-      <entry key="S30" value="1.3438693889554896" />
-      <entry key="S60" value="2.329118749624109" />
-      <entry key="M2" value="4.085152238062909" />
-      <entry key="M5" value="8.887408175000997" />
-      <entry key="M10" value="15.191340930142069" />
-      <entry key="M15" value="19.14606360923918" />
-      <entry key="M30" value="27.655195010806192" />
-      <entry key="H1" value="49.94051498557175" />
-      <entry key="H2" value="102.00545723471352" />
-      <entry key="H4" value="208.28880505106295" />
-      <entry key="D1" value="2135.5758737266983" />
-      <entry key="W1" value="24246.12134508743" />
+      <entry key="MS100" value="0.9526379980439373" />
+      <entry key="MS500" value="0.9903428719330246" />
+      <entry key="S2" value="0.9975769252644544" />
+      <entry key="S5" value="0.9990300646389034" />
+      <entry key="S10" value="0.9995149146655613" />
+      <entry key="S30" value="0.9998607786967008" />
+      <entry key="S60" value="1.0113713900520598" />
+      <entry key="M2" value="1.3286226893182222" />
+      <entry key="M5" value="4.865006704189603" />
+      <entry key="M10" value="12.425027635711826" />
+      <entry key="M15" value="18.871335215865603" />
+      <entry key="M30" value="39.67703504837331" />
+      <entry key="H1" value="94.60055303796582" />
+      <entry key="H2" value="193.70572203650252" />
+      <entry key="H4" value="342.58464401126474" />
+      <entry key="D1" value="2255.8521362648185" />
+      <entry key="W1" value="24270.08932471266" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -224,7 +227,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/bootstrap/authorization/computation",
+    "last_opened_file_path": "C:/Users/banji/PycharmProjects/chessbot/src/err/capacity/empty/collection",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -239,11 +242,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\capacity\empty\collection" />
+      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\capacity\empty" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\capacity\empty\domain\struct\node\vector" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation\projection" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\null\request\transaction\computation\projection" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\null\request\transaction\computation" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation\tree" />
@@ -1071,7 +1074,7 @@
       <workItem from="1796666630451" duration="113771000" />
       <workItem from="1796837372724" duration="40695000" />
       <workItem from="1796913606436" duration="62780000" />
-      <workItem from="1797015157772" duration="73005000" />
+      <workItem from="1797015157772" duration="80466000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />

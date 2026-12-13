@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Generic, TypeVar
+from typing import Generic, List, Optional, TypeVar
 
 from collection import DataStruct, NodeChain
 from domain import Node
@@ -43,6 +43,7 @@ class NodeTree(DataStruct[T], ABC, Generic[T]):
             root: T
             branches: Optional[List[NodeChain[T]]]
         """
+        super().__init__()
         self._root = root
         self._branches = branches or []
         
@@ -55,12 +56,12 @@ class NodeTree(DataStruct[T], ABC, Generic[T]):
         return self._branches
     
     @property
-    def is_headless(self) -> bool:
-        return self.root.is_empty
+    def is_consistent(self) -> bool:
+        return not self.has_inconsistency
     
     @property
-    def is_not_headless(self) -> bool:
-        return not self.is_headless
+    def has_inconsistency(self) -> bool:
+        return self.root.is_empty
     
     @property
     def is_empty(self) -> bool:
@@ -72,7 +73,7 @@ class NodeTree(DataStruct[T], ABC, Generic[T]):
     
     @property
     def size(self) -> int:
-        if self.is_headless:
+        if self.has_inconsistency:
             return self.number_of_branches
         return self.number_of_branches + 1
 

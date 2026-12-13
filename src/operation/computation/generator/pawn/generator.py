@@ -83,6 +83,6 @@ class PawnTreeRequestGenerator(
     def tree_request(self) -> OffsetTreeRequest:
         return  OffsetTreeRequest(
                 root=self.root,
-                offsets = self.basis,
+                basis= self.basis,
                 id=IdFactory.next_id(class_name="Request"),
         )

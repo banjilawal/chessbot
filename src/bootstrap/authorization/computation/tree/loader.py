@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import Any, Optional, cast
 
 from artifcat import TreeDecision
 from bootstrap import ComputationAuthorizationLoader
@@ -41,17 +41,21 @@ class TreeAuthorizationLoader(
     Super Class:
         TreeAuthorizationLoader
     """
-    _node_validator: VectorNodeValidationService
+    _vector_node_validator: VectorNodeValidationService
     
     def __init__(
             self,
-            node_validator: Optional[VectorNodeValidationService]| None = None,
+            vector_node_validator: Optional[VectorNodeValidationService] | None = None,
     ):
         """
         Args:
         """
         super().__init__()
-        _node_validator = node_validator
+        self._vector_node_validator = vector_node_validator or VectorNodeValidationService()
+        
+    @property
+    def vector_node_validator(self) -> VectorNodeValidationService:
+        return self._vector_node_validator
 
     
     @LoggingLevelRouter.monitor
@@ -146,7 +150,7 @@ class TreeAuthorizationLoader(
         }
         
         # --- PROCESS_THE_ROOT_ATTRIBUTE. ---#
-        root_validation = self._node_validator.concrete_extractor.execute(
+        root_validation = self._vector_node_validator.concrete_extractor.execute(
             candidate=applicant.root,
         )
         # Handle the case that applicant.root is unsafe.
@@ -181,6 +185,8 @@ class TreeAuthorizationLoader(
                     )
                 )
             )
+        
+        
           
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = TreeRequest(

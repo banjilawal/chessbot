@@ -30,26 +30,26 @@ class OffsetTreeRequest(TreeRequest[VectorBasis]):
      Super Class:
         TreeRequest
      """
-    _offsets: VectorBasis
+    _basis: VectorBasis
     
     def __init__(
             self,
             id: int,
             root: VectorNode,
-            offsets: VectorBasis,
+            basis: VectorBasis,
     ):
         """
         Args:
             id: int
             root: VectorNode
-            offset: VectorBasis
+            basis: VectorBasis
         """
         super().__init__(id=id, root=root)
-        self._offsets= offsets
+        self._basis = basis
         
     @property
-    def offsets(self) -> VectorBasis:
-        return self._offsets
+    def basis(self) -> VectorBasis:
+        return self._basis
     
     def __eq__(self, other):
         if other is self: return True

@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from collection import VectorBasis
 from domain import Offset, VectorNode
-from request import OffsetTreeRequest, TreePermissionRequest
+from request import ComputationPermissionRequest, OffsetTreeRequest
 from util import IdFactory
 
 
 class OffsetTreePermissionRequest(
-    TreePermissionRequest[
+    ComputationPermissionRequest[
         OffsetTreeRequest
     ]
 ):
@@ -29,12 +29,12 @@ class OffsetTreePermissionRequest(
 
      Attributes:
         id: int
-        authorization_applicant: T
+        authorization_applicant: OffsetTreeRequest
 
      Provides:
 
      Super Class:
-        TreePermissionRequest
+        ComputationPermissionRequest
      """
     
     def __init__(
@@ -65,7 +65,7 @@ class OffsetTreePermissionRequest(
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
                 root=root,
-                offsets=offsets,
+                basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
             ),
             id=IdFactory.next_id(class_name="PermissionRequest")
@@ -80,7 +80,7 @@ class OffsetTreePermissionRequest(
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
                 root=root,
-                offsets=offsets,
+                basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
             ),
             id=IdFactory.next_id(class_name="PermissionRequest")
@@ -95,7 +95,7 @@ class OffsetTreePermissionRequest(
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
                 root=root,
-                offsets=offsets,
+                basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
             ),
             id=IdFactory.next_id(class_name="PermissionRequest")
@@ -110,7 +110,7 @@ class OffsetTreePermissionRequest(
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
                 root=root,
-                offsets=offsets,
+                basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
             ),
             id=IdFactory.next_id(class_name="PermissionRequest")
