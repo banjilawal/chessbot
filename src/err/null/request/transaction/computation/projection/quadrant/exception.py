@@ -1,7 +1,8 @@
-# src/err/null/request/transaction/computation/projection/quadrant/exception.py
+# src/err/null/request/transaction/computation/projection/addition/exception.py
 
 """
-Module: err.null.request.transaction.computation.projection.quadrant.execption
+Module: err.null.request.transaction.computation.projection.addition.exception
+Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
 """
@@ -10,16 +11,15 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-
 from artifcat import MethodResultType
 from err import ProjectionRequestNullException
 
 __all__ = [
-    # ======================# QUADRANT_ADDTION_REQUEST_NULL_ERROR #======================#
+    # ======================# QUADRANT_PROJECTION_REQUEST_NULL_ERROR #======================#
     "QuadrantProjectionRequestNullException",
 ]
 
-# ======================# QUADRANT_ADDTION_REQUEST_NULL_ERROR #======================#
+# ======================# QUADRANT_PROJECTION_REQUEST_NULL_ERROR #======================#
 class QuadrantProjectionRequestNullException(
     ProjectionRequestNullException
 ):
@@ -28,7 +28,7 @@ class QuadrantProjectionRequestNullException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an QuadrantProjectionRequest is null.
+        1.  Indicating that a QuadrantProjectionRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -46,7 +46,7 @@ class QuadrantProjectionRequestNullException(
         ProjectionRequestNullException
     """
     MSG = "QuadrantProjectionRequest cannot be null."
-    ERR_CODE = "QUADRANT_ADDTION_REQUEST__NULL_ERROR"
+    ERR_CODE = "QUADRANT_PROJECTION_REQUEST_NULL_ERROR"
     
     def __init__(
             self,

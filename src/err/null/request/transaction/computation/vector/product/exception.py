@@ -1,7 +1,8 @@
-# src/err/null/request/transaction/computation/projection/axis/exception.py
+# src/err/null/request/transaction/computation/vector/product/exception.py
 
 """
-Module: err.null.request.transaction.computation.projection.axis.execption
+Module: err.null.request.transaction.computation.vector.product.exception
+Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
 """
@@ -10,25 +11,24 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-
 from artifcat import MethodResultType
-from err import ProjectionRequestNullException
+from err import VectorRequestNullException
 
 __all__ = [
-    # ======================# AXIS_ADDTION_REQUEST_NULL_ERROR #======================#
-    "AxisProjectionRequestNullException",
+    # ======================# SCALAR_PRODUCT_REQUEST_NULL_ERROR #======================#
+    "ScalarProductRequestNullException",
 ]
 
-# ======================# AXIS_ADDTION_REQUEST_NULL_ERROR #======================#
-class AxisProjectionRequestNullException(
-    ProjectionRequestNullException
+# ======================# SCALAR_PRODUCT_REQUEST_NULL_ERROR #======================#
+class ScalarProductRequestNullException(
+    VectorRequestNullException
 ):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an AxisProjectionRequest is null.
+        1.  Indicating that a ScalarProductRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -43,10 +43,10 @@ class AxisProjectionRequestNullException(
     Provides:
 
     Super Class:
-        ProjectionRequestNullException
+        VectorRequestNullException
     """
-    MSG = "AxisProjectionRequest cannot be null."
-    ERR_CODE = "AXIS_ADDTION_REQUEST__NULL_ERROR"
+    MSG = "ScalarProductRequest cannot be null."
+    ERR_CODE = "SCALAR_PRODUCT_REQUEST_NULL_ERROR"
     
     def __init__(
             self,

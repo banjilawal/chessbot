@@ -1,7 +1,7 @@
-# src/err/null/request/transaction/computation/addition/exception.py
+# src/err/null/request/transaction/tree/tree/offset/exception.py
 
 """
-Module: err.null.request.transaction.computation.addition.exception
+Module: err.null.request.transaction.tree.tree.offset.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -12,23 +12,23 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from artifcat import MethodResultType
-from err import ComputationRequestNullException
+from err import TreeRequestNullException
 
 __all__ = [
-    # ======================# VECTOR_ADDITION_REQUEST_NULL_ERROR #======================#
-    "VectorAdditionRequestNullException",
+    # ======================# OFFSET_TREE_REQUEST_NULL_ERROR #======================#
+    "OffsetTreeRequestNullException",
 ]
 
-# ======================# VECTOR_ADDITION_REQUEST_NULL_ERROR #======================#
-class VectorAdditionRequestNullException(
-    ComputationRequestNullException
+# ======================# OFFSET_TREE_REQUEST_NULL_ERROR #======================#
+class OffsetTreeRequestNullException(
+    TreeRequestNullException
 ):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that a VectorAdditionRequest is null.
+        1.  Indicating that a OffsetTreeRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -43,10 +43,10 @@ class VectorAdditionRequestNullException(
     Provides:
 
     Super Class:
-        ComputationRequestNullException
+        TreeRequestNullException
     """
-    MSG = "VectorAdditionRequest cannot be null."
-    ERR_CODE = "VECTOR_ADDITION_REQUEST_NULL_ERROR"
+    MSG = "OffsetTreeRequest cannot be null."
+    ERR_CODE = "OFFSET_TREE_REQUEST_NULL_ERROR"
     
     def __init__(
             self,

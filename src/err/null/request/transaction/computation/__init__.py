@@ -10,9 +10,10 @@ version: 0.0.2
 # ============ ERR.NULL.REQUEST.TRANSACTION.COMPUTATION PACKAGE ===========#
 
 # Packages
-from .addition import *
-from .product import *
 from .projection import *
+from .sequence import *
+from .tree import *
+from .vector import *
 
 # Modules
 from .exception import ComputationRequestNullException

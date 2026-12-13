@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+
 from artifcat import MethodResultType
 from err import ComputationRequestNullException
 
@@ -20,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# PROJECTION_REQUEST_NULL_ERROR #======================#
-class ProjectionRequestNullException(ComputationRequestNullException):
+class ProjectionRequestNullException(
+    ComputationRequestNullException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an ProjectionRequest is null.
+        1.  Indicating that a ProjectionRequest is null.
 
     Attributes:
             msg: Optional[str]

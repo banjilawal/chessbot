@@ -1,7 +1,7 @@
-# src/err/null/request/transaction/computation/product/exception.py
+# src/err/null/request/transaction/computation/sequence/exception.py
 
 """
-Module: err.null.request.transaction.computation.product.exception
+Module: err.null.request.transaction.computation.sequence.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,16 +11,17 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+
 from artifcat import MethodResultType
-from err import ComputationRequestNullException
+from err import ComputationRequestNullException, TransactionRequestNullException
 
 __all__ = [
-    # ======================# SCALAR_PRODUCT_REQUEST_NULL_ERROR #======================#
-    "ScalarProductRequestNullException",
+    # ======================# SEQUENCE_REQUEST_NULL_ERROR #======================#
+    "SequenceRequestNullException",
 ]
 
-# ======================# SCALAR_PRODUCT_REQUEST_NULL_ERROR #======================#
-class ScalarProductRequestNullException(
+# ======================# SEQUENCE_REQUEST_NULL_ERROR #======================#
+class SequenceRequestNullException(
     ComputationRequestNullException
 ):
     """
@@ -28,7 +29,7 @@ class ScalarProductRequestNullException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that a ScalarProductRequest is null.
+        1.  Indicating that a SequenceRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -43,10 +44,10 @@ class ScalarProductRequestNullException(
     Provides:
 
     Super Class:
-        ComputationRequestNullException
+        TransactionRequestNullException
     """
-    MSG = "ScalarProductRequest cannot be null."
-    ERR_CODE = "SCALAR_PRODUCT_REQUEST_NULL_ERROR"
+    MSG = "ComputationRequest cannot be null."
+    ERR_CODE = "SEQUENCE_REQUEST_NULL_ERROR"
     
     def __init__(
             self,
