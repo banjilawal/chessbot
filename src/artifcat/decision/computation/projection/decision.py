@@ -13,10 +13,10 @@ from abc import ABC
 from typing import Generic, Optional, Self, TypeVar
 
 from artifcat import ComputationDecision, Permission
-from request import ProjectionPermissionRequest, ProjectionRequest
+from request import ProjectionPermissionRequest, ProjectionRequestCapsule
 
 P = TypeVar("P", bound="ProjectionPermissionRequest")
-T = TypeVar("T", bound="ProjectionRequest")
+T = TypeVar("T", bound="ProjectionRequestCapsule")
 
 
 class ProjectionDecision(ComputationDecision[P, T], ABC, Generic[P, T]):

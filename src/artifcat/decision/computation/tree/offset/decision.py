@@ -15,12 +15,7 @@ from artifcat import Permission, TreeDecision
 from request import OffsetTreePermissionRequest, OffsetTreeRequest
 
 
-class OffsetTreeDecision(
-    TreeDecision[
-        OffsetTreePermissionRequest,
-        OffsetTreeRequest
-    ]
-):
+class OffsetTreeDecision(TreeDecision):
     """
     Role:
         - Permission Reporting

@@ -13,10 +13,10 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar
 
 from artifcat import ComputationDecision, Permission
-from request import VectorPermissionRequest, VectorRequest
+from request import VectorPermissionRequest, VectorRequestCapsule
 
 P = TypeVar("P", bound="VectorPermissionRequest")
-T = TypeVar("T", bound="VectorRequest")
+T = TypeVar("T", bound="VectorRequestCapsule")
 
 
 class VectorDecision(ComputationDecision[P, T], ABC, Generic[P, T]):

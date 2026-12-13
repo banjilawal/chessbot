@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import AxisTerminus, Vector
-from surface import Axis
+from space import Axis
 
 
 class WestAxis(Axis):

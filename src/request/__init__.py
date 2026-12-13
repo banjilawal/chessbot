@@ -11,6 +11,7 @@ version: 0.0.2
 # =========== REQUEST PACKAGE ===========#
 
 # Packages
+from .capsule import *
 from .fabrication import *
 from .permission import *
 from .transaction import *

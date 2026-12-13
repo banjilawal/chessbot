@@ -13,7 +13,7 @@ from typing import Optional, Tuple, cast
 
 from domain import AxisDelta, AxisTerminus, QuadrantTerminus, QuadrantStepFunction, Queen, VectorNode
 from operation import AxisProjector, QuadrantProjector, SequenceTreeRequestGenerator
-from request import AxisProjectionRequest, QuadrantProjectionRequest, SequenceRequest
+from request import AxisProjectionRequest, QuadrantProjectionRequest, SequenceRequestCapsule
 from util import IdFactory
 
 
@@ -68,8 +68,8 @@ class QueenTreeRequestGenerator(
         return self._quadrant_step_function
     
     @property
-    def east_sequence_request(self) -> SequenceRequest:
-        return SequenceRequest(
+    def east_sequence_request(self) -> SequenceRequestCapsule:
+        return SequenceRequestCapsule(
             step_function=self.axis_step_function,
             terminus=AxisTerminus.EAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -82,8 +82,8 @@ class QueenTreeRequestGenerator(
 
     
     @property
-    def north_sequence_request(self) -> SequenceRequest:
-        return SequenceRequest(
+    def north_sequence_request(self) -> SequenceRequestCapsule:
+        return SequenceRequestCapsule(
             step_function=self.axis_step_function,
             terminus=AxisTerminus.NORTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -96,8 +96,8 @@ class QueenTreeRequestGenerator(
 
     
     @property
-    def west_sequence_request(self) -> SequenceRequest:
-        return SequenceRequest(
+    def west_sequence_request(self) -> SequenceRequestCapsule:
+        return SequenceRequestCapsule(
             step_function=self.axis_step_function,
             terminus=AxisTerminus.WEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -110,8 +110,8 @@ class QueenTreeRequestGenerator(
 
     
     @property
-    def south_sequence_request(self) -> SequenceRequest:
-        return SequenceRequest(
+    def south_sequence_request(self) -> SequenceRequestCapsule:
+        return SequenceRequestCapsule(
             step_function=self.axis_step_function,
             terminus=AxisTerminus.SOUTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -124,8 +124,8 @@ class QueenTreeRequestGenerator(
 
     
     @property
-    def northeast_sequence_request(self) -> SequenceRequest:
-        return SequenceRequest(
+    def northeast_sequence_request(self) -> SequenceRequestCapsule:
+        return SequenceRequestCapsule(
             step_function=self._quadrant_step_function,
             terminus=QuadrantTerminus.NORTHEAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -139,8 +139,8 @@ class QueenTreeRequestGenerator(
 
     
     @property
-    def northwest_sequence_request(self) -> SequenceRequest:
-        return SequenceRequest(
+    def northwest_sequence_request(self) -> SequenceRequestCapsule:
+        return SequenceRequestCapsule(
             step_function=self._quadrant_step_function,
             terminus=QuadrantTerminus.NORTHWEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -154,8 +154,8 @@ class QueenTreeRequestGenerator(
 
     
     @property
-    def southeast_sequence_request(self) -> SequenceRequest:
-        return SequenceRequest(
+    def southeast_sequence_request(self) -> SequenceRequestCapsule:
+        return SequenceRequestCapsule(
             step_function=self._quadrant_step_function,
             terminus=QuadrantTerminus.SOUTHEAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -169,8 +169,8 @@ class QueenTreeRequestGenerator(
 
     
     @property
-    def southwest_sequence_request(self) -> SequenceRequest:
-        return SequenceRequest(
+    def southwest_sequence_request(self) -> SequenceRequestCapsule:
+        return SequenceRequestCapsule(
             step_function=self._quadrant_step_function,
             terminus=QuadrantTerminus.SOUTHWEST.vector,
             projection_request=QuadrantProjectionRequest(
@@ -183,7 +183,7 @@ class QueenTreeRequestGenerator(
 
     
     @property
-    def sequence_requests(self) -> Tuple[SequenceRequest]:
+    def sequence_requests(self) -> Tuple[SequenceRequestCapsule]:
         return Tuple(
             [
                 self.east_sequence_request,

@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import SequenceDecision
 from authorization import SequencePermitter
-from request import SequencePermissionRequest, SequenceRequest
+from request import SequencePermissionRequest, SequenceRequestCapsule
 from transit import ComputationPermissionDispatcher
 from util import LoggingLevelRouter
 

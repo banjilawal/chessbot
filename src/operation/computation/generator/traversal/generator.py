@@ -14,7 +14,7 @@ from typing import Generic, Tuple, TypeVar
 
 from domain import TraversalRank, VectorNode
 from operation import TreeRequestGenerator, SpaceProjector
-from request import SequenceRequest, SequenceTreeRequest
+from request import SequenceRequestCapsule, SequenceTreeRequest
 from util import IdFactory
 
 T = TypeVar("T", bound="TraversalRank")
@@ -61,7 +61,7 @@ class SequenceTreeRequestGenerator(
     
     @property
     @abstractmethod
-    def sequence_requests(self) -> Tuple[SequenceRequest]:
+    def sequence_requests(self) -> Tuple[SequenceRequestCapsule]:
         pass
     
     @property

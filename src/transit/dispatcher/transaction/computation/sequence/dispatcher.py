@@ -14,13 +14,13 @@ from typing import Optional, cast
 from artifcat import ComputationResult
 from collection import VectorNodeChain
 from operation import Sequencer
-from request import SequenceRequest
+from request import SequenceRequestCapsule
 from transit import ComputationDispatcher
 from util import LoggingLevelRouter
 
 
 
-class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
+class SequenceDispatcher(ComputationDispatcher[SequenceRequestCapsule]):
     """
     Role
         -   Performance Management
@@ -50,16 +50,16 @@ class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
     
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: SequenceRequest) -> ComputationResult:
+    def execute(self, request: SequenceRequestCapsule) -> ComputationResult:
         """
-        Send SequenceComputationRequest to a worker.
+        Send SequenceRequest to a worker.
 
         Action:
             1.  Send an exception chain in the ComputationResult if the worker fails.
             2.  If the computation result is empy send a ComputationResult.empty otherwise, send
                 the success result.
         Args:
-            request: SequenceComputationRequest
+            request: SequenceRequest
         Result:
             ComputationResult[List[Sequence]]
         Raises:

@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import AccountPushDecision
+from artifcat import AccountPushDecision, AccountPusherDecision
 from bootstrap import PushAuthorizationLoader
 from collection import AccountStack
 from domain import Account
 from err import (
     AccountPushAuthorizationLoaderException, AccountPushPermissionRequestNullException,
-    AccountPushRequestNullException, AccountStackNullException
+    AccountPushRequestNullException, AccountStackNullException, AccountPusherAuthorizationLoaderException
 )
 from microservice import AccountValidationService
 from request import AccountPushPermissionRequest, AccountPushRequest
@@ -99,10 +99,8 @@ class AccountPushAuthorizationLoader(
                 )
             )
         # --- Cast the candidate to a permission_form for additional processing. ---#
-        permission_form = cast(
-            AccountPushPermissionRequest,
-            priming.payload,
-        )
+        permission_form = cast(AccountPushPermissionRequest, priming.payload)
+        
         # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant,
@@ -171,8 +169,8 @@ class AccountPushAuthorizationLoader(
         # Handle the case that applicant.item is unsafe.
         if item_validation.is_failure:
             # Send an exception chain in the denial.
-            return ScalarProductDecision.denial(
-                exception=ScalarProductAuthorizationLoaderException(
+            return AccountPusherDecision.denial(
+                exception=AccountPusherAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
                     msg=AccountPushAuthorizationLoaderException.MSG,

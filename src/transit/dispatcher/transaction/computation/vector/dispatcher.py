@@ -13,11 +13,11 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
-from request import VectorRequest
+from request import VectorRequestCapsule
 from transit import ComputationDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorRequest")
+T = TypeVar("T", bound="VectorRequestCapsule")
 
 class VectorDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     """

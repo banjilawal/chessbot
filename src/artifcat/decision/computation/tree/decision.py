@@ -13,10 +13,10 @@ from abc import ABC
 from typing import Generic, Optional, Self, TypeVar
 
 from artifcat import ComputationDecision, Permission
-from request import TreePermissionRequest, TreeRequest
+from request import TreePermissionRequest, TreeRequestCapsule
 
 P = TypeVar("P", bound="TreePermissionRequest")
-T = TypeVar("T", bound="TreeRequest")
+T = TypeVar("T", bound="TreeRequestCapsule")
 
 
 class TreeDecision(ComputationDecision[P, T], ABC, Generic[P, T]):

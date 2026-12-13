@@ -16,10 +16,10 @@ from artifcat import ComputationResult
 from controller import VectorController
 from fabrication import VectorBuilder
 from operation import Computer
-from request import ProjectionRequest
+from request import ProjectionRequestCapsule
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="ProjectionRequest")
+T = TypeVar("T", bound="ProjectionRequestCapsule")
 
 class SpaceProjector(Computer[T], Generic[T]):
     """

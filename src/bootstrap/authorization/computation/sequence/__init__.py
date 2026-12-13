@@ -14,4 +14,4 @@ from .axis import *
 from .quadrant import *
 
 # Modules
-from .loader import SequenceComputationAuthorizationLoader
+from .loader import SequenceAuthorizationLoader

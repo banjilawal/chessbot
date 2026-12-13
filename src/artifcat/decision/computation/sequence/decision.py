@@ -12,11 +12,13 @@ from __future__ import annotations
 from typing import Optional
 
 from artifcat import ComputationDecision, Permission
-from request import SequencePermissionRequest, SequenceRequest
+from request import SequencePermissionRequest, SequenceRequestCapsule
 
 
-class SequenceComputationDecision(
-    ComputationDecision[SequencePermissionRequest, SequenceRequest]
+class SequenceDecision(
+    ComputationDecision[
+        SequencePermissionRequest, SequenceRequestCapsule
+    ]
 ):
     """
     Role:
@@ -37,7 +39,7 @@ class SequenceComputationDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            transaction_request: Optional[SequenceRequest] | None = None,
+            transaction_request: Optional[SequenceRequestCapsule] | None = None,
             permission_request: Optional[SequencePermissionRequest] | None = None,
     ):
         """
@@ -55,7 +57,7 @@ class SequenceComputationDecision(
         )
     
     @property
-    def transaction_request(self) -> Optional[SequenceRequest]:
+    def transaction_request(self) -> Optional[SequenceRequestCapsule]:
         return super().transaction_request
     
     @property
