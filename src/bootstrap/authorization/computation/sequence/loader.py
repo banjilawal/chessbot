@@ -13,6 +13,7 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from bootstrap import ComputationAuthorizationLoader
+from microservice import VectorNodeValidationService, VectorValidationService
 from request import SequencePermissionRequest
 
 T = TypeVar("T", bound="SequencePermissionRequest")
@@ -36,32 +37,24 @@ class SequenceAuthorizationLoader(
         -   def execute(candidate: Any) -> SequenceDecision
 
     Super Class:
-        SequenceAuthorizationLoader
+        ComputationAuthorizationLoader
     """
+    _vector_node_validator: VectorNodeValidationService
     _vector_validator: VectorValidationService
-    _axis_projection_authorizer: AxisProjectionAuthorizationLoader
-    _quadrant_projection_authorizer: QuadrantProjectionAuthorizationLoader
     
     def __init__(
             self,
             vector_validator: Optional[VectorValidationService] | None = None,
-            axis_projection_authorizer: Optional[AxisProjectionAuthorizationLoader] | None = None,
-            quadrant_projection_authorizer: Optional[QuadrantProjectionAuthorizationLoader] | None = None,
+            vector_node_validator: Optional[VectorNodeValidationService] | None = None,
     ):
         """
         Args:
             vector_validator: Optional[VectorValidationService]
-            axis_projection_authorizer: Optional[AxisProjectionAuthorizationLoader]
-            quadrant_projection_authorizer: Optional[QuadrantProjectionAuthorizationLoader]        
+            vector_node_validator: Optional[VectorNodeValidationService]
         """
         super().__init__()
         self._vector_validator = vector_validator or VectorValidationService()
-        self._axis_projection_authorizer = (
-                axis_projection_authorizer or AxisProjectionAuthorizationLoader()
-        )
-        self._quadrant_projection_authorizer = (
-                quadrant_projection_authorizer or QuadrantProjectionAuthorizationLoader()
-        )
+        self._vector_node_validator = vector_node_validator or VectorNodeValidationService()
     
 
     @LoggingLevelRouter.monitor

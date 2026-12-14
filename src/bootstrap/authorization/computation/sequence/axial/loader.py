@@ -10,11 +10,10 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Any, Generic, Optional, TypeVar
+from typing import Any, Generic, TypeVar
 
 from artifcat import AxialSequenceDecision
 from bootstrap import SequenceAuthorizationLoader
-from request import AxialSequencePermissionRequest
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="AxialSequencePermissionRequest")
@@ -40,30 +39,13 @@ class AxialSequenceAuthorizationLoader(
     Super Class:
         SequenceAuthorizationLoader
     """
-    _vector_validator: VectorValidationService
-    _axis_projection_authorizer: AxisProjectionAuthorizationLoader
-    _quadrant_projection_authorizer: QuadrantProjectionAuthorizationLoader
     
-    def __init__(
-            self,
-            vector_validator: Optional[VectorValidationService] | None = None,
-            axis_projection_authorizer: Optional[AxisProjectionAuthorizationLoader] | None = None,
-            quadrant_projection_authorizer: Optional[QuadrantProjectionAuthorizationLoader] | None = None,
-    ):
+    def __init__(self):
         """
         Args:
-            vector_validator: Optional[VectorValidationService]
-            axis_projection_authorizer: Optional[AxisProjectionAuthorizationLoader]
-            quadrant_projection_authorizer: Optional[QuadrantProjectionAuthorizationLoader]        
         """
         super().__init__()
-        self._vector_validator = vector_validator or VectorValidationService()
-        self._axis_projection_authorizer = (
-                axis_projection_authorizer or AxisProjectionAuthorizationLoader()
-        )
-        self._quadrant_projection_authorizer = (
-                quadrant_projection_authorizer or QuadrantProjectionAuthorizationLoader()
-        )
+
     
 
     @LoggingLevelRouter.monitor
