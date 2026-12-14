@@ -26,6 +26,7 @@ class HorizontalAxisStepFunction(
         1.  Projection to the next Vector on a 2D plane.
 
     Attributes:
+        delta: Vector = Vector(1, 0)
 
     Provides:
 
@@ -33,7 +34,10 @@ class HorizontalAxisStepFunction(
         AxisStepFunction
     """
     
-    def __init__(self, delta: Vector = Vector(1, 0)):
+    def __init__(
+            self,
+            delta: Vector = Vector(1, 0),
+    ):
         """
         Ags
             delta: Vector = Vector(1, 0)

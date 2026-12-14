@@ -26,14 +26,18 @@ class VerticalAxisStepFunction(
         1.  Projection to the next Vector on a 2D plane.
 
     Attributes:
+        delta: Vector = Vector(1, 0)
 
     Provides:
 
     Super Class:
-        AxisStepFunction
+        AxialStepFunction
     """
     
-    def __init__(self, delta: Vector = Vector(x=0, y=1)):
+    def __init__(
+            self,
+            delta: Vector = Vector(x=0, y=1),
+    ):
         """
         Ags
             delta: Vector = Vector(1, 0)

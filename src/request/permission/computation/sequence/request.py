@@ -9,14 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from abc import ABC
+from typing import Generic, TypeVar
 
 from request import ComputationPermissionRequest, SequenceRequest
 
+T = TypeVar("T", bound="SequenceRequest")
 
 class SequencePermissionRequest(
-    ComputationPermissionRequest[
-        SequenceRequest
-    ]
+    ComputationPermissionRequest[T], ABC, Generic[T]
 ):
     """
      Role:
@@ -27,7 +28,7 @@ class SequencePermissionRequest(
 
      Attributes:
         id: int
-        authorization_applicant: SequenceRequest
+        authorization_applicant: T
 
      Provides:
 
@@ -38,21 +39,17 @@ class SequencePermissionRequest(
     def __init__(
             self,
             id: int,
-            authorization_applicant: SequenceRequest,
+            authorization_applicant: T,
     ):
         """
         Args:
             id: int
-            authorization_applicant: SequenceRequest
+            authorization_applicant: T
         """
         super().__init__(
             id=id,
             authorization_applicant=authorization_applicant,
         )
-        
-    @property
-    def authorization_applicant(self) -> SequenceRequest:
-        return super().authorization_applicant
 
     def __eq__(self, other):
         if other is self: return True

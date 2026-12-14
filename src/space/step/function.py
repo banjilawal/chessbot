@@ -12,8 +12,6 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from domain import Vector
-from request import VectorValidationRequest
 from space import Space
 
 T = TypeVar("T", bound="Space")

@@ -25,7 +25,9 @@ class DiagonalStepFunction(StepFunction[T], ABC, Generic[T]):
         1.  Projection to the next Vector on a 2D plane.
 
     Attributes:
-
+        slope: int
+        delta_x: int
+        
     Provides:
 
     Super Class:

@@ -10,7 +10,7 @@ version: 0.0.2
 # ========== SPACE PACKAGE ===========#
 
 # Packages
-from .axis import *
+from .axial import *
 from .diagonal import *
 from .step import *
 

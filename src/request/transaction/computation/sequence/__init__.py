@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .axial import *
-from .diaonal import *
+from .diagonal import *
 
 # Modules
 from .request import SequenceRequest
