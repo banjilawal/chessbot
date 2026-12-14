@@ -1,7 +1,7 @@
-# src/bootstrap/authorization/sequence/quadrant/loader.py
+# src/bootstrap/authorization/sequence/loader.py
 
 """
-Module: bootstrap.authorization.sequence.quadrant.loader
+Module: bootstrap.authorization.sequence.loader
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -9,23 +9,16 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, Optional, cast
+from abc import ABC
+from typing import Generic, TypeVar
 
-from artifcat import SequenceDecision
-from bootstrap import (
-    AxisProjectionAuthorizationLoader, ComputationAuthorizationLoader,
-    QuadrantProjectionAuthorizationLoader
-)
-from err import SequenceAuthorizationLoaderException
-from microservice import VectorValidationService
+from bootstrap import ComputationAuthorizationLoader
 from request import SequencePermissionRequest
-from util import LoggingLevelRouter
 
+T = TypeVar("T", bound="SequencePermissionRequest")
 
 class SequenceAuthorizationLoader(
-    ComputationAuthorizationLoader[
-        SequencePermissionRequest
-    ]
+    ComputationAuthorizationLoader[T], ABC, Generic[T]
 ):
     """
     Role:
@@ -76,18 +69,6 @@ class SequenceAuthorizationLoader(
         """
         Checks if the Request is the right type.
 
-        Action:
-            1.  Send an exception chain in the Decision denial if any of the following
-                occur.
-                    -   The candidate is null or the wrong type.
-                    -   The bundled transaction_request is null or the wrong type.
-                    -   Validating either
-                            -   quadrant_sequence_request.node
-                            -   quadrant_sequence_request.x_step
-                            -   quadrant_prjection_request.slope
-                        fails.
-                    -   The node is empty.
-            2.  Otherwise, send an approval.
         Args:
             candidate: Any
         Returns:
@@ -95,202 +76,4 @@ class SequenceAuthorizationLoader(
         Raises:
             SequenceAuthorizationLoaderException
         """
-        method = f"{self.__class__.__name__}.execution"
-        
-        # --- PROCESS_THE_VECTTOR_NODE_CANDIDATE_ATTRIBUTE. ---#
-        node_validation = self.node_validator.concrete_extractor(
-            request=VectorNodeValidationRequest(
-                item=VectorNodeCarrier(model=applicant.node),
-                id=IdFactory.next_id(class_name="Request")
-            )
-        )
-        # Handle the case that the node is flagged.
-        if node_validation.is_failure:
-            # Send an exception chain in the denial.
-            return SequenceDecision.denial(
-                exception=SequenceAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=SequenceAuthorizationLoaderException.MSG,
-                    err_code=SequenceAuthorizationLoaderException.ERR_CODE,
-                    ex=node_validation.exception,
-                )
-            )
-        # --- PROCESS_THE_SLOPE_AND_STEP_ATTRIBUTES. ---#
-        line_properties = []
-        for number in [applicant.x_step, applicant.slope]:
-            number_validation = self.number_validator.execute(candidate=number)
-            # Handle the case that the number is flagged.
-            if number_validation.is_failure:
-                # Send an exception chain in the denial.
-                return SequenceDecision.denial(
-                    exception=SequenceAuthorizationLoaderException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=SequenceAuthorizationLoaderException.MSG,
-                        err_code=SequenceAuthorizationLoaderException.ERR_CODE,
-                        ex=number_validation.exception,
-                    )
-                )
-            line_properties.append(cast(int, number_validation.payload))
-        # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        node = cast(VectorNode, node_validation.payload)
-        x_step = line_properties[0]
-        slope = line_properties[1]
-        transaction_id = cast(int, transaction_id_validation.payload)
-        permission_id = cast(int, permission_id_validation.payload)
-        
-        # Handle the case that the node is empty.
-        if node.is_empty:
-            # Send an exception chain in the denial.
-            return SequenceDecision.denial(
-                exception=SequenceAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=SequenceAuthorizationLoaderException.MSG,
-                    err_code=SequenceAuthorizationLoaderException.ERR_CODE,
-                    ex=EmptyVectorNodeException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=EmptyVectorNodeException.MSG,
-                        err_code=EmptyVectorNodeException.ERR_CODE,
-                    )
-                )
-            )
-        # --- Prepare a transaction approval. ---#
-        approved_applicant = SequenceRequest(
-            node=node,
-            x_step=x_step,
-            slope=slope,
-            id=transaction_id,
-        )
-        permission_request = SequencePermissionRequest(
-            id=permission_id,
-            authorization_applicant=approved_applicant,
-        )
-        # --- Forward the approval. ---#
-        return SequenceDecision.grant(
-            transaction_request=approved_applicant,
-            permission_request=permission_request,
-        )
-        
-        # --- RUN_THE_EXECUTION_PRIMING ---#
-        priming = self.priming_validator.execute(
-            candidate=candidate,
-            target_model=SequencePermissionRequest,
-            null_exception=SequencePermissionRequestNullException()
-        )
-        # Handle the case that priming is not completed.
-        if priming.is_failure:
-            # Send the exception chain in the denial.
-            return SequenceDecision.denial(
-                exception=SequenceAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=SequenceAuthorizationLoaderException.MSG,
-                    err_code=SequenceAuthorizationLoaderException.ERR_CODE,
-                    ex=priming.exception
-                )
-            )
-        # --- Cast the candidate to a permission_form for additional processing. ---#
-        permission_form = cast(SequencePermissionRequest, priming.payload)
-        
-        # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
-        applicant_signature = self.priming_validator.execute(
-            candidate=permission_form.authorization_applicant.,
-            target_model=SequenceRequest,
-            null_exception=SequenceRequestNullException()
-        )
-        # Handle the case that the applicant signature is wrong.
-        if applicant_signature.is_failure:
-            # Send an exception chain in the denial.
-            return SequenceDecision.denial(
-                exception=SequenceAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=SequenceAuthorizationLoaderException.MSG,
-                    err_code=SequenceAuthorizationLoaderException.ERR_CODE,
-                    ex=applicant_signature.exception,
-                )
-            )
-        # --- Cast applicant transaction to inspect its fields. ---#
-        applicant = cast(SequenceRequest, applicant_signature.payload)
-        
-        # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
-        values = []
-        for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
-            id_validation = self.identity_service.validate_id(value)
-            if id_validation.is_failure:
-                # Send the exception chain in the denial.
-                return SequenceDecision.denial(
-                    exception=SequenceAuthorizationLoaderException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=SequenceAuthorizationLoaderException.MSG,
-                        err_code=SequenceAuthorizationLoaderException.ERR_CODE,
-                        ex=id_validation.exception
-                    )
-                )
-            values.append(cast(int, id_validation.payload))
-        # --- Log the ids. ---#
-        id_table = {
-            "permission_id": values[0],
-            "transaction_id": values[1],
-        }
-        
-        _terminus: Vector
-        _projection_request: ProjectionRequest
-        _step_function: SpaceProjector
-        # --- PROCESS_THE_TERMINUS_ATTRIBUTE. ---#
-        terminus_validation = self._vector_node_validator.concrete_extractor.execute(
-            candidate=applicant.terminus,
-        )
-        # Handle the case that applicant.terminus is unsafe.
-        if terminus_validation.is_failure:
-            # Send an exception chain in the denial.
-            return SequenceDecision.denial(
-                exception=SequenceAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=SequenceAuthorizationLoaderException.MSG,
-                    err_code=SequenceAuthorizationLoaderException.ERR_CODE,
-                    ex=terminus_validation.exception,
-                )
-            )
-        # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        terminus = cast(VectorNode, terminus_validation.payload)
-        
-        # Handle the case that the terminus does not contain a Vector.
-        if terminus.is_empty:
-            # Send an exception chain in the denial.
-            return SequenceDecision.denial(
-                exception=SequenceAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=SequenceAuthorizationLoaderException.MSG,
-                    err_code=SequenceAuthorizationLoaderException.ERR_CODE,
-                    ex=EmptyVectorNodeException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=EmptyVectorNodeException.MSG,
-                        err_code=EmptyVectorNodeException.ERR_CODE,
-                    )
-                )
-            )
-        
-        # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
-        approved_applicant = SequenceRequest(
-            terminus=terminus,
-            id=id_table["transaction_id"],
-        )
-        permission_request = SequencePermissionRequest(
-            id=id_table["permission_id"],
-            authorization_applicant=approved_applicant,
-        )
-        
-        # --- FORWARD_THE_APPROVAL. ---#
-        return SequenceDecision.grant(
-            transaction_request=approved_applicant,
-            permission_request=permission_request,
-        )
+        pass

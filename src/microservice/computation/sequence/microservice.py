@@ -11,11 +11,11 @@ from typing import Optional, cast
 from artifcat import ComputationResult
 from collection import VectorNodeChain
 from microservice import ComputationMicroservice
-from request import SequenceRequestCapsule
+from request import SequenceRequest
 from util import LoggingLevelRouter
 
 class VectorNodeSequenceMicroservice(
-    ComputationMicroservice[SequenceRequestCapsule]
+    ComputationMicroservice[SequenceRequest]
 ):
     """
     Role:
@@ -48,7 +48,7 @@ class VectorNodeSequenceMicroservice(
         return cast(VectorNodeSequenceDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: SequenceRequestCapsule) -> ComputationResult:
+    def execute(self, request: SequenceRequest) -> ComputationResult:
         """
         Handles SequenceRequests.
 

@@ -12,10 +12,10 @@ from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
 from microservice import ComputationMicroservice
-from request import VectorRequestCapsule
+from request import VectorRequest
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorRequestCapsule")
+T = TypeVar("T", bound="VectorRequest")
 
 
 class VectorMicroservice(ComputationMicroservice[T], ABC, Generic[T]):

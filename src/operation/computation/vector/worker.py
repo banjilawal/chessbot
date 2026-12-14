@@ -16,11 +16,11 @@ from artifcat import ComputationResult
 from controller import VectorController
 from fabrication import VectorBuilder
 from operation import Computer
-from request import VectorRequestCapsule
+from request import VectorRequest
 from transit import VectorPermissionDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorRequestCapsule")
+T = TypeVar("T", bound="VectorRequest")
 
 
 class VectorComputer(Computer[T], ABC, Generic[T]):

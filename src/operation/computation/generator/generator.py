@@ -13,9 +13,9 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from domain import VectorNode
-from request import TreeRequestCapsule
+from request import TreeRequest
 
-T = TypeVar("T", bound="TreeRequestCapsule")
+T = TypeVar("T", bound="TreeRequest")
 
 class TreeRequestGenerator(ABC, Generic[T]):
     """

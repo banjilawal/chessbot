@@ -14,13 +14,13 @@ from typing import Optional, cast
 from artifcat import ComputationResult
 from collection import VectorNodeChain
 from operation import Sequencer
-from request import SequenceRequestCapsule
+from request import SequenceRequest
 from transit import ComputationDispatcher
 from util import LoggingLevelRouter
 
 
 
-class SequenceDispatcher(ComputationDispatcher[SequenceRequestCapsule]):
+class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
     """
     Role
         -   Performance Management
@@ -50,7 +50,7 @@ class SequenceDispatcher(ComputationDispatcher[SequenceRequestCapsule]):
     
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: SequenceRequestCapsule) -> ComputationResult:
+    def execute(self, request: SequenceRequest) -> ComputationResult:
         """
         Send SequenceRequest to a worker.
 

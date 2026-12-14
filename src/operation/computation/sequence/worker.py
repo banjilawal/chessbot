@@ -16,12 +16,12 @@ from collection import VectorNodeChain
 from domain import VectorNode
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
-from request import AppendVectorNodeRequest, ProjectionRequestCapsule, SequencePermissionRequest, SequenceRequestCapsule
+from request import AppendVectorNodeRequest, ProjectionRequest, SequencePermissionRequest, SequenceRequest
 from transit import SequencePermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class Sequencer(Computer[SequenceRequestCapsule]):
+class Sequencer(Computer[SequenceRequest]):
     """
     Role:
         -   Computation
@@ -64,7 +64,7 @@ class Sequencer(Computer[SequenceRequestCapsule]):
         return cast(SequencePermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: SequenceRequestCapsule) -> ComputationResult:
+    def execute(self, request: SequenceRequest) -> ComputationResult:
         """
         Get the next Vector using addition.
 
@@ -133,7 +133,7 @@ class Sequencer(Computer[SequenceRequestCapsule]):
 
         while cursor.content != terminus:
             computation = step_function.execute(
-                request=ProjectionRequestCapsule(
+                request=ProjectionRequest(
                     origin=cursor,
                     id=IdFactory.next_id(class_name="Request")
                 )

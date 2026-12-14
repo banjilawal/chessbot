@@ -16,7 +16,7 @@ from bootstrap import ComputationAuthorizationLoader
 from domain import VectorNode
 from err import EmptyVectorNodeException, TreeAuthorizationLoaderException, TreeRequestNullException
 from microservice import VectorNodeValidationService
-from request import TreePermissionRequest, TreeRequestCapsule
+from request import TreePermissionRequest, TreeRequest
 from util import LoggingLevelRouter
 
 
@@ -108,7 +108,7 @@ class TreeAuthorizationLoader(
         # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant,
-            target_model=TreeRequestCapsule,
+            target_model=TreeRequest,
             null_exception=TreeRequestNullException()
         )
         # Handle the case that the applicant signature is wrong.
@@ -124,7 +124,7 @@ class TreeAuthorizationLoader(
                 )
             )
         # --- Cast applicant transaction to inspect its fields. ---#
-        applicant = cast(TreeRequestCapsule, applicant_signature.payload)
+        applicant = cast(TreeRequest, applicant_signature.payload)
         
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
@@ -189,7 +189,7 @@ class TreeAuthorizationLoader(
         
           
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
-        approved_applicant = TreeRequestCapsule(
+        approved_applicant = TreeRequest(
             root=root,
             id=id_table["transaction_id"],
         )

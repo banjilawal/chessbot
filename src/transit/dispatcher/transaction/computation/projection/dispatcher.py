@@ -14,11 +14,11 @@ from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
 from operation import SpaceProjector
-from request import ProjectionRequestCapsule
+from request import ProjectionRequest
 from transit import ComputationDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="ProjectionRequestCapsule")
+T = TypeVar("T", bound="ProjectionRequest")
 
 class ProjectionDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     """

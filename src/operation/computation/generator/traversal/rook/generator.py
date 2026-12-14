@@ -13,7 +13,7 @@ from typing import Optional, Tuple, cast
 
 from domain import AxisDelta, Rook, AxisTerminus, VectorNode
 from operation import AxisProjector, SequenceTreeRequestGenerator
-from request import AxisProjectionRequest, SequenceRequestCapsule
+from request import AxisProjectionRequest, SequenceRequest
 from util import IdFactory
 
 
@@ -59,8 +59,8 @@ class RookTreeRequestGenerator(
         return cast(AxisProjector, super().sequencer)
         
     @property
-    def east_sequence_request(self) -> SequenceRequestCapsule:
-        return SequenceRequestCapsule(
+    def east_sequence_request(self) -> SequenceRequest:
+        return SequenceRequest(
             sequencer=AxisProjector(),
             terminus=AxisTerminus.EAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -72,8 +72,8 @@ class RookTreeRequestGenerator(
         )
 
     @property
-    def north_sequence_request(self) -> SequenceRequestCapsule:
-        return SequenceRequestCapsule(
+    def north_sequence_request(self) -> SequenceRequest:
+        return SequenceRequest(
             sequencer=AxisProjector(),
             terminus=AxisTerminus.NORTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -85,8 +85,8 @@ class RookTreeRequestGenerator(
         )
 
     @property
-    def west_sequence_request(self) -> SequenceRequestCapsule:
-        return SequenceRequestCapsule(
+    def west_sequence_request(self) -> SequenceRequest:
+        return SequenceRequest(
             sequencer=AxisProjector(),
             terminus=AxisTerminus.WEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -98,8 +98,8 @@ class RookTreeRequestGenerator(
         )
 
     @property
-    def south_sequence_request(self) -> SequenceRequestCapsule:
-        return SequenceRequestCapsule(
+    def south_sequence_request(self) -> SequenceRequest:
+        return SequenceRequest(
             sequencer=AxisProjector(),
             terminus=AxisTerminus.SOUTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
@@ -112,7 +112,7 @@ class RookTreeRequestGenerator(
 
         
     @property 
-    def sequence_requests(self) -> Tuple[SequenceRequestCapsule]:
+    def sequence_requests(self) -> Tuple[SequenceRequest]:
         return Tuple(
             [
                 self.east_sequence_request,
