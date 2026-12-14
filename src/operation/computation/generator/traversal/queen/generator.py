@@ -30,8 +30,8 @@ class QueenTreeRequestGenerator(
 
      Attributes:
         root: VectorNode
-        axis_step_function: AxisProjector
-        quadrant_step_function: QuadrantProjector
+        axis_sequencer: AxisProjector
+        quadrant_sequencer: QuadrantProjector
 
      Provides:
         sequence_requests: Tuple[SequenceRequest]
@@ -39,38 +39,38 @@ class QueenTreeRequestGenerator(
      Super Class:
         TraversalRankTreeGenerator
      """
-    _axis_step_function: AxisProjector
+    _axis_sequencer: AxisProjector
     
     def __init__(
             self,
             root: VectorNode,
-            axis_step_function: Optional[AxisProjector] | None = None,
-            quadrant_step_function: Optional[QuadrantProjector] | None = None,
+            axis_sequencer: Optional[AxisProjector] | None = None,
+            quadrant_sequencer: Optional[QuadrantProjector] | None = None,
     ):
         """
         Args:
             root: VectorNode
-            axis_step_function: Optional[AxisProjector]
-            quadrant_step_function: Optional[QuadrantProjector]
+            axis_sequencer: Optional[AxisProjector]
+            quadrant_sequencer: Optional[QuadrantProjector]
         """
         super().__init__(
             root=root,
-            step_function=axis_step_function or AxisProjector(),
+            sequencer=axis_sequencer or AxisProjector(),
         )
-        self._quadrant_step_function = quadrant_step_function or QuadrantProjector()
+        self._quadrant_sequencer = quadrant_sequencer or QuadrantProjector()
         
     @property
-    def axis_step_function(self) -> AxisProjector:
-        return cast(AxisProjector, super().step_function)
+    def axis_sequencer(self) -> AxisProjector:
+        return cast(AxisProjector, super().sequencer)
     
     @property
-    def quadrant_step_function(self) -> QuadrantProjector:
-        return self._quadrant_step_function
+    def quadrant_sequencer(self) -> QuadrantProjector:
+        return self._quadrant_sequencer
     
     @property
     def east_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=self.axis_step_function,
+            sequencer=self.axis_sequencer,
             terminus=AxisTerminus.EAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
@@ -84,7 +84,7 @@ class QueenTreeRequestGenerator(
     @property
     def north_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=self.axis_step_function,
+            sequencer=self.axis_sequencer,
             terminus=AxisTerminus.NORTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
@@ -98,7 +98,7 @@ class QueenTreeRequestGenerator(
     @property
     def west_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=self.axis_step_function,
+            sequencer=self.axis_sequencer,
             terminus=AxisTerminus.WEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
@@ -112,7 +112,7 @@ class QueenTreeRequestGenerator(
     @property
     def south_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=self.axis_step_function,
+            sequencer=self.axis_sequencer,
             terminus=AxisTerminus.SOUTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
@@ -126,7 +126,7 @@ class QueenTreeRequestGenerator(
     @property
     def northeast_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=self._quadrant_step_function,
+            sequencer=self._quadrant_sequencer,
             terminus=QuadrantTerminus.NORTHEAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
@@ -141,7 +141,7 @@ class QueenTreeRequestGenerator(
     @property
     def northwest_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=self._quadrant_step_function,
+            sequencer=self._quadrant_sequencer,
             terminus=QuadrantTerminus.NORTHWEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
@@ -156,7 +156,7 @@ class QueenTreeRequestGenerator(
     @property
     def southeast_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=self._quadrant_step_function,
+            sequencer=self._quadrant_sequencer,
             terminus=QuadrantTerminus.SOUTHEAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=QuadrantProjectionRequest(
@@ -171,7 +171,7 @@ class QueenTreeRequestGenerator(
     @property
     def southwest_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=self._quadrant_step_function,
+            sequencer=self._quadrant_sequencer,
             terminus=QuadrantTerminus.SOUTHWEST.vector,
             projection_request=QuadrantProjectionRequest(
                 origin=self.root,
@@ -198,5 +198,5 @@ class QueenTreeRequestGenerator(
         )
     
     @property
-    def step_function(self) -> AxisProjector:
-        return self.axis_step_function
+    def sequencer(self) -> AxisProjector:
+        return self.axis_sequencer

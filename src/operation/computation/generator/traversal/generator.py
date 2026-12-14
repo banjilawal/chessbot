@@ -10,10 +10,10 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import abstractmethod
-from typing import Generic, Tuple, TypeVar
+from typing import Generic, Optional, Tuple, TypeVar
 
 from domain import TraversalRank, VectorNode
-from operation import TreeRequestGenerator, SpaceProjector
+from operation import Sequencer, TreeRequestGenerator, SpaceProjector
 from request import SequenceRequestCapsule, SequenceTreeRequest
 from util import IdFactory
 
@@ -32,7 +32,7 @@ class SequenceTreeRequestGenerator(
             from a common VectorNode.
 
      Attributes:
-        step_function: SpaceProjector
+        sequencer: Sequencer
 
      Provides:
         sequence_requests: Tuple[SequenceRequest]
@@ -40,24 +40,24 @@ class SequenceTreeRequestGenerator(
      Super Class:
         TreeGenerator
      """
-    _step_function: SpaceProjector
+    _sequencer: Sequencer
     
     def __init__(
             self,
             root: VectorNode,
-            step_function: SpaceProjector
+            sequencer: Optional[Sequencer] | None = None,
     ):
         """
         Args:
-            root: VectorNode
-            step_function: SpaceProjector
+            root: VectorNode,
+            sequencer: Optional[Sequencer]
         """
         super().__init__(root=root)
-        self._step_function = step_function
+        self._sequencer = sequencer or Sequencer()
     
     @property
-    def step_function(self) -> SpaceProjector:
-        return self._step_function
+    def sequencer(self) -> Sequencer:
+        return self._sequencer
     
     @property
     @abstractmethod

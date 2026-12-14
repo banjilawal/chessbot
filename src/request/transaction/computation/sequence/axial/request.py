@@ -13,9 +13,9 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from request import SequenceRequest
-from space.axial import Axis
+from space.axial import Axial
 
-T = TypeVar("T", bound="Axis")
+T = TypeVar("T", bound="Axial")
 
 class AxialSequenceRequest(SequenceRequest[T], ABC, Generic[T]):
     """

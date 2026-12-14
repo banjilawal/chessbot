@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .axis import *
-from .quadrant import *
+from .diagonal import *
 from .step import *
 
 # Modules

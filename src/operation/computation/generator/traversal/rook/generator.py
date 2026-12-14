@@ -30,7 +30,7 @@ class RookTreeRequestGenerator(
 
      Attributes:
         root: VectorNode
-        step_function: AxisProjector
+        sequencer: AxisProjector
 
      Provides:
         sequence_requests: Tuple[SequenceRequest]
@@ -42,26 +42,26 @@ class RookTreeRequestGenerator(
     def __init__(
             self,
             root: VectorNode,
-            step_function: Optional[AxisProjector] | None = None,
+            sequencer: Optional[AxisProjector] | None = None,
     ):
         """
         Args:
             root: VectorNode
-            step_function: Optional[AxisProjector]
+            sequencer: Optional[AxisProjector]
         """
         super().__init__(
             root=root,
-            step_function=step_function or AxisProjector(),
+            sequencer=sequencer or AxisProjector(),
         )
     
     @property
-    def step_function(self) -> AxisProjector:
-        return cast(AxisProjector, super().step_function)
+    def sequencer(self) -> AxisProjector:
+        return cast(AxisProjector, super().sequencer)
         
     @property
     def east_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=AxisProjector(),
+            sequencer=AxisProjector(),
             terminus=AxisTerminus.EAST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
@@ -74,7 +74,7 @@ class RookTreeRequestGenerator(
     @property
     def north_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=AxisProjector(),
+            sequencer=AxisProjector(),
             terminus=AxisTerminus.NORTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
@@ -87,7 +87,7 @@ class RookTreeRequestGenerator(
     @property
     def west_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=AxisProjector(),
+            sequencer=AxisProjector(),
             terminus=AxisTerminus.WEST.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(
@@ -100,7 +100,7 @@ class RookTreeRequestGenerator(
     @property
     def south_sequence_request(self) -> SequenceRequestCapsule:
         return SequenceRequestCapsule(
-            step_function=AxisProjector(),
+            sequencer=AxisProjector(),
             terminus=AxisTerminus.SOUTH.vector,
             id=IdFactory.next_id(class_name="TreeRequest"),
             projection_request=AxisProjectionRequest(

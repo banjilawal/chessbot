@@ -16,7 +16,7 @@ from domain import Vector
 from space import AxisStepFunction, Space, StepFunction
 
 
-class Axis(Space, ABC):
+class Axial(Space, ABC):
     """
     Role:
         -   Definition

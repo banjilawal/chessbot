@@ -12,10 +12,10 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import QuadrantTerminus, Vector
-from space import NorthwestDiagonalStepFunction, Quadrant
+from space import NorthwestDiagonalStepFunction, Diagonal
 
 
-class NorthwestDiagonal(Quadrant):
+class NorthwestDiagonal(Diagonal):
     """
     Role:
         - Data Holder

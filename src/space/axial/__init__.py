@@ -17,4 +17,4 @@ from .vertical import *
 from .west import *
 
 # Modules
-from .space import Axis
+from .space import Axial
