@@ -13,6 +13,7 @@ version: 0.0.2
 from .horizontal import *
 from .north import *
 from .south import *
+from .vertical import *
 from .west import *
 
 # Modules

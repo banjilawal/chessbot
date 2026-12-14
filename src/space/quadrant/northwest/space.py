@@ -9,21 +9,25 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from typing import Optional, cast
+
 from domain import QuadrantTerminus, Vector
-from surface import Quadrant
+from space import NorthwestDiagonalStepFunction, Quadrant
 
 
-class NorthwestQuadrant(Quadrant):
+class NorthwestDiagonal(Quadrant):
     """
     Role:
         - Data Holder
 
     Responsibilities:
-        1.  Quadrant bounded between U(x_i, y_i) <= V(0, 0).
+        1.  Quadrant bounded between U(x_i, y_i) <= V(num_columns - 1 , 0).
 
     Attributes:
         origin: Vector
-        destination: Vector = QuadrantDestination.NORTHWEST.vector
+        endpoint_a: Vector = QuadrantTerminus.NORTHWEST.vector,
+        endpoint_b: Vector = QuadrantTerminus.SOUTHEAST.vector
+        step_function: NorthwestDiagonalStepFunction
         
     Provides:
 
@@ -34,23 +38,22 @@ class NorthwestQuadrant(Quadrant):
     def __init__(
             self,
             origin: Vector,
-            destination: Vector = QuadrantTerminus.NORTHWEST.vector,
+            step_function: Optional[NorthwestDiagonalStepFunction] | None = None,
     ):
         """
         Args:
-            origin: Vector
-            destination: Vector = QuadrantDestination.NORTHWEST.vector
+            origin: Vector,
+            step_function: Optional[NorthwestDiagonalStepFunction]
         """
-        super().__init__(origin=origin, destination=destination)
-    
-    def __eq__(self, other):
-        if other is self:
-            return True
-        if other is None:
-            return False
-        if isinstance(other, NorthwestQuadrant):
-            return self.origin == other.origin and self.destination == other.destination
-        return False
-
+        super().__init__(
+            origin=origin,
+            endpoint_a=QuadrantTerminus.NORTHWEST.vector,
+            endpoint_b=QuadrantTerminus.SOUTHEAST.vector,
+            step_function=step_function or NorthwestDiagonalStepFunction()
+        )
+        
+    @property
+    def step_function(self) -> NorthwestDiagonalStepFunction:
+        return cast(NorthwestDiagonalStepFunction, super().step_function)
         
     

@@ -1,7 +1,7 @@
-# src/space/step/function.py
+# src/space/step/axis/function.py
 
 """
-Module: space.step.function
+Module: space.step.axis.function
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

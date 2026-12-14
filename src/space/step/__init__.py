@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .axis import *
-
+from .quadrant import *
 
 # Modules
 from .function import StepFunction

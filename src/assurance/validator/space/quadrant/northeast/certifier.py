@@ -17,12 +17,12 @@ from carrier import NortheastQuadrantCarrier
 from domain.model import Vector
 from artifcat import ValidationResult
 from assurance.validator import QuadrantRootChecker
-from space import NortheastQuadrant
+from space import NortheastDiagonal
 from operation.toolkit.geometry.space.quadrant.northeast import NortheastQuadrantToolkit
 from util import LoggingLevelRouter
 
 
-class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastQuadrant]):
+class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastDiagonal]):
     """
     Role
         -   Integrity Maintenance
@@ -52,7 +52,7 @@ class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastQuadrant]):
         return cast(NortheastQuadrantToolkit, super().ruleset)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[NortheastQuadrant | NortheastQuadrantBlueprint]:
+    def execute(self, candidate: Any) -> ValidationResult[NortheastDiagonal | NortheastQuadrantBlueprint]:
         """
         Certify a candidate is a NortheastQuadrantBlueprint that is safe to use.
 
@@ -133,7 +133,7 @@ class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastQuadrant]):
 
         if carrier.has_model:
             return ValidationResult.success(
-                NortheastQuadrant(origin=origin)
+                NortheastDiagonal(origin=origin)
             )
         # --- Forward the work product to the caller. ---#
         return ValidationResult.success(

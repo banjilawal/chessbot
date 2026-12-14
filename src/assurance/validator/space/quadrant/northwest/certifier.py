@@ -17,7 +17,7 @@ from err import NorthwestQuadrantCarrierNullException, NorthwestQuadrantRootChec
 from domain.model import Vector
 from artifcat import ValidationResult
 from assurance.validator import QuadrantRootChecker
-from space import NorthwestQuadrant
+from space import NorthwestDiagonal
 from operation.toolkit.geometry.space.quadrant import NorthwestQuadrantToolkit
 from util import LoggingLevelRouter
 
@@ -52,7 +52,7 @@ class NorthwestQuadrantRootChecker(QuadrantRootChecker[NorthwestQuadrantBlueprin
         return cast(NorthwestQuadrantToolkit, super().ruleset)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[NorthwestQuadrant| NorthwestQuadrantBlueprint]:
+    def execute(self, candidate: Any) -> ValidationResult[NorthwestDiagonal | NorthwestQuadrantBlueprint]:
         """
         Certify a candidate is a NorthwestQuadrantBlueprint that is safe to use.
 
@@ -130,7 +130,7 @@ class NorthwestQuadrantRootChecker(QuadrantRootChecker[NorthwestQuadrantBlueprin
 
         if carrier.has_model:
             return ValidationResult.success(
-                NorthwestQuadrant(origin=origin)
+                NorthwestDiagonal(origin=origin)
             )
         # --- Forward the work product to the caller. ---#
         return ValidationResult.success(

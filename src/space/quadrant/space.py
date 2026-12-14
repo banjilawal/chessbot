@@ -9,8 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain.model import Vector
-from space.quadrant.space import Space
+from typing import cast
+
+from domain import Vector
+from space import DiagonalStepFunction, Space
 
 
 class Quadrant(Space):
@@ -31,23 +33,32 @@ class Quadrant(Space):
     Super Class:
         Space
     """
-
-    def __init__(self, origin: Vector, destination: Vector):
+    
+    def __init__(
+            self,
+            origin: Vector,
+            endpoint_a: Vector,
+            endpoint_b: Vector,
+            step_function: DiagonalStepFunction
+    ):
         """
         Args:
             origin: Vector
-            destination: Vector
+            endpoint_a: Vector
+            endpoint_b: Vector
+            step_function: DiagonalStepFunction
         """
-        super().__init__(origin=origin, destination=destination)
+        
+        super().__init__(
+            origin=origin,
+            endpoint_a=endpoint_a,
+            endpoint_b=endpoint_b,
+            step_function=step_function
+        )
     
-    def __eq__(self, other):
-        if other is self:
-            return True
-        if other is None:
-            return False
-        if isinstance(other, Quadrant):
-            return self.origin == other.origin and self.destination == other.destination
-        return False
+    @property
+    def step_function(self) -> DiagonalStepFunction:
+        return cast(DiagonalStepFunction, super().step_function)
         
 
         

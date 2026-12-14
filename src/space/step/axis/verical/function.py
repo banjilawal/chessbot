@@ -1,7 +1,7 @@
 # src/space/step/vertical/function.py
 
 """
-Module: space.step.function
+Module: space.step.vertical.function
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

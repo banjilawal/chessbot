@@ -9,11 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from typing import Optional, cast
+
 from domain import QuadrantTerminus, Vector
-from surface import Quadrant
+from space import NortheastDiagonalStepFunction, Quadrant
 
 
-class NortheastQuadrant(Quadrant):
+class NortheastDiagonal(Quadrant):
     """
     Role:
         - Data Holder
@@ -23,7 +25,9 @@ class NortheastQuadrant(Quadrant):
 
     Attributes:
         origin: Vector
-        destination: Vector = QuadrantDestination.NORTHEAST.vector
+        endpoint_a: Vector = QuadrantTerminus.NORTHEAST.vector,
+        endpoint_b: Vector = QuadrantTerminus.SOUTHWEST.vector
+        step_function: NortheastDiagonalStepFunction
         
     Provides:
 
@@ -34,22 +38,22 @@ class NortheastQuadrant(Quadrant):
     def __init__(
             self,
             origin: Vector,
-            destination: Vector = QuadrantTerminus.NORTHEAST.vector,
+            step_function: Optional[NortheastDiagonalStepFunction] | None = None,
     ):
         """
         Args:
-            origin: Vector
-            destination: Vector = QuadrantDestination.NORTHEAST.vector
+            origin: Vector,
+            step_function: Optional[NortheastDiagonalStepFunction]
         """
-        super().__init__(origin=origin, destination=destination)
-    
-    def __eq__(self, other):
-        if other is self:
-            return True
-        if other is None:
-            return False
-        if isinstance(other, NortheastQuadrant):
-            return self.origin == other.origin and self.destination == other.destination
-        return False
+        super().__init__(
+            origin=origin,
+            endpoint_a=QuadrantTerminus.NORTHEAST.vector,
+            endpoint_b=QuadrantTerminus.SOUTHWEST.vector,
+            step_function=step_function or NortheastDiagonalStepFunction()
+        )
+        
+    @property
+    def step_function(self) -> NortheastDiagonalStepFunction:
+        return cast(NortheastDiagonalStepFunction, super().step_function)
         
     

@@ -9,10 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from domain import AxisTerminus, Vector
-from space import Axis, HorizontalAxisStepFunction
+from space import Axis, AxisStepFunction, HorizontalAxisStepFunction
 
 
 class HorizontalAxis(Axis):
@@ -51,3 +51,7 @@ class HorizontalAxis(Axis):
             endpoint_b=Vector(x=AxisTerminus.EAST.vector.x, y=origin.y),
             step_function=step_function or HorizontalAxisStepFunction(),
         )
+        
+    @property
+    def step_function(self) -> HorizontalAxisStepFunction:
+        return cast(HorizontalAxisStepFunction, super().step_function)

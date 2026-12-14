@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
 from domain import AxisTerminus, Vector
 from space import Axis, VerticalAxisStepFunction
@@ -51,3 +51,7 @@ class VerticalAxis(Axis):
             endpoint_b=Vector(x=origin.x, y=0),
             step_function=step_function or VerticalAxisStepFunction(),
         )
+    
+    @property
+    def step_function(self) -> VerticalAxisStepFunction:
+        return cast(VerticalAxisStepFunction, super().step_function)
