@@ -1,7 +1,7 @@
-# src/space/step/horizontal/function.py
+# src/space/step/vertical/function.py
 
 """
-Module: space.step.horizontal.function
+Module: space.step.vertical.function
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -10,12 +10,12 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import Vector
-from space import AxisStepFunction, HorizontalAxis
+from space import AxialStepFunction, VerticalAxis
 
 
-class HorizontalAxisStepFunction(
-    AxisStepFunction[
-        HorizontalAxis
+class VerticalAxisStepFunction(
+    AxialStepFunction[
+        VerticalAxis
     ]
 ):
     """
@@ -33,7 +33,7 @@ class HorizontalAxisStepFunction(
         AxisStepFunction
     """
     
-    def __init__(self, delta: Vector = Vector(1, 0)):
+    def __init__(self, delta: Vector = Vector(x=0, y=1)):
         """
         Ags
             delta: Vector = Vector(1, 0)

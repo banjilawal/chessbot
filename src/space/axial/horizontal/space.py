@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import AxisTerminus, Vector
-from space import Axis, AxisStepFunction, HorizontalAxisStepFunction
+from space import Axis, AxialStepFunction, HorizontalAxisStepFunction
 
 
 class HorizontalAxis(Axis):

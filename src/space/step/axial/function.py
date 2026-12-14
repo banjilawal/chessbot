@@ -17,7 +17,7 @@ from space import Axis,  StepFunction
 
 T = TypeVar("T", bound="Axis")
 
-class AxisStepFunction(StepFunction[T], ABC, Generic[T]):
+class AxialStepFunction(StepFunction[T], ABC, Generic[T]):
     """
     Role:
         -   LinearFunction, 2D Iteration

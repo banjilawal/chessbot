@@ -14,4 +14,4 @@ from .horizontal import *
 from .verical import *
 
 # Modules
-from .function import AxisStepFunction
+from .function import AxialStepFunction

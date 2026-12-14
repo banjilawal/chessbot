@@ -13,10 +13,10 @@ from abc import ABC
 from typing import cast
 
 from domain import Vector
-from space import AxisStepFunction, Space, StepFunction
+from space import AxialStepFunction, Space, StepFunction
 
 
-class Axial(Space, ABC):
+class AxialSpace(Space, ABC):
     """
     Role:
         -   Definition
@@ -55,8 +55,8 @@ class Axial(Space, ABC):
         )
         
     @property
-    def step_function(self) -> AxisStepFunction:
-        return cast(AxisStepFunction, super().step_function)
+    def step_function(self) -> AxialStepFunction:
+        return cast(AxialStepFunction, super().step_function)
 
         
     

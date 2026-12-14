@@ -11,10 +11,7 @@ version: 0.0.2
 
 # Packages
 from .horizontal import *
-from .north import *
-from .south import *
 from .vertical import *
-from .west import *
 
 # Modules
-from .space import Axial
+from .space import AxialSpace

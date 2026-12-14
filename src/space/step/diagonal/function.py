@@ -12,9 +12,9 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from space import Diagonal,  StepFunction
+from space import DiagonalSpace,  StepFunction
 
-T = TypeVar("T", bound="Diagonal")
+T = TypeVar("T", bound="DiagonalSpace")
 
 class DiagonalStepFunction(StepFunction[T], ABC, Generic[T]):
     """

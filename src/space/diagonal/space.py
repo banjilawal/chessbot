@@ -15,7 +15,7 @@ from domain import Vector
 from space import DiagonalStepFunction, Space
 
 
-class Diagonal(Space):
+class DiagonalSpace(Space):
     """
     Role:
         -   Definition
