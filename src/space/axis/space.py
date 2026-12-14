@@ -9,11 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from abc import ABC
+from typing import cast
+
 from domain import Vector
-from surface import Space
+from space import AxisStepFunction, Space, StepFunction
 
 
-class Axis(Space):
+class Axis(Space, ABC):
     """
     Role:
         -   Definition
@@ -22,32 +25,38 @@ class Axis(Space):
         1.  A horizontal or vertical line whose root is the Space's origin.
 
     Attributes:
-        origin: Vector
-        destination: Vector
         
     Provides:
 
     Super Class:
         Space
     """
-
-    def __init__(self, origin: Vector, destination: Vector):
+    
+    def __init__(
+            self,
+            origin: Vector,
+            endpoint_a: Vector,
+            endpoint_b: Vector,
+            step_function: StepFunction
+    ):
         """
         Args:
             origin: Vector
-            destination: Vector
+            endpoint_a: Vector
+            endpoint_b: Vector
+            step_function: StepFunction
         """
-        super().__init__(origin=origin, destination=destination)
-    
-    def __eq__(self, other):
-        if other is self:
-            return True
-        if other is None:
-            return False
-        if isinstance(other, Axis):
-            return self.origin == other.origin and self.destination == other.destination
-        return False
         
+        super().__init__(
+            origin=origin,
+            endpoint_a=endpoint_a,
+            endpoint_b=endpoint_b,
+            step_function=step_function
+        )
+        
+    @property
+    def step_function(self) -> AxisStepFunction:
+        return cast(AxisStepFunction, super().step_function)
 
         
     

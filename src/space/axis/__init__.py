@@ -10,7 +10,7 @@ version: 0.0.2
 # ========== SPACE.AXIS PACKAGE ===========#
 
 # Packages
-from .east import *
+from .horizontal import *
 from .north import *
 from .south import *
 from .west import *

@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import AxisTerminus, Vector
-from surface import Axis
+from space import Axis
 
 
 class SouthAxis(Axis):
@@ -30,14 +30,14 @@ class SouthAxis(Axis):
         Axis
     """
     
-    def __init__(self, origin: Vector,):
+    def __init__(self, endpoint_a: Vector, ):
         """
         Args:
-            origin: Vector
+            endpoint_a: Vector
         """
         super().__init__(
-            origin=origin,
-            destination=Vector(
+            endpoint_a=endpoint_a,
+            endpoint_b=Vector(
                 x=0,
                 y=AxisTerminus.SOUTH.vector.y
             )

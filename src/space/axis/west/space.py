@@ -30,16 +30,16 @@ class WestAxis(Axis):
         Axis
     """
     
-    def __init__(self, origin: Vector,):
+    def __init__(self, endpoint_a: Vector, ):
         """
         Args:
-            origin: Vector
+            endpoint_a: Vector
         """
         super().__init__(
-            origin=origin,
-            destination=Vector(
+            endpoint_a=endpoint_a,
+            endpoint_b=Vector(
                 x=AxisTerminus.WEST.vector.x,
-                y=origin.y
+                y=endpoint_a.y
             )
         )
     

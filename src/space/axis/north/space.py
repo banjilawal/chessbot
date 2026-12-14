@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import Vector
-from surface import Axis
+from space import Axis
 
 
 class NorthAxis(Axis):
@@ -30,14 +30,14 @@ class NorthAxis(Axis):
         Axis
     """
     
-    def __init__(self, origin: Vector,):
+    def __init__(self, endpoint_a: Vector, ):
         """
         Args:
-            origin: Vector
+            endpoint_a: Vector
         """
         super().__init__(
-            origin=origin,
-            destination=Vector(x=origin.x, y=0)
+            endpoint_a=endpoint_a,
+            endpoint_b=Vector(x=endpoint_a.x, y=0)
         )
     
     def __eq__(self, other):

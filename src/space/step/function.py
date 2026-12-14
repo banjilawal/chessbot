@@ -27,27 +27,9 @@ class StepFunction(ABC, Generic[T]):
         1.  Projection to the next Vector on a 2D plane until a terminus..
 
     Attributes:
-        terminus: Vector
 
     Provides:
 
     Super Class:
     """
-    _terminus: Vector
-    
-    def __init__(self, terminus: Vector):
-        self._terminus = terminus
-        
-    @property
-    def terminus(self) -> Vector:
-        return self._terminus
-    
-    def __eq__(self, other: object) -> bool:
-        if other is self:
-            return  True
-        if other is None:
-            return False
-        if isinstance(other, Vector):
-            return self._terminus == other.terminus
-        return False
     

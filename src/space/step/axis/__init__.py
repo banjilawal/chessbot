@@ -10,7 +10,8 @@ version: 0.0.2
 # ========== SPACE.STEP.AXIS PACKAGE ===========#
 
 # Packages
-from .axis import *
+from .horizontal import *
+from .verical import *
 
 # Modules
 from .function import AxisStepFunction

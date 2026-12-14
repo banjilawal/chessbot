@@ -132,7 +132,7 @@ class SouthAxisRootChecker(AxisRootChecker[SouthAxisBlueprint]):
 
         if carrier.has_model:
             return ValidationResult.success(
-                SouthAxis(origin=origin)
+                SouthAxis(endpoint_a=origin)
             )
         # --- Forward the work product to the caller. ---#
         return ValidationResult.success(

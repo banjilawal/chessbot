@@ -12,12 +12,12 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from request import VectorValidationRequest
-from space import Axis, Space, StepFunction
+from domain import Vector
+from space import Axis,  StepFunction
 
 T = TypeVar("T", bound="Axis")
 
-class StepFunction(StepFunction[T], ABC, Generic[T]):
+class AxisStepFunction(StepFunction[T], ABC, Generic[T]):
     """
     Role:
         -   LinearFunction, 2D Iteration
@@ -30,6 +30,16 @@ class StepFunction(StepFunction[T], ABC, Generic[T]):
     Provides:
 
     Super Class:
+        StepFunction
     """
     _delta: Vector
-    _terminus:
+    
+    def __init__(self, delta: Vector):
+        self._delta = delta
+        
+    @property
+    def delta(self) -> Vector:
+        return self._delta
+        
+    
+    
