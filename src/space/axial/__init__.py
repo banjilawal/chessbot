@@ -1,13 +1,13 @@
-# src/space/axis/__init__.py
+# src/space/axial/__init__.py
 
 """
-Module: space.axis.__init__
+Module: space.axial.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# ========== SPACE.AXIS PACKAGE ===========#
+# ========== SPACE.AXIAL PACKAGE ===========#
 
 # Packages
 from .horizontal import *

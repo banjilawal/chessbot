@@ -1,7 +1,7 @@
-# src/space/axis/vertical/space.py
+# src/space/axial/vertical/space.py
 
 """
-Module: space.axis.vertical.space
+Module: space.axial.vertical.space
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

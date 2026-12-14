@@ -1,7 +1,7 @@
-# src/space/axis/horizontal/space.py
+# src/space/axial/horizontal/space.py
 
 """
-Module: space.axis.horizontal.space
+Module: space.axial.horizontal.space
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

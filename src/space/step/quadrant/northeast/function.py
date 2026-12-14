@@ -26,8 +26,8 @@ class NortheastDiagonalStepFunction(
         1.  Projection to the next Vector on a 2D plane.
 
     Attributes:
-        slope: int = -1
-        delta_x: int = -1
+        slope: int = 1
+        delta_x: int = 1
         
     Provides:
 
@@ -42,8 +42,8 @@ class NortheastDiagonalStepFunction(
     ):
         """
         Args:
-            slope: int = -1
-            delta_x: int = -1
+            slope: int = 1
+            delta_x: int = 1
         """
         super().__init__(slope=slope, delta_x=delta_x)
         self._slope = slope

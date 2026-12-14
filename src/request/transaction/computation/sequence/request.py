@@ -9,11 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import Vector
-from operation import SpaceProjector
-from request import ComputationRequest, ProjectionRequest
+from abc import ABC
+from typing import Generic, TypeVar
 
-class SequenceRequest(ComputationRequest):
+from request import ComputationRequest
+from space import Space
+
+T = TypeVar("T", bound="Space")
+
+class SequenceRequest(ComputationRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -32,40 +36,24 @@ class SequenceRequest(ComputationRequest):
      Super Class:
         ComputationRequest
      """
-    _terminus: Vector
-    _projection_request: ProjectionRequest
-    _step_function: SpaceProjector
+    _space: T
     
     def __init__(
             self,
             id: int,
-            terminus: Vector,
-            projection_request: ProjectionRequest,
-            step_function: SpaceProjector,
+            space: T,
     ):
         """
         Args:
             id: int,
-            terminus: Vector,
-            projection_request: Projection
-            step_function: SpaceProjector
+            space T
         """
         super().__init__(id)
-        self._terminus = terminus
-        self._projection_request = projection_request
-        self._step_function = step_function
+        self._space = space
     
     @property
-    def terminus(self) -> Vector:
-        return self._terminus
-    
-    @property
-    def projection_request(self) -> ProjectionRequest:
-        return self._projection_request
-    
-    @property
-    def step_function(self) -> SpaceProjector:
-        return self._step_function
+    def space(self) ->T:
+        return
     
     def __eq__(self, other):
         if other is self: return True

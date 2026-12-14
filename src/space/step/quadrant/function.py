@@ -12,7 +12,6 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from domain import Vector
 from space import Quadrant,  StepFunction
 
 T = TypeVar("T", bound="Quadrant")
@@ -54,36 +53,4 @@ class DiagonalStepFunction(StepFunction[T], ABC, Generic[T]):
     
     @property
     def delta_x(self) -> int:
-        return self._delta
-    
-    
-    orientation: str,
-    x_step: int,
-    slope: int
-):
-"""
-Args:
-    orientation: str
-    x_step: int
-    slope: int
-"""
-obj = object.__new__(cls)
-obj._orientation = orientation
-obj._x_step = x_step
-obj._slope = slope
-return obj
-
-NORTHWEST = ("northwest", -1, -1)
-NORTHEAST = ("northeast", 1, -1)
-SOUTHEAST = ("southeast", 1, 1)
-SOUTHWEST = ("southwest", -1, 1)
-    
-    def __init__(self, delta: Vector):
-        self._delta = delta
-        
-    @property
-    def delta(self) -> Vector:
-        return self._delta
-        
-    
-    
+        return self._delta_x

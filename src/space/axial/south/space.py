@@ -1,7 +1,7 @@
-# src/space/axis/south/space.py
+# src/space/axial/south/space.py
 
 """
-Module: space.axis.south.space
+Module: space.axial.south.space
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

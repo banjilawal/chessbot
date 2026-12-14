@@ -27,7 +27,7 @@ class NorthwestDiagonalStepFunction(
 
     Attributes:
         slope: int = -1
-        delta_x: int = -1
+        delta_x: int = 1
         
     Provides:
 
@@ -37,13 +37,13 @@ class NorthwestDiagonalStepFunction(
     
     def __init__(
             self,
-            slope: int = 1,
-            delta_x: int = -1,
+            slope: int = -1,
+            delta_x: int = 1,
     ):
         """
         Args:
             slope: int = -1
-            delta_x: int = -1
+            delta_x: int = 1
         """
         super().__init__(slope=slope, delta_x=delta_x)
         self._slope = slope

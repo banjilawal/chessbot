@@ -10,6 +10,8 @@ version: 0.0.2
 # =========== REQUEST.TRANSACTION.COMPUTATION.SEQUENCE PACKAGE ===========#
 
 # Packages
+from .axial import *
+from .diaonal import *
 
 # Modules
 from .request import SequenceRequest
