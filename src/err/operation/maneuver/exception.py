@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# MANEUVER_FAILURE #======================#
-    "MoverException",
+    "ManeuverException",
 ]
 
 # ======================# MANEUVER_FAILURE #======================#
-class MoverException(WorkerException):
+class ManeuverException(WorkerException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a maneuver failed.
+        1.  Indicating a Promoter could not fulfil a task.
 
     Attributes:
         msg: Optional[str]
@@ -42,7 +42,7 @@ class MoverException(WorkerException):
     Provides:
 
     Super Class:
-        OperationException
+        WorkerException
     """
     MSG = "Maneuver failed."
     ERR_CODE = "MANEUVER_FAILURE"

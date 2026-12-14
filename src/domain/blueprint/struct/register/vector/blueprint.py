@@ -29,7 +29,7 @@ class VectorRegisterBlueprint(RegisterBlueprint[VectorRegister, Vector]):
         domain_class: Optional[Type[VectorRegister]]
         domain_null_exception: Optional[VectorRegisterNullException]
 
-     ProvideT:
+     Provides:
 
      Super class:
         RegisterBlueprint

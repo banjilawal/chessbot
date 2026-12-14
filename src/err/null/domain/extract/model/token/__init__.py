@@ -18,4 +18,4 @@ from .promotion import *
 from .readiness import *
 
 # Modules
-from .exception import TokenPrimeExtractNullException
+from .exception import TokenConsumableNullException

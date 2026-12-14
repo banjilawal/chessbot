@@ -1,13 +1,13 @@
-# src/exchange/service/validation/model/account/__init__.py
+# src/microservice/validation/model/account/__init__.py
 
 """
-Module: exchange.service.validation.model.account.__init__
+Module: microservice.validation.model.account.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# ========== EXCHANGE.SERVICE.VALIDATION.MODEL.ACCOUNT PACKAGE ===========#
+# ========== MICROSERVICE.VALIDATION.MODEL.ACCOUNT PACKAGE ===========#
 
 # Packages
 

@@ -14,7 +14,7 @@ from typing import List
 from logic.square import Square
 from system import LoggingLevelRouter, SearchResult, StackSearchRouter
 from domain.struct.node import (
-    DiscoveryStatus, SquareNode, NodeContext, NodeContextValidator, NodeSearchException, NodeSearchRouteException,
+    DiscoveryStatus, SquareNode, Context, ContextValidator, NodeSearchException, NodeSearchRouteException,
     NodeSearchNullDatasetException, NodeSearchPayloadTypeException
 )
 
@@ -45,8 +45,8 @@ class NodeFinder(StackSearchRouter[SquareNode]):
     def route(
             cls,
             dataset: List[SquareNode],
-            context: NodeContext,
-            context_validator: NodeContextValidator = NodeContextValidator()
+            context: Context,
+            context_validator: ContextValidator = ContextValidator()
     ) -> SearchResult[List[SquareNode]]:
         """
         # ACTION:
@@ -57,8 +57,8 @@ class NodeFinder(StackSearchRouter[SquareNode]):
             by the search router.
        # PARAMETERS:
             *   collider_candidates (List[Node]):
-            *   context: NodeContext
-            *   context_validator: NodeContextValidator
+            *   context: Context
+            *   context_validator: ContextValidator
         # RETURNS:
             *   SearchResult[List[Node]] containing either:
                     - On error: Exception , payload null

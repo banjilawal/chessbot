@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/crud/exception.py
 
 """
-Module: err.null.exchange.request.transaction.crud.exception
+Module: err.null.request.transaction.crud.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# CRUD_TRANSACTION_REQUEST_NULL_ERROR #======================#
-class CrudRequestNullException(TransactionRequestNullException):
+class CrudRequestNullException(
+    TransactionRequestNullException
+):
     """
     Role:
         - Error Tracing

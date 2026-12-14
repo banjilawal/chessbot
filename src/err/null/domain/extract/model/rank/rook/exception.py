@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import RankPrimeExtractNullException
+from err import RankConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# ROOK_PRIME_EXTRACT_NULL_ERROR #======================#
-    "RookPrimeExtractNullException",
+    # ======================# ROOK_VALIDATION_TRACE_NULL_ERROR #======================#
+    "RookrimeExtractNullException",
 ]
 
-# ======================# ROOK_PRIME_EXTRACT_NULL_ERROR #======================#
-class RookPrimeExtractNullException(RankPrimeExtractNullException):
+# ======================# ROOK_VALIDATION_TRACE_NULL_ERROR #======================#
+class RookrimeExtractNullException(RankConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required RookPrimeExtract is null.
+        1.  Indicating a required RookrimeExtract is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class RookPrimeExtractNullException(RankPrimeExtractNullException):
     Provides:
 
     Super Class:
-        RankPrimeExtractNullException
+        RankConsumableNullException
     """
-    MSG = "RookPrimeExtract cannot be null"
-    ERR_CODE = "ROOK_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "RookrimeExtract cannot be null"
+    ERR_CODE = "ROOK_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import PathValidationLoader
-from domain import Path, PathBlueprint, PathPrimeExtract, SquareRegister
+from domain import Path, PathBlueprint, PathConsumable, SquareRegister
 from err import PathCarrierEmptyException, PathValidatorException
 from exchange import SquareRegisterValidationRequest
 from transit import PathCarrier, SquareRegisterCarrier
@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class PathValidator(ModelValidator[Path]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a PathCarrier and its contents are safe to use.
@@ -89,8 +89,8 @@ class PathValidator(ModelValidator[Path]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(PathPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(PathConsumable, bootstrap.payload)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         # Handle the case that the blueprint is null.
@@ -107,7 +107,7 @@ class PathValidator(ModelValidator[Path]):
                         cls_name=self.__class__.__name__,
                         msg=PathCarrierEmptyException.MSG,
                         err_code=PathCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_LABEL_ATTRIBUTE. ---#
@@ -128,7 +128,7 @@ class PathValidator(ModelValidator[Path]):
                 )
             label = cast(int, label_validation.payload)
         # --- PROCESS_THE_ENDPOINTS_ATTRIBUTE. ---#
-        endpoints_validation = self.loader.toolkit.dependency.square_register.extract_model(
+        endpoints_validation = self.loader.toolkit.dependency.square_register.concrete_extractor(
             request=SquareRegisterValidationRequest(
                 item=SquareRegisterCarrier(model=fingerprint.endpoints),
                 id=IdFactory.next_id(class_name="SquareRegisterValidationRequest"),
@@ -151,7 +151,7 @@ class PathValidator(ModelValidator[Path]):
         
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         # The client wants a safe Path.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Path(label=label, endpoints=endpoints)
             payload = PathCarrier(model=model)
             return ValidationResult.success(payload)

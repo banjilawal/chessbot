@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# ARENA_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class ArenaContextValidationLoaderException(ContextValidationLoaderException):
+class ArenaContextValidationLoaderException(
+    ContextValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class ArenaContextValidationLoaderException(ContextValidationLoaderException):
     Provides:
 
     Super Class:
-        ContextValidationLoaderException
+        ContextLoaderException
     """
     MSG = "ArenaContextValidationLoader failed."
     ERR_CODE = "ARENA_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

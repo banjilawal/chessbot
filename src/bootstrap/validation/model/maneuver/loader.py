@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/maneuver/loader.py
 
 """
-Module: bootstrap.validation.context.maneuver.loader
+Module: bootstrap.validation.model.maneuver.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import ManeuverLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Maneuver, ManeuverPrimeExtract
+from domain import Maneuver, ManeuverTrace
 from err import (
     ManeuverCarrierEmptyException, ManeuverValidationLoaderException, ManeuverValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class ManeuverValidationLoader(ModelValidationLoader[Maneuver]):
         toolkit: ManeuverLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ManeuverPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[ManeuverTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class ManeuverValidationLoader(ModelValidationLoader[Maneuver]):
         return cast(ManeuverLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[ManeuverPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[ManeuverTrace]:
         """
         Extract the ManeuverBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class ManeuverValidationLoader(ModelValidationLoader[Maneuver]):
                         -   Not a ManeuverCarrier
                         -   An empty ManeuverCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a ManeuverPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a ManeuverTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[ManeuverPrimeExtract]
+            ValidationResult[ManeuverTrace]
         Raises:
             ManeuverLoaderException
         """
@@ -136,9 +136,9 @@ class ManeuverValidationLoader(ModelValidationLoader[Maneuver]):
                         cls_name=self.__class__.__name__,
                         msg=ManeuverCarrierEmptyException.MSG,
                         err_code=ManeuverCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = ManeuverPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = ManeuverTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

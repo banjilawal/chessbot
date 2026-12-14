@@ -15,7 +15,9 @@ from request import AccountPushRequest, PushPermissionRequest
 
 
 class AccountPushPermissionRequest(
-    PushPermissionRequest[AccountPushRequest]
+    PushPermissionRequest[
+        AccountPushRequest
+    ]
 ):
     """
      Role:
@@ -25,7 +27,6 @@ class AccountPushPermissionRequest(
         1.  Provides an AccountPushPermitter with job details.
 
      Attributes:
-         id: int
          authorization_applicant: : AccountPushRequest
 
      Provides:
@@ -34,17 +35,24 @@ class AccountPushPermissionRequest(
         PushPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: AccountPushRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: AccountPushRequest,
+    ):
         """
         Args:
             id: int
             authorization_applicant: AccountPushRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
         
     @property
     def authorization_applicant(self) -> AccountPushRequest:
-        return cast(AccountPushRequest, super().authorization_applicant)
+        return super().authorization_applicant
         
     def __eq__(self, other):
         if other is self: return True

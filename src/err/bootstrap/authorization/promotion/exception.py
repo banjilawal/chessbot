@@ -16,12 +16,14 @@ from artifcat import MethodResultType
 from err import AuthorizationLoaderException
 
 __all__ = [
-    # ======================# PROMOTION_LOADER_FAILURE #======================#
+    # ======================# PROMOTION_AUTHORIZATION_LOADER_FAILURE #======================#
     "PromotionAuthorizationLoaderException",
 ]
 
-# ======================# PROMOTION_LOADER_FAILURE #======================#
-class PromotionAuthorizationLoaderException(AuthorizationLoaderException):
+# ======================# PROMOTION_AUTHORIZATION_LOADER_FAILURE #======================#
+class PromotionAuthorizationLoaderException(
+    AuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class PromotionAuthorizationLoaderException(AuthorizationLoaderException):
     """
     MSG = "PromotionAuthorizationLoader failed."
     ERR_CODE = "PROMOTION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.PROMOTION_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class PromotionAuthorizationLoaderException(AuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

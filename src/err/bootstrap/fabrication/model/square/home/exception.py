@@ -17,11 +17,11 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# HOME_SQUARE_BUILD_LOADER_FAILURE #======================#
-    "HomeSquareBuildLoaderException",
+    "HomeSquareLoaderException",
 ]
 
 # ======================# HOME_SQUARE_BUILD_LOADER_FAILURE #======================#
-class HomeSquareBuildLoaderException(SquareBuildLoaderException):
+class HomeSquareLoaderException(SquareBuildLoaderException):
     """
     Role:
         - Error Tracing
@@ -42,10 +42,11 @@ class HomeSquareBuildLoaderException(SquareBuildLoaderException):
     Provides:
 
     Super Class:
-        SquareBuildLoaderException
+        SquareLoaderException
     """
     MSG = "HomeSquareBuildLoader failed."
     ERR_CODE = "HOME_SQUARE_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# RANK_BUILD_LOADER_FAILURE #======================#
-class RankBuildLoaderException(ModelBuildLoaderException):
+class RankBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a RankBuildLoader failed.
+        1.  Indicating a RankBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +44,11 @@ class RankBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "RankBuildLoader failed."
     ERR_CODE = "RANK_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

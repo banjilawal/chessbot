@@ -15,7 +15,7 @@ from domain.blueprint import SouthAxisBlueprint
 from transit.dispatcher.transaction.attack import AxisAttack
 from err import SouthAxisAttackException
 from artifcat import AttackResult, MethodResultType
-from surface.space import SouthAxis
+from space import SouthAxis
 from operation.toolkit import SouthAxisAttackToolkit
 from util import LoggingLevelRouter
 

@@ -14,7 +14,7 @@ from typing import Optional
 
 from assurance import NodeServiceDependency
 from domain import VectorNode
-from microservice import VectorValidationService
+from exchange import VectorValidationService
 
 
 class VectorNodeDependency(NodeServiceDependency[VectorNode]):

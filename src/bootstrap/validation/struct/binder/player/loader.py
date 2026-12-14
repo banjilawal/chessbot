@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import PlayerBinderLayerToolkit
 from bootstrap import BinderValidationLoader
-from domain import PlayerBinder, PlayerBinderPrimeExtract
+from domain import PlayerBinder, PlayerBinderTrace
 from err import (
     PlayerBinderCarrierEmptyException, PlayerBinderConsistencyException,
     PlayerBinderLoaderException, PlayerBinderValidationRequestNullException
@@ -57,7 +57,7 @@ class PlayerBinderLoader(BinderValidationLoader[PlayerBinder]):
         return cast(PlayerBinderLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[PlayerBinderPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[PlayerBinderTrace]:
         """
         Extract the PlayerBinderBlueprint to validate the candidate.
 
@@ -71,11 +71,11 @@ class PlayerBinderLoader(BinderValidationLoader[PlayerBinder]):
                         -   An empty PlayerBinderCarrier.
                 -   A blueprint cannot be extracted from the carrier.
             2.  Otherwise, pack the original carrier and the blueprint in a
-                PlayerBinderPrimeExtract for the success result.
+                PlayerBinderTrace for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[PlayerBinderPrimeExtract]
+            ValidationResult[PlayerBinderTrace]
         Raises:
             PlayerBinderLoaderException
         """
@@ -136,7 +136,7 @@ class PlayerBinderLoader(BinderValidationLoader[PlayerBinder]):
                         cls_name=self.__class__.__name__,
                         msg=PlayerBinderCarrierEmptyException.MSG,
                         err_code=PlayerBinderCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the blueprint has an inconsistency.
@@ -153,9 +153,9 @@ class PlayerBinderLoader(BinderValidationLoader[PlayerBinder]):
                         cls_name=self.__class__.__name__,
                         msg=PlayerBinderConsistencyException.MSG,
                         err_code=PlayerBinderConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = PlayerBinderPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = PlayerBinderTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

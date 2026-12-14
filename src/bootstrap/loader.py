@@ -18,9 +18,17 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="Result")
 
 class Loader(ABC, Generic[T]):
-    pass
+    """
+    Role:
+        -   Loader, Bootstrap
 
-    @abstractmethod
-    @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> Result[T]:
-        pass
+    Responsibilities:
+        1.  Run basic type and validation checks on process entrants.
+
+    Attributes:
+
+    Provides:
+    
+    Super Class:
+    """
+    pass

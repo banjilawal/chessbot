@@ -9,14 +9,17 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
-from artifcat import Permission, RemoveNodeDecision
-from request import RemoveVectorNodePermissionRequest, RemoveVectorNodeRequest
+from artifcat import Permission, NodeRemovalDecision
+from request import VectorNodeRemovalPermissionRequest, VectorNodeRemovalRequest
 
 
-class RemoveVectorNodeDecision(
-    RemoveNodeDecision[RemoveVectorNodePermissionRequest, RemoveVectorNodeRequest]
+class VectorNodeRemovalDecision(
+    NodeRemovalDecision[
+        VectorNodeRemovalPermissionRequest,
+        VectorNodeRemovalRequest
+    ]
 ):
     """
     Role:
@@ -26,7 +29,8 @@ class RemoveVectorNodeDecision(
         1.  Report if a Crud transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[RemoveRequest]
+        transaction_request: Optional[RemoveVectorNodeRequest]
+        permission_request: Optional[RemoveVectorNodePermissionRequest]
 
     Provides:
 
@@ -37,20 +41,28 @@ class RemoveVectorNodeDecision(
     def __init__(
             self,
             permission: Permission,
-            transaction_request: Optional[RemoveVectorNodeRequest] | None = None,
-            permission_request: Optional[RemoveVectorNodePermissionRequest] | None = None,
+            transaction_request: Optional[VectorNodeRemovalRequest] | None = None,
+            permission_request: Optional[VectorNodeRemovalPermissionRequest] | None = None,
             exception: Optional[Exception] | None = None,
     ):
         """
         Args:
             permission: Permission
+            exception: Optional[Exception]
             transaction_request: Optional[RemoveVectorNodeRequest]
             permission_request: Optional[RemoveVectorNodePermissionRequest]
-            exception: Optional[Exception]
         """
         super().__init__(
-            transaction_request=transaction_request,
             exception=exception,
             permission=permission,
             permission_request=permission_request,
+            transaction_request=transaction_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[VectorNodeRemovalRequest]:
+        return super().transaction_request
+    
+    @property
+    def permission_request(self) -> Optional[VectorNodeRemovalPermissionRequest]:
+        return super().permission_request

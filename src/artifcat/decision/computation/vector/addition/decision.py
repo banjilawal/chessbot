@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/vector/add/decision.py
+# src/artifact/decision/computation/vector/addition/decision.py
 
 """
-Module: artfifact.decision.computation.vector.add.decision
+Module: artfifact.decision.computation.vector.addition.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,14 +9,16 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
-from artifcat import VectorComputationDecision, Permission
+from artifcat import VectorDecision, Permission
 from request import VectorAdditionPermissionRequest, VectorAdditionRequest
 
 
 class VectorAdditionDecision(
-    VectorComputationDecision[VectorAdditionPermissionRequest, VectorAdditionRequest]
+    VectorDecision[
+        VectorAdditionPermissionRequest, VectorAdditionRequest
+    ]
 ):
     """
     Role:
@@ -27,39 +29,40 @@ class VectorAdditionDecision(
 
     Attributes:
         transaction_request: Optional[VectorAdditionRequest]
+        permission_request: Optional[VectorAdditionPermissionRequest]
 
     Provides:
-        -   def grant(
-                    transaction_request: VectorAdditionRequest,
-                    permission_request: PermissionRequest,
-            ) -> AddDecision
-
-        -   def denial(
-                    permission_request: PermissionRequest,
-                    exception: Exception,
-            ) -> AddDecision
 
     Super Class:
-        VectorComputationDecision
+        VectorDecision
     """
     
     def __init__(
             self,
             permission: Permission,
+            exception: Optional[Exception] | None = None,
             transaction_request: Optional[VectorAdditionRequest] | None = None,
             permission_request: Optional[VectorAdditionPermissionRequest] | None = None,
-            exception: Optional[Exception] | None = None,
+
     ):
         """
         Args:
             permission: Permission
-            transaction_request: Optional[T]
-            permission_request: Optional[P]
             exception: Optional[Exception]
+            transaction_request: Optional[VectorAdditionRequest]
+            permission_request: Optional[VectorAdditionPermissionRequest]
         """
         super().__init__(
-            transaction_request=transaction_request,
             exception=exception,
             permission=permission,
+            transaction_request=transaction_request,
             permission_request=permission_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[VectorAdditionRequest]:
+        return super().transaction_request
+    
+    @property
+    def permission_request(self) -> Optional[VectorAdditionPermissionRequest]:
+        return super().permission_request

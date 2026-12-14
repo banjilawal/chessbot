@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 
 
 __all__ = [
-    # ======================# ARENA_PRIME_EXTRACT_NULL_ERROR #======================#
-    "ArenaPrimeExtractNullException",
+    # ======================# ARENA_VALIDATION_TRACE_NULL_ERROR #======================#
+    "ArenaConsumableNullException",
 ]
 
-# ======================# ARENA_PRIME_EXTRACT_NULL_ERROR #======================#
-class ArenaPrimeExtractNullException(ModelPrimeExtractNullException):
+# ======================# ARENA_VALIDATION_TRACE_NULL_ERROR #======================#
+class ArenaConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required ArenaPrimeExtract is null.
+        1.  Indicating a required ArenaConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -41,10 +41,10 @@ class ArenaPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "ArenaPrimeExtract cannot be null"
-    ERR_CODE = "ARENA_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "ArenaConsumable cannot be null"
+    ERR_CODE = "ARENA_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

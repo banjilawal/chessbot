@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/token/loader.py
 
 """
-Module: bootstrap.validation.context.token.loader
+Module: bootstrap.validation.model.token.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import TokenLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Token, TokenPrimeExtract
+from domain import Token, TokenTrace
 from err import (
     TokenCarrierEmptyException, TokenValidationLoaderException, TokenValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class TokenValidationLoader(ModelValidationLoader[Token]):
         toolkit: TokenLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[TokenPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[TokenTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class TokenValidationLoader(ModelValidationLoader[Token]):
         return cast(TokenLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[TokenPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[TokenTrace]:
         """
         Extract the TokenBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class TokenValidationLoader(ModelValidationLoader[Token]):
                         -   Not a TokenCarrier
                         -   An empty TokenCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a TokenPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a TokenTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[TokenPrimeExtract]
+            ValidationResult[TokenTrace]
         Raises:
             TokenLoaderException
         """
@@ -136,9 +136,9 @@ class TokenValidationLoader(ModelValidationLoader[Token]):
                         cls_name=self.__class__.__name__,
                         msg=TokenCarrierEmptyException.MSG,
                         err_code=TokenCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = TokenPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = TokenTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

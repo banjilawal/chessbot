@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# ALERT_TABLE_BUILD_LOADER_FAILURE #======================#
-class AlertBuildLoaderException(ModelBuildLoaderException):
+class AlertBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class AlertBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "AlertBuildLoader failed."
     ERR_CODE = "ALERT_TABLE_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

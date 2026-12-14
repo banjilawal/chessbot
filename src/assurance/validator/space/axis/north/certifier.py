@@ -17,7 +17,7 @@ from err import NorthAxisCarrierNullException, NorthAxisRootCheckerException
 from domain.model import Vector
 from artifcat import ValidationResult
 from assurance.validator import AxisRootChecker
-from surface.space import NorthAxis
+from space import NorthAxis
 from operation.toolkit.geometry.space.axis.north import NorthAxisToolkit
 from util import LoggingLevelRouter
 
@@ -25,7 +25,7 @@ from util import LoggingLevelRouter
 class NorthAxisRootChecker(AxisRootChecker[NorthAxisBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a NorthAxisBlueprint instance is certified safe, reliable, and consistent before use.
@@ -101,7 +101,7 @@ class NorthAxisRootChecker(AxisRootChecker[NorthAxisBlueprint]):
                         cls_name=self.__class__.__name__,
                         msg=NorthAxisCarrierNullException.MSG,
                         err_code=NorthAxisCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#
@@ -130,7 +130,7 @@ class NorthAxisRootChecker(AxisRootChecker[NorthAxisBlueprint]):
 
         if carrier.has_model:
             return ValidationResult.success(
-                NorthAxis(origin=origin)
+                NorthAxis(endpoint_a=origin)
             )
         # --- Forward the work product to the caller. ---#
         return ValidationResult.success(

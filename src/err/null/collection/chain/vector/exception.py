@@ -16,17 +16,17 @@ from err import ChainNullException
 
 __all__ = [
     # ======================# VECTOR_CHAIN_NULL_ERROR #======================#
-    "VectorChainNullException",
+    "VectorNodeChainNullException",
 ]
 
 # ======================# VECTOR_CHAIN_NULL_ERROR #======================#
-class VectorChainNullException(ChainNullException):
+class VectorNodeChainNullException(ChainNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required VectorChain is null.
+        1.  Indicating a required VectorNodeChain is null.
 
     Attributes:
         msg: Optional[str]
@@ -43,7 +43,7 @@ class VectorChainNullException(ChainNullException):
     Super Class:
         ChainNullException
     """
-    MSG = "VectorChain cannot be null."
+    MSG = "VectorNodeChain cannot be null."
     ERR_CODE = "VECTOR_CHAIN_NULL_ERROR"
     
     def __init__(

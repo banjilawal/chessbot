@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ProductEnvelopeNullException
+from err import ValidationTraceAnalysisNullException
 from artifcat import MethodResultType
 
 
@@ -21,7 +21,7 @@ __all__ = [
 ]
 
 # ======================# RANK_DELIVERY_NULL_ERROR #======================#
-class RootRankEnvelopeNullException(ProductEnvelopeNullException):
+class RootRankEnvelopeNullException(ValidationTraceAnalysisNullException):
     """
     Role:
         - Error Tracing
@@ -42,7 +42,7 @@ class RootRankEnvelopeNullException(ProductEnvelopeNullException):
     Provides:
 
     Super Class:
-        ProductEnvelopeNullException
+        ValidationTraceAnalysisNullException
     """
     MSG = "RootRankValidationProduct cannot be null."
     ERR_CODE = "RANK_DELIVERY_NULL_ERROR"

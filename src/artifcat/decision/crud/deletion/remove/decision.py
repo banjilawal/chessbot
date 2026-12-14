@@ -12,13 +12,13 @@ from __future__ import annotations
 from typing import Generic, Optional, TypeVar
 
 from artifcat import DeletionDecision, Permission
-from request import RemoveNodePermissionRequest, RemoveNodeRequest
+from request import NodeRemovalPermissionRequest, NodeRemovalRequest
 
-P = TypeVar("P", bound="RemoveNodePermissionRequest")
-T = TypeVar("T", bound="RemoveNodeRequest")
+P = TypeVar("P", bound="NodeRemovalPermissionRequest")
+T = TypeVar("T", bound="NodeRemovalRequest")
 
 
-class RemoveNodeDecision(DeletionDecision[P, T], Generic[P, T]):
+class NodeRemovalDecision(DeletionDecision[P, T], Generic[P, T]):
     """
     Role:
         - Permission Reporting
@@ -27,7 +27,6 @@ class RemoveNodeDecision(DeletionDecision[P, T], Generic[P, T]):
         1.  Report if a Crud transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[RemoveRequest]
 
     Provides:
 
@@ -45,9 +44,9 @@ class RemoveNodeDecision(DeletionDecision[P, T], Generic[P, T]):
         """
         Args:
             permission: Permission
+            exception: optional[Exception]
+            permission_request: optional[P]
             transaction_request: Optional[T]
-            permission_request: Optional[P]
-            exception: Optional[Exception]
         """
         super().__init__(
             transaction_request=transaction_request,

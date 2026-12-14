@@ -13,7 +13,7 @@ from typing import Any, List, Optional, cast
 
 from artifcat import ValidationResult
 from assurance import AlertValidationLoader, AlertLayerToolkit, ModelValidator
-from domain import CheckmateEncounter, Encounter, Alert, AlertBlueprint, AlertPrimeExtract, EncounterWarning
+from domain import CheckmateEncounter, Encounter, Alert, AlertBlueprint, AlertConsumable, EncounterWarning
 from err import AlertCarrierEmptyException, AlertValidatorException
 from exchange import EncounterValidationRequest
 from transit import CheckmateEncounterCarrier, EncounterCarrier, AlertCarrier, EncounterWarningCarrier
@@ -23,7 +23,7 @@ from util import IdFactory, LoggingLevelRouter
 class AlertValidator(ModelValidator[Alert]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a AlertCarrier and its contents are safe to use.
@@ -94,8 +94,8 @@ class AlertValidator(ModelValidator[Alert]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(AlertPrimeExtract, bootstrap.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(AlertConsumable, bootstrap.authorization_applicant)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         # Handle the case that the blueprint is null.
@@ -112,13 +112,13 @@ class AlertValidator(ModelValidator[Alert]):
                         cls_name=self.__class__.__name__,
                         msg=AlertCarrierEmptyException.MSG,
                         err_code=AlertCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_THREAT_ATTRIBUTE. ---#
         threat = blueprint.threat
         if threat is not None:
-            threat_validation = self.toolkit.dependency.encounter.extract_model(
+            threat_validation = self.toolkit.dependency.encounter.concrete_extractor(
                 request=EncounterValidationRequest(
                     item=EncounterWarningCarrier(model=blueprint.threat),
                     id=IdFactory.next_id(class_name="EncounterValidationRequest"),
@@ -140,7 +140,7 @@ class AlertValidator(ModelValidator[Alert]):
         # --- PROCESS_THE_CHECKMATE_ATTRIBUTE. ---#
         checkmate = blueprint.checkmate
         if checkmate is not None:
-            checkmate_validation = self.toolkit.dependency.encounter.extract_model(
+            checkmate_validation = self.toolkit.dependency.encounter.concrete_extractor(
                 request=EncounterValidationRequest(
                     item=CheckmateEncounterCarrier(model=blueprint.checkmate),
                     id=IdFactory.next_id(class_name="EncounterValidationRequest"),
@@ -162,7 +162,7 @@ class AlertValidator(ModelValidator[Alert]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Alert.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             payload = AlertCarrier(
                 model=Alert(
                     threat=threat,

@@ -22,7 +22,7 @@ from transit.dispatcher.fabrication import BinderBuildDispatcher
 class PlayerBinderBuildDispatcher(BinderBuildDispatcher[PlayerBinder]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a PlayerBinder instance is certified safe, reliable, and consistent before use.

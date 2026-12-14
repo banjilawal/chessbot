@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import BoardValidationLoader
-from domain import Arena, Board, BoardBlueprint, BoardPrimeExtract, BoardState, TeamBinder
+from domain import Arena, Board, BoardBlueprint, BoardConsumable, BoardState, TeamBinder
 from err import (
     ArenaConsistencyException, ArenaNullException, BoardCarrierEmptyException, BoardStateNullException,
     BoardValidatorException,
@@ -27,7 +27,7 @@ from util import LoggingLevelRouter
 class BoardValidator(ModelValidator[Board]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a BoardCarrier and its contents are safe to use.
@@ -95,8 +95,8 @@ class BoardValidator(ModelValidator[Board]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(BoardPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(BoardConsumable, bootstrap.payload)
         reference = extract.reference
         fingerprint = reference.extract_blueprint()
         # Handle the case that the blueprint is null.
@@ -113,7 +113,7 @@ class BoardValidator(ModelValidator[Board]):
                         cls_name=self.__class__.__name__,
                         msg=BoardCarrierEmptyException.MSG,
                         err_code=BoardCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that any id in the blueprint is flagged.
@@ -217,7 +217,7 @@ class BoardValidator(ModelValidator[Board]):
                         cls_name=self.__class__.__name__,
                         msg=TeamBinderConsistencyException.MSG,
                         err_code=TeamBinderConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that there is a board-arena inconsistency.
@@ -235,12 +235,12 @@ class BoardValidator(ModelValidator[Board]):
                         cls_name=self.__class__.__name__,
                         msg="Inconsistency between board and arena",
                         err_code=ArenaConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         # The client wants a safe Board.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             payload = BoardCarrier(model=model)
             return ValidationResult.success(payload)
         # Otherwise, the client is a BoardBuilder that needs a Blueprint.

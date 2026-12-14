@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class FootstepBuildDispatcher(ModelBuildDispatcher[Footstep]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a Footstep instance is certified safe, reliable, and consistent before use.

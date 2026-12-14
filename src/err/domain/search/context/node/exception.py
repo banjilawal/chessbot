@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# NODE_CONTEXT_ERROR #======================#
-    "NodeContextException",
+    "ContextException",
 ]
 
 # ======================# NODE_CONTEXT_ERROR #======================#
-class NodeContextException(ContextException):
+class ContextException(ContextException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a NodeContext encountered an error.
+        1.  Indicating a Context encountered an error.
 
     Attributes:
             msg: Optional[str]
@@ -44,7 +44,7 @@ class NodeContextException(ContextException):
     Super Class:
         ContextException
     """
-    MSG = "NodeContext error."
+    MSG = "Context error."
     ERR_CODE = "NODE_CONTEXT_ERROR"
     
     def __init__(

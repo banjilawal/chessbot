@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# BINDER_VALIDATION_LOADER_FAILURE #======================#
-class BinderValidationLoaderException(ValidationLoaderException):
+class BinderValidationLoaderException(
+    ValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class BinderValidationLoaderException(ValidationLoaderException):
     Provides:
 
     Super Class:
-        StructLoaderException
+        StructValidationLoaderException
     """
     MSG = "BinderValidationLoader failed."
     ERR_CODE = "BINDER_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

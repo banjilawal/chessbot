@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import TeamValidationLoader
-from domain import Archetype, Board, Player, Team, TeamBlueprint, TeamPrimeExtract
+from domain import Archetype, Board, Player, Team, TeamBlueprint, TeamConsumable
 from err import TeamCarrierEmptyException, TeamValidatorException
 from exchange import BoardValidationRequest, PlayerValidationRequest
 from transit import BoardCarrier, PlayerCarrier, TeamCarrier
@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class TeamValidator(ModelValidator[Team]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a TeamCarrier and its contents are safe to use.
@@ -83,8 +83,8 @@ class TeamValidator(ModelValidator[Team]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(TeamPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(TeamConsumable, bootstrap.payload)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         
@@ -141,7 +141,7 @@ class TeamValidator(ModelValidator[Team]):
                 )
             )
         # --- Handle the case that the board is not safe. ---#
-        board_validation = self.loader.dependency.board.extract_model(
+        board_validation = self.loader.dependency.board.concrete_extractor(
             request=BoardValidationRequest(
                 item=BoardCarrier(model=blueprint.board),
                 id=IdFactory.next_id(class_name="BoardValidationRequest"),
@@ -159,7 +159,7 @@ class TeamValidator(ModelValidator[Team]):
                 )
             )
         # --- Handle the case that the owner is not safe. ---#
-        owner_validation = self.loader.dependency.owner.extract_model(
+        owner_validation = self.loader.dependency.owner.concrete_extractor(
             request=PlayerValidationRequest(
                 item=PlayerCarrier(model=blueprint.owner),
                 id=IdFactory.next_id(class_name="PlayerValidationRequest"),
@@ -185,7 +185,7 @@ class TeamValidator(ModelValidator[Team]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Team.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Team(
                 id=id,
                 board=board,

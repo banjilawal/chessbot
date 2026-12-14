@@ -13,7 +13,7 @@ version: 0.0.2
 from .attack import *
 from .computation import *
 from .crud import *
-from .maneuver import *
+from .motion import *
 from .promotion import *
 
 # Modules

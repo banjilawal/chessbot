@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/exception.py
 
 """
-Module: err.null.exchange.request.transaction.exception
+Module: err.null.request.transaction.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -15,11 +15,11 @@ from artifcat import MethodResultType
 from err import RequestNullException
 
 __all__ = [
-    # ======================# TRANSACTION_REQUEST_NULL_ERROR #======================#
+    # ======================# transaction_request_NULL_ERROR #======================#
     "TransactionRequestNullException",
 ]
 
-# ======================# TRANSACTION_REQUEST_NULL_ERROR #======================#
+# ======================# transaction_request_NULL_ERROR #======================#
 class TransactionRequestNullException(RequestNullException):
     """
     Role:
@@ -44,7 +44,7 @@ class TransactionRequestNullException(RequestNullException):
         RequestNullException
     """
     MSG = "Request cannot be null."
-    ERR_CODE = "TRANSACTION_REQUEST_NULL_ERROR"
+    ERR_CODE = "transaction_request_NULL_ERROR"
     
     def __init__(
             self,

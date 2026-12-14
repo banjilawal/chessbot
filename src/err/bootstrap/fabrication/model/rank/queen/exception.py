@@ -16,17 +16,17 @@ from err import RankBuildLoaderException
 
 __all__ = [
     # ======================# QUEEN_BUILD_LOADER_FAILURE #======================#
-    "QueenBuildLoaderException",
+    "QueenLoaderException",
 ]
 
 # ======================# QUEEN_BUILD_LOADER_FAILURE #======================#
-class QueenBuildLoaderException(RankBuildLoaderException):
+class QueenLoaderException(RankBuildLoaderException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a QueenBuildLoader failed.
+        1.  Indicating a QueenBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -41,10 +41,11 @@ class QueenBuildLoaderException(RankBuildLoaderException):
     Provides:
 
     Super Class:
-        RankBuildLoaderException
+        RankLoaderException
     """
     MSG = "QueenBuildLoader failed."
     ERR_CODE = "QUEEN_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

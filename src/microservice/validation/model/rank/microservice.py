@@ -1,9 +1,9 @@
-# src/exchange/service/validation/model/rank/service.py
+# src/microservice/validation/model/rank/microservice.py
 
 """
-Module: exchange.service.validation.model.rank.service
+Module: microservice.validation.model.rank.microservice
 Author: Banji Lawal
-Created: 2026-03-30
+Created: 2026-04-03
 version: 0.0.2
 """
 
@@ -13,29 +13,31 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from domain import Rank, RankBlueprint
-from err import RankCarrierEmptyException, RankValidationServiceException
-from exchange import RankValidationRequest
-from microservice import ValidationMicroservice
-from transit import RankCarrier, RankValidationDispatcher
+from err import RankValidationServiceException
+from microservice import ModelValidationService
+from production import RankBlueprintExtractor, RankExtractor
+from request import RankValidationRequest
 from util import LoggingLevelRouter
 
 
-class RankValidationService(ValidationMicroservice[Rank]):
+class RankValidationService(
+    ModelValidationService[
+        Rank
+    ]
+):
     """
     Role
         -   Service
 
     Responsibilities:
-        1.  Extract either safe:
-                -   Rank
-                _   RankBlueprint
-            products from RankValidationService.
+        1.  Deliver either a safe Rank or RankBlueprint which can be used directly.
 
     Attributes:
-        dispatcher: RankValidationDispatcher
-        
+        concrete_extractor: RankExtractor
+        blueprint_extractor: RankBlueprintExtractor
+
     Provides:
-        -   def extract_model(
+        -   def extract_concrete_item(
                     request: RankValidationRequest
             ) -> ValidationResult[Rank]
             
@@ -44,33 +46,43 @@ class RankValidationService(ValidationMicroservice[Rank]):
             ) -> ValidationResult[RankBlueprint]
 
     Super Class:
-        ValidationService
+        ModelValidationService
     """
     
     def __init__(
             self,
-            dispatcher: Optional[RankValidationDispatcher] | None = None,
+            concrete_extractor: Optional[RankExtractor] | None = None,
+            blueprint_extractor: Optional[RankBlueprintExtractor] | None = None,
     ):
         """
         Args:
-            dispatcher: Optional[RankValidationDispatcher]
+            concrete_extractor: Optional[RankExtractor]
+            blueprint_extractor: Optional[RankBlueprintExtractor]
         """
-        super().__init__(dispatcher=dispatcher or RankValidationDispatcher())
+        super().__init__(
+            concrete_extractor=concrete_extractor or RankExtractor(),
+            blueprint_extractor=blueprint_extractor or RankBlueprintExtractor(),
+        )
+        
+    @property
+    def concrete_extractor(self) -> RankExtractor:
+        return cast(RankExtractor, super().concrete_extractor)
     
     @property
-    def dispatcher(self) -> RankValidationDispatcher:
-        return cast(RankValidationDispatcher, super().dispatcher)
-    
+    def blueprint_extractor(self) -> RankBlueprintExtractor:
+        return cast(RankBlueprintExtractor, super().blueprint_extractor)
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: RankValidationRequest) -> ValidationResult[Rank]:
+    def extract_concrete_item(
+            self,
+            request: RankValidationRequest,
+    ) -> ValidationResult[Rank]:
         """
-        Extract an Rank safe to use.
+        Extract a safe Rank which a client directly uses.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the Rank from the result then send it to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a product in the success result.
         Args:
             request: RankValidationRequest
         Result:
@@ -78,13 +90,13 @@ class RankValidationService(ValidationMicroservice[Rank]):
         Raises:
             RankValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.concrete_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 RankValidationServiceException(
@@ -92,46 +104,24 @@ class RankValidationService(ValidationMicroservice[Rank]):
                     cls_name=self.__class__.__name__,
                     msg=RankValidationServiceException.MSG,
                     err_code=RankValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(RankCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_model:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                RankValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=RankValidationServiceException.MSG,
-                    err_code=RankValidationServiceException.ERR_CODE,
-                    ex=RankCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=RankCarrierEmptyException.MSG,
-                        err_code=RankCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        model = cast(Rank, carrier.entity)
-        return ValidationResult.success(model)
-    
+        concrete_item = cast(Rank, validation.payload)
+        return ValidationResult.success(concrete_item)
+        
     @LoggingLevelRouter.monitor
     def extract_blueprint(
             self,
             request: RankValidationRequest,
     ) -> ValidationResult[RankBlueprint]:
         """
-        Extract an RankBlueprint safe to use.
+        Extract a safe RankBlueprint for a Builder.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the RankBlueprint from the result then send it
-                to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a blueprint in the success result.
         Args:
             request: RankValidationRequest
         Result:
@@ -139,13 +129,13 @@ class RankValidationService(ValidationMicroservice[Rank]):
         Raises:
             RankValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.blueprint_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 RankValidationServiceException(
@@ -153,29 +143,9 @@ class RankValidationService(ValidationMicroservice[Rank]):
                     cls_name=self.__class__.__name__,
                     msg=RankValidationServiceException.MSG,
                     err_code=RankValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(RankCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_blueprint:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                RankValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=RankValidationServiceException.MSG,
-                    err_code=RankValidationServiceException.ERR_CODE,
-                    ex=RankCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=RankCarrierEmptyException.MSG,
-                        err_code=RankCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        blueprint = cast(RankBlueprint, carrier.entity)
+        blueprint = cast(RankBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

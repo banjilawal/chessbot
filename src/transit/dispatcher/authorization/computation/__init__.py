@@ -11,9 +11,10 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.AUTHORIZATION.COMPUTATION PACKAGE ===========#
 
 # Packages
-from .addition import *
-from .distance import *
-from .product import *
+from .projection import *
+from .sequence import *
+from .topology import *
+from .vector import *
 
 # Module
 from .dispatcher import ComputationPermissionDispatcher

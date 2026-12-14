@@ -10,9 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Generic, Iterator, TypeVar
-
-from domain import DomainDataObject
+from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
@@ -22,7 +20,7 @@ class DataStruct(ABC, Generic[T]):
         -   Collection
 
     Responsibilities:
-        1.  Interface for defining reliable and safe, domain-specific data structures.
+        1.  Interface for defining data structures for domain objects.
 
     Attributes:
         size: int
@@ -31,9 +29,12 @@ class DataStruct(ABC, Generic[T]):
         iterator: Iterator[T]
 
     Provides:
-    
+        is_empty: bool
+        is_not_empty: bool
+
     Super Class:
     """
+
     def __init__(self):
         pass
     
@@ -52,7 +53,3 @@ class DataStruct(ABC, Generic[T]):
     def is_not_empty(self) -> bool:
         pass
     
-    @property
-    @abstractmethod
-    def iterator(self) -> Iterator[T]:
-        pass

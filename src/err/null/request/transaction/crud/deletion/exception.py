@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/crud/deletion/exception.py
 
 """
-Module: err.null.exchange.request.transaction.crud.deletion.exception
+Module: err.null.request.transaction.crud.deletion.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -26,7 +26,7 @@ class DeletionRequestNullException(CrudRequestNullException):
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an DeletionRequest is null.
+        1.  Indicating that a DeletionRequest is null.
 
     Attributes:
             msg: Optional[str]

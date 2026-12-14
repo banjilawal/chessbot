@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# SCALAR_BUILD_LOADER_FAILURE #======================#
-class ScalarBuildLoaderException(ModelBuildLoaderException):
+class ScalarBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a ScalarBuildLoader failed.
+        1.  Indicating a ScalarBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +44,11 @@ class ScalarBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "ScalarBuildLoader failed."
     ERR_CODE = "SCALAR_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import RegisterPrimeExtractNullException
+from err import RegisterConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# VECTOR_REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
-    "VectorRegisterPrimeExtractNullException",
+    # ======================# VECTOR_REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
+    "VectorRegisterConsumableNullException",
 ]
 
-# ======================# VECTOR_REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
-class VectorRegisterPrimeExtractNullException(
-    RegisterPrimeExtractNullException
+# ======================# VECTOR_REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
+class VectorRegisterConsumableNullException(
+    RegisterConsumableNullException
 ):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required VectorRegisterPrimeExtract is null.
+        1.  Indicating a required VectorRegisterConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -44,10 +44,10 @@ class VectorRegisterPrimeExtractNullException(
     Provides:
 
     Super Class:
-        RegisterPrimeExtractNullException
+        RegisterConsumableNullException
     """
-    MSG = "VectorRegisterPrimeExtract cannot be null"
-    ERR_CODE = "VECTOR_REGISTER_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "VectorRegisterConsumable cannot be null"
+    ERR_CODE = "VECTOR_REGISTER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

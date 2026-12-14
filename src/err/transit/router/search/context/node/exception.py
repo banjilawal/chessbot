@@ -17,20 +17,20 @@ from err import searchRouterException
 
 __all__ = [
     # ======================# NODE_CONTEXT_search_ROUTER_FAILURE #======================#
-    "NodeContextsearchRouterException",
+    "ContextsearchRouterException",
 ]
 
 from err import ContextsearchRouterException
 
 
 # ======================# NODE_CONTEXT_search_ROUTER_FAILURE #======================#
-class NodeContextsearchRouterException(ContextsearchRouterException):
+class ContextsearchRouterException(ContextsearchRouterException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that a NodeContextsearchRouter failed.
+        1.  Indicating that a ContextsearchRouter failed.
 
     Attributes:
             msg: Optional[str]
@@ -47,7 +47,7 @@ class NodeContextsearchRouterException(ContextsearchRouterException):
     Super Class:
         ContextsearchRouterException
     """
-    MSG = "A NodeContext attribute missing a search path."
+    MSG = "A Context attribute missing a search path."
     ERR_CODE = "NODE_CONTEXT_search_ROUTER_FAILURE"
     
     def __init__(

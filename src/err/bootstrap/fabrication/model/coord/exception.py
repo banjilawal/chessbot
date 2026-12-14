@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# COORD_BUILD_LOADER_FAILURE #======================#
-class CoordBuildLoaderException(ModelBuildLoaderException):
+class CoordBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a CoordBuildLoader failed.
+        1.  Indicating a CoordBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +44,11 @@ class CoordBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "CoordBuildLoader failed."
     ERR_CODE = "COORD_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from assurance import BinderValidator, TeamBinderLoader, TeamBinderLayerToolkit
 from domain import (
     Archetype, Team, TeamBinder, TeamBinderBlueprint,
-    TeamBinderPrimeExtract
+    TeamBinderConsumable
 )
 from err import TeamBinderCarrierEmptyException, TeamBinderValidatorException
 from exchange import TeamValidationRequest
@@ -26,7 +26,7 @@ from util import IdFactory, LoggingLevelRouter
 class TeamBinderValidator(BinderValidator[TeamBinder]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null Entity.
@@ -99,8 +99,8 @@ class TeamBinderValidator(BinderValidator[TeamBinder]):
                     ex=loader.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(TeamBinderPrimeExtract, loader.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(TeamBinderConsumable, loader.authorization_applicant)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         
@@ -124,7 +124,7 @@ class TeamBinderValidator(BinderValidator[TeamBinder]):
         # --- Cast priming_result into a request for additional tests. ---#
         entry: Dict[Archetype, Team] = {}
         for key in blueprint.bindings:
-            team_validation = self.toolkit.dependency.team.extract_model(
+            team_validation = self.toolkit.dependency.team.concrete_extractor(
                 request=TeamValidationRequest(
                     item=TeamCarrier(model=entry[key]),
                     id=IdFactory.next_id(class_name="TeamBinderRequest")
@@ -147,7 +147,7 @@ class TeamBinderValidator(BinderValidator[TeamBinder]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe TeamBinder.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = TeamBinder(
                 white_team=entry[Archetype.WHITE],
                 black_team=entry[Archetype.BLACK],

@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 from err import DeletionAuthorizationLoaderException
 
 __all__ = [
-    # ======================# POP_LOADER_FAILURE #======================#
+    # ======================# POP_AUTHORIZATION_LOADER_FAILURE #======================#
     "PopAuthorizationLoaderException",
 ]
 
-# ======================# POP_LOADER_FAILURE #======================#
+# ======================# POP_AUTHORIZATION_LOADER_FAILURE #======================#
 class PopAuthorizationLoaderException(DeletionAuthorizationLoaderException):
     """
     Role:
@@ -45,7 +45,8 @@ class PopAuthorizationLoaderException(DeletionAuthorizationLoaderException):
         DeletionAuthorizationLoaderException
     """
     MSG = "PopAuthorizationLoader failed."
-    ERR_CODE = "POP_LOADER_FAILURE"
+    ERR_CODE = "POP_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.DELETION_RESULT
     
     def __init__(
             self,
@@ -71,6 +72,7 @@ class PopAuthorizationLoaderException(DeletionAuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

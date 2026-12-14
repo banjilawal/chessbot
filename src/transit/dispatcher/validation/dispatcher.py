@@ -33,7 +33,7 @@ class ValidationDispatcher(Dispatcher[ValidationResult], ABC, Generic[T]):
         validator: Validator[T]
 
     Provides:
-        -   def execute(job: Any) -> ValidationResult[T]
+        -   def execute(candidate: Any) -> ValidationResult[T]
 
     Super Class:
         Dispatcher
@@ -54,11 +54,11 @@ class ValidationDispatcher(Dispatcher[ValidationResult], ABC, Generic[T]):
 
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, job: Any) -> ValidationResult[T]:
+    def execute(self, candidate: Any) -> ValidationResult[T]:
         """
         Verify a candidate is safe to use.
         Args:
-            job: Any
+            candidate: Any
         Returns:
             ValidationResult[T]
         Raises:

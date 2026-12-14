@@ -29,7 +29,7 @@ class CartesianToggleAttack(ToggleAttackDispatcher[CartesianToggle]):
         1.  Picks toggle a
                 - Coord: Geometric quantity
                 - Vector: Linear Vector
-            as an toggle for multiplication, conversion or simple addition.
+            as an toggle for product, conversion or simple addition.
 
     Attributes:
         attack_toolkit: Optional[CartesianToggleAttackToolkit]

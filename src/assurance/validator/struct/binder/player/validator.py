@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from assurance import BinderValidator, PlayerBinderLoader, PlayerBinderLayerToolkit
 from domain import (
     Archetype, Player, PlayerBinder, PlayerBinderBlueprint,
-    PlayerBinderPrimeExtract
+    PlayerBinderConsumable
 )
 from err import PlayerBinderCarrierEmptyException, PlayerBinderValidatorException
 from exchange import PlayerValidationRequest
@@ -26,7 +26,7 @@ from util import IdFactory, LoggingLevelRouter
 class PlayerBinderValidator(BinderValidator[PlayerBinder]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null Entity.
@@ -99,8 +99,8 @@ class PlayerBinderValidator(BinderValidator[PlayerBinder]):
                     ex=loader.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(PlayerBinderPrimeExtract, loader.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(PlayerBinderConsumable, loader.authorization_applicant)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         
@@ -124,7 +124,7 @@ class PlayerBinderValidator(BinderValidator[PlayerBinder]):
         # --- Cast priming_result into a request for additional tests. ---#
         entry: Dict[Archetype, Player] = {}
         for key in blueprint.bindings:
-            player_validation = self.toolkit.dependency.player.extract_model(
+            player_validation = self.toolkit.dependency.player.concrete_extractor(
                 request=PlayerValidationRequest(
                     item=PlayerCarrier(model=entry[key]),
                     id=IdFactory.next_id(class_name="PlayerBinderRequest")
@@ -147,7 +147,7 @@ class PlayerBinderValidator(BinderValidator[PlayerBinder]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe PlayerBinder.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = PlayerBinder(
                 white_player=entry[Archetype.WHITE],
                 black_player=entry[Archetype.BLACK],

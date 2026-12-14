@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SQUARE_PRIME_EXTRACT_NULL_ERROR #======================#
-    "SquarePrimeExtractNullException",
+    # ======================# SQUARE_VALIDATION_TRACE_NULL_ERROR #======================#
+    "SquareConsumableNullException",
 ]
 
-# ======================# SQUARE_PRIME_EXTRACT_NULL_ERROR #======================#
-class SquarePrimeExtractNullException(ModelPrimeExtractNullException):
+# ======================# SQUARE_VALIDATION_TRACE_NULL_ERROR #======================#
+class SquareConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required SquarePrimeExtract is null.
+        1.  Indicating a required SquareConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class SquarePrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "SquarePrimeExtract cannot be null"
-    ERR_CODE = "SQUARE_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "SquareConsumable cannot be null"
+    ERR_CODE = "SQUARE_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

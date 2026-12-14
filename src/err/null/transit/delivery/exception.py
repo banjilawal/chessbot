@@ -17,17 +17,17 @@ from err import NullException
 
 __all__ = [
     # ======================# PRODUCT_ENVELOPE_NULL_ERROR #======================#
-    "ProductEnvelopeNullException",
+    "ValidationTraceAnalysisNullException",
 ]
 
 # ======================# PRODUCT_ENVELOPE_NULL_ERROR #======================#
-class ProductEnvelopeNullException(NullException):
+class ValidationTraceAnalysisNullException(NullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required RootProductEnvelope is null.
+        1.  Indicating a required RootValidationTraceAnalysis is null.
 
     Attributes:
             msg: Optional[str]

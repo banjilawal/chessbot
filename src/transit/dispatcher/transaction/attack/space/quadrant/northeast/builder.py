@@ -15,13 +15,13 @@ from domain.blueprint import NortheastQuadrantBlueprint
 from transit.dispatcher.transaction.attack import QuadrantAttack
 from err import NortheastQuadrantAttackException
 from artifcat import AttackResult, MethodResultType
-from surface.space import NortheastQuadrant
+from space import NortheastDiagonal
 from operation.toolkit import NortheastQuadrantAttackToolkit
 from util import LoggingLevelRouter
 
 
 class NorthEastQuadrantAttack(
-    QuadrantAttack[NortheastQuadrant]
+    QuadrantAttack[NortheastDiagonal]
 ):
     """
     Role:
@@ -55,7 +55,7 @@ class NorthEastQuadrantAttack(
     def execute(
             self,
             blueprint: NortheastQuadrantBlueprint
-    ) -> AttackResult[NortheastQuadrant]:
+    ) -> AttackResult[NortheastDiagonal]:
         """
         Attack a safe NortheastQuadrant.
 
@@ -108,4 +108,4 @@ class NorthEastQuadrantAttack(
                 )
             )
         # --- Forward the work product to the caller. ---#
-        return AttackResult.success(cast(NortheastQuadrant, assembly.authorization_applicant))
+        return AttackResult.success(cast(NortheastDiagonal, assembly.authorization_applicant))

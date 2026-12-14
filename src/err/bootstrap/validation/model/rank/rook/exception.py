@@ -45,6 +45,7 @@ class RookLoaderException(RankValidationLoaderException):
     """
     MSG = "RookValidationLoader failed."
     ERR_CODE = "ROOK_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

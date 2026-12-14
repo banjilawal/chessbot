@@ -1,9 +1,9 @@
-# src/exchange/service/validation/model/scalar/service.py
+# src/microservice/validation/model/scalar/microservice.py
 
 """
-Module: exchange.service.validation.model.scalar.service
+Module: microservice.validation.model.scalar.microservice
 Author: Banji Lawal
-Created: 2026-03-30
+Created: 2026-04-03
 version: 0.0.2
 """
 
@@ -13,29 +13,31 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from domain import Scalar, ScalarBlueprint
-from err import ScalarCarrierEmptyException, ScalarValidationServiceException
-from exchange import ScalarValidationRequest
-from microservice import ValidationMicroservice
-from transit import ScalarCarrier, ScalarValidationDispatcher
+from err import ScalarValidationServiceException
+from microservice import ModelValidationService
+from production import ScalarBlueprintExtractor, ScalarExtractor
+from request import ScalarValidationRequest
 from util import LoggingLevelRouter
 
 
-class ScalarValidationService(ValidationMicroservice[Scalar]):
+class ScalarValidationService(
+    ModelValidationService[
+        Scalar
+    ]
+):
     """
     Role
         -   Service
 
     Responsibilities:
-        1.  Extract either safe:
-                -   Scalar
-                _   ScalarBlueprint
-            products from ScalarValidationService.
+        1.  Deliver either a safe Scalar or ScalarBlueprint which can be used directly.
 
     Attributes:
-        dispatcher: ScalarValidationDispatcher
-        
+        concrete_extractor: ScalarExtractor
+        blueprint_extractor: ScalarBlueprintExtractor
+
     Provides:
-        -   def extract_model(
+        -   def extract_concrete_item(
                     request: ScalarValidationRequest
             ) -> ValidationResult[Scalar]
             
@@ -44,33 +46,43 @@ class ScalarValidationService(ValidationMicroservice[Scalar]):
             ) -> ValidationResult[ScalarBlueprint]
 
     Super Class:
-        ValidationService
+        ModelValidationService
     """
     
     def __init__(
             self,
-            dispatcher: Optional[ScalarValidationDispatcher] | None = None,
+            concrete_extractor: Optional[ScalarExtractor] | None = None,
+            blueprint_extractor: Optional[ScalarBlueprintExtractor] | None = None,
     ):
         """
         Args:
-            dispatcher: Optional[ScalarValidationDispatcher]
+            concrete_extractor: Optional[ScalarExtractor]
+            blueprint_extractor: Optional[ScalarBlueprintExtractor]
         """
-        super().__init__(dispatcher=dispatcher or ScalarValidationDispatcher())
+        super().__init__(
+            concrete_extractor=concrete_extractor or ScalarExtractor(),
+            blueprint_extractor=blueprint_extractor or ScalarBlueprintExtractor(),
+        )
+        
+    @property
+    def concrete_extractor(self) -> ScalarExtractor:
+        return cast(ScalarExtractor, super().concrete_extractor)
     
     @property
-    def dispatcher(self) -> ScalarValidationDispatcher:
-        return cast(ScalarValidationDispatcher, super().dispatcher)
-    
+    def blueprint_extractor(self) -> ScalarBlueprintExtractor:
+        return cast(ScalarBlueprintExtractor, super().blueprint_extractor)
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: ScalarValidationRequest) -> ValidationResult[Scalar]:
+    def extract_concrete_item(
+            self,
+            request: ScalarValidationRequest,
+    ) -> ValidationResult[Scalar]:
         """
-        Extract an Scalar safe to use.
+        Extract a safe Scalar which a client directly uses.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the Scalar from the result then send it to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a product in the success result.
         Args:
             request: ScalarValidationRequest
         Result:
@@ -78,13 +90,13 @@ class ScalarValidationService(ValidationMicroservice[Scalar]):
         Raises:
             ScalarValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.concrete_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 ScalarValidationServiceException(
@@ -92,46 +104,24 @@ class ScalarValidationService(ValidationMicroservice[Scalar]):
                     cls_name=self.__class__.__name__,
                     msg=ScalarValidationServiceException.MSG,
                     err_code=ScalarValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(ScalarCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_model:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                ScalarValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=ScalarValidationServiceException.MSG,
-                    err_code=ScalarValidationServiceException.ERR_CODE,
-                    ex=ScalarCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=ScalarCarrierEmptyException.MSG,
-                        err_code=ScalarCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        model = cast(Scalar, carrier.entity)
-        return ValidationResult.success(model)
-    
+        concrete_item = cast(Scalar, validation.payload)
+        return ValidationResult.success(concrete_item)
+        
     @LoggingLevelRouter.monitor
     def extract_blueprint(
             self,
             request: ScalarValidationRequest,
     ) -> ValidationResult[ScalarBlueprint]:
         """
-        Extract an ScalarBlueprint safe to use.
+        Extract a safe ScalarBlueprint for a Builder.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the ScalarBlueprint from the result then send it
-                to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a blueprint in the success result.
         Args:
             request: ScalarValidationRequest
         Result:
@@ -139,13 +129,13 @@ class ScalarValidationService(ValidationMicroservice[Scalar]):
         Raises:
             ScalarValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.blueprint_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 ScalarValidationServiceException(
@@ -153,29 +143,9 @@ class ScalarValidationService(ValidationMicroservice[Scalar]):
                     cls_name=self.__class__.__name__,
                     msg=ScalarValidationServiceException.MSG,
                     err_code=ScalarValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(ScalarCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_blueprint:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                ScalarValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=ScalarValidationServiceException.MSG,
-                    err_code=ScalarValidationServiceException.ERR_CODE,
-                    ex=ScalarCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=ScalarCarrierEmptyException.MSG,
-                        err_code=ScalarCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        blueprint = cast(ScalarBlueprint, carrier.entity)
+        blueprint = cast(ScalarBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

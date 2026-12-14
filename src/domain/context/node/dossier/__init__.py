@@ -12,4 +12,4 @@ version: 0.0.2
 # Packages
 
 # Modules
-from  .context import DossierNodeContext
+from  .context import DossierContext

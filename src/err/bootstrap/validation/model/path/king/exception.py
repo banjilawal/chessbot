@@ -46,6 +46,7 @@ class KingPathLoaderException(PathValidationLoaderException):
     """
     MSG = "Candidate did not pass an KingPathValidationLoader failed."
     ERR_CODE = "KING_PATH_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

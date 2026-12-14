@@ -25,7 +25,7 @@ class OrientationToggle(Toggle):
         1.  Picks toggle a
                 - Coord: Geometric quantity
                 - Orientation: Linear Orientation
-            as an toggle for multiplication, conversion or simple addition.
+            as an toggle for product, conversion or simple addition.
 
     Attributes:
         orientation: Optional[Orientation]

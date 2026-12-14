@@ -12,9 +12,9 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar, cast
 
-from request import CrudPermissionRequest, TrimRequest
+from request import CrudPermissionRequest, ChainTrimRequest
 
-T = TypeVar("T", bound="TrimRequest")
+T = TypeVar("T", bound="ChainTrimRequest")
 
 
 class TrimPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
@@ -35,13 +35,19 @@ class TrimPermissionRequest(CrudPermissionRequest[T], ABC, Generic[T]):
         CrudPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self,
+            id: int, authorization_applicant: T,
+    ):
         """
         Args:
             id: int
             authorization_applicant: T
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id,
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> T:

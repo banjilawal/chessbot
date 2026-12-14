@@ -11,12 +11,16 @@ from __future__ import annotations
 
 from typing import cast
 
-from collection import VectorChain
-from domain import VectorNodeContext
+from collection import VectorNodeChain
+from domain import VectorContext
 from request import ChainTrimRequest
 
 
-class VectorChainTrimRequest(ChainTrimRequest[VectorChain]):
+class VectorNodeChainTrimRequest(
+    ChainTrimRequest[
+        VectorNodeChain
+    ]
+):
     """
      Role:
          -  Messaging
@@ -26,35 +30,40 @@ class VectorChainTrimRequest(ChainTrimRequest[VectorChain]):
 
      Attributes:
         id: int
-        collection: VectorChain
-        context: VectorNodeContext
+        collection: VectorNodeChain
+        context: VectorContext
 
      Provides:
 
      Super Class:
-        ChainNodeRequest
+        ChainTrimRequest
      """
     
-    def __init__(self, id: int, collection: VectorChain, context: VectorNodeContext):
+    def __init__(
+            self,
+            id: int,
+            collection: VectorNodeChain,
+            context: VectorContext,
+    ):
         """
         Args:
             id: int
-            collection: VectorChain
-            context: VectorNodeContext
+            collection: VectorNodeChain
+            context: VectorContext
         """
         super().__init__(id=id, collection=collection, context=context)
     
     @property
-    def collection(self) -> VectorChain:
-        return cast(VectorChain, super().collection)
+    def collection(self) -> VectorNodeChain:
+        return cast(VectorNodeChain, super().collection)
         
     @property
-    def context(self) -> VectorNodeContext:
-        return cast(VectorNodeContext, super().context)
+    def context(self) -> VectorContext:
+        return cast(VectorContext, super().context)
         
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, VectorChainTrimRequest):
+        if isinstance(other, VectorNodeChainTrimRequest):
             return self.id == other.id
         return False

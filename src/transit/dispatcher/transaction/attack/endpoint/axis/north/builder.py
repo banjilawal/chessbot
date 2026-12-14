@@ -15,7 +15,7 @@ from transit.dispatcher.transaction.attack import VectorValidator
 from domain.model import Vector
 from domain.struct.register import VectorRegister
 from artifcat import AttackResult
-from domain.schema import AxisDestination
+from domain.schema import AxisTerminus
 from util import LoggingLevelRouter
 
 
@@ -56,11 +56,11 @@ class NorthAxisEndpointAttack:
         self._vector_validator = vector_validator
         self._delta = Vector(
             x=origin.x + 0,
-            y=origin.y + AxisDestination.NORTH.vector.y,
+            y=origin.y + AxisTerminus.NORTH.vector.y,
         )
         self._destination = Vector(
             x=self._origin.x,
-            y=AxisDestination.NORTH.vector.y
+            y=AxisTerminus.NORTH.vector.y
         )
         
     @property

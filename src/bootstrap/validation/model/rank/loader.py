@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/rank/loader.py
 
 """
-Module: bootstrap.validation.context.rank.loader
+Module: bootstrap.validation.model.rank.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import RankLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Rank, RankPrimeExtract
+from domain import Rank, RankTrace
 from err import (
     RankCarrierEmptyException, RankValidationLoaderException, RankValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
         toolkit: RankLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[RankPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[RankTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
         return cast(RankLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[RankPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[RankTrace]:
         """
         Extract the RankBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
                         -   Not a RankCarrier
                         -   An empty RankCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a RankPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a RankTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[RankPrimeExtract]
+            ValidationResult[RankTrace]
         Raises:
             RankLoaderException
         """
@@ -136,9 +136,9 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
                         cls_name=self.__class__.__name__,
                         msg=RankCarrierEmptyException.MSG,
                         err_code=RankCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = RankPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = RankTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

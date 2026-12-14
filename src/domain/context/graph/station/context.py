@@ -14,7 +14,7 @@ from typing import Any, Dict, Optional
 from domain import GraphContext, Node, Station
 
 
-class StationNodeContext(GraphContext[Station]):
+class StationContext(GraphContext[Station]):
         """
     Role:
         - Option Selector

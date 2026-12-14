@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/vector/dispatcher.py
+# src/transit/dispatcher/computation/vector/product/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.vector.dispatcher
+Module: transit.dispatcher.computation.vector.product.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,12 +15,12 @@ from artifcat import ComputationResult
 from domain import Vector
 from operation import ScalarProduct
 from request import ScalarProductRequest
-from transit import VectorComputationDispatcher
+from transit import VectorDispatcher
 from util import LoggingLevelRouter
 
 
 
-class ScalarProductDispatcher(VectorComputationDispatcher[ScalarProductRequest]):
+class ScalarProductDispatcher(VectorDispatcher[ScalarProductRequest]):
     """
     Role
         -   Performance Management
@@ -35,7 +35,7 @@ class ScalarProductDispatcher(VectorComputationDispatcher[ScalarProductRequest])
         -   def  execute(request: ScalarProductRequest) -> ComputationResult
 
     Super Class:
-        VectorComputationDispatcher
+        VectorDispatcher
     """
     
     def __init__(self, worker: Optional[ScalarProduct] | None = None):
@@ -70,6 +70,7 @@ class ScalarProductDispatcher(VectorComputationDispatcher[ScalarProductRequest])
         
         # --- Handoff the request to a worker. ---#
         result = self.worker.execute(request)
+        
         # Handle the case that the request is not fulfilled.
         if result.is_failure:
             # Send an exception chain in the result.

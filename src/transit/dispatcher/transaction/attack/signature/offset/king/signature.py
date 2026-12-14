@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from collection import VectorSet
+from collection import VectorBasis
 from domain.model import King
 from domain.schema import Offset
 from surface.topology import OffsetSignature
@@ -33,7 +33,7 @@ class KingOffsetPattern(OffsetSignature[King]):
         OffsetPattern
     """
     
-    def __init__(self, offsets: VectorSet = Offset.entries):
+    def __init__(self, offsets: VectorBasis = Offset.entries):
         """
         Args:
             offsets: VectorSet

@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# TEAM_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class TeamContextBuildLoaderException(ContextBuildLoaderException):
+class TeamContextBuildLoaderException(
+    ContextBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a TeamContextBuildLoader failed.
+        1.  Indicating a TeamContextBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class TeamContextBuildLoaderException(ContextBuildLoaderException):
     Provides:
 
     Super Class:
-        ContextBuildLoaderException
+        ContextLoaderException
     """
     MSG = "TeamContextBuildLoader failed."
     ERR_CODE = "TEAM_CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

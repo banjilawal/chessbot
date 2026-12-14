@@ -12,14 +12,19 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import BuildResult
+from bootstrap import ModelBuildLoader
 from domain import Account, AccountBlueprint
-from err import AccountBuildLoaderException, AccountBuildRequestNullException
-from exchange import AccountBuildRequest, AccountValidationRequest, AccountValidationService
-from fabrication import ModelBuildLoader
+from err import AccountBuildLoaderException
+from microservice import AccountValidationService
+from request import AccountBuildRequest, AccountValidationRequest
 from util import IdFactory, LoggingLevelRouter
 
 
-class AccountBuildLoader(ModelBuildLoader[Account]):
+class AccountBuildLoader(
+    ModelBuildLoader[
+        Account
+    ]
+):
     """
     Role
         -   Authorization
@@ -51,10 +56,10 @@ class AccountBuildLoader(ModelBuildLoader[Account]):
     
     @property
     def validator(self) -> AccountValidationService:
-        return cast(AccountValidationService, super().validator)
+        return super().validator
         
     @LoggingLevelRouter.monitor
-    def execute(self, request: AccountBuildRequest) -> BuildResult[AccountBlueprint]:
+    def execute(self, request: AccountBuildRequest) -> BuildResult:
         """
         Prepare a AccountBlueprint which guarantees a safe Account.
         
@@ -97,7 +102,7 @@ class AccountBuildLoader(ModelBuildLoader[Account]):
         blueprint_validation = self.validator.extract_blueprint(
             request=AccountValidationRequest(
                 item=build_request.item,
-                id=IdFactory.next_id(class_name="AccountValidationRequest")
+                id=IdFactory.next_id(class_name="Request")
             )
         )
         # Send the exception chain on failure.
@@ -112,5 +117,8 @@ class AccountBuildLoader(ModelBuildLoader[Account]):
                 )
             )
         # --- Forward the work product. ---#
-        blueprint = cast(AccountBlueprint, blueprint_validation.payload)
+        blueprint = cast(
+            AccountBlueprint,
+            blueprint_validation.payload
+        )
         return BuildResult.success(blueprint)

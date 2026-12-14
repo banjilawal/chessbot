@@ -12,13 +12,17 @@ from __future__ import annotations
 from typing import cast
 
 from artifcat import AttackDecision
-from authorization import AuthorizationLoader
+from bootstrap import AuthorizationLoader
 from err import AttackAuthorizationLoaderException, AttackPermissionRequestNullException
-from exchange import AttackPermissionRequest
+from request import AttackPermissionRequest
 from util import LoggingLevelRouter
 
 
-class AttackAuthorizationLoader(AuthorizationLoader[AttackPermissionRequest]):
+class AttackAuthorizationLoader(
+    AuthorizationLoader[
+        AttackPermissionRequest
+    ]
+):
     """
     Role:
         -   Process Bootstrapper
@@ -66,7 +70,6 @@ class AttackAuthorizationLoader(AuthorizationLoader[AttackPermissionRequest]):
         # Send an exception chain in the denial.
         if priming.is_failure:
             return AttackDecision.denial(
-                request=target,
                 exception=AttackAuthorizationLoaderException(
                    cls_mthd=method,
                    cls_name=self.__class__.__name__,
@@ -75,12 +78,13 @@ class AttackAuthorizationLoader(AuthorizationLoader[AttackPermissionRequest]):
                    ex=priming.exception,
                 )
             )
-        approved_request = cast(AttackPermissionRequest, priming.permission_request)
-        # --- Prepare an approval from the completed chain. ---#
-        approval = AttackPermissionRequest(
-            id=approved_request.id,
-            activity=approved_request.activity,
-            authorization_applicant=approved_request.applicant,
-        )
-        # --- Forward the approval. ---#
-        return AttackDecision.grant(approval)
+        permission_request = cast(AttackPermissionRequest, priming.payload)
+        # # --- Prepare an approval from the completed chain. ---#
+        # permission_request = AttackPermissionRequest(
+        #     id=approved_request.id,
+        #     authorization_applicant=approved_request,
+        # )
+        # # --- Forward the approval. ---#
+        # return AttackDecision.grant(
+        #     approval
+        # )

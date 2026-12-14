@@ -1,4 +1,4 @@
-# src/bootstrap/authorization/computation/vector/__init__.py
+# src/bootstrap/authorization/computation/computation/vector/__init__.py
 
 """
 Module: bootstrap.authorization.computation.vector.__init__
@@ -15,4 +15,4 @@ from .distance import *
 from .product import *
 
 # Modules
-from .loader import VectorComputationAuthorizationLoader
+from .loader import VectorAuthorizationLoader

@@ -15,18 +15,18 @@ from err import LoaderException
 from artifcat import MethodResultType
 
 __all__ = [
-    # ======================# BUILD_LOADER_FAILURE #======================#
+    # ======================# BLUEPRINT_BUILD_LOADER_FAILURE #======================#
     "BuildLoaderException",
 ]
 
-# ======================# BUILD_LOADER_FAILURE #======================#
+# ======================# BLUEPRINT_BUILD_LOADER_FAILURE #======================#
 class BuildLoaderException(LoaderException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a BuildLoader failed.
+        1.  Indicating a Loader failed.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class BuildLoaderException(LoaderException):
     Super Class:
         LoaderException
     """
-    MSG = "BuildLoader failed."
-    ERR_CODE = "BUILD_LOADER_FAILURE"
+    MSG = "Loader failed."
+    ERR_CODE = "BLUEPRINT_BUILD_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
@@ -72,6 +72,7 @@ class BuildLoaderException(LoaderException):
         msg = msg or self.MSG
         mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

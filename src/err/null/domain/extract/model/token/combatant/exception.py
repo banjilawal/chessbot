@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import TokenPrimeExtractNullException
+from err import TokenConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# COMBATANT_TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
-    "CombatantTokenPrimeExtractNullException",
+    # ======================# COMBATANT_TOKEN_VALIDATION_TRACE_NULL_ERROR #======================#
+    "CombatantTokenConsumableNullException",
 ]
 
-# ======================# COMBATANT_TOKEN_PRIME_EXTRACT_NULL_ERROR #======================#
-class CombatantTokenPrimeExtractNullException(TokenPrimeExtractNullException):
+# ======================# COMBATANT_TOKEN_VALIDATION_TRACE_NULL_ERROR #======================#
+class CombatantTokenConsumableNullException(TokenConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required CombatantTokenPrimeExtract is null.
+        1.  Indicating a required CombatantTokenConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class CombatantTokenPrimeExtractNullException(TokenPrimeExtractNullException):
     Provides:
 
     Super Class:
-        TokenPrimeExtractNullException
+        TokenConsumableNullException
     """
-    MSG = "CombatantTokenPrimeExtract cannot be null"
-    ERR_CODE = "COMBATANT_TOKEN_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "CombatantTokenConsumable cannot be null"
+    ERR_CODE = "COMBATANT_TOKEN_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

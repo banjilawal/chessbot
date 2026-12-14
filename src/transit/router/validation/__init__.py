@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .context import *
-from .envelope import *
+from .model import *
 
 # Module
 from .router import ValidationRouter

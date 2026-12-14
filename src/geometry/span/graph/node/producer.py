@@ -162,7 +162,7 @@ class NodeTreeProducer:
                         val=f"{coord}",
                         msg=NodeStackServiceProductionException.MSG,
                         err_code=NodeStackServiceProductionException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Return the search success result. ---#

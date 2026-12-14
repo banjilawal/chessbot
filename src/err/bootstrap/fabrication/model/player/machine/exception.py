@@ -17,11 +17,11 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# MACHINE_PLAYER_BUILD_LOADER_FAILURE #======================#
-    "MachinePlayerBuildLoaderException",
+    "MachinePlayerLoaderException",
 ]
 
 # ======================# MACHINE_PLAYER_BUILD_LOADER_FAILURE #======================#
-class MachinePlayerBuildLoaderException(PlayerBuildLoaderException):
+class MachinePlayerLoaderException(PlayerBuildLoaderException):
     """
     Role:
         - Error Tracing
@@ -42,10 +42,11 @@ class MachinePlayerBuildLoaderException(PlayerBuildLoaderException):
     Provides:
 
     Super Class:
-        PlayerBuildLoaderException
+        PlayerLoaderException
     """
     MSG = "MachinePlayerBuildLoader failed."
     ERR_CODE = "MACHINE_PLAYER_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

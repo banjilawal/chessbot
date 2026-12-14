@@ -17,11 +17,13 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# SQUARE_REGISTER_VALIDATION_LOADER_FAILURE #======================#
-    "SquareRegisterLoaderException",
+    "SquareRegisterValidationLoaderException",
 ]
 
 # ======================# SQUARE_REGISTER_VALIDATION_LOADER_FAILURE #======================#
-class SquareRegisterLoaderException(RegisterValidationLoaderException):
+class SquareRegisterValidationLoaderException(
+    RegisterValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class SquareRegisterLoaderException(RegisterValidationLoaderException):
     """
     MSG = "SquareRegisterValidationLoader failed."
     ERR_CODE = "SQUARE_REGISTER_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

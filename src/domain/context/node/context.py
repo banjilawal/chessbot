@@ -17,7 +17,7 @@ from domain import Context, Node
 T = TypeVar("T", bound="Node")
 
 
-class NodeContext(Context[T], ABC, Generic[T]):
+class Context(Context[T], ABC, Generic[T]):
     """
     Role:
         - Option Selector

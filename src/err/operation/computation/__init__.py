@@ -17,4 +17,4 @@ from .product import *
 from .addition import *
 
 # Modules
-from .exception import ComputationWorkerException
+from .exception import ComputerException

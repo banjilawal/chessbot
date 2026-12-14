@@ -24,7 +24,7 @@ T = TypeVar("T", bound="Context")
 class ContextBuilder(Builder[T], ABC, Generic[T]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a Context instance is safe before use.

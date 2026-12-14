@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/path/loader.py
 
 """
-Module: bootstrap.validation.context.path.loader
+Module: bootstrap.validation.model.path.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import PathLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Path, PathPrimeExtract
+from domain import Path, PathTrace
 from err import (
     PathCarrierEmptyException, PathValidationLoaderException, PathValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class PathValidationLoader(ModelValidationLoader[Path]):
         toolkit: PathLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[PathPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[PathTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class PathValidationLoader(ModelValidationLoader[Path]):
         return cast(PathLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[PathPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[PathTrace]:
         """
         Extract the PathBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class PathValidationLoader(ModelValidationLoader[Path]):
                         -   Not a PathCarrier
                         -   An empty PathCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a PathPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a PathTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[PathPrimeExtract]
+            ValidationResult[PathTrace]
         Raises:
             PathLoaderException
         """
@@ -136,9 +136,9 @@ class PathValidationLoader(ModelValidationLoader[Path]):
                         cls_name=self.__class__.__name__,
                         msg=PathCarrierEmptyException.MSG,
                         err_code=PathCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = PathPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = PathTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

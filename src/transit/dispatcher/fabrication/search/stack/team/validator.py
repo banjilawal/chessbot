@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 class TeamContextBuilder(StackContextBuilder[TeamSearchContext]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a TeamContext instance is safe before use.

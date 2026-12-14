@@ -14,7 +14,7 @@ from typing import Any, Dict, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import FootstepValidationLoader
-from domain import Coord, Footstep, FootstepBlueprint, FootstepPrimeExtract
+from domain import Coord, Footstep, FootstepBlueprint, FootstepConsumable
 from err import FootstepConsistencyException, FootstepValidatorException
 from exchange import CoordValidationRequest
 from transit import CoordCarrier, FootstepCarrier
@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class FootstepValidator(ModelValidator[Footstep]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a FootstepCarrier and its contents are safe to use.
@@ -83,8 +83,8 @@ class FootstepValidator(ModelValidator[Footstep]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(FootstepPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(FootstepConsumable, bootstrap.payload)
         fingerprint = cast(FootstepBlueprint, extract.blueprint)
         
         # Handle the case that the footstep has an inconsistency.
@@ -101,7 +101,7 @@ class FootstepValidator(ModelValidator[Footstep]):
                         cls_name=self.__class__.__name__,
                         msg=FootstepConsistencyException.MSG,
                         err_code=FootstepConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- VALIDATE_THE_FOOTSTEP_ENDPOINTS. ---#
@@ -109,7 +109,7 @@ class FootstepValidator(ModelValidator[Footstep]):
         candidate_points = fingerprint.to_dict
         for key in candidate_points.keys():
             # Handle the case that a position is not a safe Coord.
-            coord_validation = self.loader.toolkit.dependency.coord.extract_model(
+            coord_validation = self.loader.toolkit.dependency.coord.concrete_extractor(
                 request=CoordValidationRequest(
                     item=CoordCarrier(model=candidate_points[key]),
                     id=IdFactory.next_id(class_name="CoordValidationRequest"),
@@ -134,7 +134,7 @@ class FootstepValidator(ModelValidator[Footstep]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Team.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Footstep(
                 position=position,
                 previous_position=previous_position,

@@ -45,6 +45,7 @@ class KnightLoaderException(RankValidationLoaderException):
     """
     MSG = "KnightValidationLoader failed."
     ERR_CODE = "KNIGHT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

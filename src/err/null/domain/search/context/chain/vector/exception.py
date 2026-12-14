@@ -18,17 +18,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# VECTOR_NODE_CONTEXT_NULL_ERROR #======================#
-    "VectorNodeContextNullException",
+    "VectorContextNullException",
 ]
 
 # ======================# VECTOR_NODE_CONTEXT_NULL_ERROR #======================#
-class VectorNodeContextNullException(ChainContextNullException):
+class VectorContextNullException(ChainContextNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required VectorNodeContext is null.
+        1.  Indicating a required VectorContext is null.
 
     Cannot Be Null.s:
             msg: Optional[str]
@@ -45,7 +45,7 @@ class VectorNodeContextNullException(ChainContextNullException):
     Super Class:
         ChainContextNullException
     """
-    MSG = "VectorNodeContext cannot be null."
+    MSG = "VectorContext cannot be null."
     ERR_CODE = "VECTOR_NODE_CONTEXT_NULL_ERROR"
     
     def __init__(

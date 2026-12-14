@@ -32,7 +32,7 @@ class EncounterValidationDispatcher(ValidationDispatcher[Encounter]):
         validator: EncounterValidator
 
     Provides:
-        -   def execute(job: Any) -> ValidationResult[ValidatorCarrier]
+        -   def execute(candidate: Any) -> ValidationResult[ValidatorCarrier]
 
     Super Class:
         ValidationDispatcher
@@ -54,7 +54,7 @@ class EncounterValidationDispatcher(ValidationDispatcher[Encounter]):
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, job: Any) -> ValidationResult[EncounterCarrier]:
+    def execute(self, candidate: Any) -> ValidationResult[EncounterCarrier]:
         """
         Send jobs to a EncounterValidator then forward the results.
 
@@ -64,7 +64,7 @@ class EncounterValidationDispatcher(ValidationDispatcher[Encounter]):
             2.  Otherwise, cast the job payload into a EncounterCarrier and send in
                 the success result.
         Args:
-            job: Any
+            candidate: Any
         Returns:
             ValidationResult[EncounterCarrier]
         Raises:
@@ -73,7 +73,7 @@ class EncounterValidationDispatcher(ValidationDispatcher[Encounter]):
         method = f"{self.__class__.__name__}.execute"
         
         # --- Handoff to the validator ---#
-        validation = self.validator.execute(job)
+        validation = self.validator.execute(candidate)
         
         # Handle the case that the candidate is not safe.
         if validation.is_failure:

@@ -17,11 +17,11 @@ __all__ = [
     "VectorEuclideanException",
 ]
 
-from err import ComputationWorkerException
+from err import ComputerException
 
 
 # ======================# EUCLIDEAN_DISTANCE_CALCULATION_ERROR #======================#
-class VectorEuclideanException(ComputationWorkerException):
+class VectorEuclideanException(ComputerException):
     """
     Role:
         - Error Tracing
@@ -42,7 +42,7 @@ class VectorEuclideanException(ComputationWorkerException):
     Provides:
 
     Super Class:
-        VectorOperationException
+        VectorWorkerException
     """
     MSG = "Error during Euclidean distance calculation."
     ERR_CODE = "EUCLIDEAN_DISTANCE_CALCULATION_ERROR"

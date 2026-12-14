@@ -19,10 +19,10 @@ from transit import EntityCarrier
 T = TypeVar("T", bound="Context")
 
 
-class ContextCarrier(EntityCarrier[T], ABC, Generic[T]):
+class ContextCarrier(EntityCarrier[Context], ABC, Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated ContextContext or its Blueprint.

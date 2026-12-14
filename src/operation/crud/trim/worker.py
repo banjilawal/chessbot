@@ -15,10 +15,10 @@ from typing import Generic, TypeVar, cast
 from authorization import TrimPermitter
 from operation import CrudWorker, NodeSearcher
 from artifcat import TrimResult
-from request import TrimRequest
+from request import ChainTrimRequest
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="TrimRequest")
+T = TypeVar("T", bound="ChainTrimRequest")
 
 
 class ChainTrimmer(CrudWorker[TrimResult], ABC, Generic[T]):

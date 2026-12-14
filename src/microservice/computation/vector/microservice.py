@@ -12,13 +12,13 @@ from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
 from microservice import ComputationMicroservice
-from request import VectorComputationRequest
+from request import VectorRequest
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorComputationRequest")
+T = TypeVar("T", bound="VectorRequest")
 
 
-class VectorComputationMicroservice(ComputationMicroservice[T], ABC, Generic[T]):
+class VectorMicroservice(ComputationMicroservice[T], ABC, Generic[T]):
     """
     Role:
         -   API
@@ -38,7 +38,7 @@ class VectorComputationMicroservice(ComputationMicroservice[T], ABC, Generic[T])
         Microservice
     """
     
-    def __init__(self, dispatcher: VectorComputationDispatcher[T]):
+    def __init__(self, dispatcher: VectorDispatcher[T]):
         """
         Args:
             dispatcher: ComputationDispatcher[T]
@@ -56,7 +56,7 @@ class VectorComputationMicroservice(ComputationMicroservice[T], ABC, Generic[T])
         Result:
             ComputationResult
         Raises:
-            VectorComputationMicroserviceException
+            VectorMicroserviceException
         """
         pass
     

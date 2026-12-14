@@ -137,7 +137,7 @@ class SquareRayBuilder(Builder[SquareRay]):
                         val=f"{coord}",
                         msg=SquareRayBuilderException.MSG,
                         err_code=SquareRayBuilderException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Return the search success result. ---#

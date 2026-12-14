@@ -17,11 +17,11 @@ __all__ = [
     "VectorTransformException",
 ]
 
-from err import ComputationWorkerException
+from err import ComputerException
 
 
 # ======================# VECTOR_TRANSFORM_OPERATION_ERROR #======================#
-class VectorTransformException(ComputationWorkerException):
+class VectorTransformException(ComputerException):
     """
     Role:
         - Error Tracing
@@ -42,7 +42,7 @@ class VectorTransformException(ComputationWorkerException):
     Provides:
 
     Super Class:
-        VectorOperationException
+        VectorWorkerException
     """
     MSG = "Error during VectorTransform."
     ERR_CODE = "VECTOR_TRANSFORM_OPERATION_ERROR"

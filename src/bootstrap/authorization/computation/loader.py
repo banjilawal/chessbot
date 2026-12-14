@@ -1,7 +1,7 @@
-# src/bootstrap/authorization/loader.py
+# src/bootstrap/authorization/computation/loader.py
 
 """
-Module: bootstrap.authorization.loader
+Module: bootstrap.authorization.computation.loader
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -15,11 +15,14 @@ from typing import Any, Generic, Optional, TypeVar
 from artifcat import ComputationDecision
 from assurance import NumberValidator
 from bootstrap import AuthorizationLoader
+from request import ComputationPermissionRequest
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="ComputationPermissionRequest")
 
-class ComputationAuthorizationLoader(AuthorizationLoader[T], ABC, Generic[T]):
+class ComputationAuthorizationLoader(
+    AuthorizationLoader[T], ABC, Generic[T]
+):
     """
     Role:
         -   Process Bootstrapper
@@ -34,7 +37,7 @@ class ComputationAuthorizationLoader(AuthorizationLoader[T], ABC, Generic[T]):
         -   def execute(candidate: Any) -> ComputationDecision
 
     Super Class:
-        AuthorizationLoader
+        ComputationAuthorizationLoader
     """
     _number_validator: NumberValidator
     
@@ -66,6 +69,6 @@ class ComputationAuthorizationLoader(AuthorizationLoader[T], ABC, Generic[T]):
         Returns:
            ComputationDecision
         Raises:
-            ComputationAuthorizationLoader
+            ComputationAuthorizationLoaderException
         """
         pass

@@ -12,12 +12,14 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import Permission, PushDecision
-from artifcat.decision.decision import T
-from exchange import AccountPushPermissionRequest, AccountPushRequest
+from request import AccountPushPermissionRequest, AccountPushRequest
 
 
 class AccountPushDecision(
-    PushDecision[AccountPushPermissionRequest, AccountPushRequest]
+    PushDecision[
+        AccountPushPermissionRequest,
+        AccountPushRequest
+    ]
 ):
     """
     Role:
@@ -27,6 +29,8 @@ class AccountPushDecision(
         1.  Report if an AccountPush transaction is permitted.
 
     Attributes:
+        transaction_request: Optional[AccountPushRequest]
+        permission_request: Optional[AccountPushPermissionRequest]
 
     Provides:
 
@@ -54,3 +58,11 @@ class AccountPushDecision(
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
+    
+    @property
+    def transaction_request(self) -> Optional[AccountPushRequest]:
+        return super().transaction_request
+    
+    @property
+    def permission_request(self) -> Optional[AccountPushPermissionRequest]:
+        return super().permission_request

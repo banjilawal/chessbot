@@ -12,7 +12,7 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar, cast
 
-from exchange import InsertionPermissionRequest, ModelPushRequest
+from request import InsertionPermissionRequest, ModelPushRequest
 
 T = TypeVar("T", bound="ModelPushRequest")
 
@@ -37,17 +37,20 @@ class PushPermissionRequest(
         InsertionPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: T,
+    ):
         """
         Args:
             id: int
             authorization_applicant: T
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
-    
-    @property
-    def authorization_applicant(self) -> T:
-        return cast(T, super().authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     def __eq__(self, other):
         if other is self: return True

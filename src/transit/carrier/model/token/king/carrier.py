@@ -18,7 +18,7 @@ from transit import TokenCarrier
 class KingTokenCarrier(TokenCarrier[KingToken]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated KingToken or its Blueprint.
@@ -59,7 +59,7 @@ class KingTokenCarrier(TokenCarrier[KingToken]):
         return None
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return isinstance(self.entity, KingToken)
     
     @property

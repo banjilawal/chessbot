@@ -21,7 +21,7 @@ T = TypeVar("T", bound="Model")
 class ModelCarrier(EntityCarrier[T], ABC, Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Model or its Blueprint.

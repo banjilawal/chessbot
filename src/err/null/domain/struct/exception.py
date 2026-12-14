@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import DomainObjectNullException
+from err import NullException
 from artifcat import MethodResultType
 
 
@@ -21,7 +21,7 @@ __all__ = [
 ]
 
 # ======================# STRUCT_WRAPPER_WRAPPERNULL_ERROR #======================#
-class StructNullException(DomainObjectNullException):
+class StructNullException(NullException):
     """
     Role:
         - Error Tracing
@@ -42,7 +42,7 @@ class StructNullException(DomainObjectNullException):
     Provides:
 
     Super Class:
-        DomainObjectNullException
+        NullException
     """
     MSG = "Struct cannot be null."
     ERR_CODE = "STRUCT_WRAPPER_WRAPPERNULL_ERROR"

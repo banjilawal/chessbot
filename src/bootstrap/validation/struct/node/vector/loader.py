@@ -14,9 +14,9 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import VectorNodeLayerToolkit
 from bootstrap import NodeValidationLoader
-from domain import VectorNode
+from domain import VectorNode, VectorNodeTrace
 from err import (
-    EmptyVectorNodeCarrierException, VectorNodeLoaderException,
+    EmptyVectorNodeCarrierException, VectorNodeValidationLoaderException,
     VectorNodeValidationRequestNullException
 )
 from request import VectorNodeValidationRequest
@@ -58,7 +58,7 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         return cast(VectorNodeLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[VectorNode]:
+    def execute(self, candidate: Any) -> ValidationResult[VectorNodeTrace]:
         """
         Model the VectorNodeBlueprint to validate the candidate.
 
@@ -76,7 +76,7 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         Args:
             candidate: Any
         Returns:
-            ValidationResult[VectorNode]
+            ValidationResult[VectorNodeTrace]
         Raises:
             VectorNodeLoaderException
         """
@@ -91,55 +91,55 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
         if priming.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                VectorNodeLoaderException(
+                VectorNodeValidationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeLoaderException.MSG,
-                    err_code=VectorNodeLoaderException.ERR_CODE,
+                    msg=VectorNodeValidationLoaderException.MSG,
+                    err_code=VectorNodeValidationLoaderException.ERR_CODE,
                     ex=priming.exception,
                 )
             )
         # --- Cast priming to request for additional tests. ---#
-        request = cast(Type[VectorNodeValidationRequest], priming.payload)
+        request = cast(VectorNodeValidationRequest, priming.payload)
         
         # Handle the case that request.item is the wrong carrier type.
         model_validation = self.toolkit.priming_validator.execute(
             candidate=request.item,
-            target_model=self.toolkit.types.model,
+            target_model=self.toolkit.types.carrier,
             null_exception=self.toolkit.nulls.model,
         )
         if model_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                VectorNodeLoaderException(
+                VectorNodeValidationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeLoaderException.MSG,
-                    err_code=VectorNodeLoaderException.ERR_CODE,
+                    msg=VectorNodeValidationLoaderException.MSG,
+                    err_code=VectorNodeValidationLoaderException.ERR_CODE,
                     ex=model_validation.exception,
                 )
             )
         # --- Cast model_validation payload to carrier then model blueprint. ---#
         carrier = cast(VectorNodeCarrier, model_validation.payload)
-        blueprint = carrier.has_blueprint()
+        blueprint = carrier.extract_blueprint()
         
         # Handle the case that the blueprint is null.
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                VectorNodeLoaderException(
+                VectorNodeValidationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeLoaderException.MSG,
-                    err_code=VectorNodeLoaderException.ERR_CODE,
+                    msg=VectorNodeValidationLoaderException.MSG,
+                    err_code=VectorNodeValidationLoaderException.ERR_CODE,
                     ex=EmptyVectorNodeCarrierException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
                         msg=EmptyVectorNodeCarrierException.MSG,
                         err_code=EmptyVectorNodeCarrierException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        model = VectorNode(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(model)
+        trace = VectorNodeTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

@@ -10,6 +10,7 @@ version: 0.0.2
 # ============ ERR.ASSURANCE.EMPTY.DOMAIN.STRUCT.NODE PACKAGE ===========#
 
 # Packages
+from .vector import *
 
 # Modules
 from .exception import EmptyNodeException

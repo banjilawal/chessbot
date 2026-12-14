@@ -17,11 +17,13 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# TEAM_BINDER_VALIDATION_LOADER_FAILURE #======================#
-    "TeamBinderLoaderException",
+    "TeamBinderValidationLoaderException",
 ]
 
 # ======================# TEAM_BINDER_VALIDATION_LOADER_FAILURE #======================#
-class TeamBinderLoaderException(BinderValidationLoaderException):
+class TeamBinderValidationLoaderException(
+    BinderValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class TeamBinderLoaderException(BinderValidationLoaderException):
     """
     MSG = "TeamBinderValidationLoader failed."
     ERR_CODE = "TEAM_BINDER_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

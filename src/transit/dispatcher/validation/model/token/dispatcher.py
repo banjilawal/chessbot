@@ -32,7 +32,7 @@ class TokenValidationDispatcher(ValidationDispatcher[Token]):
         validator: TokenValidator
 
     Provides:
-        -   def execute(job: Any) -> ValidationResult[ValidatorCarrier]
+        -   def execute(candidate: Any) -> ValidationResult[ValidatorCarrier]
 
     Super Class:
         ValidationDispatcher
@@ -54,7 +54,7 @@ class TokenValidationDispatcher(ValidationDispatcher[Token]):
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, job: Any) -> ValidationResult[TokenCarrier]:
+    def execute(self, candidate: Any) -> ValidationResult[TokenCarrier]:
         """
         Send jobs to a TokenValidator then forward the results.
 
@@ -64,7 +64,7 @@ class TokenValidationDispatcher(ValidationDispatcher[Token]):
             2.  Otherwise, cast the job payload into a TokenCarrier and send in
                 the success result.
         Args:
-            job: Any
+            candidate: Any
         Returns:
             ValidationResult[TokenCarrier]
         Raises:
@@ -73,7 +73,7 @@ class TokenValidationDispatcher(ValidationDispatcher[Token]):
         method = f"{self.__class__.__name__}.execute"
         
         # --- Handoff to the validator ---#
-        validation = self.validator.execute(job)
+        validation = self.validator.execute(candidate)
         
         # Handle the case that the candidate is not safe.
         if validation.is_failure:

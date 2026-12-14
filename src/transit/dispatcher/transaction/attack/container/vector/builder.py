@@ -10,13 +10,13 @@ version: 0.0.2
 from __future__ import annotations
 
 from transit.dispatcher.transaction.attack import ContainerAttackDispatcher
-from collection import VectorSet
+from collection import VectorBasis
 from artifcat import AttackResult
 from util import LoggingLevelRouter
 from transit.dispatcher.validator import VectorValidator
 
 
-class VectorSetAttack(ContainerAttackDispatcher[VectorSet]):
+class VectorSetAttack(ContainerAttackDispatcher[VectorBasis]):
     
     _vector_validator: VectorValidator
     
@@ -25,5 +25,5 @@ class VectorSetAttack(ContainerAttackDispatcher[VectorSet]):
         pass
     
     @LoggingLevelRouter.monitor
-    def execute(self) -> AttackResult[VectorSet]:
+    def execute(self) -> AttackResult[VectorBasis]:
         pass

@@ -17,15 +17,15 @@ from carrier import NortheastQuadrantCarrier
 from domain.model import Vector
 from artifcat import ValidationResult
 from assurance.validator import QuadrantRootChecker
-from surface.space import NortheastQuadrant
+from space import NortheastDiagonal
 from operation.toolkit.geometry.space.quadrant.northeast import NortheastQuadrantToolkit
 from util import LoggingLevelRouter
 
 
-class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastQuadrant]):
+class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastDiagonal]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a NortheastQuadrantBlueprint instance is certified safe, reliable, and consistent before use.
@@ -52,7 +52,7 @@ class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastQuadrant]):
         return cast(NortheastQuadrantToolkit, super().ruleset)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[NortheastQuadrant | NortheastQuadrantBlueprint]:
+    def execute(self, candidate: Any) -> ValidationResult[NortheastDiagonal | NortheastQuadrantBlueprint]:
         """
         Certify a candidate is a NortheastQuadrantBlueprint that is safe to use.
 
@@ -101,7 +101,7 @@ class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastQuadrant]):
                         cls_name=self.__class__.__name__,
                         msg=NortheastQuadrantCarrierNullException.MSG,
                         err_code=NortheastQuadrantCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#
@@ -133,7 +133,7 @@ class NortheastQuadrantRootChecker(QuadrantRootChecker[NortheastQuadrant]):
 
         if carrier.has_model:
             return ValidationResult.success(
-                NortheastQuadrant(origin=origin)
+                NortheastDiagonal(origin=origin)
             )
         # --- Forward the work product to the caller. ---#
         return ValidationResult.success(

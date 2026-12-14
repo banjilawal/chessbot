@@ -13,13 +13,13 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar
 
 from artifcat import ComputationDecision, Permission
-from request import VectorComputationPermissionRequest, VectorComputationRequest
+from request import VectorPermissionRequest, VectorRequest
 
-P = TypeVar("P", bound="VectorComputationPermissionRequest")
-T = TypeVar("T", bound="VectorComputationRequest")
+P = TypeVar("P", bound="VectorPermissionRequest")
+T = TypeVar("T", bound="VectorRequest")
 
 
-class VectorComputationDecision(ComputationDecision[P, T], ABC, Generic[P, T]):
+class VectorDecision(ComputationDecision[P, T], ABC, Generic[P, T]):
     """
     Role:
         - Permission Reporting

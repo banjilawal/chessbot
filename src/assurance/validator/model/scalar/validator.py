@@ -15,7 +15,7 @@ from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import ScalarValidationLoader
 from config import BoardSetting
-from domain import Scalar, ScalarBlueprint, ScalarPrimeExtract
+from domain import Scalar, ScalarBlueprint, ScalarConsumable
 from err import ScalarCarrierEmptyException, ScalarValidatorException
 from transit import ScalarCarrier
 from util import LoggingLevelRouter
@@ -24,7 +24,7 @@ from util import LoggingLevelRouter
 class ScalarValidator(ModelValidator[Scalar]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a ScalarCarrier and its contents are safe to use.
@@ -84,8 +84,8 @@ class ScalarValidator(ModelValidator[Scalar]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(ScalarPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(ScalarConsumable, bootstrap.payload)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         
@@ -102,7 +102,7 @@ class ScalarValidator(ModelValidator[Scalar]):
                         cls_name=self.__class__.__name__,
                         msg=ScalarCarrierEmptyException.MSG,
                         err_code=ScalarCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the magnitude is out of bounds.
@@ -129,7 +129,7 @@ class ScalarValidator(ModelValidator[Scalar]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Scalar.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Scalar(magnitude)
             payload = ScalarCarrier(model=model)
             return ValidationResult.success(payload)

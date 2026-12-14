@@ -1,7 +1,7 @@
-# src/err/bootstrap/fabrication/context/player/exception.py
+# src/err/bootstrap/fabrication/context/coord/exception.py
 
 """
-Module: err.bootstrap.fabrication.context.player.exception
+Module: err.bootstrap.fabrication.context.coord.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,18 +16,20 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# PLAYER_CONTEXT_BUILD_LOADER_FAILURE #======================#
-    "PlayerContextBuildLoaderException",
+    # ======================# COORD_CONTEXT_BUILD_LOADER_FAILURE #======================#
+    "CoordContextBuildLoaderException",
 ]
 
-# ======================# PLAYER_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class PlayerContextBuildLoaderException(ContextBuildLoaderException):
+# ======================# COORD_CONTEXT_BUILD_LOADER_FAILURE #======================#
+class CoordContextBuildLoaderException(
+    ContextBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a PlayerContextBuildLoader failed.
+        1.  Indicating a CoordContextBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class PlayerContextBuildLoaderException(ContextBuildLoaderException):
     Provides:
 
     Super Class:
-        ContextBuildLoaderException
+        ContextLoaderException
     """
-    MSG = "PlayerContextBuildLoader failed."
-    ERR_CODE = "PLAYER_CONTEXT_BUILD_LOADER_FAILURE"
+    MSG = "CoordContextBuildLoader failed."
+    ERR_CODE = "COORD_CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

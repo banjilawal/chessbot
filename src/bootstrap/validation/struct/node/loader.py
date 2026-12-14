@@ -44,10 +44,6 @@ class NodeValidationLoader(StructValidationLoader[T], ABC, Generic[T]):
         """
         super().__init__(toolkit=toolkit)
     
-    @property
-    def toolkit(self) -> NodeLayerToolkit[T]:
-        return cast(NodeLayerToolkit[T], super().toolkit)
-    
     @abstractmethod
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ValidationResult[Node[T]]:

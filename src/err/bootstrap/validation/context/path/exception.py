@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# PATH_CONTEXT_VALIDATION_LOADER_FAILURE #======================#
-class PathContextValidationLoaderException(ContextValidationLoaderException):
+class PathContextValidationLoaderException(
+    ContextValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class PathContextValidationLoaderException(ContextValidationLoaderException):
     Provides:
 
     Super Class:
-        ContextValidationLoaderException
+        ContextLoaderException
     """
     MSG = "PathContextValidationLoader failed."
     ERR_CODE = "PATH_CONTEXT_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

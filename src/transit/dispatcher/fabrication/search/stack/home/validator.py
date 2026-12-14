@@ -21,7 +21,7 @@ from transit.dispatcher.fabrication import StackContextBuilder
 class TokenHomeContextBuilder(StackContextBuilder[TokenHomeContext]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a HomeContext instance is certified safe, reliable, and consistent before use.

@@ -15,12 +15,14 @@ from artifcat import MethodResultType
 from err import PopAuthorizationLoaderException
 
 __all__ = [
-    # ======================# SQUARE_POP_LOADER_FAILURE #======================#
+    # ======================# SQUARE_POP_AUTHORIZATION_LOADER_FAILURE #======================#
     "SquarePopAuthorizationLoaderException",
 ]
 
-# ======================# SQUARE_POP_LOADER_FAILURE #======================#
-class SquarePopAuthorizationLoaderException(PopAuthorizationLoaderException):
+# ======================# SQUARE_POP_AUTHORIZATION_LOADER_FAILURE #======================#
+class SquarePopAuthorizationLoaderException(
+    PopAuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -44,7 +46,8 @@ class SquarePopAuthorizationLoaderException(PopAuthorizationLoaderException):
         PopAuthorizationLoaderException
     """
     MSG = "SquarePopAuthorizationLoader failed."
-    ERR_CODE = "SQUARE_POP_LOADER_FAILURE"
+    ERR_CODE = "SQUARE_POP_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.DELETION_RESULT
     
     def __init__(
             self,
@@ -70,6 +73,7 @@ class SquarePopAuthorizationLoaderException(PopAuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

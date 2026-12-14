@@ -21,31 +21,34 @@ __all__ = [
 ]
 
 # ======================# VECTOR_NODE_BUILD_LOADER_FAILURE #======================#
-class VectorNodeBuildLoaderException(NodeBuildLoaderException):
+class VectorNodeBuildLoaderException(
+    NodeBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a VectorNodeBuildLoader failed.
+        1.  Indicating a VectorNodeBuildLoader failed.
 
     Attributes:
-        msg: Optional[str]
-        var: Optional[str]
-        val: Optional[Any]
-        ex: Optional[Exception]
-        cls_name: Optional[str]
-        cls_mthd: Optional[str]
-        err_code: Optional[str]
-        mthd_rslt_type: Optional[MethodResultType]
+            msg: Optional[str]
+            var: Optional[str]
+            val: Optional[Any]
+            ex: Optional[Exception]
+            cls_name: Optional[str]
+            cls_mthd: Optional[str]
+            err_code: Optional[str]
+            mthd_rslt_type: Optional[MethodResultType]
             
     Provides:
 
     Super Class:
-        NodeBuildLoaderException
+        NodeLoaderException
     """
-    MSG = "VectorNodeLoader failure."
+    MSG = "VectorNodeBuildLoader failed."
     ERR_CODE = "VECTOR_NODE_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class VectorNodeBuildLoaderException(NodeBuildLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

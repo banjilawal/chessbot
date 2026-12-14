@@ -12,12 +12,12 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar, cast
 
-from request import DeletionPermissionRequest, RemoveNodeRequest
+from request import DeletionPermissionRequest, NodeRemovalRequest
 
-T = TypeVar("T", bound="RemoveNodeRequest")
+T = TypeVar("T", bound="NodeRemovalRequest")
 
 
-class RemoveNodePermissionRequest(
+class NodeRemovalPermissionRequest(
     DeletionPermissionRequest[T], ABC, Generic[T]
 ):
     """
@@ -37,13 +37,20 @@ class RemoveNodePermissionRequest(
         DeletionPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: T):
+    def __init__(
+            self, 
+            id: int, 
+            authorization_applicant: T,
+    ):
         """
         Args:
             id: int
             authorization_applicant: T
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> T:
@@ -52,6 +59,6 @@ class RemoveNodePermissionRequest(
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, RemoveNodePermissionRequest):
+        if isinstance(other, NodeRemovalPermissionRequest):
             return self.id == other.id
         return False

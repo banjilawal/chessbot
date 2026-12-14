@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from abc import ABC
 
-from collection import VectorSet
+from collection import VectorBasis
 from domain.model import Pawn
 from surface.topology import OffsetSignature
 
@@ -34,7 +34,7 @@ class PawnOffsetPattern(ABC, OffsetSignature[Pawn]):
         OffsetPattern
     """
     
-    def __init__(self, offsets: VectorSet):
+    def __init__(self, offsets: VectorBasis):
         """
         Args:
             offsets: VectorSet

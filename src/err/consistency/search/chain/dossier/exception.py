@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# DOSSIER_NODE_CONTEXT_CONSISTENCY_ERROR #======================#
-    "DossierNodeContextConsistencyException",
+    "DossierContextConsistencyException",
 ]
 
 # ======================# DOSSIER_NODE_CONTEXT_CONSISTENCY_ERROR #======================#
-class DossierNodeContextConsistencyException(ChainContextConsistencyException):
+class DossierContextConsistencyException(ChainContextConsistencyException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a DossierNodeContext consistency check failed.
+        1.  Indicating a DossierContext consistency check failed.
 
     Attributes:
             msg: Optional[str]
@@ -44,7 +44,7 @@ class DossierNodeContextConsistencyException(ChainContextConsistencyException):
     Super Class:
         ContextConsistencyException
     """
-    MSG = "DossierNodeContext consistency check failed."
+    MSG = "DossierContext consistency check failed."
     ERR_CODE = "DOSSIER_NODE_CONTEXT_CONSISTENCY_ERROR"
     
     def __init__(

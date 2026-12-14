@@ -1,7 +1,7 @@
-# src/bootstrap/authorization/vectorproduct/loader.py
+# src/bootstrap/authorization/computation/vector/product/loader.py
 
 """
-Module: bootstrap.authorization.vector.product.loader
+Module: bootstrap.authorization.computation.vector.product.loader
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -12,14 +12,21 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import ScalarProductDecision
-from bootstrap import VectorComputationAuthorizationLoader
+from bootstrap import VectorAuthorizationLoader
 from domain import Scalar, Vector
-from microservice import ScalarValidationService, VectorValidationService
-from transit import ScalarCarrier, VectorCarrier
-from util import IdFactory, LoggingLevelRouter
+from err import (
+    ScalarProductAuthorizationLoaderException, ScalarProductPermissionRequestNullException,
+    ScalarProductRequestNullException
+)
+from microservice import ScalarValidationService
+from request import ScalarProductPermissionRequest, ScalarProductRequest
+from util import LoggingLevelRouter
+
 
 class ScalarProductAuthorizationLoader(
-    VectorComputationAuthorizationLoader[ScalarProductPermissionRequest]
+    VectorAuthorizationLoader[
+        ScalarProductPermissionRequest
+    ]
 ):
     """
     Role:
@@ -29,33 +36,30 @@ class ScalarProductAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a ModelAuthorizer
         
     Attributes:
+        scalar_validator: ScalarValidationService
 
     Provides:
         -   def execute(candidate: Any) -> ProductDecision
 
     Super Class:
-        ProductAuthorizationLoader
+        VectorAuthorizationLoader
     """
-    _vector_validation_service: VectorValidationService
-    _scalar_validation_service: ScalarValidationService
+    _scalar_validator: ScalarValidationService
     
     def __init__(
             self,
-            vector_validation_service: Optional[VectorValidationService] | None = None,
-            scalar_validation_service: Optional[ScalarValidationService] | None = None,
+            scalar_validator: Optional[ScalarValidationService] | None = None,
     ):
         """
         Args:
-            vector_validation_service: Optional[VectorValidationService]
-            scalar_validation_service: Optional[ScalarValidationService]
+            scalar_validator: Optional[ScalarValidationService]
         """
         super().__init__()
-        self._vector_validation_service = (
-                vector_validation_service or VectorValidationService()
-        )
-        self._scalar_validation_service = (
-                scalar_validation_service or ScalarValidationService()
-        )
+        self._scalar_validator = scalar_validator or ScalarValidationService()
+        
+    @property
+    def scalar_validator(self) -> ScalarValidationService:
+        return self._scalar_validator
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ScalarProductDecision:
@@ -73,18 +77,19 @@ class ScalarProductAuthorizationLoader(
         Args:
             candidate: ScalarProductPermissionRequest
         Returns:
-           Decision
+           ScalarProductDecision
         Raises:
             ScalarProductAuthorizationLoaderException
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that priming is not completed.
+        # --- RUN_THE_EXECUTION_PRIMING ---#
         priming = self.priming_validator.execute(
             candidate=candidate,
             target_model=ScalarProductPermissionRequest,
-            null_exception=ScalarProductPermissionRequestNullException()
+            null_exception=ScalarProductPermissionRequestNullException(),
         )
+        # Handle the case that priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return ScalarProductDecision.denial(
@@ -93,7 +98,7 @@ class ScalarProductAuthorizationLoader(
                     cls_name=self.__class__.__name__,
                     msg=ScalarProductAuthorizationLoaderException.MSG,
                     err_code=ScalarProductAuthorizationLoaderException.ERR_CODE,
-                    ex=priming.exception
+                    ex=priming.exception,
                 )
             )
         # --- Cast the candidate to a permission_form for additional processing. ---#
@@ -101,27 +106,13 @@ class ScalarProductAuthorizationLoader(
             ScalarProductPermissionRequest,
             priming.payload,
         )
-        # Handle the case that the permissio_form does not have an id.
-        permission_id_validation = self.identity_service.validate_id(
-            candidate=permission_form.id
-        )
-        if permission_id_validation.is_failure:
-            # Send an exception chain in the denial.
-            return ScalarProductDecision.denial(
-                exception=ScalarProductAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=ScalarProductAuthorizationLoaderException.MSG,
-                    err_code=ScalarProductAuthorizationLoaderException.ERR_CODE,
-                    ex=permission_id_validation.exception,
-                )
-            )
-        # Handle the case that the applicant signature is wrong.
+        # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
-            candidate=permission_form.authorization_applicant.vector_applicant,
+            candidate=permission_form.authorization_applicant,
             target_model=ScalarProductRequest,
-            null_exception=ScalarProductRequestNullException()
+            null_exception=ScalarProductRequestNullException(),
         )
+        # Handle the case that the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return ScalarProductDecision.denial(
@@ -133,31 +124,37 @@ class ScalarProductAuthorizationLoader(
                     ex=applicant_signature.exception,
                 )
             )
-        # --- Get the permission_request for type checking the applicant. ---#
+        # --- Cast applicant transaction to inspect its fields. ---#
         applicant = cast(ScalarProductRequest, applicant_signature.payload)
-        
-        # --- PROCESS_THE_APPLICANT_ID_ATTRIBUTE. ---#
-        transaction_id_validation = self.identity_service.validate_id(applicant.id)
-        # Handle the case that the id is not a number.
-        if transaction_id_validation.is_failure:
-            # Send an exception chain in the denial.
-            return ScalarProductDecision.denial(
-                exception=ScalarProductAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=ScalarProductAuthorizationLoaderException.MSG,
-                    err_code=ScalarProductAuthorizationLoaderException.ERR_CODE,
-                    ex=transaction_id_validation.exception,
+
+        # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
+        values = []
+        for value in [permission_form.id, applicant.id]:
+            # Handle the case that either id is unsafe.
+            id_validation = self.identity_service.validate_id(value)
+            if id_validation.is_failure:
+                # Send the exception chain in the denial.
+                return ScalarProductDecision.denial(
+                    exception=ScalarProductAuthorizationLoaderException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=ScalarProductAuthorizationLoaderException.MSG,
+                        err_code=ScalarProductAuthorizationLoaderException.ERR_CODE,
+                        ex=id_validation.exception
+                    )
                 )
-            )
-        # --- PROCESS_THE_VECTTOR_CANDIDATE_ATTRIBUTE. ---#
-        vector_validation = self._vector_validation_service.extract_model(
-            request=VectorValidationRequest(
-                item=VectorCarrier(model=applicant.origin),
-                id=IdFactory.next_id("ValidationRequest")
-            )
+            values.append(cast(int, id_validation.payload))
+        # --- Log the ids. ---#
+        id_table = {
+            "permission_id": values[0],
+            "transaction_id": values[1],
+        }
+        
+        # --- PROCESS_THE_VECTOR_ATTRIBUTE. ---#
+        vector_validation = super().vector_validator.concrete_extractor.execute(
+            candidate=applicant.vector
         )
-        # Handle the case that the applicant is not Scalar.
+        # Handle the case that applicant.vector is unsafe.
         if vector_validation.is_failure:
             # Send an exception chain in the denial.
             return ScalarProductDecision.denial(
@@ -169,14 +166,11 @@ class ScalarProductAuthorizationLoader(
                     ex=vector_validation.exception,
                 )
             )
-        # --- PROCESS_THE_SCALAR_CANDIDATE_ATTRIBUTE. ---#
-        scalar_validation = self._scalar_validation_service.extract_model(
-            request=ScalarValidationRequest(
-                item=ScalarCarrier(model=applicant.scalar),
-                id=IdFactory.next_id("ValidationRequest")
-            )
+        # --- PROCESS_THE_SCALAR_ATTRIBUTE. ---#
+        scalar_validation = self._scalar_validator.concrete_extractor.execute(
+            candidate=applicant.scalar
         )
-        # Handle the case that the applicant is not Scalar.
+        # Handle the case that applicant.scalar is unsafe.
         if scalar_validation.is_failure:
             # Send an exception chain in the denial.
             return ScalarProductDecision.denial(
@@ -191,20 +185,19 @@ class ScalarProductAuthorizationLoader(
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
         vector = cast(Vector, vector_validation.payload)
         scalar = cast(Scalar, scalar_validation.payload)
-        transaction_id = cast(int, transaction_id_validation.payload)
-        permission_id = cast(int, permission_id_validation.payload)
         
-        # --- Prepare a transaction approval. ---#
+        # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = ScalarProductRequest(
             vector=vector,
             scalar=scalar,
-            id=transaction_id,
+            id=id_table["applicant_id"],
         )
         permission_request = ScalarProductPermissionRequest(
-            id=permission_id,
+            id=id_table["permission_id"],
             authorization_applicant=approved_applicant,
         )
-        # --- Forward the approval. ---#
+        
+        # --- FORWARD_THE_APPROVAL. ---#
         return ScalarProductDecision.grant(
             transaction_request=approved_applicant,
             permission_request=permission_request,

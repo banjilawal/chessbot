@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# FOOTSTEP_BUILD_LOADER_FAILURE #======================#
-class FootstepBuildLoaderException(ModelBuildLoaderException):
+class FootstepBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a FootstepBuildLoader failed.
+        1.  Indicating a FootstepBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +44,11 @@ class FootstepBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "FootstepLoader failure."
     ERR_CODE = "FOOTSTEP_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class FootstepBuildLoaderException(ModelBuildLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

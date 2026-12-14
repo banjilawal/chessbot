@@ -16,7 +16,7 @@ from .crud import *
 from .model import *
 from .registry import *
 from .stack import *
-from .visit import *
+from .vector import *
 
 # Modules
 from .controller import  Controller

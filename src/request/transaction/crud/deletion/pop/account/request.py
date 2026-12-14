@@ -34,7 +34,12 @@ class AccountPopRequest(PopRequest[Account]):
         PopRequest
      """
     
-    def __init__(self, id: int, context: AccountContext, collection: AccountStack):
+    def __init__(
+            self,
+            id: int,
+            context: AccountContext,
+            collection: AccountStack,
+    ):
         """
         Args:
             id: int

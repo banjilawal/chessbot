@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ProductEnvelopeNullException
+from err import ValidationTraceAnalysisNullException
 from artifcat import MethodResultType
 
 
@@ -21,7 +21,7 @@ __all__ = [
 ]
 
 # ======================# TOKEN_DELIVERY_NULL_ERROR #======================#
-class TokenEnvelopeNullException(ProductEnvelopeNullException):
+class TokenEnvelopeNullException(ValidationTraceAnalysisNullException):
     """
     Role:
         - Error Tracing
@@ -42,7 +42,7 @@ class TokenEnvelopeNullException(ProductEnvelopeNullException):
     Provides:
 
     Super Class:
-        ProductEnvelopeNullException
+        ValidationTraceAnalysisNullException
     """
     MSG = "RootTokenValidationProduct cannot be null."
     ERR_CODE = "TOKEN_DELIVERY_NULL_ERROR"

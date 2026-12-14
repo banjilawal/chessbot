@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AttackPrimeExtractNullException
+from err import AttackConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# KILL_ENEMY_COMBATANT_PRIME_EXTRACT_NULL_ERROR #======================#
-    "CombatantAttackPrimeExtractNullException",
+    # ======================# KILL_ENEMY_COMBATANT_VALIDATION_TRACE_NULL_ERROR #======================#
+    "CombatantAttackConsumableNullException",
 ]
 
-# ======================# KILL_ENEMY_COMBATANT_PRIME_EXTRACT_NULL_ERROR #======================#
-class CombatantAttackPrimeExtractNullException(AttackPrimeExtractNullException):
+# ======================# KILL_ENEMY_COMBATANT_VALIDATION_TRACE_NULL_ERROR #======================#
+class CombatantAttackConsumableNullException(AttackConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required KillEnemyCombatant AttackPrimeExtract is null.
+        1.  Indicating a required KillEnemyCombatant AttackConsumable is null.
 
-   PrimeExtract cannot be nulls:
+   Consumable cannot be nulls:
             msg: Optional[str]
             var: Optional[str]
             val: Optional[Any]
@@ -42,10 +42,10 @@ class CombatantAttackPrimeExtractNullException(AttackPrimeExtractNullException):
     Provides:
 
     Super Class:
-        AttackPrimeExtractNullException
+        AttackConsumableNullException
     """
-    MSG = "KillEnemyCombatantPrimeExtract cannot be null"
-    ERR_CODE = "KILL_ENEMY_COMBATANT_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "KillEnemyCombatantConsumable cannot be null"
+    ERR_CODE = "KILL_ENEMY_COMBATANT_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

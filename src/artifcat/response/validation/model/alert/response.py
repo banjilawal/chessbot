@@ -76,7 +76,7 @@ class AlertValidationResponse(
         carrier = self.carrier
         if (
                 carrier is None or
-                not carrier.has_model or
+                not carrier.has_concrete_item or
                 carrier.entity is None or
                 not isinstance(carrier.entity, Alert)
         ):

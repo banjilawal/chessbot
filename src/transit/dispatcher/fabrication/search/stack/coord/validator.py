@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 class CoordContextBuilder(StackContextBuilder[CoordSearchContext]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a CoordContext instance is safe before use.

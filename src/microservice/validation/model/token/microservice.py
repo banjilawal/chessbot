@@ -1,9 +1,9 @@
-# src/exchange/service/validation/model/token/service.py
+# src/microservice/validation/model/token/microservice.py
 
 """
-Module: exchange.service.validation.model.token.service
+Module: microservice.validation.model.token.microservice
 Author: Banji Lawal
-Created: 2026-03-30
+Created: 2026-04-03
 version: 0.0.2
 """
 
@@ -13,29 +13,31 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from domain import Token, TokenBlueprint
-from err import TokenCarrierEmptyException, TokenValidationServiceException
-from exchange import TokenValidationRequest
-from microservice import ValidationMicroservice
-from transit import TokenCarrier, TokenValidationDispatcher
+from err import TokenValidationServiceException
+from microservice import ModelValidationService
+from production import TokenBlueprintExtractor, TokenExtractor
+from request import TokenValidationRequest
 from util import LoggingLevelRouter
 
 
-class TokenValidationService(ValidationMicroservice[Token]):
+class TokenValidationService(
+    ModelValidationService[
+        Token
+    ]
+):
     """
     Role
         -   Service
 
     Responsibilities:
-        1.  Extract either safe:
-                -   Token
-                _   TokenBlueprint
-            products from TokenValidationService.
+        1.  Deliver either a safe Token or TokenBlueprint which can be used directly.
 
     Attributes:
-        dispatcher: TokenValidationDispatcher
-        
+        concrete_extractor: TokenExtractor
+        blueprint_extractor: TokenBlueprintExtractor
+
     Provides:
-        -   def extract_model(
+        -   def extract_concrete_item(
                     request: TokenValidationRequest
             ) -> ValidationResult[Token]
             
@@ -44,33 +46,43 @@ class TokenValidationService(ValidationMicroservice[Token]):
             ) -> ValidationResult[TokenBlueprint]
 
     Super Class:
-        ValidationService
+        ModelValidationService
     """
     
     def __init__(
             self,
-            dispatcher: Optional[TokenValidationDispatcher] | None = None,
+            concrete_extractor: Optional[TokenExtractor] | None = None,
+            blueprint_extractor: Optional[TokenBlueprintExtractor] | None = None,
     ):
         """
         Args:
-            dispatcher: Optional[TokenValidationDispatcher]
+            concrete_extractor: Optional[TokenExtractor]
+            blueprint_extractor: Optional[TokenBlueprintExtractor]
         """
-        super().__init__(dispatcher=dispatcher or TokenValidationDispatcher())
+        super().__init__(
+            concrete_extractor=concrete_extractor or TokenExtractor(),
+            blueprint_extractor=blueprint_extractor or TokenBlueprintExtractor(),
+        )
+        
+    @property
+    def concrete_extractor(self) -> TokenExtractor:
+        return cast(TokenExtractor, super().concrete_extractor)
     
     @property
-    def dispatcher(self) -> TokenValidationDispatcher:
-        return cast(TokenValidationDispatcher, super().dispatcher)
-    
+    def blueprint_extractor(self) -> TokenBlueprintExtractor:
+        return cast(TokenBlueprintExtractor, super().blueprint_extractor)
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: TokenValidationRequest) -> ValidationResult[Token]:
+    def extract_concrete_item(
+            self,
+            request: TokenValidationRequest,
+    ) -> ValidationResult[Token]:
         """
-        Extract an Token safe to use.
+        Extract a safe Token which a client directly uses.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the Token from the result then send it to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a product in the success result.
         Args:
             request: TokenValidationRequest
         Result:
@@ -78,13 +90,13 @@ class TokenValidationService(ValidationMicroservice[Token]):
         Raises:
             TokenValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.concrete_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 TokenValidationServiceException(
@@ -92,46 +104,24 @@ class TokenValidationService(ValidationMicroservice[Token]):
                     cls_name=self.__class__.__name__,
                     msg=TokenValidationServiceException.MSG,
                     err_code=TokenValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(TokenCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_model:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                TokenValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=TokenValidationServiceException.MSG,
-                    err_code=TokenValidationServiceException.ERR_CODE,
-                    ex=TokenCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=TokenCarrierEmptyException.MSG,
-                        err_code=TokenCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        model = cast(Token, carrier.entity)
-        return ValidationResult.success(model)
-    
+        concrete_item = cast(Token, validation.payload)
+        return ValidationResult.success(concrete_item)
+        
     @LoggingLevelRouter.monitor
     def extract_blueprint(
             self,
             request: TokenValidationRequest,
     ) -> ValidationResult[TokenBlueprint]:
         """
-        Extract an TokenBlueprint safe to use.
+        Extract a safe TokenBlueprint for a Builder.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the TokenBlueprint from the result then send it
-                to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a blueprint in the success result.
         Args:
             request: TokenValidationRequest
         Result:
@@ -139,13 +129,13 @@ class TokenValidationService(ValidationMicroservice[Token]):
         Raises:
             TokenValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.blueprint_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 TokenValidationServiceException(
@@ -153,29 +143,9 @@ class TokenValidationService(ValidationMicroservice[Token]):
                     cls_name=self.__class__.__name__,
                     msg=TokenValidationServiceException.MSG,
                     err_code=TokenValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(TokenCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_blueprint:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                TokenValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=TokenValidationServiceException.MSG,
-                    err_code=TokenValidationServiceException.ERR_CODE,
-                    ex=TokenCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=TokenCarrierEmptyException.MSG,
-                        err_code=TokenCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        blueprint = cast(TokenBlueprint, carrier.entity)
+        blueprint = cast(TokenBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/account/loader.py
 
 """
-Module: bootstrap.validation.context.account.loader
+Module: bootstrap.validation.model.account.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,17 +14,19 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import AccountLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Account, AccountPrimeExtract
-from err import (
-    AccountCarrierEmptyException, AccountValidationLoaderException, AccountValidationRequestNullException
-)
-from exchange import AccountValidationRequest
+from domain import Account
+from err import AccountCarrierEmptyException, AccountValidationLoaderException
+from request import AccountValidationRequest
+from trace import AccountTrace
 from transit import AccountCarrier
-
 from util import LoggingLevelRouter
 
 
-class AccountValidationLoader(ModelValidationLoader[Account]):
+class AccountValidationLoader(
+    ModelValidationLoader[
+        Account
+    ]
+):
     """
     Role
         -   Process Bootstrapper
@@ -36,7 +38,7 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
         toolkit: AccountLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[AccountPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[AccountTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +59,7 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
         return cast(AccountLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[AccountPrimeExtract]:
+    def execute(self, candidate: Any) -> ValidationResult:
         """
         Extract the AccountBlueprint to validate the candidate.
 
@@ -70,12 +72,12 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
                         -   Not an AccountCarrier
                         -   An empty AccountCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a AccountPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a AccountTrace
                 for the success result.
         Args:
-            bootstrap: Any
+            candidate: Any
         Returns:
-            ValidationResult[AccountPrimeExtract]
+            ValidationResult[AccountTrace]
         Raises:
             AccountLoaderException
         """
@@ -83,7 +85,7 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
         
         # Handle the case that the candidate is null or the rong type.
         priming = self.toolkit.priming_validator.execute(
-            candidate=bootstrap,
+            candidate=candidate,
             target_model=AccountValidationRequest,
             null_exception=AccountValidationRequestNullException(),
         )
@@ -136,9 +138,9 @@ class AccountValidationLoader(ModelValidationLoader[Account]):
                         cls_name=self.__class__.__name__,
                         msg=AccountCarrierEmptyException.MSG,
                         err_code=AccountCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = AccountPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = AccountTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/scalar/loader.py
 
 """
-Module: bootstrap.validation.context.scalar.loader
+Module: bootstrap.validation.model.scalar.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import ScalarLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Scalar, ScalarPrimeExtract
+from domain import Scalar, ScalarTrace
 from err import (
     ScalarCarrierEmptyException, ScalarValidationLoaderException, ScalarValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class ScalarValidationLoader(ModelValidationLoader[Scalar]):
         toolkit: ScalarLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ScalarPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[ScalarTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class ScalarValidationLoader(ModelValidationLoader[Scalar]):
         return cast(ScalarLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[ScalarPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[ScalarTrace]:
         """
         Extract the ScalarBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class ScalarValidationLoader(ModelValidationLoader[Scalar]):
                         -   Not a ScalarCarrier
                         -   An empty ScalarCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a ScalarPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a ScalarTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[ScalarPrimeExtract]
+            ValidationResult[ScalarTrace]
         Raises:
             ScalarLoaderException
         """
@@ -136,9 +136,9 @@ class ScalarValidationLoader(ModelValidationLoader[Scalar]):
                         cls_name=self.__class__.__name__,
                         msg=ScalarCarrierEmptyException.MSG,
                         err_code=ScalarCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = ScalarPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = ScalarTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

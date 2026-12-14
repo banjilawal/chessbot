@@ -46,6 +46,7 @@ class HomeSquareLoaderException(SquareValidationLoaderException):
     """
     MSG = "HomeSquareValidationLoader failed."
     ERR_CODE = "HOME_SQUARE_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

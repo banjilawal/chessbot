@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# PATH_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class PathContextBuildLoaderException(ContextBuildLoaderException):
+class PathContextBuildLoaderException(
+    ContextBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a PathContextBuildLoader failed.
+        1.  Indicating a PathContextBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class PathContextBuildLoaderException(ContextBuildLoaderException):
     Provides:
 
     Super Class:
-        ContextBuildLoaderException
+        ContextLoaderException
     """
     MSG = "PathContextBuildLoader failed."
     ERR_CODE = "PATH_CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

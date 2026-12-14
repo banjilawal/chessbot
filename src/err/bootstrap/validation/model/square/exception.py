@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ValidationLoaderException
+from err import ModelValidationLoaderException
 from artifcat import MethodResultType
 
 
@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# SQUARE_VALIDATION_LOADER_FAILURE #======================#
-class SquareValidationLoaderException(ValidationLoaderException):
+class SquareValidationLoaderException(
+    ModelValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class SquareValidationLoaderException(ValidationLoaderException):
     """
     MSG = "SquareValidationLoader failed."
     ERR_CODE = "SQUARE_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

@@ -1,7 +1,7 @@
 # src/err/null/request/validation/model/token/combatant/exception.py
 
 """
-Module: err.null.exchange.request.validation.model.token.combatant.exception
+Module: err.null.request.validation.model.token.combatant.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2

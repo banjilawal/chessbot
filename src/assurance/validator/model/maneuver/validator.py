@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import ManeuverValidationLoader
-from domain import Maneuver, ManeuverBlueprint, ManeuverPrimeExtract, Path, Token
+from domain import Maneuver, ManeuverBlueprint, ManeuverConsumable, Path, Token
 from err import ManeuverCarrierEmptyException, ManeuverConsistencyException, ManeuverValidatorException
 from exchange import PathValidationRequest, TokenValidationRequest
 from transit import ManeuverCarrier, PathCarrier, TokenCarrier
@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class ManeuverValidator(ModelValidator[Maneuver]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a ManeuverCarrier and its contents are safe to use.
@@ -91,8 +91,8 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(ManeuverPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(ManeuverConsumable, bootstrap.payload)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         # Handle the case that the blueprint is null.
@@ -109,11 +109,11 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                         cls_name=self.__class__.__name__,
                         msg=ManeuverCarrierEmptyException.MSG,
                         err_code=ManeuverCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_TRAVELER_ATTRIBUTE. ---#
-        traveler_validation = self.loader.toolkit.dependency.token.extract_model(
+        traveler_validation = self.loader.toolkit.dependency.token.concrete_extractor(
             request=TokenValidationRequest(
                 item=TokenCarrier(model=fingerprint.traveler),
                 id=IdFactory.next_id(class_name="TokenValidationRequest"),
@@ -132,7 +132,7 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                 )
             )
         # --- PROCESS_THE_PATH_ATTRIBUTE. ---#
-        path_validation = self.loader.toolkit.dependency.path.extract_model(
+        path_validation = self.loader.toolkit.dependency.path.concrete_extractor(
             request=PathValidationRequest(
                 item=PathCarrier(model=fingerprint.path),
                 id=IdFactory.next_id(class_name="PathValidationRequest"),
@@ -182,7 +182,7 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                         cls_name=self.__class__.__name__,
                         msg="Maneuver origin should be empty.",
                         err_code=ManeuverConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the traveler is not at the destination.
@@ -199,13 +199,13 @@ class ManeuverValidator(ModelValidator[Maneuver]):
                         cls_name=self.__class__.__name__,
                         msg="Maneuver traveler not at destination.",
                         err_code=ManeuverConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Maneuver.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Maneuver(path=path, benefit=benefit, traveler=traveler)
             payload = ManeuverCarrier(model=model)
             return ValidationResult.success(payload)

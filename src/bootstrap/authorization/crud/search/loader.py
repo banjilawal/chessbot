@@ -10,10 +10,11 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Generic, TypeVar
+from typing import Any, Generic, TypeVar, cast
 
 from artifcat import SearchDecision
 from bootstrap import CrudAuthorizationLoader
+from microservice import ContextValidationService
 from request import SearchPermissionRequest
 
 from util import LoggingLevelRouter
@@ -31,6 +32,7 @@ class SearchAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a CrudAuthorization module.
         
     Attributes:
+        validation_service: ContextValidationService
 
     Provides:
         -   def execute(candidate: Any) -> SearchDecision
@@ -39,8 +41,12 @@ class SearchAuthorizationLoader(
         CrudAuthorizationLoader
     """
     
-    def __init__(self):
-        super().__init__()
+    def __init__(self, validation_service: ContextValidationService):
+        """
+        Args:
+            validation_service: ContextValidationService
+        """
+        super().__init__(validation_service=validation_service)
 
     
     @abstractmethod

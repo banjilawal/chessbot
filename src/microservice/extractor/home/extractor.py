@@ -144,7 +144,7 @@ class HomeSquareExtractor:
                     ex=SquareSearchResultEmptyException(
                         msg=BlueprintHomeSquareExtractorException.MSG,
                         err_code=BlueprintHomeSquareExtractorException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Otherwise, forward the work product to the caller. ---#

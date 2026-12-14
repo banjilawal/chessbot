@@ -1,9 +1,9 @@
-# src/exchange/service/validation/model/vector/service.py
+# src/microservice/validation/model/vector/microservice.py
 
 """
-Module: exchange.service.validation.model.vector.service
+Module: microservice.validation.model.vector.microservice
 Author: Banji Lawal
-Created: 2026-03-30
+Created: 2026-04-03
 version: 0.0.2
 """
 
@@ -13,29 +13,31 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from domain import Vector, VectorBlueprint
-from err import VectorCarrierEmptyException, VectorValidationServiceException
-from exchange import VectorValidationRequest
-from microservice import ValidationMicroservice
-from transit import VectorCarrier, VectorValidationDispatcher
+from err import VectorValidationServiceException
+from microservice import ModelValidationService
+from production import VectorBlueprintExtractor, VectorExtractor
+from request import VectorValidationRequest
 from util import LoggingLevelRouter
 
 
-class VectorValidationService(ValidationMicroservice[Vector]):
+class VectorValidationService(
+    ModelValidationService[
+        Vector
+    ]
+):
     """
     Role
         -   Service
 
     Responsibilities:
-        1.  Extract either safe:
-                -   Vector
-                _   VectorBlueprint
-            products from VectorValidationService.
+        1.  Deliver either a safe Vector or VectorBlueprint which can be used directly.
 
     Attributes:
-        dispatcher: VectorValidationDispatcher
-        
+        concrete_extractor: VectorExtractor
+        blueprint_extractor: VectorBlueprintExtractor
+
     Provides:
-        -   def extract_model(
+        -   def extract_concrete_item(
                     request: VectorValidationRequest
             ) -> ValidationResult[Vector]
             
@@ -44,33 +46,43 @@ class VectorValidationService(ValidationMicroservice[Vector]):
             ) -> ValidationResult[VectorBlueprint]
 
     Super Class:
-        ValidationService
+        ModelValidationService
     """
     
     def __init__(
             self,
-            dispatcher: Optional[VectorValidationDispatcher] | None = None,
+            concrete_extractor: Optional[VectorExtractor] | None = None,
+            blueprint_extractor: Optional[VectorBlueprintExtractor] | None = None,
     ):
         """
         Args:
-            dispatcher: Optional[VectorValidationDispatcher]
+            concrete_extractor: Optional[VectorExtractor]
+            blueprint_extractor: Optional[VectorBlueprintExtractor]
         """
-        super().__init__(dispatcher=dispatcher or VectorValidationDispatcher())
+        super().__init__(
+            concrete_extractor=concrete_extractor or VectorExtractor(),
+            blueprint_extractor=blueprint_extractor or VectorBlueprintExtractor(),
+        )
+        
+    @property
+    def concrete_extractor(self) -> VectorExtractor:
+        return cast(VectorExtractor, super().concrete_extractor)
     
     @property
-    def dispatcher(self) -> VectorValidationDispatcher:
-        return cast(VectorValidationDispatcher, super().dispatcher)
-    
+    def blueprint_extractor(self) -> VectorBlueprintExtractor:
+        return cast(VectorBlueprintExtractor, super().blueprint_extractor)
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: VectorValidationRequest) -> ValidationResult[Vector]:
+    def extract_concrete_item(
+            self,
+            request: VectorValidationRequest,
+    ) -> ValidationResult[Vector]:
         """
-        Extract an Vector safe to use.
+        Extract a safe Vector which a client directly uses.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the Vector from the result then send it to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a product in the success result.
         Args:
             request: VectorValidationRequest
         Result:
@@ -78,13 +90,13 @@ class VectorValidationService(ValidationMicroservice[Vector]):
         Raises:
             VectorValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.concrete_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 VectorValidationServiceException(
@@ -92,46 +104,24 @@ class VectorValidationService(ValidationMicroservice[Vector]):
                     cls_name=self.__class__.__name__,
                     msg=VectorValidationServiceException.MSG,
                     err_code=VectorValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(VectorCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_model:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                VectorValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=VectorValidationServiceException.MSG,
-                    err_code=VectorValidationServiceException.ERR_CODE,
-                    ex=VectorCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=VectorCarrierEmptyException.MSG,
-                        err_code=VectorCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        model = cast(Vector, carrier.entity)
-        return ValidationResult.success(model)
-    
+        concrete_item = cast(Vector, validation.payload)
+        return ValidationResult.success(concrete_item)
+        
     @LoggingLevelRouter.monitor
     def extract_blueprint(
             self,
             request: VectorValidationRequest,
     ) -> ValidationResult[VectorBlueprint]:
         """
-        Extract an VectorBlueprint safe to use.
+        Extract a safe VectorBlueprint for a Builder.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the VectorBlueprint from the result then send it
-                to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a blueprint in the success result.
         Args:
             request: VectorValidationRequest
         Result:
@@ -139,13 +129,13 @@ class VectorValidationService(ValidationMicroservice[Vector]):
         Raises:
             VectorValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.blueprint_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 VectorValidationServiceException(
@@ -153,29 +143,9 @@ class VectorValidationService(ValidationMicroservice[Vector]):
                     cls_name=self.__class__.__name__,
                     msg=VectorValidationServiceException.MSG,
                     err_code=VectorValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(VectorCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_blueprint:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                VectorValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=VectorValidationServiceException.MSG,
-                    err_code=VectorValidationServiceException.ERR_CODE,
-                    ex=VectorCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=VectorCarrierEmptyException.MSG,
-                        err_code=VectorCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        blueprint = cast(VectorBlueprint, carrier.entity)
+        blueprint = cast(VectorBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

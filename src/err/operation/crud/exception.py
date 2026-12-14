@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# CRUD_OPERATOR_FAILURE #======================#
+    # ======================# CRUD_WORKER_FAILURE #======================#
     "CrudWorkerException",
 ]
 
-# ======================# CRUD_OPERATOR_FAILURE #======================#
+# ======================# CRUD_WORKER_FAILURE #======================#
 class CrudWorkerException(WorkerException):
     """
     Role:
@@ -45,7 +45,7 @@ class CrudWorkerException(WorkerException):
         CrudOperatorException
     """
     MSG = "CrudOperator failed"
-    ERR_CODE = "CRUD_OPERATOR_FAILURE"
+    ERR_CODE = "CRUD_WORKER_FAILURE"
     
     def __init__(
             self,

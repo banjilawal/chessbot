@@ -15,6 +15,7 @@ from typing import Any, Generic, TypeVar
 from artifcat import ValidationResult
 from bootstrap import ContextValidationLoader
 from domain import Context
+from trace import ContextTrace
 from transit import ContextCarrier, ValidationRouter
 from util import LoggingLevelRouter
 
@@ -37,20 +38,13 @@ class ContextValidationRouter(ValidationRouter[T], ABC, Generic[T]):
         ValidationRouter[T]
     """
     
-    _loader: ContextValidationLoader
-    
-    def __init__(self, loader: ContextValidationLoader):
+    def __init__(self,):
         """
         Args:
-            loader: ContextValidationLoader
         """
         super().__init__()
     
-    @property
-    def loader(self) -> ContextValidationLoader:
-        return self._loader
-    
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[ContextCarrier[T]]:
+    def execute(self, trace: ContextTrace[T]) -> ValidationResult[ContextCarrier[T]]:
         pass

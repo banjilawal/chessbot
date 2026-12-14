@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import GameValidationLoader
-from domain import Arena, Game, GameBlueprint, GamePrimeExtract, Persona, PlayerBinder
+from domain import Arena, Game, GameBlueprint, GameConsumable, Persona, PlayerBinder
 from err import (
     ArenaNullException, EmptyItemException, GameCarrierEmptyException, GameValidatorException,
     PlayerBinderConsistencyException, PlayerBinderNullException
@@ -26,7 +26,7 @@ from util import LoggingLevelRouter
 class GameValidator(ModelValidator[Game]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a GameCarrier and its contents are safe to use.
@@ -85,8 +85,8 @@ class GameValidator(ModelValidator[Game]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(GamePrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(GameConsumable, bootstrap.payload)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         
@@ -190,13 +190,13 @@ class GameValidator(ModelValidator[Game]):
                         cls_name=self.__class__.__name__,
                         msg=PlayerBinderConsistencyException.MSG,
                         err_code=PlayerBinderConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
 
         # The client wants a safe Maneuver.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Game(id=id, arena=arena, binder=binder)
             payload = GameCarrier(model=model)
             return ValidationResult.success(payload)

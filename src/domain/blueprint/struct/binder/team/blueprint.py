@@ -29,7 +29,7 @@ class TeamBinderBlueprint(BinderBlueprint[TeamBinder]):
         domain_class: Optional[Type[TeamBinder]]
         domain_null_exception: Optional[TeamBinderNullException]
 
-     ProvideT:
+     Provides:
 
      Super class:
         BinderBlueprint

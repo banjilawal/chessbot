@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class SquareValidator(ModelValidationFactory[Square]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure an SquareCarrier is safe to use.

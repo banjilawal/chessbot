@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import  TeamBinderLayerToolkit
 from bootstrap import BinderValidationLoader
-from domain import TeamBinder, TeamBinderPrimeExtract
+from domain import TeamBinder, TeamBinderTrace
 from err import (
     TeamBinderCarrierEmptyException, TeamBinderConsistencyException,
     TeamBinderLoaderException
@@ -58,7 +58,7 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
         return cast(TeamBinderLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[TeamBinderPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[TeamBinderTrace]:
         """
         Extract the TeamBinderBlueprint to validate the candidate.
 
@@ -72,11 +72,11 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
                         -   An empty TeamBinderCarrier.
                 -   A blueprint cannot be extracted from the carrier.
             2.  Otherwise, pack the original carrier and the blueprint in a
-                TeamBinderPrimeExtract for the success result.
+                TeamBinderTrace for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[TeamBinderPrimeExtract]
+            ValidationResult[TeamBinderTrace]
         Raises:
             TeamBinderLoaderException
         """
@@ -137,7 +137,7 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
                         cls_name=self.__class__.__name__,
                         msg=TeamBinderCarrierEmptyException.MSG,
                         err_code=TeamBinderCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # Handle the case that the blueprint has an inconsistency.
@@ -154,9 +154,9 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
                         cls_name=self.__class__.__name__,
                         msg=TeamBinderConsistencyException.MSG,
                         err_code=TeamBinderConsistencyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = TeamBinderPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = TeamBinderTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

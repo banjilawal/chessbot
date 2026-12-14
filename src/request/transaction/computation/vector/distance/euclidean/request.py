@@ -1,7 +1,7 @@
-# src/request/transaction/computation/vector/distance/request.py
+# src/request/transaction/computation/vector/distance/euclidean/request.py
 
 """
-Module: request.transaction.computation.vector.distance.request
+Module: request.transaction.computation.vector.distance.euclidean.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -30,9 +30,6 @@ class EuclideanDistanceRequest(DistanceRequest):
      Super Class:
         ComputationRequest
      """
-    
-    _u: Vector
-    _v: Vector
 
     def __init__(self, id: int, u: Vector, v: Vector):
         """

@@ -45,6 +45,7 @@ class KingLoaderException(RankValidationLoaderException):
     """
     MSG = "KingValidationLoader failed."
     ERR_CODE = "KING_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

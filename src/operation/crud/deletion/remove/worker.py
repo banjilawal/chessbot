@@ -15,10 +15,10 @@ from typing import Generic, TypeVar
 from artifcat import DeletionResult
 from authorization import RemoveNodePermitter
 from operation import Deleter, NodeSearcher
-from request import RemoveNodeRequest
+from request import NodeRemovalRequest
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="RemoveNodeRequest")
+T = TypeVar("T", bound="NodeRemovalRequest")
 
 
 class NodeRemover(Deleter[T], ABC, Generic[T]):

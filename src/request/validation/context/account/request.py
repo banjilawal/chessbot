@@ -16,7 +16,11 @@ from request import ContextValidationRequest
 from transit import AccountContextCarrier
 
 
-class AccountContextValidationRequest(ContextValidationRequest[AccountContext]):
+class AccountContextValidationRequest(
+    ContextValidationRequest[
+        AccountContext
+    ]
+):
     """
      Role:
          -  Messaging
@@ -34,7 +38,11 @@ class AccountContextValidationRequest(ContextValidationRequest[AccountContext]):
         ContextValidationRequest
      """
     
-    def __init__(self, id: int, item: AccountContextCarrier):
+    def __init__(
+            self,
+            id: int,
+            item: AccountContextCarrier,
+    ):
         """
         Args:
             id: int

@@ -10,11 +10,10 @@ version: 0.0.2
 # ============ ERR.AUTHORIZATION PACKAGE ===========#
 
 # Packages
-from .applicant import *
-from .checker import *
-from .permitter import *
-from .reviewer import *
-from .role import *
+from .computation import *
+from .crud import *
+from .motion import *
+from .promotion import *
 
 # Modules
-from .exception import AuthorizationException
+from .exception import PermitterException

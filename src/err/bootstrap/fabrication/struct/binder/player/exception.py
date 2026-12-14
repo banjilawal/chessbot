@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# PLAYER_BINDER_BUILD_LOADER_FAILURE #======================#
-class PlayerBinderBuildLoaderException(BinderBuildLoaderException):
+class PlayerBinderBuildLoaderException(
+    BinderBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a PlayerBinderBuildLoader failed.
+        1.  Indicating a PlayerBinderBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class PlayerBinderBuildLoaderException(BinderBuildLoaderException):
     Provides:
 
     Super Class:
-        BinderBuildLoaderException
+        BinderLoaderException
     """
     MSG = "PlayerBinderBuildLoader failed."
     ERR_CODE = "PLAYER_BINDER_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

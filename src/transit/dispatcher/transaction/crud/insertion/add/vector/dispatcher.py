@@ -14,13 +14,13 @@ from typing import Optional, cast
 from artifcat import InsertionResult
 from err import VectorNodeAdderDispatcherException
 from operation import VectorNodeAdder
-from request import AddVectorNodeRequest
+from request import AppendVectorNodeRequest
 from transit import AddNodeDispatcher
 
 from util import LoggingLevelRouter
 
 
-class AddVectorNodeDispatcher(AddNodeDispatcher[AddVectorNodeRequest]):
+class AddVectorNodeDispatcher(AddNodeDispatcher[AppendVectorNodeRequest]):
     """
     Role
         -   Process Flow
@@ -50,7 +50,7 @@ class AddVectorNodeDispatcher(AddNodeDispatcher[AddVectorNodeRequest]):
         
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: AddVectorNodeRequest) -> InsertionResult:
+    def execute(self, request: AppendVectorNodeRequest) -> InsertionResult:
         """
         Search an VectorStack for context matches.
 

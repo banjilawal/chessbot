@@ -17,7 +17,7 @@ from carrier import EastAxisCarrier
 from domain.model import Vector
 from artifcat import ValidationResult
 from assurance.validator import AxisRootChecker
-from surface.space import EastAxis
+from space import EastAxis
 from operation.toolkit.geometry.space.axis import EastAxisToolkit
 from util import LoggingLevelRouter
 
@@ -25,7 +25,7 @@ from util import LoggingLevelRouter
 class EastAxisRootChecker(AxisRootChecker[EastAxis]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a EastAxisBlueprint instance is certified safe, reliable, and consistent before use.
@@ -101,7 +101,7 @@ class EastAxisRootChecker(AxisRootChecker[EastAxis]):
                         cls_name=self.__class__.__name__,
                         msg=EastAxisCarrierNullException.MSG,
                         err_code=EastAxisCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#

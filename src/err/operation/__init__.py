@@ -14,6 +14,8 @@ from .attack import *
 from .computation import *
 from .crud import *
 from .maneuver import *
+from .motion import *
+from .promotion import *
 from .visit import *
 
 # Modules

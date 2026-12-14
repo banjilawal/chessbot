@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 
-from collection import VectorSet
+from collection import VectorBasis
 from domain.schema import Offset
 from surface.topology import PawnAttackSignature
 
@@ -33,7 +33,7 @@ class DevelopedPawnAttackPattern(PawnAttackSignature):
         AttackOffsetPattern
 
     """
-    def __init__(self, offsets: VectorSet = Offset.DEVELOPED_PAWN_ATTACK.entries,):
+    def __init__(self, offsets: VectorBasis = Offset.DEVELOPED_PAWN_ATTACK.entries, ):
         """
         Args:
             offsets: VectorSet

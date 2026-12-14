@@ -9,10 +9,10 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, Optional, TypeVar
+from typing import Generic, Optional, TypeVar, cast
 
 from domain import Account, AccountBlueprint
-from transit import ModelCarrier
+from transit import AccountBlueprintExtractor, ModelCarrier
 
 T = TypeVar("T", bound="Account")
 
@@ -20,7 +20,7 @@ T = TypeVar("T", bound="Account")
 class AccountCarrier(ModelCarrier[T], Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Account or its Blueprint.
@@ -35,47 +35,55 @@ class AccountCarrier(ModelCarrier[T], Generic[T]):
     Super Class:
         ModelCarrier
     """
-    
-    _model: Optional[T]
+    _extractor: AccountBlueprintExtractor
+    _concrete: Optional[T]
     _blueprint: Optional[AccountBlueprint[T]]
     
     def __init__(
             self,
-            model: Optional[T] | None = None,
+            concrete: Optional[T] | None = None,
             blueprint: Optional[AccountBlueprint[T]] | None = None,
+            extractor: Optional[AccountBlueprintExtractor] | None = None,
     ):
         """
         Args:
-            model: Optional[T]
+            concrete: Optional[T]
             blueprint: Optional[AccountBlueprint[T]]
+            extractor: Optional[AccountBlueprintExtractor]
         """
         super().__init__()
-        self._model = model
+        self._concrete = concrete
         self._blueprint = blueprint
+        self._extractor = extractor or AccountBlueprintExtractor()
     
     @property
     def entity(self) -> Optional[T | AccountBlueprint[T]]:
         if self.is_empty:
             return None
-        if self.has_model:
-            return self._model
+        if self.has_concrete_item:
+            return self._concrete
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
-                self._model is not None and
-                self._blueprint is None
+                self._concrete is not None and
+                self._blueprint is None and
+                isinstance(self._concrete, Account)
         )
     
     @property
     def has_blueprint(self) -> bool:
         return (
-                self._model is None and
-                self._blueprint is not None
+                self._concrete is None and
+                self._blueprint is not None and
+                isinstance(self._blueprint, AccountBlueprint)
         )
     
     def extract_blueprint(self) -> Optional[AccountBlueprint[T]]:
-        if self.is_empty or self.has_model:
+        if self.is_empty:
             return None
-        return self._blueprint
+        if self.has_blueprint:
+            return self._blueprint
+        model = cast(Account, self._concrete)
+        return self._extractor.execute(model)

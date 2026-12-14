@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import StructPrimeExtractNullException
+from err import StructConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
-    "RegisterPrimeExtractNullException",
+    # ======================# REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
+    "RegisterConsumableNullException",
 ]
 
-# ======================# REGISTER_PRIME_EXTRACT_NULL_ERROR #======================#
-class RegisterPrimeExtractNullException(StructPrimeExtractNullException):
+# ======================# REGISTER_VALIDATION_TRACE_NULL_ERROR #======================#
+class RegisterConsumableNullException(StructConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required RegisterPrimeExtract is null.
+        1.  Indicating a required RegisterConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class RegisterPrimeExtractNullException(StructPrimeExtractNullException):
     Provides:
 
     Super Class:
-        StructPrimeExtractNullException
+        StructConsumableNullException
     """
-    MSG = "RegisterPrimeExtract cannot be null"
-    ERR_CODE = "REGISTER_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "RegisterConsumable cannot be null"
+    ERR_CODE = "REGISTER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

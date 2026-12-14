@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# GAME_PRIME_EXTRACT_NULL_ERROR #======================#
-    "GamePrimeExtractNullException",
+    # ======================# GAME_VALIDATION_TRACE_NULL_ERROR #======================#
+    "GameConsumableNullException",
 ]
 
-# ======================# GAME_PRIME_EXTRACT_NULL_ERROR #======================#
-class GamePrimeExtractNullException(ModelPrimeExtractNullException):
+# ======================# GAME_VALIDATION_TRACE_NULL_ERROR #======================#
+class GameConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required GamePrimeExtract is null.
+        1.  Indicating a required GameConsumable is null.
 
     Attributes:
             msg: Optional[str]
@@ -41,10 +41,10 @@ class GamePrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "GamePrimeExtract cannot be null"
-    ERR_CODE = "GAME_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "GameConsumable cannot be null"
+    ERR_CODE = "GAME_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

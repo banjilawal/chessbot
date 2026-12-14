@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# BOARD_BUILD_LOADER_FAILURE #======================#
-class BoardBuildLoaderException(ModelBuildLoaderException):
+class BoardBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a BoardBuildLoader failed.
+        1.  Indicating a BoardBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +44,11 @@ class BoardBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "BoardBuildLoader failed."
     ERR_CODE = "BOARD_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

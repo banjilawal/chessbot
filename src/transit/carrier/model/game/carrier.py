@@ -18,7 +18,7 @@ from transit import ModelCarrier
 class GameCarrier(ModelCarrier[Game]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Game or its Blueprint.
@@ -56,12 +56,12 @@ class GameCarrier(ModelCarrier[Game]):
     def entity(self) -> Optional[Game|GameBlueprint]:
         if self.is_empty:
             return None
-        if self.has_model:
+        if self.has_concrete_item:
             return self._model
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
                 self._model is not None and
                 self._blueprint is None and
@@ -71,7 +71,7 @@ class GameCarrier(ModelCarrier[Game]):
     @property
     def has_blueprint(self) -> bool:
         return (
-                not self.has_model and
+                not self.has_concrete_item and
                 isinstance(self._blueprint, GameBlueprint)
         )
     

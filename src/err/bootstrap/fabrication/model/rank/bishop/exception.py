@@ -16,17 +16,17 @@ from err import RankBuildLoaderException
 
 __all__ = [
     # ======================# BISHOP_BUILD_LOADER_FAILURE #======================#
-    "BishopBuildLoaderException",
+    "BishopLoaderException",
 ]
 
 # ======================# BISHOP_BUILD_LOADER_FAILURE #======================#
-class BishopBuildLoaderException(RankBuildLoaderException):
+class BishopLoaderException(RankBuildLoaderException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a BishopBuildLoader failed.
+        1.  Indicating a BishopBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -41,10 +41,11 @@ class BishopBuildLoaderException(RankBuildLoaderException):
     Provides:
 
     Super Class:
-        RankBuildLoaderException
+        RankLoaderException
     """
     MSG = "BishopBuildLoader failed."
     ERR_CODE = "BISHOP_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

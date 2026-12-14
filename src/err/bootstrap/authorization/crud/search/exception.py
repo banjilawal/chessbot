@@ -15,11 +15,11 @@ from artifcat import MethodResultType
 from err import CrudAuthorizationLoaderException
 
 __all__ = [
-    # ======================# SEARCH_LOADER_FAILURE #======================#
+    # ======================# SEARCH_AUTHORIZATION_LOADER_FAILURE #======================#
     "SearchAuthorizationLoaderException",
 ]
 
-# ======================# SEARCH_LOADER_FAILURE #======================#
+# ======================# SEARCH_AUTHORIZATION_LOADER_FAILURE #======================#
 class SearchAuthorizationLoaderException(CrudAuthorizationLoaderException):
     """
     Role:
@@ -44,7 +44,8 @@ class SearchAuthorizationLoaderException(CrudAuthorizationLoaderException):
         CrudAuthorizationLoaderException
     """
     MSG = "SearchAuthorizationLoader failed."
-    ERR_CODE = "SEARCH_LOADER_FAILURE"
+    ERR_CODE = "SEARCH_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.SEARCH_RESULT
     
     def __init__(
             self,
@@ -70,6 +71,7 @@ class SearchAuthorizationLoaderException(CrudAuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

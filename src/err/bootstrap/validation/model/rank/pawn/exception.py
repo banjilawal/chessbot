@@ -45,6 +45,7 @@ class PawnLoaderException(RankValidationLoaderException):
     """
     MSG = "PawnValidationLoader failed."
     ERR_CODE = "PAWN_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

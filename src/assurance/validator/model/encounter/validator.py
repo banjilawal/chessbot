@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class EncounterValidator(ModelValidationFactory[Encounter]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure an EncounterCarrier is safe to use.

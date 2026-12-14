@@ -16,7 +16,7 @@ from carrier import SouthAxisCarrier
 from domain.model import Vector
 from artifcat import ValidationResult
 from assurance.validator import AxisRootChecker
-from surface.space import SouthAxis
+from space import SouthAxis
 from operation.toolkit.geometry.space.axis import SouthAxisToolkit
 from util import LoggingLevelRouter
 
@@ -24,7 +24,7 @@ from util import LoggingLevelRouter
 class SouthAxisRootChecker(AxisRootChecker[SouthAxisBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a SouthAxisBlueprint instance is certified safe, reliable, and consistent before use.
@@ -100,7 +100,7 @@ class SouthAxisRootChecker(AxisRootChecker[SouthAxisBlueprint]):
                         cls_name=self.__class__.__name__,
                         msg=SouthAxisCarrierNullException.MSG,
                         err_code=SouthAxisCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#
@@ -132,7 +132,7 @@ class SouthAxisRootChecker(AxisRootChecker[SouthAxisBlueprint]):
 
         if carrier.has_model:
             return ValidationResult.success(
-                SouthAxis(origin=origin)
+                SouthAxis(endpoint_a=origin)
             )
         # --- Forward the work product to the caller. ---#
         return ValidationResult.success(

@@ -1,7 +1,7 @@
-# src/authorization/permitter/computation/vector/multiplication/permitter.py
+# src/authorization/permitter/computation/vector/product/permitter.py
 
 """
-Module: authorization.permitter.computation.vector.multiplication.permitter
+Module: authorization.permitter.computation.vector.product.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,7 +16,7 @@ from bootstrap import ScalarProductAuthorizationLoader
 from util import LoggingLevelRouter
 
 
-class ScalarProductPermitter(VectorComputationPermitter[ScalarProductPermissionRequest]):
+class ScalarProductPermitter(VectorPermitter[ScalarProductPermissionRequest]):
     """
     Role:
         -   Permission Authorization
@@ -32,7 +32,7 @@ class ScalarProductPermitter(VectorComputationPermitter[ScalarProductPermissionR
         -   def execute(candidate: Any) -> ScalarDecision
 
     Super Class:
-        VectorComputationPermitter
+        VectorPermitter
     """
     
     def __init__(self, loader: ScalarProductAuthorizationLoader):

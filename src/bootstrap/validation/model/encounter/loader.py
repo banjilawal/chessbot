@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/encounter/loader.py
 
 """
-Module: bootstrap.validation.context.encounter.loader
+Module: bootstrap.validation.model.encounter.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,7 +13,7 @@ from typing import Any, Optional, Type, cast
 
 from artifcat import ValidationResult
 from assurance import EncounterLayerToolkit
-from domain import Encounter, EncounterPrimeExtract
+from domain import Encounter, EncounterTrace
 from err import (
     EncounterCarrierEmptyException, EncounterValidationLoaderException,
     EncounterValidationRequestNullException
@@ -36,7 +36,7 @@ class EncounterValidationLoader(ModelValidationLoader[Encounter]):
         toolkit: EncounterLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[EncounterPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[EncounterTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class EncounterValidationLoader(ModelValidationLoader[Encounter]):
         return cast(EncounterLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[EncounterPrimeExtract]:
+    def execute(self, candidate: Any) -> ValidationResult[EncounterTrace]:
         """
         Extract the EncounterBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class EncounterValidationLoader(ModelValidationLoader[Encounter]):
                         -   Not a EncounterCarrier
                         -   An empty EncounterCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a EncounterPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a EncounterTrace
                 for the success result.
         Args:
             candidate: Any
         Returns:
-            ValidationResult[EncounterPrimeExtract]
+            ValidationResult[EncounterTrace]
         Raises:
             EncounterLoaderException
         """
@@ -136,9 +136,9 @@ class EncounterValidationLoader(ModelValidationLoader[Encounter]):
                         cls_name=self.__class__.__name__,
                         msg=EncounterCarrierEmptyException.MSG,
                         err_code=EncounterCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = EncounterPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = EncounterTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

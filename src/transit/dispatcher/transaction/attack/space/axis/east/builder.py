@@ -15,7 +15,7 @@ from domain.blueprint import EastAxisBlueprint
 from transit.dispatcher.transaction.attack import AxisAttack
 from err import EastAxisAttackException
 from artifcat import AttackResult, MethodResultType
-from surface.space import EastAxis
+from space import EastAxis
 from operation.toolkit import EastAxisAttackToolkit
 from util import LoggingLevelRouter
 

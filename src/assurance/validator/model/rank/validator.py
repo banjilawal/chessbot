@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import ValidationResult
 from assurance import ModelValidator, RankValidationLoader, RankLayerToolkit
-from domain import Arena, Persona, Rank, RankBlueprint, RankPrimeExtract, PlayerPersona
+from domain import Arena, Persona, Rank, RankBlueprint, RankConsumable, PlayerPersona
 from err import RankCarrierEmptyException, RankValidatorException
 from exchange import (
     ArenaValidationRequest, PlayerPersonaValidationRequest
@@ -25,7 +25,7 @@ from util import IdFactory, LoggingLevelRouter
 class RankValidator(ModelValidator[Rank]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a RankCarrier and its contents are safe to use.
@@ -88,8 +88,8 @@ class RankValidator(ModelValidator[Rank]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(RankPrimeExtract, bootstrap.authorization_applicant)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(RankConsumable, bootstrap.authorization_applicant)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         
@@ -133,7 +133,7 @@ class RankValidator(ModelValidator[Rank]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Rank.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Rank(persona)
             payload=RankCarrier(model=model)
             return ValidationResult.success(payload)

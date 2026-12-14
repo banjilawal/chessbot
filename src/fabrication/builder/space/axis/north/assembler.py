@@ -13,7 +13,7 @@ from domain.blueprint import NorthAxisBlueprint
 
 from artifcat import BuildResult
 from fabrication.builder import AxisBuilder
-from surface.space import NorthAxis
+from space import NorthAxis
 from util import  LoggingLevelRouter
   
   
@@ -46,6 +46,6 @@ class NorthAxisBuilder(AxisBuilder[NorthAxis]):
         Raises:
         """
         method = f"{self.__class__.__name__}.execute"
-        return BuildResult.success(NorthAxis(origin=blueprint.origin))
+        return BuildResult.success(NorthAxis(endpoint_a=blueprint.origin))
         
         

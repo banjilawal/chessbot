@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/team/loader.py
 
 """
-Module: bootstrap.validation.context.team.loader
+Module: bootstrap.validation.model.team.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,11 +14,11 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import TeamLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Team, TeamPrimeExtract
+from domain import Team, TeamTrace
 from err import (
     TeamCarrierEmptyException, TeamValidationLoaderException, TeamValidationRequestNullException
 )
-from exchange import TeamValidationRequest
+from request import TeamValidationRequest
 from transit import TeamCarrier
 
 from util import LoggingLevelRouter
@@ -36,7 +36,7 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
         toolkit: TeamLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[TeamPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[TeamTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
         return cast(TeamLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[TeamPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[TeamTrace]:
         """
         Extract the TeamBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
                         -   Not a TeamCarrier
                         -   An empty TeamCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a TeamPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a TeamTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[TeamPrimeExtract]
+            ValidationResult[TeamTrace]
         Raises:
             TeamLoaderException
         """
@@ -136,9 +136,9 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
                         cls_name=self.__class__.__name__,
                         msg=TeamCarrierEmptyException.MSG,
                         err_code=TeamCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = TeamPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = TeamTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

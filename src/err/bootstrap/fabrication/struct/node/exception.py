@@ -1,7 +1,7 @@
-# src/err/bootstrap/fabrication/struct/exception.py
+# src/err/bootstrap/fabrication/struct/node/exception.py
 
 """
-Module: err.bootstrap.fabrication.struct.exception
+Module: err.bootstrap.fabrication.struct.node.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import StructBuildLoaderException
+from err import BuildLoaderException
 from artifcat import MethodResultType
 
 
@@ -21,31 +21,34 @@ __all__ = [
 ]
 
 # ======================# NODE_BUILD_LOADER_FAILURE #======================#
-class NodeBuildLoaderException(StructBuildLoaderException):
+class NodeBuildLoaderException(
+    BuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a NodeBuildLoader failed.
+        1.  Indicating a NodeBuildLoader failed.
 
     Attributes:
-        msg: Optional[str]
-        var: Optional[str]
-        val: Optional[Any]
-        ex: Optional[Exception]
-        cls_name: Optional[str]
-        cls_mthd: Optional[str]
-        err_code: Optional[str]
-        mthd_rslt_type: Optional[MethodResultType]
-        
+            msg: Optional[str]
+            var: Optional[str]
+            val: Optional[Any]
+            ex: Optional[Exception]
+            cls_name: Optional[str]
+            cls_mthd: Optional[str]
+            err_code: Optional[str]
+            mthd_rslt_type: Optional[MethodResultType]
+            
     Provides:
 
     Super Class:
-         StructBuildLoaderException
+        StructBuildLoaderException
     """
-    MSG = "NodeLoader failure."
+    MSG = "NodeBuildLoader failed."
     ERR_CODE = "NODE_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class NodeBuildLoaderException(StructBuildLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

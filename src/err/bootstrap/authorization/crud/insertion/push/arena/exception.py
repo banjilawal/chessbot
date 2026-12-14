@@ -15,12 +15,14 @@ from artifcat import MethodResultType
 from err import PushAuthorizationLoaderException
 
 __all__ = [
-    # ======================# ARENA_PUSH_LOADER_FAILURE #======================#
+    # ======================# ARENA_PUSH_AUTHORIZATION_LOADER_FAILURE #======================#
     "ArenaPushAuthorizationLoaderException",
 ]
 
-# ======================# ARENA_PUSH_LOADER_FAILURE #======================#
-class ArenaPushAuthorizationLoaderException(PushAuthorizationLoaderException):
+# ======================# ARENA_PUSH_AUTHORIZATION_LOADER_FAILURE #======================#
+class ArenaPushAuthorizationLoaderException(
+   PushAuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -44,7 +46,8 @@ class ArenaPushAuthorizationLoaderException(PushAuthorizationLoaderException):
         PushAuthorizationLoaderException
     """
     MSG = "ArenaPushAuthorizationLoader failed."
-    ERR_CODE = "ARENA_PUSH_LOADER_FAILURE"
+    ERR_CODE = "ARENA_PUSH_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.INSERTION_RESULT
     
     def __init__(
             self,
@@ -70,6 +73,7 @@ class ArenaPushAuthorizationLoaderException(PushAuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

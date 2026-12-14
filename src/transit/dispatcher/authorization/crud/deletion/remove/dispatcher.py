@@ -12,13 +12,13 @@ from __future__ import annotations
 from abc import ABC
 from typing import Any, Generic, TypeVar, cast
 
-from artifcat import RemoveNodeDecision
+from artifcat import NodeRemovalDecision
 from authorization import RemoveNodePermitter
-from request import RemoveNodePermissionRequest
+from request import NodeRemovalPermissionRequest
 from transit import DeletionPermissionDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="RemoveNodePermissionRequest")
+T = TypeVar("T", bound="NodeRemovalPermissionRequest")
 
 class RemoveNodePermissionDispatcher(
     DeletionPermissionDispatcher[T], ABC, Generic[T]
@@ -53,7 +53,7 @@ class RemoveNodePermissionDispatcher(
         return cast(RemoveNodePermitter[T], super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> RemoveNodeDecision:
+    def execute(self, candidate: Any) -> NodeRemovalDecision:
         """
         Make a decision about a RemoveRequest.
 

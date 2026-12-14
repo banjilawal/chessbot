@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/crud/search/vector/exception.py
 
 """
-Module: err.null.exchange.request.transaction.crud.search.vector.exception
+Module: err.null.request.transaction.crud.search.vector.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -15,11 +15,11 @@ from artifcat import MethodResultType
 from err import SearchRequestNullException
 
 __all__ = [
-    # ======================# SEARCH_VECTOR_NODE_REQUEST_NULL_ERROR #======================#
+    # ======================# VECTOR_REQUEST_NULL_ERROR #======================#
     "VectorSearchRequestNullException",
 ]
 
-# ======================# SEARCH_VECTOR_NODE_REQUEST_NULL_ERROR #======================#
+# ======================# VECTOR_REQUEST_NULL_ERROR #======================#
 class VectorSearchRequestNullException(SearchRequestNullException):
     """
     Role:
@@ -44,7 +44,7 @@ class VectorSearchRequestNullException(SearchRequestNullException):
         SearchRequestNullException
     """
     MSG = "VectorSearchRequest cannot be null."
-    ERR_CODE = "SEARCH_VECTOR_NODE_REQUEST_NULL_ERROR"
+    ERR_CODE = "VECTOR_REQUEST_NULL_ERROR"
     
     def __init__(
             self,

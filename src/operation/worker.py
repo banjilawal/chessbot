@@ -9,14 +9,12 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from abc import ABC
 from typing import Generic, TypeVar
 
 from artifcat import TransactionResult
 from transit import PermissionDispatcher
-from util import LoggingLevelRouter
 
-# Q = TypeVar("Q", bound="TransactionRequest")
 T = TypeVar("T", bound="TransactionResult")
 
 class Worker(ABC, Generic[T]):
@@ -31,7 +29,6 @@ class Worker(ABC, Generic[T]):
         permitter: PermissionDispatcher
         
     Provides:
-        -   def execute(request: Q) -> R
 
     Super Class:
     """
@@ -47,17 +44,3 @@ class Worker(ABC, Generic[T]):
     @property
     def permitter(self) -> PermissionDispatcher:
         return self._permitter
-    
-    
-    # @abstractmethod
-    # @LoggingLevelRouter.monitor
-    # def execute(self, request: Q) -> R:
-        """
-        Args:
-            request: Q
-        Result:
-            R
-        Raises:
-            WorkerException
-        """
-        pass

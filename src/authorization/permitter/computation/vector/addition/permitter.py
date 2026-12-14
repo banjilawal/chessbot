@@ -12,15 +12,13 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import VectorAdditionDecision
-from authorization import VectorComputationPermitter
+from authorization import VectorPermitter
 from bootstrap import VectorAdditionAuthorizationLoader
 from request import VectorAdditionPermissionRequest, VectorAdditionRequest
 from util import LoggingLevelRouter
 
 
-class VectorAdditionPermitter(
-    VectorComputationPermitter[VectorAdditionPermissionRequest]
-):
+class VectorAdditionPermitter(VectorPermitter[VectorAdditionPermissionRequest]):
     """
     Role:
         -   Permission Authorization
@@ -36,7 +34,7 @@ class VectorAdditionPermitter(
         -   def execute(candidate: Any) -> ScalarDecision
 
     Super Class:
-        VectorComputationPermitter
+        VectorPermitter
     """
     
     def __init__(self, loader: Optional[VectorAdditionAuthorizationLoader] | None = None):

@@ -11,50 +11,49 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ChessException
 from artifcat import MethodResultType
-
+from err import LoaderException
 
 __all__ = [
-    # ======================# REQUEST_AUTHORIZER_ISSUED_DENIAL #======================#
-    "AuthorizationException",
+    # ======================# LOADER_FAILURE #======================#
+    "PermitterException",
 ]
 
-# ======================# REQUEST_AUTHORIZER_ISSUED_DENIAL #======================#
-class AuthorizationException(ChessException):
+# ======================# LOADER_FAILURE #======================#
+class PermitterException(LoaderException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating the reason an Authorization error occured.
+        1.  Indicating that a Permitter failed.
 
     Attributes:
-        msg: Optional[str]
-        var: Optional[str]
-        val: Optional[Any]
-        ex: Optional[Exception]
-        cls_name: Optional[str]
-        cls_mthd: Optional[str]
-        err_code: Optional[str]
-        mthd_rslt_type: Optional[MethodResultType]
+            msg: Optional[str]
+            var: Optional[str]
+            val: Optional[Any]
+            ex: Optional[Exception]
+            cls_name: Optional[str]
+            cls_mthd: Optional[str]
+            err_code: Optional[str]
+            mthd_rslt_type: Optional[MethodResultType]
             
     Provides:
 
     Super Class:
-        ChessException
+        LoaderException
     """
-    MSG = "Authorization failure"
-    ERR_CODE = "REQUEST_AUTHORIZER_ISSUED_DENIAL"
+    MSG = "Permitter failed."
+    ERR_CODE = "LOADER_FAILURE"
     
     def __init__(
             self,
             msg: Optional[str] | None = None,
             var: Optional[str] | None = None,
             val: Optional[Any] | None = None,
-            cls_mthd: Optional[str] | None = None,
-            cls_name: Optional[str] | None = None,
             ex: Optional[Exception] | None = None,
+            cls_name: Optional[str] | None = None,
+            cls_mthd: Optional[str] | None = None,
             err_code: Optional[str] | None = None,
             mthd_rslt_type: Optional[MethodResultType] | None = None,
     ):
@@ -71,6 +70,7 @@ class AuthorizationException(ChessException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

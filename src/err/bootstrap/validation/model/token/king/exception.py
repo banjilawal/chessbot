@@ -46,6 +46,7 @@ class KingTokenLoaderException(TokenValidationLoaderException):
     """
     MSG = "KingTokenValidationLoader failed."
     ERR_CODE = "KING_TOKEN_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

@@ -25,7 +25,7 @@ T = TypeVar("T", bound="Model")
 class ModelValidator(Validator[T], ABC, Generic[T]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Assurance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null EntityCarrier.

@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/request.py
+# src/request/transaction/computation/sequence/request.py
 
 """
-Module: request.transaction.computation.topology.request
+Module: request.transaction.computation.sequence.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,65 +12,48 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from domain import Vector, VectorNode
-from operation import SpaceNodeStepper
 from request import ComputationRequest
-from surface import Space
+from space import Space
 
 T = TypeVar("T", bound="Space")
 
-class SequenceRequest(ComputationRequest, ABC, Generic[T]):
+class SequenceRequest(ComputationRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
 
      Responsibilities:
-         1. Provide a ComputationWorker details about a job.
+         1. Provide a Computer details about a job.
 
      Attributes:
-         id: int
-         origin: VectorNode
-         step_function: SpaceNodeStepper[T]
+        id: int,
+        terminus: Vector
+        projection_request: ProjectionRequest
+        step_function: SpaceProjector
 
      Provides:
 
      Super Class:
         ComputationRequest
      """
-    _origin: VectorNode
-    _terminus: Vector
-    _step_function: SpaceNodeStepper[T]
+    _space: T
     
     def __init__(
             self,
             id: int,
-            origin: VectorNode,
-            terminus: Vector,
-            step_function: SpaceNodeStepper[T],
+            space: T,
     ):
         """
         Args:
-            id: int
-            origin: VectorNode
-            terminus: Vector
-            step_function: SpaceNodeStepper[T]
+            id: int,
+            space T
         """
         super().__init__(id)
-        self._origin = origin
-        self._terminus = terminus
-        self._step_function = step_function
-        
-    @property
-    def origin(self) -> VectorNode:
-        return self._origin
+        self._space = space
     
     @property
-    def terminus(self) -> Vector:
-        return self._terminus
-    
-    @property
-    def step_function(self) -> SpaceNodeStepper:
-        return self._step_function
+    def space(self) ->T:
+        return
     
     def __eq__(self, other):
         if other is self: return True

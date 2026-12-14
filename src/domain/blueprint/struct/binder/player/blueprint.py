@@ -29,7 +29,7 @@ class PlayerBinderBlueprint(BinderBlueprint[PlayerBinder]):
         domain_class: Optional[Type[PlayerBinder]]
         domain_null_exception: Optional[PlayerBinderNullException]
 
-     ProvideT:
+     Provides:
 
      Super class:
         BinderBlueprint

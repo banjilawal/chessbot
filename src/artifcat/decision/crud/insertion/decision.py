@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Generic, Optional, Self, TypeVar, cast
+from typing import Generic, Optional, Self, TypeVar
 
 from artifcat import CrudDecision, Permission
 from request import InsertionPermissionRequest, InsertionRequest
@@ -28,7 +28,11 @@ class InsertionDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         1.  Report if an Insertion transaction is permitted.
 
     Attributes:
-    
+        permission: Permission
+        exception: Optional[Exception]
+        permission_request: Optional[P]
+        transaction_request: Optional[T]
+        
     Provides:
         -   def do_nothing() -> InsertionDecision
         
@@ -58,5 +62,5 @@ class InsertionDecision(CrudDecision[P, T], ABC, Generic[P, T]):
         )
         
     @classmethod
-    def do_nothing(cls) -> Self:
-        return cls(permission=Permission.DO_NOTHING)
+    def do_not_insert_duplicate(cls) -> Self:
+        return cls(permission=Permission.ALREADY_INSERTED)

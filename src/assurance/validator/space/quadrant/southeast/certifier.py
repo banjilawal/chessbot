@@ -16,7 +16,7 @@ from carrier import SoutheastQuadrantCarrier
 from domain.model import Vector
 from artifcat import ValidationResult
 from assurance.validator import QuadrantRootChecker
-from surface.space import SoutheastQuadrant
+from space import SoutheastQuadrant
 from operation.toolkit.geometry.space.quadrant import SoutheastQuadrantToolkit
 from util import LoggingLevelRouter
 
@@ -24,7 +24,7 @@ from util import LoggingLevelRouter
 class SoutheastQuadrantRootChecker(QuadrantRootChecker[SoutheastQuadrantBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a SoutheastQuadrantBlueprint instance is certified safe, reliable, and consistent before use.
@@ -100,7 +100,7 @@ class SoutheastQuadrantRootChecker(QuadrantRootChecker[SoutheastQuadrantBlueprin
                         cls_name=self.__class__.__name__,
                         msg=SoutheastQuadrantCarrierNullException.MSG,
                         err_code=SoutheastQuadrantCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#

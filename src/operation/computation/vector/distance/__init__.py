@@ -7,7 +7,7 @@ Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== OPERATION.COMPUTATION.VECTOR.DISTANCE CONTENTS ===========#
+# =========== OPERATION.COMPUTATION.VECTOR.DISTANCE PACKAGE ===========#
 
 # Packages
 from .euclidean import *

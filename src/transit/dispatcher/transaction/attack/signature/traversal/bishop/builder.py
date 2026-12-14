@@ -8,7 +8,7 @@ version: 0.0.2
 """
 from typing import Optional, Tuple, Type, cast
 
-from collection import VectorSet
+from collection import VectorBasis
 from err import BishopTraversalPatternException
 from err.null.topology.recurrence.group import BishopRecurrenceSeriesNullException
 from domain.model import Bishop
@@ -36,7 +36,7 @@ class BishopPattern(TraversalSignature[Bishop]):
     def execute(
             self,
             recurrence_set: BishopRecurrenceRegistries
-    ) -> ComputationResult[Tuple[VectorSet]]:
+    ) -> ComputationResult[Tuple[VectorBasis]]:
         method = f"{self.__class__.__name__}.execute"
         
         # Handle the case that the recurrence_set is not safe to use.
@@ -74,6 +74,6 @@ class BishopPattern(TraversalSignature[Bishop]):
                     ex=validation.exception
                 )
             )
-        pattern = cast(Tuple[VectorSet], computation.authorization_applicant)
+        pattern = cast(Tuple[VectorBasis], computation.authorization_applicant)
         # --- Forward the work product to the caller. ---#
         return ComputationResult.success(pattern)

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ValidationLoaderException
+from err import ModelValidationLoaderException
 from artifcat import MethodResultType
 
 
@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# ALERT_TABLE_VALIDATION_LOADER_FAILURE #======================#
-class AlertValidationLoaderException(ValidationLoaderException):
+class AlertValidationLoaderException(
+    ModelValidationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -46,6 +48,7 @@ class AlertValidationLoaderException(ValidationLoaderException):
     """
     MSG = "AlertValidationLoader failed."
     ERR_CODE = "ALERT_TABLE_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

@@ -42,7 +42,7 @@ class AttackException(WorkerException):
     Provides:
 
     Super Class:
-        OperationException
+        WorkerException
     """
     MSG = "Attack failed."
     ERR_CODE = "ATTACK_FAILURE"

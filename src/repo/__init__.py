@@ -10,9 +10,8 @@ version: 0.0.2
 # =========== REPO PACKAGE ===========#
 
 # Packages
-from .account import *
-from .interface import *
-from .service import *
+from .model import *
+from .struct import *
 
 # Modules
 from .repo import *

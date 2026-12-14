@@ -18,7 +18,7 @@ from transit import BinderCarrier
 class PlayerBinderCarrier(BinderCarrier[PlayerBinder]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated PlayerBinder its Blueprint.
@@ -58,7 +58,7 @@ class PlayerBinderCarrier(BinderCarrier[PlayerBinder]):
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
                 self._blueprint is None and
                 self._model is not None and

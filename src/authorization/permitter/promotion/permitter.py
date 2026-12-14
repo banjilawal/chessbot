@@ -136,9 +136,9 @@ class PromotionPermitter(Permitter[PromotionPermissionRequest]):
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
                         msg=PromotionRowException.MSG,
-                        err_code=PromotionRowException.ERR_CODE,
-                    ),
-                ),
+                        err_code=PromotionRowExceptionERR_CODE,
+                    )
+                )
             )
         # Handle the case that the pawn has already been promoted.
         if token.is_promoted:

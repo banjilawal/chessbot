@@ -22,7 +22,7 @@ T = TypeVar("T", bound="ArchetypeBinder")
 class BinderCarrier(StructCarrier[T], ABC, Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Binder its Blueprint.

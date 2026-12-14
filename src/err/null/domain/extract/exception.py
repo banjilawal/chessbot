@@ -15,18 +15,18 @@ from artifcat import MethodResultType
 from err import NullException
 
 __all__ = [
-    # ======================# PRIME_EXTRACT_NULL_ERROR #======================#
-    "PrimeExtractNullException",
+    # ======================# VALIDATION_TRACE_NULL_ERROR #======================#
+    "ConsumableNullException",
 ]
 
-# ======================# PRIME_EXTRACT_NULL_ERROR #======================#
-class PrimeExtractNullException(NullException):
+# ======================# VALIDATION_TRACE_NULL_ERROR #======================#
+class ConsumableNullException(NullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required PrimeExtract is null.
+        1.  Indicating a required Consumable is null.
 
     Attributes:
             msg: Optional[str]
@@ -43,8 +43,8 @@ class PrimeExtractNullException(NullException):
     Super Class:
         NullException
     """
-    MSG = "PrimeExtract cannot be null"
-    ERR_CODE = "PRIME_EXTRACT_NULL_ERROR"
+    MSG = "Consumable cannot be null"
+    ERR_CODE = "VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

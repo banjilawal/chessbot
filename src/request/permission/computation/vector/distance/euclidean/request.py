@@ -9,13 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
 
 from request import DistancePermissionRequest, EuclideanDistanceRequest
 
 
 class EuclideanDistancePermissionRequest(
-    DistancePermissionRequest[EuclideanDistanceRequest]
+    DistancePermissionRequest[
+        EuclideanDistanceRequest
+    ]
 ):
     """
      Role:
@@ -31,20 +32,27 @@ class EuclideanDistancePermissionRequest(
      Provides:
 
      Super Class:
-        DistanceVectorComputationPermissionReques
+        DistancePermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: EuclideanDistanceRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: EuclideanDistanceRequest,
+    ):
         """
         Args:
             id: int
             authorization_applicant: EuclideanDistanceRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> EuclideanDistanceRequest:
-        return cast(EuclideanDistanceRequest, super().authorization_applicant)
+        return super().authorization_applicant
 
     def __eq__(self, other):
         if other is self: return True

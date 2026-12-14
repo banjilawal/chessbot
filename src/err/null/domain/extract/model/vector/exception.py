@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# VECTOR_PRIME_EXTRACT_NULL_ERROR #======================#
-    "VectorPrimeExtractNullException",
+    # ======================# VECTOR_VALIDATION_TRACE_NULL_ERROR #======================#
+    "VectorConsumableNullException",
 ]
 
-# ======================# VECTOR_PRIME_EXTRACT_NULL_ERROR #======================#
-class VectorPrimeExtractNullException(ModelPrimeExtractNullException):
+# ======================# VECTOR_VALIDATION_TRACE_NULL_ERROR #======================#
+class VectorConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required VectorPrimeExtract is null.
+        1.  Indicating a required VectorConsumable is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class VectorPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "VectorPrimeExtract cannot be null"
-    ERR_CODE = "VECTOR_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "VectorConsumable cannot be null"
+    ERR_CODE = "VECTOR_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

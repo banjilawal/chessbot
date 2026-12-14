@@ -16,11 +16,11 @@ from artifcat import MethodResultType
 from err import AuthorizationLoaderException
 
 __all__ = [
-    # ======================# CRUD_LOADER_FAILURE #======================#
+    # ======================# CRUD_AUTHORIZATION_LOADER_FAILURE #======================#
     "CrudAuthorizationLoaderException",
 ]
 
-# ======================# CRUD_LOADER_FAILURE #======================#
+# ======================# CRUD_AUTHORIZATION_LOADER_FAILURE #======================#
 class CrudAuthorizationLoaderException(AuthorizationLoaderException):
     """
     Role:
@@ -45,7 +45,7 @@ class CrudAuthorizationLoaderException(AuthorizationLoaderException):
         AuthorizationLoaderException
     """
     MSG = "CrudAuthorizationLoader failed."
-    ERR_CODE = "CRUD_LOADER_FAILURE"
+    ERR_CODE = "CRUD_AUTHORIZATION_LOADER_FAILURE"
     
     def __init__(
             self,
@@ -71,6 +71,7 @@ class CrudAuthorizationLoaderException(AuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

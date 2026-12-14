@@ -21,7 +21,9 @@ __all__ = [
 ]
 
 # ======================# ARENA_BUILD_LOADER_FAILURE #======================#
-class ArenaBuildLoaderException(ModelBuildLoaderException):
+class ArenaBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -42,10 +44,11 @@ class ArenaBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "ArenaBuildLoader failed."
     ERR_CODE = "ARENA_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

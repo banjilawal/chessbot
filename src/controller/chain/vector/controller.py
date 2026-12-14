@@ -11,42 +11,42 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from collection import VectorChain
+from collection import VectorNodeChain
 from controller.chain import ChainController
 from microservice import (
-    VectorChainTrimMicroservice, VectorNodeDeletionMicroservice, 
+    VectorNodeChainTrimMicroservice, VectorNodeDeletionMicroservice, 
     VectorNodeInsertionMicroservice, VectorNodeSearchMicroservice
 )
 
-class VectorChainController(ChainController[VectorChain]):
+class VectorNodeChainController(ChainController[VectorNodeChain]):
     
     def __init__(
             self,
-            chain: VectorChain,
+            chain: VectorNodeChain,
             searcher: Optional[VectorNodeSearchMicroservice] | None = None,
             inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
             deleter: Optional[VectorNodeDeletionMicroservice] | None = None,
-            trimmer: Optional[VectorChainTrimMicroservice] | None = None,
+            trimmer: Optional[VectorNodeChainTrimMicroservice] | None = None,
     ):
         """
         Args:
-            chain: VectorChain
+            chain: VectorNodeChain
             searcher: Optional[VectorNodeSearchMicroservice]
             inserter: Optional[VectorNodeInsertionMicroservice]
             deleter: Optional[VectorNodeDeletionMicroservice]
-            trimmer: Optional[VectorChainTrimMicroservice]
+            trimmer: Optional[VectorNodeChainTrimMicroservice]
         """
         super().__init__(
             chain=chain,
             searcher=searcher or VectorNodeSearchMicroservice(),
             inserter=inserter or VectorNodeInsertionMicroservice(),
             deleter=deleter or VectorNodeDeletionMicroservice(),
-            trimmer=trimmer or VectorChainTrimMicroservice(),
+            trimmer=trimmer or VectorNodeChainTrimMicroservice(),
         )
         
     @property
-    def chain(self) -> VectorChain:
-        return cast(VectorChain, super().chain)
+    def chain(self) -> VectorNodeChain:
+        return cast(VectorNodeChain, super().chain)
     
     @property
     def searcher(self) -> VectorNodeSearchMicroservice:
@@ -61,6 +61,6 @@ class VectorChainController(ChainController[VectorChain]):
         return cast(VectorNodeDeletionMicroservice, super().deleter)
     
     @property
-    def trimmer(self) -> VectorChainTrimMicroservice:
-        return cast(VectorChainTrimMicroservice, super().trimmer)
+    def trimmer(self) -> VectorNodeChainTrimMicroservice:
+        return cast(VectorNodeChainTrimMicroservice, super().trimmer)
     

@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/loader.py
 
 """
-Module: bootstrap.validation.context.loader
+Module: bootstrap.validation.model.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -10,12 +10,12 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Generic, TypeVar, cast
+from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
-from assurance import LayerToolkit, ModelLayerToolkit
+from assurance import ModelLayerToolkit
 from bootstrap import ValidationLoader
-from domain import Model, ModelPrimeExtract
+from domain import Model
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Model")
@@ -34,7 +34,7 @@ class ModelValidationLoader(ValidationLoader[T], ABC, Generic[T]):
     Attributes:
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[ModelPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[ValidationTrace[T]]
 
     Super Class:
         ValidationLoader
@@ -47,13 +47,9 @@ class ModelValidationLoader(ValidationLoader[T], ABC, Generic[T]):
         """
         super().__init__(toolkit=toolkit)
     
-    @property
-    def toolkit(self) -> LayerToolkit:
-        return cast(ModelLayerToolkit, super().toolkit)
-    
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[ModelPrimeExtract[T]]:
+    def execute(self, bootstrap: Any) -> ValidationResult[ValidationTrace[T]]:
         """
         Extract a safe ModelBlueprint from the candidate.
         Args:

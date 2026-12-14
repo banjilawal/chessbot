@@ -31,7 +31,7 @@ class ToggleBlueprint(StructBlueprint[T], ABC, Generic[T]):
          domain_class: Type[T]
          domain_null_exception: ToggleNullException
 
-     ProvideT:
+     Provides:
 
      Super class:
         Blueprint

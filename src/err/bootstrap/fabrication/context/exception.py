@@ -11,42 +11,44 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-
-__all__ = [
-    # ======================# CONTEXT_CONTEXT_BUILD_LOADER_FAILURE #======================#
-    "ContextBuildLoaderException",
-]
-
 from err import BuildLoaderException
 from artifcat import MethodResultType
 
 
-# ======================# CONTEXT_CONTEXT_BUILD_LOADER_FAILURE #======================#
-class ContextBuildLoaderException(BuildLoaderException):
+__all__ = [
+    # ======================# CONTEXT_BUILD_LOADER_FAILURE #======================#
+    "ContextBuildLoaderException",
+]
+
+# ======================# CONTEXT_BUILD_LOADER_FAILURE #======================#
+class ContextBuildLoaderException(
+    BuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a ContextBuildLoader failed.
+        1.  Indicating a ContextBuildLoader failed.
 
     Attributes:
-        msg: Optional[str]
-        var: Optional[str]
-        val: Optional[Any]
-        ex: Optional[Exception]
-        cls_name: Optional[str]
-        cls_mthd: Optional[str]
-        err_code: Optional[str]
-        mthd_rslt_type: Optional[MethodResultType]
+            msg: Optional[str]
+            var: Optional[str]
+            val: Optional[Any]
+            ex: Optional[Exception]
+            cls_name: Optional[str]
+            cls_mthd: Optional[str]
+            err_code: Optional[str]
+            mthd_rslt_type: Optional[MethodResultType]
             
     Provides:
 
     Super Class:
-        BuildLoaderException
+        ContextBuildLoaderException
     """
     MSG = "ContextBuildLoader failed."
-    ERR_CODE = "CONTEXT_CONTEXT_BUILD_LOADER_FAILURE"
+    ERR_CODE = "CONTEXT_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

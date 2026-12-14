@@ -33,7 +33,7 @@ from .team import *
 from .token import *
 from .trim import *
 from .validation import *
-from .vector import *
+
 
 # Modules
 from .microservice import Microservice

@@ -9,13 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
 
-from request import ScalarProductRequest, VectorComputationPermissionRequest
+from request import ScalarProductRequest, VectorPermissionRequest
 
 
 class ScalarProductPermissionRequest(
-    VectorComputationPermissionRequest[ScalarProductRequest]
+    VectorPermissionRequest[
+        ScalarProductRequest
+    ]
 ):
     """
      Role:
@@ -31,7 +32,7 @@ class ScalarProductPermissionRequest(
      Provides:
 
      Super Class:
-        VectorComputationPermissionRequest
+        VectorPermissionRequest
      """
     
     def __init__(self, id: int, authorization_applicant: ScalarProductRequest):
@@ -40,11 +41,14 @@ class ScalarProductPermissionRequest(
             id: int
             authorization_applicant: ScalarProductPermissionRequest
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
+        super().__init__(
+            id=id, 
+            authorization_applicant=authorization_applicant,
+        )
     
     @property
     def authorization_applicant(self) -> ScalarProductRequest:
-        return cast(ScalarProductRequest, super().authorization_applicant)
+        return super().authorization_applicant
     
     def __eq__(self, other):
         if other is self: return True

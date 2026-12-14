@@ -10,9 +10,8 @@ version: 0.0.2
 # =========== PRODUCTION PACKAGE ===========#
 
 # Packages
-from .endpoint import *
-from .factory import *
-from .manager import *
-from .resource import *
+from .coordinator import *
+from .interface import *
+from .stream import *
 
 # Modules

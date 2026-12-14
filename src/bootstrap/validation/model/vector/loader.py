@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/vector/loader.py
 
 """
-Module: bootstrap.validation.context.vector.loader
+Module: bootstrap.validation.model.vector.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,17 +14,19 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import VectorLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Vector, VectorPrimeExtract
-from err import (
-    VectorCarrierEmptyException, VectorValidationLoaderException, VectorValidationRequestNullException
-)
-from exchange import VectorValidationRequest
+from domain import Vector, VectorTrace
+from err import VectorCarrierEmptyException, VectorValidationLoaderException
+from err.null.request import VectorValidationRequestNullException
+from request import VectorValidationRequest
 from transit import VectorCarrier
-
 from util import LoggingLevelRouter
 
 
-class VectorValidationLoader(ModelValidationLoader[Vector]):
+class VectorValidationLoader(
+    ModelValidationLoader[
+        Vector
+    ]
+):
     """
     Role
         -   Process Bootstrapper
@@ -36,7 +38,7 @@ class VectorValidationLoader(ModelValidationLoader[Vector]):
         toolkit: VectorLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[VectorPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[VectorTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +59,7 @@ class VectorValidationLoader(ModelValidationLoader[Vector]):
         return cast(VectorLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[VectorPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[VectorTrace]:
         """
         Extract the VectorBlueprint to validate the candidate.
 
@@ -70,12 +72,12 @@ class VectorValidationLoader(ModelValidationLoader[Vector]):
                         -   Not a VectorCarrier
                         -   An empty VectorCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a VectorPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a VectorTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[VectorPrimeExtract]
+            ValidationResult[VectorTrace]
         Raises:
             VectorLoaderException
         """
@@ -136,9 +138,12 @@ class VectorValidationLoader(ModelValidationLoader[Vector]):
                         cls_name=self.__class__.__name__,
                         msg=VectorCarrierEmptyException.MSG,
                         err_code=VectorCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = VectorPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = VectorTrace(
+            reference=carrier,
+            blueprint=blueprint,
+        )
+        return ValidationResult.success(trace)

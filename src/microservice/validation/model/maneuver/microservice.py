@@ -1,9 +1,9 @@
-# src/exchange/service/validation/model/maneuver/service.py
+# src/microservice/validation/model/maneuver/microservice.py
 
 """
-Module: exchange.service.validation.model.maneuver.service
+Module: microservice.validation.model.maneuver.microservice
 Author: Banji Lawal
-Created: 2026-03-30
+Created: 2026-04-03
 version: 0.0.2
 """
 
@@ -13,29 +13,31 @@ from typing import Optional, cast
 
 from artifcat import ValidationResult
 from domain import Maneuver, ManeuverBlueprint
-from err import ManeuverCarrierEmptyException, ManeuverValidationServiceException
-from exchange import ManeuverValidationRequest
-from microservice import ValidationMicroservice
-from transit import ManeuverCarrier, ManeuverValidationDispatcher
+from err import ManeuverValidationServiceException
+from microservice import ModelValidationService
+from production import ManeuverBlueprintExtractor, ManeuverExtractor
+from request import ManeuverValidationRequest
 from util import LoggingLevelRouter
 
 
-class ManeuverValidationService(ValidationMicroservice[Maneuver]):
+class ManeuverValidationService(
+    ModelValidationService[
+        Maneuver
+    ]
+):
     """
     Role
         -   Service
 
     Responsibilities:
-        1.  Extract either safe:
-                -   Maneuver
-                _   ManeuverBlueprint
-            products from ManeuverValidationService.
+        1.  Deliver either a safe Maneuver or ManeuverBlueprint which can be used directly.
 
     Attributes:
-        dispatcher: ManeuverValidationDispatcher
-        
+        concrete_extractor: ManeuverExtractor
+        blueprint_extractor: ManeuverBlueprintExtractor
+
     Provides:
-        -   def extract_model(
+        -   def extract_concrete_item(
                     request: ManeuverValidationRequest
             ) -> ValidationResult[Maneuver]
             
@@ -44,33 +46,43 @@ class ManeuverValidationService(ValidationMicroservice[Maneuver]):
             ) -> ValidationResult[ManeuverBlueprint]
 
     Super Class:
-        ValidationService
+        ModelValidationService
     """
     
     def __init__(
             self,
-            dispatcher: Optional[ManeuverValidationDispatcher] | None = None,
+            concrete_extractor: Optional[ManeuverExtractor] | None = None,
+            blueprint_extractor: Optional[ManeuverBlueprintExtractor] | None = None,
     ):
         """
         Args:
-            dispatcher: Optional[ManeuverValidationDispatcher]
+            concrete_extractor: Optional[ManeuverExtractor]
+            blueprint_extractor: Optional[ManeuverBlueprintExtractor]
         """
-        super().__init__(dispatcher=dispatcher or ManeuverValidationDispatcher())
+        super().__init__(
+            concrete_extractor=concrete_extractor or ManeuverExtractor(),
+            blueprint_extractor=blueprint_extractor or ManeuverBlueprintExtractor(),
+        )
+        
+    @property
+    def concrete_extractor(self) -> ManeuverExtractor:
+        return cast(ManeuverExtractor, super().concrete_extractor)
     
     @property
-    def dispatcher(self) -> ManeuverValidationDispatcher:
-        return cast(ManeuverValidationDispatcher, super().dispatcher)
-    
+    def blueprint_extractor(self) -> ManeuverBlueprintExtractor:
+        return cast(ManeuverBlueprintExtractor, super().blueprint_extractor)
 
     @LoggingLevelRouter.monitor
-    def extract_model(self, request: ManeuverValidationRequest) -> ValidationResult[Maneuver]:
+    def extract_concrete_item(
+            self,
+            request: ManeuverValidationRequest,
+    ) -> ValidationResult[Maneuver]:
         """
-        Extract an Maneuver safe to use.
+        Extract a safe Maneuver which a client directly uses.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the Maneuver from the result then send it to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a product in the success result.
         Args:
             request: ManeuverValidationRequest
         Result:
@@ -78,13 +90,13 @@ class ManeuverValidationService(ValidationMicroservice[Maneuver]):
         Raises:
             ManeuverValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.concrete_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 ManeuverValidationServiceException(
@@ -92,46 +104,24 @@ class ManeuverValidationService(ValidationMicroservice[Maneuver]):
                     cls_name=self.__class__.__name__,
                     msg=ManeuverValidationServiceException.MSG,
                     err_code=ManeuverValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(ManeuverCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_model:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                ManeuverValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=ManeuverValidationServiceException.MSG,
-                    err_code=ManeuverValidationServiceException.ERR_CODE,
-                    ex=ManeuverCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=ManeuverCarrierEmptyException.MSG,
-                        err_code=ManeuverCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        model = cast(Maneuver, carrier.entity)
-        return ValidationResult.success(model)
-    
+        concrete_item = cast(Maneuver, validation.payload)
+        return ValidationResult.success(concrete_item)
+        
     @LoggingLevelRouter.monitor
     def extract_blueprint(
             self,
             request: ManeuverValidationRequest,
     ) -> ValidationResult[ManeuverBlueprint]:
         """
-        Extract an ManeuverBlueprint safe to use.
+        Extract a safe ManeuverBlueprint for a Builder.
 
         Action:
-            1.  Send an exception chain in the ValidationResult if the dispatcher
-                fails.
-            2.  Otherwise, extract the ManeuverBlueprint from the result then send it
-                to the client.
+            1.  Send an exception chain if the extractor fails,
+            2.  Otherwise, send a blueprint in the success result.
         Args:
             request: ManeuverValidationRequest
         Result:
@@ -139,13 +129,13 @@ class ManeuverValidationService(ValidationMicroservice[Maneuver]):
         Raises:
             ManeuverValidationServiceException
         """
-        method = f"{self.__class__.__name__}.extract_model"
+        method = f"{self.__class__.__name__}.extract_concrete_item"
         
-        # --- Handoff the request for assignment to a worker. ---#
-        result = self.dispatcher.execute(request)
+        # --- Handoff the request to the extractor. ---#
+        validation = self.blueprint_extractor.execute(request)
         
-        # Handle the case that safety is not certified.
-        if result.is_failure:
+        # Handle the case that the request is not fulfilled.
+        if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 ManeuverValidationServiceException(
@@ -153,29 +143,9 @@ class ManeuverValidationService(ValidationMicroservice[Maneuver]):
                     cls_name=self.__class__.__name__,
                     msg=ManeuverValidationServiceException.MSG,
                     err_code=ManeuverValidationServiceException.ERR_CODE,
-                    ex=result.exception,
-                )
-            )
-        # --- Cast the payload for additional processing. ---#
-        carrier = cast(ManeuverCarrier, result.payload)
-        
-        # Handle the case that the carrier has the wrong product.
-        if not carrier.has_blueprint:
-            # Send the exception chain on failure.
-            return ValidationResult.failure(
-                ManeuverValidationServiceException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=ManeuverValidationServiceException.MSG,
-                    err_code=ManeuverValidationServiceException.ERR_CODE,
-                    ex=ManeuverCarrierEmptyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=ManeuverCarrierEmptyException.MSG,
-                        err_code=ManeuverCarrierEmptyException.ERR_CODE,
-                    ),
+                    ex=validation.exception,
                 )
             )
         # --- Send the work product. ---#
-        blueprint = cast(ManeuverBlueprint, carrier.entity)
+        blueprint = cast(ManeuverBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

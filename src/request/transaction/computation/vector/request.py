@@ -12,17 +12,18 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
+from domain import Model
 from request import ComputationRequest
 
-T = TypeVar("T")
+T = TypeVar("T", bound="Model")
 
-class VectorComputationRequest(ComputationRequest, ABC, Generic[T]):
+class VectorRequest(ComputationRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
 
      Responsibilities:
-         1. Provide a ComputationWorker details about a job.
+         1. Provide a Computer details about a job.
 
      Attributes:
          id: int
@@ -30,7 +31,7 @@ class VectorComputationRequest(ComputationRequest, ABC, Generic[T]):
      Provides:
 
      Super Class:
-        TransactionRequest
+        ComputationRequest
      """
     
     def __init__(self, id: int):
@@ -40,10 +41,9 @@ class VectorComputationRequest(ComputationRequest, ABC, Generic[T]):
         """
         super().__init__(id)
         
-    
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, ComputationRequest):
+        if isinstance(other, VectorRequest):
             return self.id == other.id
         return False

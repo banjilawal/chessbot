@@ -48,16 +48,3 @@ class CrudWorker(Worker[T], ABC, Generic[T]):
     @property
     def permitter(self) -> CrudPermissionDispatcher:
         return cast(CrudPermissionDispatcher, super().permitter)
-    #
-    # @abstractmethod
-    # @LoggingLevelRouter.monitor
-    # def execute(self, request: Q) -> R:
-        """
-        Args:
-            request: Q
-        Result:
-            R
-        Raises:
-            CrudWorkerException
-        """
-        pass

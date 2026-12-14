@@ -18,17 +18,16 @@ from err import (
     ManeuverAuthorizationLoaderException, ManeuverPermissionRequestNullException,
     ManeuverRequestNullException
 )
-
-from exchange import (
-    ManeuverPermissionRequest, ManeuverRequest, PathValidationRequest,
-    PathValidationService, TokenValidationRequest, TokenValidationService
-)
+from microservice import PathValidationService, TokenValidationService
+from request import ManeuverPermissionRequest, ManeuverRequest, PathValidationRequest, TokenValidationRequest
 from transit import PathCarrier, TokenCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
 class ManeuverAuthorizationLoader(
-    AuthorizationLoader[ManeuverPermissionRequest]
+    AuthorizationLoader[
+        ManeuverPermissionRequest
+    ]
 ):
     """
     Role:
@@ -39,29 +38,29 @@ class ManeuverAuthorizationLoader(
             permitting process.
 
     Attributes:
-        path_validation_service: PathValidationService
-        token_validation_service: TokenValidationService
+        path_validator: PathValidationService
+        token_validator: TokenValidationService
 
     Super Class:
         AuthorizationLoader
     """
     
-    _path_validation_service: PathValidationService
-    _token_validation_service: TokenValidationService
+    _path_validator: PathValidationService
+    _token_validator: TokenValidationService
     
     def __init__(
             self,
-            path_validation_service: Optional[PathValidationService] | None = None,
-            token_validation_service: Optional[TokenValidationService] | None = None,
+            path_validator: Optional[PathValidationService] | None = None,
+            token_validator: Optional[TokenValidationService] | None = None,
     ):
         """
         Args:
-            path_validation_service: Optional[PathValidationService]
-            token_validation_service: Optional[TokenValidationService]
+            path_validator: Optional[PathValidationService]
+            token_validator: Optional[TokenValidationService]
         """
         super().__init__()
-        self._path_validation_service = path_validation_service or PathValidationService()
-        self._token_validation_service = token_validation_service or TokenValidationService()
+        self._path_validator = path_validator or PathValidationService()
+        self._token_validator = token_validator or TokenValidationService()
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ManeuverDecision:
@@ -156,7 +155,7 @@ class ManeuverAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_TOKEN_APPLICANT_ATTRIBUTE. ---#
-        token_validation = self._token_validation_service.extract_model(
+        token_validation = self._token_validator.concrete_extractor(
             request=TokenValidationRequest(
                 item=TokenCarrier(model=applicant.traveler),
                 id=IdFactory.next_id("ValidationRequest")
@@ -175,7 +174,7 @@ class ManeuverAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_PATH_APPLICANT_ATTRIBUTE. ---#
-        path_validation = self._path_validation_service.extract_model(
+        path_validation = self._path_validator.concrete_extractor(
             request=PathValidationRequest(
                 item=PathCarrier(model=applicant.path),
                 id=IdFactory.next_id("ValidationRequest")

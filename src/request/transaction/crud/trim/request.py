@@ -62,6 +62,6 @@ class TrimRequest(CrudRequest[TrimResult], ABC, Generic[T]):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, TrimRequest):
+        if isinstance(other, ChainTrimRequest):
             return self.id == other.id
         return False

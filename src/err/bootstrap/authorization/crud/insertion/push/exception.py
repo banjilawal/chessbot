@@ -1,7 +1,7 @@
-# src/err/bootstrap/authorization/crud/exception.py
+# src/err/bootstrap/authorization/crud/insertion/push/exception.py
 
 """
-Module: err.bootstrap.authorization.crud.exception
+Module: err.bootstrap.authorization.crud.insertin.push.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,12 +16,14 @@ from artifcat import MethodResultType
 from err import InsertionAuthorizationLoaderException
 
 __all__ = [
-    # ======================# PUSH_LOADER_FAILURE #======================#
+    # ======================# PUSH_AUTHORIZATION_LOADER_FAILURE #======================#
     "PushAuthorizationLoaderException",
 ]
 
-# ======================# PUSH_LOADER_FAILURE #======================#
-class PushAuthorizationLoaderException(InsertionAuthorizationLoaderException):
+# ======================# PUSH_AUTHORIZATION_LOADER_FAILURE #======================#
+class PushAuthorizationLoaderException(
+    InsertionAuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -45,7 +47,8 @@ class PushAuthorizationLoaderException(InsertionAuthorizationLoaderException):
         InsertionAuthorizationLoaderException
     """
     MSG = "PushAuthorizationLoader failed."
-    ERR_CODE = "PUSH_LOADER_FAILURE"
+    ERR_CODE = "PUSH_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.INSERTION_RESULT
     
     def __init__(
             self,
@@ -71,6 +74,7 @@ class PushAuthorizationLoaderException(InsertionAuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

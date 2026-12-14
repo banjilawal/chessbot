@@ -32,7 +32,7 @@ class PathValidationDispatcher(ValidationDispatcher[Path]):
         validator: PathValidator
 
     Provides:
-        -   def execute(job: Any) -> ValidationResult[ValidatorCarrier]
+        -   def execute(candidate: Any) -> ValidationResult[ValidatorCarrier]
 
     Super Class:
         ValidationDispatcher
@@ -54,7 +54,7 @@ class PathValidationDispatcher(ValidationDispatcher[Path]):
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, job: Any) -> ValidationResult[PathCarrier]:
+    def execute(self, candidate: Any) -> ValidationResult[PathCarrier]:
         """
         Send jobs to a PathValidator then forward the results.
 
@@ -64,7 +64,7 @@ class PathValidationDispatcher(ValidationDispatcher[Path]):
             2.  Otherwise, cast the job payload into a PathCarrier and send in
                 the success result.
         Args:
-            job: Any
+            candidate: Any
         Returns:
             ValidationResult[PathCarrier]
         Raises:
@@ -73,7 +73,7 @@ class PathValidationDispatcher(ValidationDispatcher[Path]):
         method = f"{self.__class__.__name__}.execute"
         
         # --- Handoff to the validator ---#
-        validation = self.validator.execute(job)
+        validation = self.validator.execute(candidate)
         
         # Handle the case that the candidate is not safe.
         if validation.is_failure:

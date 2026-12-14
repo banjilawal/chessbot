@@ -35,7 +35,12 @@ class AccountPushRequest(ModelPushRequest[Account]):
         PushRequest
      """
     
-    def __init__(self, id: int, item: Account, collection: AccountStack):
+    def __init__(
+            self,
+            id: int,
+            item: Account,
+            collection: AccountStack,
+    ):
         """
         Args:
             id: int

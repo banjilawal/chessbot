@@ -16,17 +16,17 @@ from err import RankBuildLoaderException
 
 __all__ = [
     # ======================# PAWN_BUILD_LOADER_FAILURE #======================#
-    "PawnBuildLoaderException",
+    "PawnLoaderException",
 ]
 
 # ======================# PAWN_BUILD_LOADER_FAILURE #======================#
-class PawnBuildLoaderException(RankBuildLoaderException):
+class PawnLoaderException(RankBuildLoaderException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a PawnBuildLoader failed.
+        1.  Indicating a PawnBuildLoader failed.
 
     Attributes:
         msg: Optional[str]
@@ -41,10 +41,11 @@ class PawnBuildLoaderException(RankBuildLoaderException):
     Provides:
 
     Super Class:
-        RankBuildLoaderException
+        RankLoaderException
     """
     MSG = "PawnBuildLoader failed."
     ERR_CODE = "PAWN_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

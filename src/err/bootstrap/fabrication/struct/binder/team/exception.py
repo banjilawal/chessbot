@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# TEAM_BINDER_BUILD_LOADER_FAILURE #======================#
-class TeamBinderBuildLoaderException(BinderBuildLoaderException):
+class TeamBinderBuildLoaderException(
+    BinderBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a TeamBinderBuildLoader failed.
+        1.  Indicating a TeamBinderBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class TeamBinderBuildLoaderException(BinderBuildLoaderException):
     Provides:
 
     Super Class:
-        BinderBuildLoaderException
+        BinderLoaderException
     """
     MSG = "TeamBinderBuildLoader failed."
     ERR_CODE = "TEAM_BINDER_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

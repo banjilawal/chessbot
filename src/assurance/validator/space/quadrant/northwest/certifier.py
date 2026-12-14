@@ -17,7 +17,7 @@ from err import NorthwestQuadrantCarrierNullException, NorthwestQuadrantRootChec
 from domain.model import Vector
 from artifcat import ValidationResult
 from assurance.validator import QuadrantRootChecker
-from surface.space import NorthwestQuadrant
+from space import NorthwestDiagonal
 from operation.toolkit.geometry.space.quadrant import NorthwestQuadrantToolkit
 from util import LoggingLevelRouter
 
@@ -25,7 +25,7 @@ from util import LoggingLevelRouter
 class NorthwestQuadrantRootChecker(QuadrantRootChecker[NorthwestQuadrantBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a NorthwestQuadrantBlueprint instance is certified safe, reliable, and consistent before use.
@@ -52,7 +52,7 @@ class NorthwestQuadrantRootChecker(QuadrantRootChecker[NorthwestQuadrantBlueprin
         return cast(NorthwestQuadrantToolkit, super().ruleset)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[NorthwestQuadrant| NorthwestQuadrantBlueprint]:
+    def execute(self, candidate: Any) -> ValidationResult[NorthwestDiagonal | NorthwestQuadrantBlueprint]:
         """
         Certify a candidate is a NorthwestQuadrantBlueprint that is safe to use.
 
@@ -101,7 +101,7 @@ class NorthwestQuadrantRootChecker(QuadrantRootChecker[NorthwestQuadrantBlueprin
                         cls_name=self.__class__.__name__,
                         msg=NorthwestQuadrantCarrierNullException.MSG,
                         err_code=NorthwestQuadrantCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#
@@ -130,7 +130,7 @@ class NorthwestQuadrantRootChecker(QuadrantRootChecker[NorthwestQuadrantBlueprin
 
         if carrier.has_model:
             return ValidationResult.success(
-                NorthwestQuadrant(origin=origin)
+                NorthwestDiagonal(origin=origin)
             )
         # --- Forward the work product to the caller. ---#
         return ValidationResult.success(

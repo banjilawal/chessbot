@@ -19,7 +19,7 @@ from transit import VectorNodeSearchPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class VectorChainTrimmer(ChainTrimmer[VectorChainTrimRequest]):
+class VectorNodeChainTrimmer(ChainTrimmer[VectorNodeChainTrimRequest]):
     """
     Role:
         -   Transaction Worker
@@ -62,9 +62,9 @@ class VectorChainTrimmer(ChainTrimmer[VectorChainTrimRequest]):
         return cast(VectorNodeSearchPermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: VectorChainTrimRequest) -> TrimResult:
+    def execute(self, request: VectorNodeChainTrimRequest) -> TrimResult:
         """
-        Search an VectorChain for context matches.
+        Search an VectorNodeChain for context matches.
         
         Action:
             1.  Send an exception chain in the SearchResult if any of the following
@@ -79,7 +79,7 @@ class VectorChainTrimmer(ChainTrimmer[VectorChainTrimRequest]):
         Result:
             SearchResult[List[Vector]]
         Raises:
-            VectorChainTrimmerException
+            VectorNodeChainTrimmerException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -93,11 +93,11 @@ class VectorChainTrimmer(ChainTrimmer[VectorChainTrimRequest]):
         if decision.request_is_denied:
             # Send an exception chain in the result.
             return SearchResult.failure(
-                VectorChainTrimmerException(
+                VectorNodeChainTrimmerException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorChainTrimmerException.MSG,
-                    err_code=VectorChainTrimmerException.ERR_CODE,
+                    msg=VectorNodeChainTrimmerException.MSG,
+                    err_code=VectorNodeChainTrimmerException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
@@ -118,11 +118,11 @@ class VectorChainTrimmer(ChainTrimmer[VectorChainTrimRequest]):
         )
         if search.is_failure:
             return TrimResult.failure(
-                VectorChainTrimmerException(
+                VectorNodeChainTrimmerException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorChainTrimmerException.MSG,
-                    err_code=VectorChainTrimmerException.ERR_CODE,
+                    msg=VectorNodeChainTrimmerException.MSG,
+                    err_code=VectorNodeChainTrimmerException.ERR_CODE,
                     ex=search.exception,
                 )
             )

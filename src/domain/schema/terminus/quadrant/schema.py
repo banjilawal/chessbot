@@ -12,25 +12,25 @@ from __future__ import annotations
 from enum import Enum
 
 import config
-from domain import Vector
+from domain import Schema, Vector
 
 
-class QuadrantDestination(Enum):
+class QuadrantTerminus(Schema, Enum):
     """
     Role:
-        - Configuration Table
-        - Metadata Set
-
+        -   Metadata
 
     Responsibilities:
-        1.  Destination of each quadrant
+        1.  Static information for Quadrant destination terminals.
 
     Attributes:
         orientation: str
         vector: Vector
 
+    Provides:
+
     Super Class:
-        Enum
+        Schema
     """
     
     def __new__(

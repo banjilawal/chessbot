@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import ModelPrimeExtractNullException
+from err import ModelConsumableNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# MANEUVER_PRIME_EXTRACT_NULL_ERROR #======================#
-    "ManeuverPrimeExtractNullException",
+    # ======================# MANEUVER_VALIDATION_TRACE_NULL_ERROR #======================#
+    "ManeuverConsumableNullException",
 ]
 
-# ======================# MANEUVER_PRIME_EXTRACT_NULL_ERROR #======================#
-class ManeuverPrimeExtractNullException(ModelPrimeExtractNullException):
+# ======================# MANEUVER_VALIDATION_TRACE_NULL_ERROR #======================#
+class ManeuverConsumableNullException(ModelConsumableNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required ManeuverPrimeExtract is null.
+        1.  Indicating a required ManeuverConsumable is null.
 
     Attributes:
             msg: Optional[str]
@@ -41,10 +41,10 @@ class ManeuverPrimeExtractNullException(ModelPrimeExtractNullException):
     Provides:
 
     Super Class:
-        ExtractPrimeExtractNullException
+        ExtractConsumableNullException
     """
-    MSG = "ManeuverPrimeExtract cannot be null"
-    ERR_CODE = "MANEUVER_PRIME_EXTRACT_NULL_ERROR"
+    MSG = "ManeuverConsumable cannot be null"
+    ERR_CODE = "MANEUVER_VALIDATION_TRACE_NULL_ERROR"
     
     def __init__(
             self,

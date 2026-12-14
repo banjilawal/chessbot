@@ -9,15 +9,18 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, Optional, TypeVar
+from typing import Optional
 
 from artifcat import Decision, Permission
-from exchange import ManeuverPermissionRequest, ManeuverRequest
+from request import ManeuverPermissionRequest, ManeuverRequest
 
-P = TypeVar("P", bound="ManeuverPermissionRequest")
-T = TypeVar("T", bound="ManeuverRequest")
 
-class ManeuverDecision(Decision[P, T], Generic[P, T]):
+class ManeuverDecision(
+    Decision[
+        ManeuverPermissionRequest,
+        ManeuverRequest
+    ]
+):
     """
     Role:
         - Permission Reporting
@@ -26,8 +29,8 @@ class ManeuverDecision(Decision[P, T], Generic[P, T]):
         1.  Report if a Maneuver transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[T]
-        permission_request: Optional[P]
+        transaction_request: Optional[ManeuverRequest]
+        permission_request: Optional[ManeuverPermissionRequest]
 
     Provides:
 
@@ -39,8 +42,8 @@ class ManeuverDecision(Decision[P, T], Generic[P, T]):
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            transaction_request: Optional[T] | None = None,
-            permission_request: Optional[P] | None = None,
+            transaction_request: Optional[ManeuverRequest] | None = None,
+            permission_request: Optional[ManeuverPermissionRequest] | None = None,
     ):
         """
         Args:
@@ -55,11 +58,11 @@ class ManeuverDecision(Decision[P, T], Generic[P, T]):
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
-    #
-    # @property
-    # def transaction_request(self) -> Optional[T]:
-    #     return cast(ManeuverRequest, super().transaction_request)
-    #
-    # @property
-    # def permission_request(self) -> Optional[ManeuverPermissionRequest]:
-    #     return cast(ManeuverPermissionRequest, super().permission_request)
+
+    @property
+    def transaction_request(self) -> Optional[ManeuverRequest]:
+        return super().transaction_request
+
+    @property
+    def permission_request(self) -> Optional[ManeuverPermissionRequest]:
+        return super().permission_request

@@ -14,12 +14,15 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import CrudDecision
 from bootstrap import AuthorizationLoader
-from exchange import CrudPermissionRequest
+from microservice import ValidationService
+from request import CrudPermissionRequest
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="CrudPermissionRequest")
 
-class CrudAuthorizationLoader(AuthorizationLoader[T], ABC, Generic[T]):
+class CrudAuthorizationLoader(
+    AuthorizationLoader[T], ABC, Generic[T]
+):
     """
     Role:
         -   Process Bootstrapper
@@ -28,6 +31,7 @@ class CrudAuthorizationLoader(AuthorizationLoader[T], ABC, Generic[T]):
         1.  Ensure the correct Request type is loaded into a CrudAuthorization module.
 
     Attributes:
+        validation_service: ValidationService
 
     Provides:
         -   def execute(candidate: Any) -> CrudDecision
@@ -35,9 +39,19 @@ class CrudAuthorizationLoader(AuthorizationLoader[T], ABC, Generic[T]):
     Super Class:
         AuthorizationLoader
     """
+    _validator: ValidationService
     
-    def __init__(self):
+    def __init__(self, validation_service: ValidationService):
+        """
+        Args:
+            validation_service: ValidationService
+        """
         super().__init__()
+        self._validator = validation_service
+    
+    @property
+    def validation_service(self) -> ValidationService:
+        return self._validator
     
     @abstractmethod
     @LoggingLevelRouter.monitor

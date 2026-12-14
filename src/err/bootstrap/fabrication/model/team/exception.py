@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# TEAM_BUILD_LOADER_FAILURE #======================#
-class TeamBuildLoaderException(ModelBuildLoaderException):
+class TeamBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a TeamBuildLoader failed.
+        1.  Indicating a TeamBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class TeamBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "TeamBuildLoader failed."
     ERR_CODE = "TEAM_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

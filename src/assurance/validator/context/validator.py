@@ -26,7 +26,7 @@ T = TypeVar("T", bound="Context")
 class ContextValidator(Validator[T], ABC, Generic[T]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null EntityCarrier.

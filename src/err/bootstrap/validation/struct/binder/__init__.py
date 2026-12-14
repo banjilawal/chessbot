@@ -10,8 +10,9 @@ version: 0.0.2
 # =========== ERR.BOOTSTRAP.VALIDATION.STRUCT.BINDER PACKAGE ===========#
 
 # Packages
-from .team import *
 from .player import *
+from .team import *
+
 
 # Modules
 from .exception import BinderValidationLoaderException

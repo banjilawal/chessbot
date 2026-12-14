@@ -21,7 +21,7 @@ T = TypeVar("T")
 class EntityCarrier(ABC, Generic[T]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated Object or its Blueprint.
@@ -65,7 +65,7 @@ class EntityCarrier(ABC, Generic[T]):
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
                 self._model is not None and
                 self._blueprint is None

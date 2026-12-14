@@ -15,12 +15,14 @@ from artifcat import MethodResultType
 from err import PushAuthorizationLoaderException
 
 __all__ = [
-    # ======================# COORD_PUSH_LOADER_FAILURE #======================#
+    # ======================# COORD_PUSH_AUTHORIZATION_LOADER_FAILURE #======================#
     "CoordPushAuthorizationLoaderException",
 ]
 
-# ======================# COORD_PUSH_LOADER_FAILURE #======================#
-class CoordPushAuthorizationLoaderException(PushAuthorizationLoaderException):
+# ======================# COORD_PUSH_AUTHORIZATION_LOADER_FAILURE #======================#
+class CoordPushAuthorizationLoaderException(
+   PushAuthorizationLoaderException
+):
     """
     Role:
         - Error Tracing
@@ -44,7 +46,8 @@ class CoordPushAuthorizationLoaderException(PushAuthorizationLoaderException):
         PushAuthorizationLoaderException
     """
     MSG = "CoordPushAuthorizationLoader failed."
-    ERR_CODE = "COORD_PUSH_LOADER_FAILURE"
+    ERR_CODE = "COORD_PUSH_AUTHORIZATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.INSERTION_RESULT
     
     def __init__(
             self,
@@ -70,6 +73,7 @@ class CoordPushAuthorizationLoaderException(PushAuthorizationLoaderException):
         """
         msg = msg or self.MSG
         err_code = err_code or self.ERR_CODE
+        mthd_rslt_type = mthd_rslt_type or self.MTHD_RSLT_TYPE
         super().__init__(
             ex=ex,
             msg=msg,

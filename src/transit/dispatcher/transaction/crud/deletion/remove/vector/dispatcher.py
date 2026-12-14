@@ -15,13 +15,13 @@ from artifcat import DeletionResult
 from domain import VectorNode
 from err import VectorNodeRemoverDispatcherException
 from operation import VectorNodeRemover
-from request import RemoveVectorNodeRequest
+from request import VectorNodeRemovalRequest
 from transit import RemoveNodeDispatcher
 
 from util import LoggingLevelRouter
 
 
-class RemoveVectorNodeDispatcher(RemoveNodeDispatcher[RemoveVectorNodeRequest]):
+class RemoveVectorNodeDispatcher(RemoveNodeDispatcher[VectorNodeRemovalRequest]):
     """
     Role
         -   Process Flow
@@ -51,7 +51,7 @@ class RemoveVectorNodeDispatcher(RemoveNodeDispatcher[RemoveVectorNodeRequest]):
         
 
     @LoggingLevelRouter.monitor
-    def execute(self, request: RemoveVectorNodeRequest) -> DeletionResult:
+    def execute(self, request: VectorNodeRemovalRequest) -> DeletionResult:
         """
         Search an VectorStack for context matches.
 

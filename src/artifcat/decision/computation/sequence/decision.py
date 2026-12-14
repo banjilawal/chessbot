@@ -9,15 +9,16 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from abc import ABC
+from typing import Generic, Optional, TypeVar
 
 from artifcat import ComputationDecision, Permission
 from request import SequencePermissionRequest, SequenceRequest
 
+P = TypeVar("P", bound="SequencePermissionRequest")
+T = TypeVar("T", bound="SequenceRequest")
 
-class SequenceComputationDecision(
-    ComputationDecision[SequencePermissionRequest, SequenceRequest]
-):
+class SequenceDecision(ComputationDecision[P, T], ABC, Generic[P, T]):
     """
     Role:
         - Permission Reporting
@@ -37,8 +38,8 @@ class SequenceComputationDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            permission_request: Optional[SequencePermissionRequest] | None = None,
             transaction_request: Optional[SequenceRequest] | None = None,
+            permission_request: Optional[SequencePermissionRequest] | None = None,
     ):
         """
         Args:

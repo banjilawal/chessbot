@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Optional, Type, cast
 
-from domain import NodeLayer, VectorNode, VectorNodeBlueprint
+from domain import NodeLayer, VectorNode
 from transit import StructCarrier
 
 class VectorNodeLayer(NodeLayer[VectorNode]):
@@ -36,7 +36,7 @@ class VectorNodeLayer(NodeLayer[VectorNode]):
     
     def __init__(
             self,
-            carrier: Type[StructCarrier[VectorNode]],
+            carrier: Type[VectorNodeCarrrier],
             model: Optional[Type[VectorNode]] | None = None,
             blueprint: Optional[Type[VectorNodeBlueprint]] | None = None,
     ):

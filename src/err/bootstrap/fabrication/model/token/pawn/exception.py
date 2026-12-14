@@ -17,11 +17,11 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# PAWN_TOKEN_BUILD_LOADER_FAILURE #======================#
-    "PawnTokenBuildLoaderException",
+    "PawnTokenLoaderException",
 ]
 
 # ======================# PAWN_TOKEN_BUILD_LOADER_FAILURE #======================#
-class PawnTokenBuildLoaderException(TokenBuildLoaderException):
+class PawnTokenLoaderException(TokenBuildLoaderException):
     """
     Role:
         - Error Tracing
@@ -42,10 +42,11 @@ class PawnTokenBuildLoaderException(TokenBuildLoaderException):
     Provides:
 
     Super Class:
-        TokenBuildLoaderException
+        TokenLoaderException
     """
     MSG = "PawnTokenBuildLoader failed."
     ERR_CODE = "PAWN_TOKEN_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

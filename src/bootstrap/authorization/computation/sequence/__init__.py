@@ -10,6 +10,7 @@ version: 0.0.2
 # =========== BOOTSTRAP.AUTHORIZATION.COMPUTATION.SEQUENCE PACKAGE ===========#
 
 # Packages
+from .axial import *
 
 # Modules
 from .loader import SequenceAuthorizationLoader

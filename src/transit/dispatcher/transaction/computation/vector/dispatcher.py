@@ -13,13 +13,13 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
-from request import VectorComputationRequest
+from request import VectorRequest
 from transit import ComputationDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="VectorComputationRequest")
+T = TypeVar("T", bound="VectorRequest")
 
-class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
+class VectorDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     """
     Role
         -   Performance Management
@@ -28,7 +28,7 @@ class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: VectorComputationWorker[T]
+        worker: VectorComputer[T]
 
     Provides:
         -   def  execute(self, request: T) -> ComputationResult
@@ -40,7 +40,7 @@ class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     def __init__(self, worker: VectorComputer[T]):
         """
         Args:
-            worker: ComputationWorker[T]
+            worker: Computer[T]
         """
         super().__init__(worker=worker)
     
@@ -55,6 +55,6 @@ class VectorComputationDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         Returns:
             ComputationResult
         Raises:
-            VectorComputationDispatcherException
+            VectorDispatcherException
         """
         pass

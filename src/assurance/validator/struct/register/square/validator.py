@@ -23,7 +23,7 @@ from util import IdFactory, LoggingLevelRouter
 class SquareRegisterValidator(RegisterValidator[SquareRegister]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null Entity.
@@ -119,7 +119,7 @@ class SquareRegisterValidator(RegisterValidator[SquareRegister]):
         entry = struct.to_dict
         endpoints: Dict[str, Square] = {}
         for key in struct.to_dict:
-            square_validation = self.toolkit.dependency.square.extract_model(
+            square_validation = self.toolkit.dependency.square.concrete_extractor(
                 request=SquareValidationRequest(
                     item=SquareCarrier(model=entry[key]),
                     id=IdFactory.next_id(class_name="SquareRegisterRequest")

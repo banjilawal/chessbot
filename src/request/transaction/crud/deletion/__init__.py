@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .pop import *
-from .remove import *
+from .removal import *
 
 # Modules
 from .request import DeletionRequest

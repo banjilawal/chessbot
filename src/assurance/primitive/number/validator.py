@@ -25,7 +25,7 @@ from util import LoggingLevelRouter
 class NumberValidator:
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a number instance iss within bounds before use.

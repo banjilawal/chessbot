@@ -18,7 +18,7 @@ from transit import TokenCarrier
 class PawnTokenCarrier(TokenCarrier[PawnToken]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated PawnToken or its Blueprint.
@@ -59,7 +59,7 @@ class PawnTokenCarrier(TokenCarrier[PawnToken]):
         return None
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return isinstance(self.entity, PawnToken)
     
     @property

@@ -29,7 +29,7 @@ class SquareRegisterBlueprint(RegisterBlueprint[SquareRegister, Square]):
         domain_class: Optional[Type[SquareRegister]]
         domain_null_exception: Optional[SquareRegisterNullException]
 
-     ProvideT:
+     Provides:
 
      Super class:
         RegisterBlueprint

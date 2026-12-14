@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import PlayerValidationLoader
-from domain import Account, Archetype, Game, Player, PlayerBlueprint, PlayerPrimeExtract
+from domain import Account, Archetype, Game, Player, PlayerBlueprint, PlayerConsumable
 from err import (
     ArchetypeNullException, GameNullException, PlayerCarrierEmptyException, PlayerNotFoundException,
     PlayerValidatorException
@@ -27,7 +27,7 @@ from util import IdFactory, LoggingLevelRouter
 class PlayerValidator(ModelValidator[Player]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a PlayerCarrier and its contents are safe to use.
@@ -86,8 +86,8 @@ class PlayerValidator(ModelValidator[Player]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(PlayerPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(PlayerConsumable, bootstrap.payload)
         fingerprint = extract.reference.extract_blueprint()
         
         # Handle the case that the blueprint is null.
@@ -142,9 +142,9 @@ class PlayerValidator(ModelValidator[Player]):
                 )
             )
         # --- Handle the case that the account is not safe. ---#
-        account_validation = self.loader.dependency.account.extract_model(
+        account_validation = self.loader.dependency.account.concrete_extractor(
             request=AccountValidationRequest(
-                item=AccountCarrier(model=fingerprint.account),
+                item=AccountCarrier(concrete=fingerprint.account),
                 id=IdFactory.next_id(class_name="AccountValidationRequest"),
             )
         )
@@ -184,7 +184,7 @@ class PlayerValidator(ModelValidator[Player]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Player.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             payload = PlayerCarrier(model=model)
             return ValidationResult.success(payload)
         # Otherwise, the client is a PlayerBuilder that needs a Blueprint.

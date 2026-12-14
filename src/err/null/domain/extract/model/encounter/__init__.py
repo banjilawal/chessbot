@@ -15,4 +15,4 @@ from .kill import *
 from .mate import *
 
 # Modules
-from .exception import AttackPrimeExtractNullException
+from .exception import AttackConsumableNullException

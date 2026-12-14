@@ -14,7 +14,7 @@ from typing import Any, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import VectorValidationLoader
-from domain import Vector, VectorBlueprint, VectorPrimeExtract
+from domain import Vector, VectorBlueprint, VectorConsumable
 from err import VectorCarrierEmptyException, VectorValidatorException
 from transit import VectorCarrier
 from util import LoggingLevelRouter
@@ -23,7 +23,7 @@ from util import LoggingLevelRouter
 class VectorValidator(ModelValidator[Vector]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a VectorCarrier is safe to use.
@@ -85,8 +85,8 @@ class VectorValidator(ModelValidator[Vector]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(VectorPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(VectorConsumable, bootstrap.payload)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         
@@ -103,14 +103,13 @@ class VectorValidator(ModelValidator[Vector]):
                         cls_name=self.__class__.__name__,
                         msg=VectorCarrierEmptyException.MSG,
                         err_code=VectorCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
-        
         # Handle the case that any vector component in the blueprint is flagged.
         components = []
         for value in [blueprint.x, blueprint.y]:
-            validation = self.loader.number_validator.execute(value)
+            validation = self.loader.toolkit.number_validator.execute(value)
             if validation.is_failure:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(
@@ -129,7 +128,7 @@ class VectorValidator(ModelValidator[Vector]):
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         
         # The client wants a safe Vector.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Vector(x=x, y=y)
             payload = VectorCarrier(model=model)
             return ValidationResult.success(payload)

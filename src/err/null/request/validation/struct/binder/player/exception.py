@@ -1,7 +1,7 @@
 # src/err/null/request/validation/struct/binder/player/exception.py
 
 """
-Module: err.null.exchange.request.validation.struct.binder.player.exception
+Module: err.null.request.validation.struct.binder.player.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2

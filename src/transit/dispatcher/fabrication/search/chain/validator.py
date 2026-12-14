@@ -24,7 +24,7 @@ T = TypeVar("T", bound="ChainContext")
 class ChainContextBuilder(ContextBuilder[T], ABC, Generic[T]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a ChainContext instance is safe before use.

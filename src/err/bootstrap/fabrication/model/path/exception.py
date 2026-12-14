@@ -21,13 +21,15 @@ __all__ = [
 ]
 
 # ======================# PATH_BUILD_LOADER_FAILURE #======================#
-class PathBuildLoaderException(ModelBuildLoaderException):
+class PathBuildLoaderException(
+    ModelBuildLoaderException
+):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a PathValidation check.
+        1.  Indicating a PathBuild check.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +44,11 @@ class PathBuildLoaderException(ModelBuildLoaderException):
     Provides:
 
     Super Class:
-        ModelBuildLoaderException
+        LoaderException
     """
     MSG = "PathBuildLoader failed."
     ERR_CODE = "PATH_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

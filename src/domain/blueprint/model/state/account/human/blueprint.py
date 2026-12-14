@@ -31,16 +31,19 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
         domain_null_exception: HumanAccountNullException
     
     Provides:
+        string_property_dict: Dict[str, str]
     
     Super Class:
         AccountBlueprint
     """
     _firstname: str
     _lastname: str
+    _email: str
     
     def __init__(self,
             firstname: str,
             lastname: str,
+            email: str,
             domain_class: Optional[Type[HumanAccount]] | None = None,
             domain_null_exception: Optional[HumanAccountNullException] | None = None,
             id: Optional[int] | None = None,
@@ -49,6 +52,7 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
         Args:
             firstname: str
             lastname: str
+            email: str
             domain_class: Optional[Type[HumanAccount]]
             domain_null_exception: Optional[HumanAccountNullException]
             id: Optional[int]
@@ -60,6 +64,7 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
         )
         self._firstname = firstname
         self._lastname = lastname
+        self._email = email
         
     @property
     def firstname(self) -> str:
@@ -70,8 +75,17 @@ class HumanAccountBlueprint(AccountBlueprint[HumanAccount]):
         return self._lastname
     
     @property
-    def names_dict(self) -> Dict[str, str]:
-        return {"firstname": self._firstname, "lastname": self._lastname}
+    def email(self) -> str:
+        return self._email
+    
+    @property
+    def string_property_dict(self) -> Dict[str, str]:
+        """Dict of firstname, lastname, email"""
+        return {
+            "firstname": self._firstname,
+            "lastname": self._lastname,
+            "email": self._email,
+        }
 
     @property
     def domain_class(self) -> Type[HumanAccount]:

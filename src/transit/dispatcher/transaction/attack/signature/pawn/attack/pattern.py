@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from collection import VectorSet
+from collection import VectorBasis
 from surface.topology import PawnSignature
 
 
@@ -31,7 +31,7 @@ class AttackSignature(PawnSignature):
         PawnOffsetPattern
     """
     
-    def __init__(self, offsets: VectorSet):
+    def __init__(self, offsets: VectorBasis):
         """
         Args:
             offsets: VectorSet

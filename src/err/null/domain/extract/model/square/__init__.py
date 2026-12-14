@@ -14,4 +14,4 @@ from .home import *
 from .state import *
 
 # Modules
-from .exception import SquarePrimeExtractNullException
+from .exception import SquareConsumableNullException

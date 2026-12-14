@@ -9,11 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import Vector
-from request import VectorComputationRequest
+from domain import Scalar, Vector
+from request import VectorRequest
 
 
-class DistanceRequest(VectorComputationRequest):
+class DistanceRequest(VectorRequest[Scalar]):
     """
      Role:
          -  Messaging
@@ -28,7 +28,7 @@ class DistanceRequest(VectorComputationRequest):
      Provides:
 
      Super Class:
-        ComputationRequest
+        VectorRequest
      """
     
     _u: Vector

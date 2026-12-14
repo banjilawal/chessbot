@@ -16,7 +16,7 @@ from assurance import VectorRegisterLayerToolkit
 from bootstrap import RegisterValidationLoader
 from domain import VectorRegister
 from err import (
-    VectorRegisterLoaderException, VectorRegisterValidationRequestNullException
+    VectorRegisterValidationLoaderException, VectorRegisterValidationRequestNullException
 )
 from exchange import VectorRegisterValidationRequest
 
@@ -89,11 +89,11 @@ class VectorRegisterLoader(RegisterValidationLoader[VectorRegister]):
         if priming.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                VectorRegisterLoaderException(
+                VectorRegisterValidationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorRegisterLoaderException.MSG,
-                    err_code=VectorRegisterLoaderException.ERR_CODE,
+                    msg=VectorRegisterValidationLoaderException.MSG,
+                    err_code=VectorRegisterValidationLoaderException.ERR_CODE,
                     ex=priming.exception,
                 )
             )
@@ -109,11 +109,11 @@ class VectorRegisterLoader(RegisterValidationLoader[VectorRegister]):
         if model_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
-                VectorRegisterLoaderException(
+                VectorRegisterValidationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorRegisterLoaderException.MSG,
-                    err_code=VectorRegisterLoaderException.ERR_CODE,
+                    msg=VectorRegisterValidationLoaderException.MSG,
+                    err_code=VectorRegisterValidationLoaderException.ERR_CODE,
                     ex=model_validation.exception,
                 )
             )

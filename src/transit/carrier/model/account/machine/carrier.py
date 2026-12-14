@@ -18,13 +18,13 @@ from transit import AccountCarrier
 class MachineAccountCarrier(AccountCarrier[MachineAccount]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated MachineAccount or its Blueprint.
 
     Attributes:
-        has_model: bool
+        has_concrete: bool
         has_blueprint: bool
         entity: [MachineAccount | MachineAccountBlueprint]
 
@@ -35,43 +35,44 @@ class MachineAccountCarrier(AccountCarrier[MachineAccount]):
         MachineAccountCarrier
     """
     
-    _model: Optional[MachineAccount]
+    _concrete: Optional[MachineAccount]
     _blueprint: Optional[MachineAccountBlueprint]
     
     def __init__(
             self,
-            model: Optional[MachineAccount] | None = None,
+            concrete: Optional[MachineAccount] | None = None,
             blueprint: Optional[MachineAccountBlueprint] | None = None,
     ):
         """
         Args:
-            model: Optional[MachineAccount]
+            concrete: Optional[MachineAccount]
             blueprint: Optional[MachineAccountBlueprint]
         """
-        super().__init__()
-        self._model = model or Type[MachineAccount]
+        super().__init__(concrete=concrete, blueprint=blueprint)
+        self._concrete = concrete or Type[MachineAccount]
         self._blueprint = blueprint or Type[MachineAccountBlueprint]
     
     @property
     def entity(self) -> Optional[MachineAccount | MachineAccountBlueprint]:
         if self.is_empty:
             return None
-        if self.has_model:
-            return self._model
+        if self.has_concrete_item:
+            return self._concrete
         return self._blueprint
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return (
-                self._model is not None and
+                self._concrete is not None and
                 self._blueprint is None and
-                isinstance(self._model, MachineAccount)
+                isinstance(self._concrete, MachineAccount)
         )
     
     @property
     def has_blueprint(self) -> bool:
         return (
-                not self.has_model and
+                self._concrete is None and
+                self._blueprint is not None and
                 isinstance(self._blueprint, MachineAccountBlueprint)
         )
   
@@ -79,10 +80,10 @@ class MachineAccountCarrier(AccountCarrier[MachineAccount]):
         if self.is_empty: return None
         if self.has_blueprint: return self._blueprint
         
-        model = cast(MachineAccount, self._model)
+        concrete = cast(MachineAccount, self._concrete)
         return MachineAccountBlueprint(
-            id=model.id,
-            name=model.name,
+            id=concrete.id,
+            name=concrete.name,
         )
     
     

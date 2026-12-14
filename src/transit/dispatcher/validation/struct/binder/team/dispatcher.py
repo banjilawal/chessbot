@@ -31,7 +31,7 @@ class TeamBinderValidationDispatcher(ValidationDispatcher[TeamBinder]):
         validator: TeamBinderValidator
 
     Provides:
-        -   def execute(job: Any) -> ValidationResult[ValidatorCarrier]
+        -   def execute(candidate: Any) -> ValidationResult[ValidatorCarrier]
 
     Super Class:
         ValidationDispatcher
@@ -52,7 +52,7 @@ class TeamBinderValidationDispatcher(ValidationDispatcher[TeamBinder]):
         return cast(TeamBinderValidator, super().validator)
     
     @LoggingLevelRouter.monitor
-    def execute(self, job: Any) -> ValidationResult[TeamBinderCarrier]:
+    def execute(self, candidate: Any) -> ValidationResult[TeamBinderCarrier]:
         """
         Send jobs to a TeamBinderValidator then forward the results.
 
@@ -62,7 +62,7 @@ class TeamBinderValidationDispatcher(ValidationDispatcher[TeamBinder]):
             2.  Otherwise, cast the job payload into a TeamBinderCarrier and send in
                 the success result.
         Args:
-            job: Any
+            candidate: Any
         Returns:
             ValidationResult[TeamBinderCarrier]
         Raises:
@@ -71,7 +71,7 @@ class TeamBinderValidationDispatcher(ValidationDispatcher[TeamBinder]):
         method = f"{self.__class__.__name__}.execute"
         
         # --- Handoff to the validator ---#
-        validation = self.validator.execute(job)
+        validation = self.validator.execute(candidate)
         
         # Handle the case that the candidate is not safe.
         if validation.is_failure:

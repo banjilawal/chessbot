@@ -12,11 +12,10 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar, cast
 
-from artifcat import Decision, DeletionDecision
+from artifcat import DeletionDecision
 from bootstrap import CrudAuthorizationLoader
-from microservice import ValidationMicroservice
+from microservice import ContextValidationService
 from request import DeletionPermissionRequest
-
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="DeletionPermissionRequest")
@@ -32,7 +31,7 @@ class DeletionAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a CrudAuthorization module.
         
     Attributes:
-        validation_service: ValidationMicroservice
+        validation_service: ContextValidationService
 
     Provides:
         -   def execute(candidate: Any) -> Decision
@@ -41,12 +40,16 @@ class DeletionAuthorizationLoader(
         CrudAuthorizationLoader
     """
     
-    def __init__(self, validation_service: ValidationMicroservice):
+    def __init__(self, validation_service: ContextValidationService):
         """
         Args:
-            validation_service: ValidationMicroservice
+            validation_service: ContextValidationService
         """
         super().__init__(validation_service=validation_service)
+        
+    @property
+    def validation_service(self) -> ContextValidationService:
+        return cast(ContextValidationService, super().validation_service)
     
     @abstractmethod
     @LoggingLevelRouter.monitor

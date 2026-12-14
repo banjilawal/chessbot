@@ -18,7 +18,7 @@ from transit import TokenCarrier
 class CombatantTokenCarrier(TokenCarrier[CombatantToken]):
     """
     Role:
-        - Boundary Carrier Interface
+        -   Boundary Carrier Interface
 
     Responsibilities:
         1.  Transport a hydrated CombatantToken or its Blueprint.
@@ -59,7 +59,7 @@ class CombatantTokenCarrier(TokenCarrier[CombatantToken]):
         return None
     
     @property
-    def has_model(self) -> bool:
+    def has_concrete_item(self) -> bool:
         return isinstance(self.entity, CombatantToken)
     
     @property

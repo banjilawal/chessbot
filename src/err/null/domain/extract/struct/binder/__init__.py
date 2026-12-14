@@ -14,4 +14,4 @@ from .player import *
 from .team import *
 
 # Modules
-from .exception import BinderPrimeExtractNullException
+from .exception import BinderConsumableNullException

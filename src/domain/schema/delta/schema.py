@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from enum import Enum
 
-from domain.model import Vector
+from domain import Schema, Vector
 
 
-class AxisDelta(Enum):
+class AxisDelta(Schema, Enum):
     """
     Role:
-        - Configuration Table
-        - Metadata Set
-
+        -   Metadata
 
     Responsibilities:
-        1.  Vectors for advancing on an axis from the origin to the delta.
+        1.  Static information for defining invariant unit of advance on an Axis.
 
     Attributes:
         orientation: str
         vector: Vector
 
+    Provides:
+
     Super Class:
-        Enum
+        Schema
     """
     
     def __new__(

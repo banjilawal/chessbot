@@ -18,16 +18,16 @@ from err import (
     PromotionAuthorizationLoaderException, PromotionPermissionRequestNullException,
     PromotionRequestNullException
 )
-from exchange import (
-    PromotionPermissionRequest, PromotionRequest, RankValidationRequest,
-    RankValidationService, TokenValidationRequest, TokenValidationService
-)
+from microservice import RankValidationService, TokenValidationService
+from request import PromotionPermissionRequest, PromotionRequest, RankValidationRequest, TokenValidationRequest
 from transit import RankCarrier, TokenCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
 class PromotionAuthorizationLoader(
-    AuthorizationLoader[PromotionPermissionRequest]
+    AuthorizationLoader[
+        PromotionPermissionRequest
+    ]
 ):
     """
     Role:
@@ -46,35 +46,35 @@ class PromotionAuthorizationLoader(
         AuthorizationLoader
     """
     
-    _rank_validation_service: RankValidationService
-    _token_validation_service: TokenValidationService
+    _rank_validator: RankValidationService
+    _token_validator: TokenValidationService
 
     
     def __init__(
             self,
-            rank_validation_service: Optional[RankValidationService] | None = None,
-            token_validation_service: Optional[TokenValidationService] | None = None
+            rank_validator: Optional[RankValidationService] | None = None,
+            token_validator: Optional[TokenValidationService] | None = None
     ):
         """
         Args:
-            rank_validation_service: Optional[RankValidationService]
-            token_validation_service: Optional[TokenValidationService]
+            rank_validator: Optional[RankValidationService]
+            token_validator: Optional[TokenValidationService]
         """
         super().__init__()
-        self._rank_validation_service = (
-                rank_validation_service or RankValidationService()
+        self._rank_validator = (
+                rank_validator or RankValidationService()
         )
-        self._token_validation_service = (
-                token_validation_service or TokenValidationService()
+        self._token_validator = (
+                token_validator or TokenValidationService()
         )
         
     @property
-    def rank_validation_service(self) -> RankValidationService:
-        return self._rank_validation_service
+    def rank_validator(self) -> RankValidationService:
+        return self._rank_validator
     
     @property
-    def token_validation_service(self) -> TokenValidationService:
-        return self._token_validation_service
+    def token_validator(self) -> TokenValidationService:
+        return self._token_validator
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> PromotionDecision:
@@ -165,7 +165,7 @@ class PromotionAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_PROMOTION_CANDIDATE_ATTRIBUTE. ---#
-        token_validation = self._token_validation_service.extract_model(
+        token_validation = self._token_validator.concrete_extractor(
             request=TokenValidationRequest(
                 item=TokenCarrier(model=applicant.token),
                 id=IdFactory.next_id("TokenValidationRequest")
@@ -199,7 +199,7 @@ class PromotionAuthorizationLoader(
                 )
             )
         # --- PROCESS_THE_PROMOTION_RANK_ATTRIBUTE. ---#
-        rank_validation = self._rank_validation_service.extract_model(
+        rank_validation = self._rank_validator.concrete_extractor(
             request=RankValidationRequest(
                 item=RankCarrier(model=applicant.promotion_level),
                 id=IdFactory.next_id(class_name="RankValidationRequest")

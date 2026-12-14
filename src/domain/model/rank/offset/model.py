@@ -9,12 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
 
-from domain import Rank
+from domain import Offsetable, Persona, Rank
 
 
-class OffsetRank(Rank, ABC):
+class OffsetRank(Rank, Offsetable):
     """
     Role:
         -   Data Holder
@@ -31,7 +30,7 @@ class OffsetRank(Rank, ABC):
         Rank
     """
     
-    def __init__(self, persona):
+    def __init__(self, persona: Persona):
         """
         Args:
             persona: Persona

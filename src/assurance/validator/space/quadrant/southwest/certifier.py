@@ -16,7 +16,7 @@ from carrier import SouthwestQuadrantCarrier
 from domain.model import Vector
 from artifcat import ValidationResult
 from assurance.validator import QuadrantRootChecker
-from surface.space import SouthwestQuadrant
+from space import SouthwestQuadrant
 from operation.toolkit import SouthwestQuadrantToolkit
 
 from util import LoggingLevelRouter
@@ -25,7 +25,7 @@ from util import LoggingLevelRouter
 class SouthwestQuadrantRootChecker(QuadrantRootChecker[SouthwestQuadrantBlueprint]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a SouthwestQuadrants or their blueprints are certified safe, reliable, and consistent
@@ -102,7 +102,7 @@ class SouthwestQuadrantRootChecker(QuadrantRootChecker[SouthwestQuadrantBlueprin
                         cls_name=self.__class__.__name__,
                         msg=SouthwestQuadrantCarrierNullException.MSG,
                         err_code=SouthwestQuadrantCarrierNullException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Cast the candidate into a TokenBlueprint for additional tests. ---#

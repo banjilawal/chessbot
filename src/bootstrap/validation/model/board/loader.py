@@ -1,7 +1,7 @@
 # src/bootstrap/validation/model/board/loader.py
 
 """
-Module: bootstrap.validation.context.board.loader
+Module: bootstrap.validation.model.board.loader
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, cast
 from artifcat import ValidationResult
 from assurance import BoardLayerToolkit
 from bootstrap import ModelValidationLoader
-from domain import Board, BoardPrimeExtract
+from domain import Board, BoardTrace
 from err import (
     BoardCarrierEmptyException, BoardValidationLoaderException, BoardValidationRequestNullException
 )
@@ -36,7 +36,7 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
         toolkit: BoardLayerToolkit
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[BoardPrimeExtract[T]
+        -   def execute(item: Any) -> ValidationResult[BoardTrace[T]
 
     Super Class:
         ModelLoader
@@ -57,7 +57,7 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
         return cast(BoardLayerToolkit, super().toolkit)
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[BoardPrimeExtract]:
+    def execute(self, bootstrap: Any) -> ValidationResult[BoardTrace]:
         """
         Extract the BoardBlueprint to validate the candidate.
 
@@ -70,12 +70,12 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
                         -   Not a BoardCarrier
                         -   An empty BoardCarrier.
                 -   A blueprint cannot be extracted from the carrier.
-            2.  Otherwise, pack the original carrier and the blueprint in a BoardPrimeExtract
+            2.  Otherwise, pack the original carrier and the blueprint in a BoardTrace
                 for the success result.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[BoardPrimeExtract]
+            ValidationResult[BoardTrace]
         Raises:
             BoardLoaderException
         """
@@ -136,9 +136,9 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
                         cls_name=self.__class__.__name__,
                         msg=BoardCarrierEmptyException.MSG,
                         err_code=BoardCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- Send the work product. ---#
-        extract = BoardPrimeExtract(reference=carrier, blueprint=blueprint)
-        return ValidationResult.success(extract)
+        trace = BoardTrace(reference=carrier, blueprint=blueprint)
+        return ValidationResult.success(trace)

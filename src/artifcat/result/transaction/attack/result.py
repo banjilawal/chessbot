@@ -8,15 +8,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Generic, Optional, TypeVar, cast
+from typing import Optional
 
 from artifcat import ManeuverResult, ResultState
-from domain import Encounter
-
-T = TypeVar("T", bound="Encounter")
+from domain import KillEncounter
 
 
-class AttackResult(ManeuverResult[T], Generic[T]):
+class AttackResult(ManeuverResult):
     """
     Role:
         -   Persistence
@@ -26,48 +24,37 @@ class AttackResult(ManeuverResult[T], Generic[T]):
 
 
     Attributes:
-        state: resultState
-        payload: Optional[T]
-        exception: Optional[Exception]
+        payload: Optional[KillEncounter]
 
     Provides:
-        -   def success(payload: T) -> AttackResult
+        -   def success(payload: payload: KillEncounter) -> AttackResult
 
     Super Class:
-        Result
+        ManeuverResult
     """
-    _state: ResultState
     
     def __init__(
             self,
             state: ResultState,
-            payload: Optional[T] = None,
             exception: Optional[Exception] = None,
+            payload: Optional[KillEncounter] = None,
     ):
         """
         Args:
             state: resultState
-            payload: Optional[T]
             exception: Optional[Exception]
+            payload: Optional[KillEncounter]
         """
         super().__init__(
+            state=state,
             payload=payload,
-            exception=exception
+            exception=exception,
         )
         """INTERNAL: Use validation methods instead of direct constructor."""
-        self._state = state
     
     @property
-    def state(self) -> ResultState:
-        return self._state
-    
-    @property
-    def payload(self) -> Optional[T]:
-        return cast(T, super().payload)
-    
-    @property
-    def state(self) -> ResultState:
-        return self._state
+    def payload(self) -> Optional[KillEncounter]:
+        return super().payload
     
     @property
     def is_success(self) -> bool:
@@ -95,21 +82,21 @@ class AttackResult(ManeuverResult[T], Generic[T]):
         )
     
     @classmethod
-    def success(cls, payload: T) -> AttackResult[T]:
+    def success(cls, payload: KillEncounter) -> AttackResult:
         return cls(
             payload=payload,
             state=ResultState.SUCCESS,
         )
     
     @classmethod
-    def failure(cls, exception: Exception) -> AttackResult[T]:
+    def failure(cls, exception: Exception) -> AttackResult:
         return cls(
             exception=exception,
             state=ResultState.FAILURE,
         )
     
     @classmethod
-    def timed_out(cls, exception: Exception) -> AttackTransactionResult[T]:
+    def timed_out(cls, exception: Exception) -> AttackResult:
         return cls(
             exception=exception,
             state=ResultState.TIMED_OUT,

@@ -14,7 +14,7 @@ from typing import Any, List, Optional, cast
 from artifcat import ValidationResult
 from assurance import ModelValidator
 from bootstrap import CoordValidationLoader
-from domain import Board, Coord, CoordBlueprint, CoordPrimeExtract
+from domain import Board, Coord, CoordBlueprint, CoordConsumable
 from err import CoordCarrierEmptyException, CoordValidatorException
 from exchange import BoardValidationRequest
 from transit import BoardCarrier, CoordCarrier
@@ -24,7 +24,7 @@ from util import IdFactory, LoggingLevelRouter
 class CoordValidator(ModelValidator[Coord]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a CoordCarrier and its contents are safe to use.
@@ -92,8 +92,8 @@ class CoordValidator(ModelValidator[Coord]):
                     ex=bootstrap.exception,
                 )
             )
-        # --- Get the PrimeExtract and Blueprint for additional processing. ---#
-        extract = cast(CoordPrimeExtract, bootstrap.payload)
+        # --- Get the Consumable and Blueprint for additional processing. ---#
+        extract = cast(CoordConsumable, bootstrap.payload)
         reference = extract.reference
         fingerprint = reference.extract_blueprint()
         # Handle the case that the blueprint is null.
@@ -110,11 +110,11 @@ class CoordValidator(ModelValidator[Coord]):
                         cls_name=self.__class__.__name__,
                         msg=CoordCarrierEmptyException.MSG,
                         err_code=CoordCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         # --- PROCESS_THE_BOARD_ATTRIBUTE. ---#
-        board_validation = self.loader.toolkit.dependency.board.extract_model(
+        board_validation = self.loader.toolkit.dependency.board.concrete_extractor(
             request=BoardValidationRequest(
                 item=BoardCarrier(model=fingerprint.board),
                 id=IdFactory.next_id(class_name="BoardValidationRequest"),
@@ -156,7 +156,7 @@ class CoordValidator(ModelValidator[Coord]):
         
         # --- FORWARD_THE_APPROPRIATE_WORK_PRODUCT_TO_THE_CALLER. ---#
         # The client wants a safe Coord.
-        if extract.recipient_wants_model:
+        if extract.recipient_wants_concrete:
             model = Coord(board=board, row=row, column=column)
             payload = CoordCarrier(model=model)
             return ValidationResult.success(payload)

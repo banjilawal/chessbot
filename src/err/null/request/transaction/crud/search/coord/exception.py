@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/crud/search/coord/exception.py
 
 """
-Module: err.null.exchange.request.transaction.crud.search.coord.exception
+Module: err.null.request.transaction.crud.search.coord.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2

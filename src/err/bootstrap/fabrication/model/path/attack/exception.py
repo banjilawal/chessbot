@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# ATTACK_PATH_BUILD_LOADER_FAILURE #======================#
-    "AttackPathBuildLoaderException",
+    "AttackPathLoaderException",
 ]
 
 # ======================# ATTACK_PATH_BUILD_LOADER_FAILURE #======================#
-class AttackPathBuildLoaderException(PathBuildLoaderException):
+class AttackPathLoaderException(PathBuildLoaderException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating fabrication by a candidate did not pass an AttackPathBuildLoader failed.
+        1.  Indicating a candidate did not pass an AttackPathBuildLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -42,10 +42,11 @@ class AttackPathBuildLoaderException(PathBuildLoaderException):
     Provides:
 
     Super Class:
-        PathBuildLoaderException
+        PathLoaderException
     """
     MSG = "Candidate did not pass an AttackPathBuildLoader failed."
     ERR_CODE = "ATTACK_PATH_BUILD_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.BUILD_RESULT
     
     def __init__(
             self,

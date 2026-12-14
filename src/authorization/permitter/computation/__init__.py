@@ -10,8 +10,9 @@ version: 0.0.2
 # =========== AUTHORIZATION.PERMITTER.COMPUTATION PACKAGE ===========#
 
 # Packages
-from .projection import *
-from .vector import *
+from authorization.permitter.computation.vector.addition import *
+from authorization.permitter.computation.vector.distance import *
+from authorization.permitter.computation.vector.product import *
 
 # Modules
 from .permitter import ComputationPermitter

@@ -46,6 +46,7 @@ class CombatantTokenLoaderException(TokenValidationLoaderException):
     """
     MSG = "CombatantTokenValidationLoader failed."
     ERR_CODE = "COMBATANT_TOKEN_VALIDATION_LOADER_FAILURE"
+    MTHD_RSLT_TYPE = MethodResultType.VALIDATION_RESULT
     
     def __init__(
             self,

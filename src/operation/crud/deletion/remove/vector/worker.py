@@ -14,11 +14,11 @@ from typing import List, Optional, cast
 from artifcat import DeletionResult
 from domain import VectorNode
 from operation import NodeRemover, VectorNodeSearcher
-from request import RemoveVectorNodeRequest, VectorNodeSearchRequest
+from request import VectorNodeRemovalRequest, VectorNodeSearchRequest
 from util import IdFactory, LoggingLevelRouter
 
 
-class VectorNodeRemover(NodeRemover[RemoveVectorNodeRequest]):
+class VectorNodeRemover(NodeRemover[VectorNodeRemovalRequest]):
     """
     Role:
         -   Transaction Worker
@@ -61,9 +61,9 @@ class VectorNodeRemover(NodeRemover[RemoveVectorNodeRequest]):
         return cast(VectorNodeSearchPermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: RemoveVectorNodeRequest) -> DeletionResult[VectorNode]:
+    def execute(self, request: VectorNodeRemovalRequest) -> DeletionResult[VectorNode]:
         """
-        Search an VectorChain for context matches.
+        Search an VectorNodeChain for context matches.
         
         Action:
             1.  Send an exception chain in the SearchResult if any of the following

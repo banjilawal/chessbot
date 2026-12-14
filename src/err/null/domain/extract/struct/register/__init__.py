@@ -15,4 +15,4 @@ from .vector import *
 from .coord import *
 
 # Modules
-from .exception import RegisterPrimeExtractNullException
+from .exception import RegisterConsumableNullException

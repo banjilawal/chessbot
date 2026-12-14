@@ -9,12 +9,16 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import cast
+from abc import ABC
+from typing import Generic, TypeVar
 
 from request import ComputationPermissionRequest, SequenceRequest
 
+T = TypeVar("T", bound="SequenceRequest")
 
-class SequencePermissionRequest(ComputationPermissionRequest[SequenceRequest]):
+class SequencePermissionRequest(
+    ComputationPermissionRequest[T], ABC, Generic[T]
+):
     """
      Role:
          -  Messaging
@@ -24,7 +28,7 @@ class SequencePermissionRequest(ComputationPermissionRequest[SequenceRequest]):
 
      Attributes:
         id: int
-        authorization_applicant: SequenceRequest
+        authorization_applicant: T
 
      Provides:
 
@@ -32,17 +36,20 @@ class SequencePermissionRequest(ComputationPermissionRequest[SequenceRequest]):
         ComputationPermissionRequest
      """
     
-    def __init__(self, id: int, authorization_applicant: SequenceRequest):
+    def __init__(
+            self,
+            id: int,
+            authorization_applicant: T,
+    ):
         """
         Args:
             id: int
-            authorization_applicant: SequenceRequest
+            authorization_applicant: T
         """
-        super().__init__(id=id, authorization_applicant=authorization_applicant)
-        
-    @property
-    def authorization_applicant(self) -> SequenceRequest:
-        return cast(SequenceRequest, super().authorization_applicant)
+        super().__init__(
+            id=id,
+            authorization_applicant=authorization_applicant,
+        )
 
     def __eq__(self, other):
         if other is self: return True

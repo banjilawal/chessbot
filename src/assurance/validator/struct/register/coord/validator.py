@@ -23,7 +23,7 @@ from util import IdFactory, LoggingLevelRouter
 class CoordRegisterValidator(RegisterValidator[CoordRegister]):
     """
     Role
-        - Integrity Assurance Worker
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Check that a candidate is the right type of not-null Entity.
@@ -119,7 +119,7 @@ class CoordRegisterValidator(RegisterValidator[CoordRegister]):
         entry = struct.to_dict
         endpoints: Dict[str, Coord] = {}
         for key in struct.to_dict:
-            coord_validation = self.toolkit.dependency.coord.extract_model(
+            coord_validation = self.toolkit.dependency.coord.concrete_extractor(
                 request=CoordValidationRequest(
                     item=CoordCarrier(model=entry[key]),
                     id=IdFactory.next_id(class_name="CoordRegisterRequest")

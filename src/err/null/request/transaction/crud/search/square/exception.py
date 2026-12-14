@@ -1,7 +1,7 @@
 # src/err/null/request/transaction/crud/search/square/exception.py
 
 """
-Module: err.null.exchange.request.transaction.crud.search.square.exception
+Module: err.null.request.transaction.crud.search.square.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2

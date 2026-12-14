@@ -17,17 +17,17 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# VECTOR_NODE_CONTEXT_CONSISTENCY_ERROR #======================#
-    "VectorNodeContextConsistencyException",
+    "VectorContextConsistencyException",
 ]
 
 # ======================# VECTOR_NODE_CONTEXT_CONSISTENCY_ERROR #======================#
-class VectorNodeContextConsistencyException(ChainContextConsistencyException):
+class VectorContextConsistencyException(ChainContextConsistencyException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a VectorNodeContext consistency check failed.
+        1.  Indicating a VectorContext consistency check failed.
 
     Attributes:
             msg: Optional[str]
@@ -44,7 +44,7 @@ class VectorNodeContextConsistencyException(ChainContextConsistencyException):
     Super Class:
         ContextConsistencyException
     """
-    MSG = "VectorNodeContext consistency check failed."
+    MSG = "VectorContext consistency check failed."
     ERR_CODE = "VECTOR_NODE_CONTEXT_CONSISTENCY_ERROR"
     
     def __init__(

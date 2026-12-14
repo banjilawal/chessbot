@@ -16,20 +16,20 @@ from err import CollisionDetectorException
 
 __all__ = [
     # ======================# NODE_CONTEXT_COLLISION_FAILURE #======================#
-    "NodeContextCollisionException",
+    "ContextCollisionException",
 ]
 
 from err import ContextCollisionDetectorException
 
 
 # ======================# NODE_CONTEXT_COLLISION_FAILURE #======================#
-class NodeContextCollisionException(ContextCollisionDetectorException):
+class ContextCollisionException(ContextCollisionDetectorException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a NodeContextCollision step failed.
+        1.  Indicating a ContextCollision step failed.
 
     Attributes:
             msg: Optional[str]
@@ -46,7 +46,7 @@ class NodeContextCollisionException(ContextCollisionDetectorException):
     Super Class:
         ContextCollisionException
     """
-    MSG = "No collision logic for NodeContext attribute"
+    MSG = "No collision logic for Context attribute"
     ERR_CODE = "NODE_CONTEXT_COLLISION_FAILURE"
     
     def __init__(

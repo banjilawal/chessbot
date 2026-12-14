@@ -19,7 +19,7 @@ from util import LoggingLevelRouter
 class TokenValidator(ModelValidationFactory[Token]):
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a TokenCarrier is safe to use.

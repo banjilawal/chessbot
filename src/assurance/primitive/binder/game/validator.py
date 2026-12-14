@@ -32,7 +32,7 @@ from util import IdFactory, LoggingLevelRouter
 class GamePlayerArchetypeBinderValidator:
     """
     Role
-        - Integrity, Consistency Maintenance
+        -   Integrity Maintenance
 
     Responsibilities:
         1.  Ensure a GamePlayerArchetypeBinder is safe to use.
@@ -40,7 +40,7 @@ class GamePlayerArchetypeBinderValidator:
     Attributes:
 
     Provides:
-        -   def execute(self, candidate) -> ValidationResult[GamePlayerArchetypeBinder]
+        -   def execute(candidate: Any) -> ValidationResult[GamePlayerArchetypeBinder]
 
     Super Class:
     """
@@ -136,7 +136,7 @@ class GamePlayerArchetypeBinderValidator:
                 )
             )
         game_carrier = cast(GameCarrier, game_validation.payload)
-        if not game_carrier.has_model:
+        if not game_carrier.has_concrete_item:
             # Send the exception chain on failure.
             return ValidationResult.failure(
                 GamePlayerArchetypeBinderValidatorException(
@@ -149,7 +149,7 @@ class GamePlayerArchetypeBinderValidator:
                         cls_name=self.__class__.__name__,
                         msg=GameCarrierEmptyException.MSG,
                         err_code=GameCarrierEmptyException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         if target.is_empty:
@@ -176,7 +176,7 @@ class GamePlayerArchetypeBinderValidator:
                         cls_name=self.__class__.__name__,
                         msg=GamePlayerArchetypeBinderOverCapacityException.MSG,
                         err_code=GamePlayerArchetypeBinderOverCapacityException.ERR_CODE,
-                    ),
+                    )
                 )
             )
         color_dict = Dict[str, GameColor]
@@ -228,7 +228,7 @@ class GamePlayerArchetypeBinderValidator:
                     )
                 )
             player_carrier = cast(PlayerCarrier, player_validation.payload)
-            if not player_carrier.has_model:
+            if not player_carrier.has_concrete_item:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(
                     GamePlayerArchetypeBinderValidatorException(
