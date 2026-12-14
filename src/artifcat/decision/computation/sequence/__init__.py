@@ -10,6 +10,8 @@ version: 0.0.2
 # =========== ARTIFACT.DECISION.COMPUTATION.SEQUENCE PACKAGE ===========#
 
 # Packages
+from .axial import *
+from .diagonal import *
 
 # Modules
 from .decision import SequenceDecision
