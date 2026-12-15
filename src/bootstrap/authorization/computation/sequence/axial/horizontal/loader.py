@@ -142,7 +142,7 @@ class HorizontalSequenceAuthorizationLoader(
         
         # --- PROCESS_THE_STEP_FUNCTION_ATTRIBUTE. ---#
         function_validation = self.priming_validator.execute(
-            candidate=applicant.step_function,
+            candidate=applicant.spacestep_function,
             target_model=HorizontalAxisStepFunction,
             null_exception=HorizontalSequencePermissionRequestNullException()
         )

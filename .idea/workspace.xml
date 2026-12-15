@@ -5,12 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/chessbot.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/chessbot.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bootstrap/validation/space/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bootstrap/validation/space/axial/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bootstrap/validation/space/axial/horizontal/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bootstrap/validation/space/axial/horizontal/loader.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bootstrap/validation/space/axial/loader.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/bootstrap/validation/space/loader.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/horizontal/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/horizontal/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/validation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/validation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/validation/struct/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/validation/struct/__init__.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,59 +61,59 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000224579269" />
-      <entry key="S10" value="1.000149862574924" />
-      <entry key="S30" value="1.054568514856691" />
-      <entry key="S60" value="1.2907995872698743" />
-      <entry key="M2" value="2.405847316013575" />
-      <entry key="M5" value="10.250163832917037" />
-      <entry key="M10" value="28.548210461675207" />
-      <entry key="M15" value="53.1693706842254" />
-      <entry key="M30" value="157.2948513450049" />
-      <entry key="H1" value="367.45647583369833" />
-      <entry key="H2" value="647.0790953975958" />
-      <entry key="H4" value="1007.1429845584497" />
-      <entry key="D1" value="3082.6671029355175" />
-      <entry key="W1" value="23662.268753425364" />
+      <entry key="S2" value="1.000000004534352" />
+      <entry key="S5" value="1.000467001097649" />
+      <entry key="S10" value="1.0243164500306043" />
+      <entry key="S30" value="1.6188259530828937" />
+      <entry key="S60" value="3.528585273925063" />
+      <entry key="M2" value="8.13417833202116" />
+      <entry key="M5" value="21.78328468783394" />
+      <entry key="M10" value="39.55961176785605" />
+      <entry key="M15" value="51.030687366782786" />
+      <entry key="M30" value="74.82416078957868" />
+      <entry key="H1" value="147.28195392451167" />
+      <entry key="H2" value="362.0967582590564" />
+      <entry key="H4" value="757.621460943906" />
+      <entry key="D1" value="3014.5680822737722" />
+      <entry key="W1" value="23564.679696952284" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="4.331544064647125E-99" />
-      <entry key="S5" value="4.514993139348438E-40" />
-      <entry key="S10" value="2.124851321704284E-20" />
-      <entry key="S30" value="2.7697645640999777E-7" />
-      <entry key="S60" value="5.263450399752419E-4" />
-      <entry key="M2" value="0.023184873674632383" />
-      <entry key="M5" value="0.2574117068837012" />
-      <entry key="M10" value="0.725156167426208" />
-      <entry key="M15" value="1.2791487446197443" />
-      <entry key="M30" value="3.2987323308889724" />
-      <entry key="H1" value="6.460135774829916" />
-      <entry key="H2" value="10.556376977507876" />
-      <entry key="H4" value="19.339531063088522" />
-      <entry key="D1" value="129.65217034266064" />
-      <entry key="W1" value="832.5004109368432" />
+      <entry key="MS500" value="3.174193991195376E-154" />
+      <entry key="S2" value="6.512236164518322E-39" />
+      <entry key="S5" value="7.988600670793724E-16" />
+      <entry key="S10" value="3.992396115851202E-8" />
+      <entry key="S30" value="0.005632174963906481" />
+      <entry key="S60" value="0.11924484289785804" />
+      <entry key="M2" value="0.643633938839902" />
+      <entry key="M5" value="2.8074244510513053" />
+      <entry key="M10" value="5.665288262488634" />
+      <entry key="M15" value="7.376863273282367" />
+      <entry key="M30" value="9.92452433017189" />
+      <entry key="H1" value="12.702633095676022" />
+      <entry key="H2" value="17.22217007584321" />
+      <entry key="H4" value="26.0818851921692" />
+      <entry key="D1" value="134.61222120943876" />
+      <entry key="W1" value="838.2034367837797" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="7.078760007043119E-7" />
-      <entry key="MS500" value="0.058883204619050535" />
-      <entry key="S2" value="0.4926039153746005" />
-      <entry key="S5" value="0.7533541004980348" />
-      <entry key="S10" value="0.8681081575561572" />
-      <entry key="S30" value="1.0082816548282896" />
-      <entry key="S60" value="1.2671214869522798" />
-      <entry key="M2" value="2.4097816124275107" />
-      <entry key="M5" value="10.470282444881459" />
-      <entry key="M10" value="29.226258516574642" />
-      <entry key="M15" value="54.40124643545071" />
-      <entry key="M30" value="160.5508015987275" />
-      <entry key="H1" value="373.88278651127155" />
-      <entry key="H2" value="657.6113954401238" />
-      <entry key="H4" value="1026.4639879320275" />
-      <entry key="D1" value="3212.3013355737326" />
-      <entry key="W1" value="24494.750304998837" />
+      <entry key="MS100" value="0.8526348917679567" />
+      <entry key="MS500" value="0.9686181892266277" />
+      <entry key="S2" value="0.9920604976227501" />
+      <entry key="S5" value="0.9972802549747664" />
+      <entry key="S10" value="1.0223708710292414" />
+      <entry key="S30" value="1.6177475664025112" />
+      <entry key="S60" value="3.6353895071441875" />
+      <entry key="M2" value="8.755760989842635" />
+      <entry key="M5" value="24.545032115259694" />
+      <entry key="M10" value="45.16666946392711" />
+      <entry key="M15" value="58.35108016651661" />
+      <entry key="M30" value="84.70476234735713" />
+      <entry key="H1" value="159.95196989823378" />
+      <entry key="H2" value="379.2934716221528" />
+      <entry key="H4" value="783.682908717651" />
+      <entry key="D1" value="3149.1621194649288" />
+      <entry key="W1" value="24402.86425394011" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -123,48 +127,48 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Python.__init__.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.checker.executor&quot;: &quot;Run&quot;,
-    &quot;Python.node.executor&quot;: &quot;Run&quot;,
-    &quot;Python.notifier.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.ray.executor&quot;: &quot;Coverage&quot;,
-    &quot;Python.request.executor&quot;: &quot;Run&quot;,
-    &quot;Python.responder.executor&quot;: &quot;Run&quot;,
-    &quot;Python.roster.executor&quot;: &quot;Run&quot;,
-    &quot;Python.stack.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.table.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.validator (1).executor&quot;: &quot;Run&quot;,
-    &quot;Python.worker.executor&quot;: &quot;Coverage&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/banji/PycharmProjects/chessbot/src/bootstrap/authorization/computation/sequence/axial&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;ml.llm.LLMConfigurable&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.__init__.executor": "Debug",
+    "Python.checker.executor": "Run",
+    "Python.node.executor": "Run",
+    "Python.notifier.executor": "Debug",
+    "Python.ray.executor": "Coverage",
+    "Python.request.executor": "Run",
+    "Python.responder.executor": "Run",
+    "Python.roster.executor": "Run",
+    "Python.stack.executor": "Debug",
+    "Python.table.executor": "Debug",
+    "Python.validator (1).executor": "Run",
+    "Python.worker.executor": "Coverage",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "/home/griot/PycharmProjects/chessbot/src/bootstrap/validation/space/axial/horizontal",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "ml.llm.LLMConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/bootstrap/validation/space/axial/horizontal" />
+      <recent name="$PROJECT_DIR$/src/bootstrap/validation/space/axial" />
+      <recent name="$PROJECT_DIR$/src/bootstrap/validation" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation\sequence\axial" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation\sequence\axial\horizontal" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation\sequence" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\computation\sequence" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\artifcat\decision\computation\sequence\axial" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation\tree" />
@@ -993,7 +997,7 @@
       <workItem from="1796837372724" duration="40695000" />
       <workItem from="1796913606436" duration="62780000" />
       <workItem from="1797015157772" duration="117341000" />
-      <workItem from="1797276375672" duration="3348000" />
+      <workItem from="1797276375672" duration="7704000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
