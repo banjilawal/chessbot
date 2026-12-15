@@ -1,7 +1,7 @@
-# src/bootstrap/validation/space/axial/loader.py
+# src/assurance/validator/space/axial/validator.py
 
 """
-Module: bootstrap.validation.space.axial.loader
+Module: assurance.validator.space.axial.validator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,14 +13,14 @@ from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar
 
 from artifcat import ValidationResult
-from bootstrap import SpaceValidationLoader
+from assurance import SpaceValidator
 from space import AxialSpace
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="AxialSpace")
 
-class AxialSpaceValidationLoader(
-    SpaceValidationLoader[T], ABC, Generic[T]
+class AxialSpaceValidator(
+    SpaceValidator[T], ABC, Generic[T]
 ):
     """
     Role
@@ -28,7 +28,7 @@ class AxialSpaceValidationLoader(
 
     Responsibilities:
         1.  Run type safety checks on a Candidate for:
-            -   SpaceValidationRequest[T]
+            -   SpaceValidatorRequest[T]
             -   SpaceCarrier[T]
             -   SpaceBlueprint[T]
 
@@ -38,7 +38,7 @@ class AxialSpaceValidationLoader(
         -   def execute(item: Any) -> ValidationResult[T]
 
     Super Class:
-        SpaceValidationLoader
+        SpaceValidator
     """
     
     
@@ -56,6 +56,6 @@ class AxialSpaceValidationLoader(
         Returns:
             ValidationResult[T]
         Raises:
-            AxialSpaceValidationLoaderException
+            AxialSpaceValidatorException
         """
         pass

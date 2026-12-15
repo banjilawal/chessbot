@@ -1,17 +1,16 @@
-# src/root/space/__init__.py
+# src/assurance/validator/space/__init__.py
 
 """
-Module: root.space.__init__
+Module: assurance.validator.space.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== ROOT.SPACE PACKAGE ===========#
+# =========== ASSURANCE.VALIDATOR.SPACE PACKAGE ===========#
 
 # Packages
-from .axis import *
-from .quadrant import *
+from .axial import *
 
-# Modules
+# Module
 from .validator import SpaceValidator

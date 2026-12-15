@@ -70,13 +70,3 @@ class NodeValidationService(
     @property
     def blueprint_extractor(self) -> NodeBlueprintExtractor:
         return super().blueprint_extractor
-
-    @abstractmethod
-    @LoggingLevelRouter.monitor
-    def extract_concrete_item(self, request: NodeValidationRequest[T]) -> ValidationResult[T]:
-        pass
-    
-    @abstractmethod
-    @LoggingLevelRouter.monitor
-    def extract_blueprint(self, request: NodeValidationRequest[T]) -> ValidationResult[NodeBlueprint[T]]:
-        pass

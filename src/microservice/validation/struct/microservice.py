@@ -65,13 +65,3 @@ class StructValidationService(
     @property
     def blueprint_extractor(self) -> StructBlueprintExtractor:
         return super().blueprint_extractor
-
-    @abstractmethod
-    @LoggingLevelRouter.monitor
-    def extract_concrete_item(self, request: ValidationRequest[T]) -> ValidationResult[T]:
-        pass
-    
-    @abstractmethod
-    @LoggingLevelRouter.monitor
-    def extract_blueprint(self, request: ValidationRequest[T]) -> ValidationResult[StructBlueprint[T]]:
-        pass

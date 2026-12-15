@@ -1,7 +1,7 @@
-# src/root/space/assurance/checker.py
+# src/assurance/validator/space/validator.py
 
 """
-Module: root.space.checker
+Module: assurance.validator.space.validator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,49 +9,92 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import abstractmethod
-from typing import Any, Generic, TypeVar, cast
+from abc import ABC, abstractmethod
+from typing import Any, Generic, Optional, TypeVar
 
-from domain.blueprint import SpaceBlueprint
-from assurance.validator import Validator
 from artifcat import ValidationResult
-from operation.toolkit import SpaceToolkit
-from util import LoggingLevelRouter
+from assurance import NumberValidator, PrimingValidator
+from microservice import VectorNodeValidationService, VectorValidationService
 
+from space import Space
+
+from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="Space")
 
-
-class SpaceValidator(Validator, Generic[T]):
+class SpaceValidator(ABC, Generic[T]):
     """
     Role
-        - Validator
-        - Integrity Assurance
-        - Consistency Assurance
+        -   Process Bootstrapper
 
     Responsibilities:
-        1.  Runs integrity checks on Spaces and SpaceBlueprints before they are used.
-        2.  Pluggable validation module.
+        1.  Run type safety checks on a Candidate for:
+            -   SpaceValidatorRequest[T]
+            -   SpaceCarrier[T]
+            -   SpaceBlueprint[T]
 
     Attributes:
-        loader: SpaceToolkit
+        number_validator: NumberValidator
+        priming_validator: PrimingValidator
+        vector_validator: VectorValidationService
+        vector_node_validator: VectorNodeValidationService
 
     Provides:
-        -   def execute(candidate: Any, loader: SpaceToolkit,) -> ValidationResult[Blueprint[T]]:
+        -   def execute(item: Any) -> ValidationResult[ValidatorTrace[T]]
 
     Super Class:
     """
-
-    def __init__(self, loader: SpaceToolkit[T],):
-        super().__init__(toolkit=toolkit)
+    _number_validator: NumberValidator
+    _priming_validator: PrimingValidator
+    _vector_validator: VectorValidationService
+    _vector_node_validator: VectorNodeValidationService
+    
+    
+    def __init__(
+            self,
+            number_validator: Optional[NumberValidator] | None = None,
+            priming_validator: Optional[PrimingValidator] | None = None,
+            vector_validator: Optional[VectorValidationService] | None = None,
+            vector_node_validator: Optional[VectorNodeValidationService] | None = None,
+    ):
+        """
+        Args:
+            number_validator: Optional[NumberValidator]
+            priming_validator: Optional[PrimingValidator]
+            vector_validator: Optional[VectorValidationService]
+            vector_node_validator: Optional[VectorNodeValidationService]
+        """
+        self._number_validator = number_validator or NumberValidator()
+        self._priming_validator = priming_validator or PrimingValidator()
+        self._vector_validator = vector_validator or VectorValidationService()
+        self._vector_node_validator = vector_node_validator or VectorNodeValidationService()
         
     @property
-    def toolkit(self) -> SpaceToolkit[T]:
-        return cast(SpaceToolkit[T], super().toolkit)
+    def number_validator(self) -> NumberValidator:
+        return self._number_validator
+    
+    @property
+    def priming_validator(self) -> PrimingValidator:
+        return self._priming_validator
+    
+    @property
+    def vector_validator(self) -> VectorValidationService:
+        return self._vector_validator
+    
+    @property
+    def vector_node_validator(self) -> VectorNodeValidationService:
+        return self._vector_node_validator
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any, ) -> ValidationResult[T | SpaceBlueprint[T]]:
+    def execute(self, bootstrap: Any) -> ValidationResult[T]:
+        """
+        Extract a safe SpaceBlueprint from the candidate.
+        Args:
+            bootstrap: Any
+        Returns:
+            ValidationResult[T]
+        Raises:
+            SpaceValidatorException
+        """
         pass
-    
-    

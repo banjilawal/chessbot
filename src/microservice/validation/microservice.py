@@ -21,7 +21,9 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T")
 
-class ValidationService(Microservice[ValidationResult], ABC, Generic[T]):
+class ValidationService(
+    Microservice[ValidationResult], ABC, Generic[T]
+):
     """
     Role
         -   Service
@@ -35,13 +37,6 @@ class ValidationService(Microservice[ValidationResult], ABC, Generic[T]):
         blueprint_extractor: ConcreteExtractor[
 
     Provides:
-        -   def extract_concrete_item(
-                    request: ValidationRequest[T]
-            ) -> ValidationResult[T]
-            
-        -   def extract_blueprint(
-                    request: ValidationRequest[T]
-            ) -> ValidationResult[Blueprint[T]]
 
     Super Class:
         Microservice
@@ -70,13 +65,3 @@ class ValidationService(Microservice[ValidationResult], ABC, Generic[T]):
     @property
     def blueprint_extractor(self) -> BlueprintExtractor[Blueprint[T]]:
         return self._blueprint_extractor
-
-    @abstractmethod
-    @LoggingLevelRouter.monitor
-    def extract_concrete_item(self, request: ValidationRequest[T]) -> ValidationResult[T]:
-        pass
-    
-    @abstractmethod
-    @LoggingLevelRouter.monitor
-    def extract_blueprint(self, request: ValidationRequest[T]) -> ValidationResult[Blueprint[T]]:
-        pass

@@ -12,10 +12,10 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import AxisTerminus, Vector
-from space import Axis, AxialStepFunction, HorizontalAxisStepFunction
+from space import AxialSpace, HorizontalAxisStepFunction
 
 
-class HorizontalAxis(Axis):
+class HorizontalAxis(AxialSpace):
     """
     Role:
         - Data Holder
@@ -32,7 +32,7 @@ class HorizontalAxis(Axis):
     Provides:
 
     Super Class:
-        Axis
+        AxialSpace
     """
 
     def __init__(
