@@ -165,7 +165,7 @@ class OffsetTree(Computer[OffsetTreeRequest]):
         # --- Perform transaction and state management work. ---#
         for offset in offsets.to_list:
             # --- Compute the destination vector from the root. ---#
-            computation = self._compute.addition.execute(
+            Computation = self._compute.addition.execute(
                 request=VectorAdditionRequest(
                     u=u,
                     v=offset,

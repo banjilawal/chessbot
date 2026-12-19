@@ -56,7 +56,7 @@ class VectorAdditionDispatcher(VectorDispatcher[VectorAdditionRequest]):
 
         Action:
             1.  Send an exception chain in the ComputationResult if the worker fails.
-            2.  If the computation result is empy send a ComputationResult.empty otherwise, send
+            2.  If the Computation result is empy send a ComputationResult.empty otherwise, send
                 the success result.
         Args:
             request: VectorAdditionComputationRequest

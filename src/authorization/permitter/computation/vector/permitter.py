@@ -36,7 +36,7 @@ class VectorPermitter(ComputationPermitter[T], ABC, Generic[T]):
         -   def execute(candidate: Any) -> ComputationDecision
 
     Super Class:
-        Permitter
+        ComputationPermitter
     """
 
     def __init__(self, loader: ComputationAuthorizationLoader[T]):
@@ -50,12 +50,12 @@ class VectorPermitter(ComputationPermitter[T], ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ComputationDecision:
         """
-        Grant permission for a COMPUTATION activity.
+        Grant permission for a Computation activity.
         Args:
             candidate: Any
         Returns:
-           ComputationDecision
+           VectorDecision
         Raises:
-            ComputationPermitterException
+            VectorPermitterException
         """
         

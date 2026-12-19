@@ -50,7 +50,7 @@ class ComputationPermitter(Permitter[T], ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ComputationDecision:
         """
-        Grant permission for a COMPUTATION activity.
+        Grant permission for a Computation activity.
         Args:
             candidate: Any
         Returns:

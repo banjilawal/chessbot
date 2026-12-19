@@ -59,10 +59,10 @@ class BishopPattern(TraversalSignature[Bishop]):
         # Cast the validation product for additional processing.
         recurrence_tables = cast(BishopRecurrenceRegistries, validation.payload)
         
-        computation = self.signature_generator.execute(
+        Computation = self.signature_generator.execute(
             particle_stream=recurrence_tables
         )
-        # Handle the case that the computation does not produce a result.
+        # Handle the case that the Computation does not produce a result.
         if computation.is_failure:
             # Send the exception chain in the result.
             return ComputationResult.failure(

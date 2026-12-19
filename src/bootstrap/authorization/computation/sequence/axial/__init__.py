@@ -11,6 +11,7 @@ version: 0.0.2
 
 # Packages
 from .horizontal import *
+from .vertical import *
 
 # Modules
 from .loader import AxialSequenceAuthorizationLoader

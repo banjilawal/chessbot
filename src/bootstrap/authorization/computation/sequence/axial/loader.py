@@ -13,7 +13,9 @@ from abc import ABC
 from typing import Any, Generic, TypeVar
 
 from artifcat import AxialSequenceDecision
+from assurance import AxialSpaceValidator, SpaceValidator
 from bootstrap import SequenceAuthorizationLoader
+from request import AxialSequencePermissionRequest
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="AxialSequencePermissionRequest")
@@ -40,12 +42,15 @@ class AxialSequenceAuthorizationLoader(
         SequenceAuthorizationLoader
     """
     
-    def __init__(self):
+    def __init__(
+        self,
+        space_validator: AxialSpaceValidator
+    ):
         """
         Args:
+            space_validator: AxialSpaceValidator
         """
-        super().__init__()
-
+        super().__init__(space_validator=space_validator)
     
 
     @LoggingLevelRouter.monitor

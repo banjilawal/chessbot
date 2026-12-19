@@ -58,7 +58,7 @@ class VectorAdditionMicroservice(VectorMicroservice[VectorAdditionRequest]):
         Action:
             1.  Send an exception chain in the ComputationResult if the request is
                 not fulfilled.
-            2.  Otherwise, send the computation success result.
+            2.  Otherwise, send the Computation success result.
         Args:
             request: VectorAdditionRequest
         Result:

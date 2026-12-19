@@ -9,13 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import Any, Optional, cast
 
 from artifcat import HorizontalSequenceDecision
+from assurance import HorizontalAxisValidator
 from bootstrap import AxialSequenceAuthorizationLoader
-from domain import VectorNode
 from request import HorizontalSequencePermissionRequest, HorizontalSequenceRequest
-from space import HorizontalAxisStepFunction
+from space import HorizontalAxis
 from util import LoggingLevelRouter
 
 
@@ -34,20 +34,25 @@ class HorizontalSequenceAuthorizationLoader(
     Attributes:
         
     Provides:
-        -   def execute(candidate: Any) -> SequenceDecision
+        -   def execute(candidate: Any) -> HorizontalSequenceDecision
 
     Super Class:
         AxialSequenceAuthorizationLoader
     """
     
-    def __init__(self):
+    def __init__(
+        self,
+        space_validator: Optional[HorizontalAxisValidator] | None = None,
+    ):
         """
         Args:
-            vector_validator: Optional[VectorValidationService]
-            axis_projection_authorizer: Optional[AxisProjectionAuthorizationLoader]
-            quadrant_projection_authorizer: Optional[QuadrantProjectionAuthorizationLoader]        
+            space_validator: Optional[HorizontalAxisValidator]
         """
-        super().__init__()
+        super().__init__(space_validator=space_validator or HorizontalAxisValidator())
+        
+    @property
+    def space_validator(self) -> HorizontalAxisValidator:
+        return cast(HorizontalAxisValidator, super().space_validator)
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> HorizontalSequenceDecision:
@@ -140,14 +145,10 @@ class HorizontalSequenceAuthorizationLoader(
             "transaction_id": values[1],
         }
         
-        # --- PROCESS_THE_STEP_FUNCTION_ATTRIBUTE. ---#
-        function_validation = self.priming_validator.execute(
-            candidate=applicant.spacestep_function,
-            target_model=HorizontalAxisStepFunction,
-            null_exception=HorizontalSequencePermissionRequestNullException()
-        )
+        # --- PROCESS_SPACE_ATTRIBUTE. ---#
+        space_validation = self.space_validator.execute(candidate)
         # Handle the case that priming is not completed.
-        if function_validation.is_failure:
+        if space_validation.is_failure:
             # Send the exception chain in the denial.
             return HorizontalSequenceDecision.denial(
                 exception=HorizontalSequenceAuthorizationLoaderException(
@@ -155,52 +156,16 @@ class HorizontalSequenceAuthorizationLoader(
                     cls_name=self.__class__.__name__,
                     msg=HorizontalSequenceAuthorizationLoaderException.MSG,
                     err_code=HorizontalSequenceAuthorizationLoaderException.ERR_CODE,
-                    ex=function_validation.exception
+                    ex=space_validation.exception
                 )
             )
-        
-        # --- PROCESS_THE_ORIGIN_ATTRIBUTE. ---#
-        origin_validation = self._vector_node_validator.concrete_extractor.execute(
-            candidate=applicant.origin,
-        )
-        # Handle the case that applicant.origin is unsafe.
-        if origin_validation.is_failure:
-            # Send an exception chain in the denial.
-            return HorizontalSequenceDecision.denial(
-                exception=HorizontalSequenceAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=HorizontalSequenceAuthorizationLoaderException.MSG,
-                    err_code=HorizontalSequenceAuthorizationLoaderException.ERR_CODE,
-                    ex=origin_validation.exception,
-                )
-            )
+
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        origin = cast(VectorNode, origin_validation.payload)
-        step_function = cast(HorizontalAxisStepFunction, function_validation.payload)
-        
-        # Handle the case that the origin does not contain a Vector.
-        if origin.is_empty:
-            # Send an exception chain in the denial.
-            return HorizontalSequenceDecision.denial(
-                exception=HorizontalSequenceAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=HorizontalSequenceAuthorizationLoaderException.MSG,
-                    err_code=HorizontalSequenceAuthorizationLoaderException.ERR_CODE,
-                    ex=EmptyVectorNodeException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=EmptyVectorNodeException.MSG,
-                        err_code=EmptyVectorNodeException.ERR_CODE,
-                    )
-                )
-            )
+        space = cast(HorizontalAxis, space_validation.payload)
         
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = HorizontalSequenceRequest(
-            origin=origin,
-            step_function=step_function,
+            space=space,
             id=id_table["transaction_id"],
         )
         permission_request = HorizontalSequencePermissionRequest(

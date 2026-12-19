@@ -132,7 +132,7 @@ class Sequencer(Computer[SequenceRequest]):
         cursor = project_request.origin
 
         while cursor.content != terminus:
-            computation = step_function.execute(
+            Computation = step_function.execute(
                 request=ProjectionRequest(
                     origin=cursor,
                     id=IdFactory.next_id(class_name="Request")
