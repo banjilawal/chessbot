@@ -5,52 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/axial/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/axial/horizontal/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/axial/horizontal/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/axial/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/axial/vertical/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/axial/vertical/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/diagonal/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/diagonal/northeast/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/diagonal/northeast/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/diagonal/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/diagonal/vertical/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/diagonal/vertical/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/vertical/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/vertical/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/diagonal/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/diagonal/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/diagonal/northeast/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/diagonal/northeast/loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/diagonal/northwest/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/diagonal/northwest/loader.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/tree/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/tree/axial/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/tree/axial/permitter.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/tree/permitter.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/permitter.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/vector/permitter.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/horizontal/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/horizontal/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/axial/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/addition/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/addition/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/distance/euclidean/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/distance/euclidean/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/sequence/multiplication/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/sequence/multiplication/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/addition/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/addition/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/distance/euclidean/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/distance/euclidean/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microservice/computation/vector/product/microservice.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/microservice/computation/vector/product/microservice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/sequence/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/sequence/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/tree/offset/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/tree/offset/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/tree/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/tree/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/attack/signature/traversal/bishop/builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/attack/signature/traversal/bishop/builder.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/axis/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/axis/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/quadrant/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/projection/quadrant/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/sequence/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/addition/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/addition/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/distance/euclidean/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/distance/euclidean/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/multiplication/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/transaction/computation/vector/multiplication/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/err/authorization/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/err/authorization/computation/__init__.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,60 +58,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000045553710444" />
-      <entry key="S2" value="1.0461988259773076" />
-      <entry key="S5" value="1.2923160643346616" />
-      <entry key="S10" value="1.5415453120921605" />
-      <entry key="S30" value="2.0656478627114963" />
-      <entry key="S60" value="3.0936417107602736" />
-      <entry key="M2" value="5.0536012887644315" />
-      <entry key="M5" value="10.042370658140756" />
-      <entry key="M10" value="16.5309534004407" />
-      <entry key="M15" value="20.70379455107486" />
-      <entry key="M30" value="26.829707248752843" />
-      <entry key="H1" value="30.945763772828887" />
-      <entry key="H2" value="33.663331033678034" />
-      <entry key="H4" value="47.18981038912346" />
-      <entry key="D1" value="1541.0395747776838" />
-      <entry key="W1" value="21319.119219524742" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.000000388223117" />
+      <entry key="S60" value="1.0008435355710696" />
+      <entry key="M2" value="1.0875015974786924" />
+      <entry key="M5" value="3.8388058625672024" />
+      <entry key="M10" value="10.943584161672558" />
+      <entry key="M15" value="16.21744079072755" />
+      <entry key="M30" value="24.439015320793075" />
+      <entry key="H1" value="32.4362409480199" />
+      <entry key="H2" value="47.96244356668598" />
+      <entry key="H4" value="76.06575731629528" />
+      <entry key="D1" value="1409.8050395673986" />
+      <entry key="W1" value="20959.114445841595" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.908546822398318E-172" />
-      <entry key="S5" value="2.7340479536686316E-69" />
-      <entry key="S10" value="5.228815410108119E-35" />
-      <entry key="S30" value="3.797233635397748E-12" />
-      <entry key="S60" value="2.4338153818284585E-6" />
-      <entry key="M2" value="0.0030462118090060185" />
-      <entry key="M5" value="0.2958074241655624" />
-      <entry key="M10" value="1.4251803598819963" />
-      <entry key="M15" value="2.417758424789342" />
-      <entry key="M30" value="4.109966075582952" />
-      <entry key="H1" value="5.362542563677671" />
-      <entry key="H2" value="6.140015244353055" />
-      <entry key="H4" value="7.17912152288408" />
-      <entry key="D1" value="78.87162325298776" />
-      <entry key="W1" value="775.6581487329562" />
+      <entry key="S2" value="3.495066386862134E-115" />
+      <entry key="S5" value="2.4890407098819577E-46" />
+      <entry key="S10" value="2.229463198823863E-23" />
+      <entry key="S30" value="4.4680796034985904E-8" />
+      <entry key="S60" value="3.0357435374861106E-4" />
+      <entry key="M2" value="0.027506085514169703" />
+      <entry key="M5" value="0.49297781986435263" />
+      <entry key="M10" value="1.3755956841078623" />
+      <entry key="M15" value="1.9542114652093683" />
+      <entry key="M30" value="2.808515444987877" />
+      <entry key="H1" value="3.7885963223474994" />
+      <entry key="H2" value="6.091323066134182" />
+      <entry key="H4" value="9.881722572531153" />
+      <entry key="D1" value="78.05987178264893" />
+      <entry key="W1" value="770.2238127315203" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9659363289248456" />
-      <entry key="MS500" value="0.9930970068162788" />
-      <entry key="S2" value="1.0443555153666626" />
-      <entry key="S5" value="1.2913396286877912" />
-      <entry key="S10" value="1.540934035500046" />
-      <entry key="S30" value="2.0651483412112976" />
-      <entry key="S60" value="3.0924971676669095" />
-      <entry key="M2" value="5.05393781920322" />
-      <entry key="M5" value="10.331424696850394" />
-      <entry key="M10" value="17.94641284264649" />
-      <entry key="M15" value="23.111809395302863" />
-      <entry key="M30" value="30.932177139769927" />
-      <entry key="H1" value="36.303620966222105" />
-      <entry key="H2" value="39.8006836038559" />
-      <entry key="H4" value="54.36696777374518" />
-      <entry key="D1" value="1619.9013132696148" />
-      <entry key="W1" value="22094.76012360351" />
+      <entry key="MS100" value="0.8888426811665702" />
+      <entry key="MS500" value="0.9767085289622274" />
+      <entry key="S2" value="0.9941255712940557" />
+      <entry key="S5" value="0.9976460744242679" />
+      <entry key="S10" value="0.9988223437750419" />
+      <entry key="S30" value="0.9996077253168224" />
+      <entry key="S60" value="1.0009449229183136" />
+      <entry key="M2" value="1.1143392008795612" />
+      <entry key="M5" value="4.32333942498196" />
+      <entry key="M10" value="12.30414945821234" />
+      <entry key="M15" value="18.15622597013937" />
+      <entry key="M30" value="27.235594959718462" />
+      <entry key="H1" value="36.21718494601738" />
+      <entry key="H2" value="54.04892430906478" />
+      <entry key="H4" value="85.94419564475281" />
+      <entry key="D1" value="1487.8559121830751" />
+      <entry key="W1" value="21729.32130546794" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -185,7 +147,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "/home/griot/PycharmProjects/chessbot/src/authorization/permitter/computation/sequence",
+    "last_opened_file_path": "/home/griot/PycharmProjects/chessbot/src/bootstrap/authorization/computation/tree/offset",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -200,18 +162,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/offset" />
+      <recent name="$PROJECT_DIR$/src/authorization/permitter/computation" />
       <recent name="$PROJECT_DIR$/src/authorization/permitter/computation/sequence" />
       <recent name="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/axial" />
       <recent name="$PROJECT_DIR$/src/authorization/permitter/computation/sequence/axial/horizontal" />
-      <recent name="$PROJECT_DIR$/src/authorization/permitter/computation" />
-      <recent name="$PROJECT_DIR$/src/bootstrap/authorization/computation/sequence" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/authorization/permitter/computation/tree/axial" />
+      <recent name="$PROJECT_DIR$/src/authorization/permitter/computation/tree" />
       <recent name="$PROJECT_DIR$/src/assurance/validator" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation\tree" />
       <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\computation\sequence" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\err\null\request\transaction\computation\vector" />
-      <recent name="C:\Users\banji\PycharmProjects\chessbot\src\bootstrap\authorization\crud\search" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -1034,7 +996,7 @@
       <workItem from="1796913606436" duration="62780000" />
       <workItem from="1797015157772" duration="117341000" />
       <workItem from="1797276375672" duration="37055000" />
-      <workItem from="1797683449605" duration="2910000" />
+      <workItem from="1797683449605" duration="9451000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -3602,7 +3564,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/authorization/permitter/computation/__init__.py</url>
-          <line>13</line>
+          <line>14</line>
           <option name="timeStamp" value="863" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">

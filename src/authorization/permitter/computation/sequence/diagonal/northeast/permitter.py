@@ -89,7 +89,7 @@ class NortheastSequencePermitter(
                     ex=bootstrap.exception,
                 )
             )
-        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
+        # --- EXTRACT_THE_PERMISSION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         permission_request = cast(
             NortheastSequencePermissionRequest, 
             bootstrap.permission_request,

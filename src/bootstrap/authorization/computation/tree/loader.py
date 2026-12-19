@@ -14,7 +14,12 @@ from typing import Any, Optional, cast
 from artifcat import TreeDecision
 from bootstrap import ComputationAuthorizationLoader
 from domain import VectorNode
-from err import EmptyVectorNodeException, TreeAuthorizationLoaderException, TreeRequestNullException
+from err import (
+    EmptyVectorNodeException,
+    TreeAuthorizationLoaderException,
+    TreePermissionRequestNullException,
+    TreeRequestNullException,
+)
 from microservice import VectorNodeValidationService
 from request import TreePermissionRequest, TreeRequest
 from util import LoggingLevelRouter
