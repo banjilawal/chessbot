@@ -10,7 +10,7 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.ATTACK.ENDPOINT PACKAGE ===========#
 
 # Packages
-from .axis import *
-from .quadrant import *
+from .axial import *
+from .diagonal import *
 
 # Modules

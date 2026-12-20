@@ -12,10 +12,10 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import HorizontalSequenceDecision
-from assurance import HorizontalAxisValidator
+from assurance import HorizontalAxialValidator
 from bootstrap import AxialSequenceAuthorizationLoader
 from request import HorizontalSequencePermissionRequest, HorizontalSequenceRequest
-from space import HorizontalAxis
+from space import HorizontalAxial
 from util import LoggingLevelRouter
 
 
@@ -42,17 +42,17 @@ class HorizontalSequenceAuthorizationLoader(
     
     def __init__(
         self,
-        space_validator: Optional[HorizontalAxisValidator] | None = None,
+        space_validator: Optional[HorizontalAxialValidator] | None = None,
     ):
         """
         Args:
-            space_validator: Optional[HorizontalAxisValidator]
+            space_validator: Optional[HorizontalAxialValidator]
         """
-        super().__init__(space_validator=space_validator or HorizontalAxisValidator())
+        super().__init__(space_validator=space_validator or HorizontalAxialValidator())
         
     @property
-    def space_validator(self) -> HorizontalAxisValidator:
-        return cast(HorizontalAxisValidator, super().space_validator)
+    def space_validator(self) -> HorizontalAxialValidator:
+        return cast(HorizontalAxialValidator, super().space_validator)
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> HorizontalSequenceDecision:
@@ -65,9 +65,9 @@ class HorizontalSequenceAuthorizationLoader(
                     -   The candidate is null or the wrong type.
                     -   The bundled transaction_request is null or the wrong type.
                     -   Validating either
-                            -   quadrant_sequence_request.node
-                            -   quadrant_sequence_request.x_step
-                            -   quadrant_prjection_request.slope
+                            -   diagonal_sequence_request.node
+                            -   diagonal_sequence_request.x_step
+                            -   diagonal_prjection_request.slope
                         fails.
                     -   The node is empty.
             2.  Otherwise, send an approval.
@@ -161,7 +161,7 @@ class HorizontalSequenceAuthorizationLoader(
             )
 
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        space = cast(HorizontalAxis, space_validation.payload)
+        space = cast(HorizontalAxial, space_validation.payload)
         
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = HorizontalSequenceRequest(

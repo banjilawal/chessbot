@@ -1,15 +1,15 @@
-# src/transit/dispatcher/attack/space/quadrant/northeast/__init__.py
+# src/transit/dispatcher/attack/space/diagonal/northeast/__init__.py
 
 """
-Module: transit.dispatcher.attack.space.quadrant.northeast.__init__
+Module: transit.dispatcher.attack.space.diagonal.northeast.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRANSIT.DISPATCHER.ATTACK.SPACE.QUADRANT.NORTHEAST PACKAGE ===========#
+# =========== TRANSIT.DISPATCHER.ATTACK.SPACE.DIAGONAL.NORTHEAST PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .attack import NorthEastQuadrantAttack
+from .attack import NorthEastDiagonalAttack

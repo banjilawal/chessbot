@@ -1,7 +1,7 @@
-# src/space/linear/segment/axis/space.py
+# src/space/linear/segment/axial/space.py
 
 """
-Module: space.linear.segment.axis.space
+Module: space.linear.segment.axial.space
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,18 +15,18 @@ from transit.dispatcher.transaction.attack import VectorValidator
 from domain.model import Vector
 from domain.struct.register import VectorRegister
 from artifcat import AttackResult
-from domain.schema import AxisTerminus
+from domain.schema import AxialTerminus
 from util import LoggingLevelRouter
 
 
-class NorthAxisEndpointAttack:
+class NorthAxialEndpointAttack:
     """
     Role:
         - Attack
         - Integrity Management
 
     Responsibilities:
-        1.  Create a VectoRegister for an Axis endpoints.
+        1.  Create a VectoRegister for an Axial endpoints.
 
     Attributes:
         delta: Vector
@@ -56,11 +56,11 @@ class NorthAxisEndpointAttack:
         self._vector_validator = vector_validator
         self._delta = Vector(
             x=origin.x + 0,
-            y=origin.y + AxisTerminus.NORTH.vector.y,
+            y=origin.y + AxialTerminus.NORTH.vector.y,
         )
         self._destination = Vector(
             x=self._origin.x,
-            y=AxisTerminus.NORTH.vector.y
+            y=AxialTerminus.NORTH.vector.y
         )
         
     @property
@@ -74,7 +74,7 @@ class NorthAxisEndpointAttack:
     @LoggingLevelRouter.monitor
     def execute(self) -> AttackResult[VectorRegister]:
         """
-        Construct the endpoints for a NorthernAxis instance.
+        Construct the endpoints for a NorthernAxial instance.
 
         Action:
             1.  Send an exception chain in the AttackResult if the VectorValidator instance
@@ -84,7 +84,7 @@ class NorthAxisEndpointAttack:
         Returns:
             AttackResult[VectorRegister]
         Raises:
-             NorthernAxisEndPointAttackException
+             NorthernAxialEndPointAttackException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -93,11 +93,11 @@ class NorthAxisEndpointAttack:
         # Send the exception chain in the result.
         if validation.is_failure:
             return AttackResult.failure(
-                NorthAxisEndPointAttackException(
+                NorthAxialEndPointAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NorthAxisEndPointAttackException.MSG,
-                    err_code=NorthAxisEndPointAttackException.ERR_CODE,
+                    msg=NorthAxialEndPointAttackException.MSG,
+                    err_code=NorthAxialEndPointAttackException.ERR_CODE,
                     ex=validation.exception,
                 )
             )
@@ -116,7 +116,7 @@ class NorthAxisEndpointAttack:
     # @LoggingLevelRouter.monitor
     # def execute(self) -> AttackResult[VectorRegister]:
     #     """
-    #     Construct the endpoints for a NorthernAxis instance.
+    #     Construct the endpoints for a NorthernAxial instance.
     #
     #     Action:
     #         1.  Send an exception chain in the AttackResult if the VectorValidator instance
@@ -126,7 +126,7 @@ class NorthAxisEndpointAttack:
     #     Returns:
     #         AttackResult[VectorRegister]
     #     Raises:
-    #          NorthernAxisEndPointAttackException
+    #          NorthernAxialEndPointAttackException
     #     """
     #     method = f"{self.__class__.__name__}.execute"
     #
@@ -138,11 +138,11 @@ class NorthAxisEndpointAttack:
     #     # Handle the case that the request is not fulfilled.
     #     if result.is_failure:
     #         return AttackResult.failure(
-    #             NorthAxisEndPointAttackException(
+    #             NorthAxialEndPointAttackException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=NorthAxisEndPointAttackException.MSG,
-    #                 err_code=NorthAxisEndPointAttackException.ERR_CODE,
+    #                 msg=NorthAxialEndPointAttackException.MSG,
+    #                 err_code=NorthAxialEndPointAttackException.ERR_CODE,
     #                 ex=result.exception,
     #             )
     #         )

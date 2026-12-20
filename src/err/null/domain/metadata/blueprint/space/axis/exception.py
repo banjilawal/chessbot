@@ -1,7 +1,7 @@
-# src/err/null/domain/blueprint/space/axis/exception.py
+# src/err/null/domain/blueprint/space/axial/exception.py
 
 """
-Module: err.null.domain.blueprint.space.axis.exception
+Module: err.null.domain.blueprint.space.axial.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# AXIS_SPACE_BLUEPRINT_NULL_ERROR #======================#
-    "AxisBlueprintNullException",
+    # ======================# AXIAL_SPACE_BLUEPRINT_NULL_ERROR #======================#
+    "AxialBlueprintNullException",
 ]
-# ======================# AXIS_SPACE_BLUEPRINT_NULL_ERROR #======================#
-class AxisBlueprintNullException(SpaceBlueprintNullException):
+# ======================# AXIAL_SPACE_BLUEPRINT_NULL_ERROR #======================#
+class AxialBlueprintNullException(SpaceBlueprintNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required Axis.
+        1.  Indicating a required Axial.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class AxisBlueprintNullException(SpaceBlueprintNullException):
     Super Class:
         SpaceBlueprintNullException
     """
-    MSG = "AxisBlueprint cannot be null."
-    ERR_CODE = "AXIS_SPACE_BLUEPRINT_NULL_ERROR"
+    MSG = "AxialBlueprint cannot be null."
+    ERR_CODE = "AXIAL_SPACE_BLUEPRINT_NULL_ERROR"
     
     def __init__(
             self,

@@ -1,13 +1,13 @@
-# src/transit/dispatcher/attack/endpoint/axis/__init__.py
+# src/transit/dispatcher/attack/endpoint/axial/__init__.py
 
 """
-Module: transit.dispatcher.attack.endpoint.axis.__init__
+Module: transit.dispatcher.attack.endpoint.axial.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRANSIT.DISPATCHER.ATTACK.ENDPOINT.AXIS PACKAGE ===========#
+# =========== TRANSIT.DISPATCHER.ATTACK.ENDPOINT.AXIAL PACKAGE ===========#
 
 # Packages
 from .east import *

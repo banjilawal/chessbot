@@ -1,15 +1,15 @@
-# src/err/space/quadrant/northeast/__init__.py
+# src/err/space/diagonal/northeast/__init__.py
 
 """
-Module: err.space.quadrant.northeast.__init__
+Module: err.space.diagonal.northeast.__init__
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
 """
 
-# ============ ERR.SPACE.QUADRANT.NORTHEAST PACKAGE ===========#
+# ============ ERR.SPACE.DIAGONAL.NORTHEAST PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .exception import NortheastQuadrantException
+from .exception import NortheastDiagonalException

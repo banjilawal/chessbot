@@ -1,7 +1,7 @@
-# src/err/null/space/quadrant/northeast/exception.py
+# src/err/null/space/diagonal/northeast/exception.py
 
 """
-Module: err.null.space.quadrant is null.northeast.exception
+Module: err.null.space.diagonal is null.northeast.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantNullException
+from err import DiagonalNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHEAST_QUADRANT_NULL_ERROR #======================#
-    "NortheastQuadrantNullException",
+    # ======================# NORTHEAST_DIAGONAL_NULL_ERROR #======================#
+    "NortheastDiagonalNullException",
 ]
-# ======================# NORTHEAST_QUADRANT_NULL_ERROR #======================#
-class NortheastQuadrantNullException(QuadrantNullException):
+# ======================# NORTHEAST_DIAGONAL_NULL_ERROR #======================#
+class NortheastDiagonalNullException(DiagonalNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required NortheastQuadrant Is Null.
+        1.  Indicating a required NortheastDiagonal Is Null.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class NortheastQuadrantNullException(QuadrantNullException):
     Provides:
 
     Super Class:
-        QuadrantNullException
+        DiagonalNullException
     """
-    MSG = "NortheastQuadrant cannot be null."
-    ERR_CODE = "NORTHEAST_QUADRANT_NULL_ERROR"
+    MSG = "NortheastDiagonal cannot be null."
+    ERR_CODE = "NORTHEAST_DIAGONAL_NULL_ERROR"
     
     def __init__(
             self,

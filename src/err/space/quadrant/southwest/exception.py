@@ -1,7 +1,7 @@
-# src/err/space/quadrant/southwest/exception.py
+# src/err/space/diagonal/southwest/exception.py
 
 """
-Module: err.space.quadrant.southwest.exception
+Module: err.space.diagonal.southwest.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantException
+from err import DiagonalException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTHWEST_QUADRANT_ERROR #======================#
-    "SouthwestQuadrantException",
+    # ======================# SOUTHWEST_DIAGONAL_ERROR #======================#
+    "SouthwestDiagonalException",
 ]
-# ======================# SOUTHWEST_QUADRANT_ERROR #======================#
-class SouthwestQuadrantException(QuadrantException):
+# ======================# SOUTHWEST_DIAGONAL_ERROR #======================#
+class SouthwestDiagonalException(DiagonalException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a SouthwestQuadrant.
+        1.  Indicating an error occurred in a SouthwestDiagonal.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class SouthwestQuadrantException(QuadrantException):
     Provides:
 
     Super Class:
-        QuadrantException
+        DiagonalException
     """
-    MSG = "SouthwestQuadrant error."
-    ERR_CODE = "SOUTHWEST_QUADRANT_ERROR"
+    MSG = "SouthwestDiagonal error."
+    ERR_CODE = "SOUTHWEST_DIAGONAL_ERROR"
     
     def __init__(
             self,

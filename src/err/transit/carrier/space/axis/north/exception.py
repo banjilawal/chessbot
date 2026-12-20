@@ -1,7 +1,7 @@
-# src/err/domain/transit/carrier/space/axis/north/exception.py
+# src/err/domain/transit/carrier/space/axial/north/exception.py
 
 """
-Module: err.domain.transit.carrier.space.axisCarrier experienced an error.north.exception
+Module: err.domain.transit.carrier.space.axialCarrier experienced an error.north.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisCarrierException
+from err import AxialCarrierException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTH_AXIS_CARRIER_ERROR #======================#
-    "NorthAxisCarrierException",
+    # ======================# NORTH_AXIAL_CARRIER_ERROR #======================#
+    "NorthAxialCarrierException",
 ]
-# ======================# NORTH_AXIS_CARRIER_ERROR #======================#
-class NorthAxisCarrierException(AxisCarrierException):
+# ======================# NORTH_AXIAL_CARRIER_ERROR #======================#
+class NorthAxialCarrierException(AxialCarrierException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a NorthAxisCarrier experienced an error.
+        1.  Indicating a NorthAxialCarrier experienced an error.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class NorthAxisCarrierException(AxisCarrierException):
     Provides:
 
     Super Class:
-        AxisCarrierException
+        AxialCarrierException
     """
-    MSG = "NorthAxisCarrier error."
-    ERR_CODE = "NORTH_AXIS_CARRIER_ERROR"
+    MSG = "NorthAxialCarrier error."
+    ERR_CODE = "NORTH_AXIAL_CARRIER_ERROR"
     
     def __init__(
             self,

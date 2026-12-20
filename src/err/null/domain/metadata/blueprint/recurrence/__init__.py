@@ -10,9 +10,9 @@ version: 0.0.2
 # =========== ERR.NULL.DOMAIN.BLUEPRINT.RECURRENCE PACKAGE ===========#
 
 # Packages
-from .axis import *
+from .axial import *
 from .table import *
-from .quadrant import *
+from .diagonal import *
 
 # Modules
 from .exception import RecurrenceBlueprintNullException

@@ -12,10 +12,10 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import NorthwestSequenceDecision
-from assurance import NorthwestAxisValidator
+from assurance import NorthwestAxialValidator
 from bootstrap import DiagonalSequenceAuthorizationLoader
 from request import NorthwestSequencePermissionRequest, NorthwestSequenceRequest
-from space import NorthwestAxis
+from space import NorthwestAxial
 from util import LoggingLevelRouter
 
 
@@ -42,17 +42,17 @@ class NorthwestSequenceAuthorizationLoader(
     
     def __init__(
         self,
-        space_validator: Optional[NorthwestAxisValidator] | None = None,
+        space_validator: Optional[NorthwestAxialValidator] | None = None,
     ):
         """
         Args:
-            space_validator: Optional[NorthwestAxisValidator]
+            space_validator: Optional[NorthwestAxialValidator]
         """
-        super().__init__(space_validator=space_validator or NorthwestAxisValidator())
+        super().__init__(space_validator=space_validator or NorthwestAxialValidator())
         
     @property
-    def space_validator(self) -> NorthwestAxisValidator:
-        return cast(NorthwestAxisValidator, super().space_validator)
+    def space_validator(self) -> NorthwestAxialValidator:
+        return cast(NorthwestAxialValidator, super().space_validator)
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> NorthwestSequenceDecision:
@@ -65,9 +65,9 @@ class NorthwestSequenceAuthorizationLoader(
                     -   The candidate is null or the wrong type.
                     -   The bundled transaction_request is null or the wrong type.
                     -   Validating either
-                            -   quadrant_sequence_request.node
-                            -   quadrant_sequence_request.x_step
-                            -   quadrant_prjection_request.slope
+                            -   diagonal_sequence_request.node
+                            -   diagonal_sequence_request.x_step
+                            -   diagonal_prjection_request.slope
                         fails.
                     -   The node is empty.
             2.  Otherwise, send an approval.
@@ -161,7 +161,7 @@ class NorthwestSequenceAuthorizationLoader(
             )
 
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        space = cast(NorthwestAxis, space_validation.payload)
+        space = cast(NorthwestAxial, space_validation.payload)
         
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = NorthwestSequenceRequest(

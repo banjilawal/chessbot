@@ -1,7 +1,7 @@
-# src/fabrication/builder/space/quadrant/northwesteast/fabrication/builder.py
+# src/fabrication/builder/space/diagonal/northwesteast/fabrication/builder.py
 
 """
-Module: fabrication.builder.space.quadrant.northwest.builder
+Module: fabrication.builder.space.diagonal.northwest.builder
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,43 +9,43 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain.blueprint import NorthwestQuadrantBlueprint
+from domain.blueprint import NorthwestDiagonalBlueprint
 
 from artifcat import BuildResult
-from fabrication.builder import QuadrantBuilder
-from assurance.validator import NorthwestQuadrant
+from fabrication.builder import DiagonalBuilder
+from assurance.validator import NorthwestDiagonal
 from util import  LoggingLevelRouter
   
   
-class NorthwestQuadrantBuilder(QuadrantBuilder[NorthwestQuadrant]):
+class NorthwestDiagonalBuilder(DiagonalBuilder[NorthwestDiagonal]):
     """
     Role
         - Builder
 
     Responsibilities:
-        1.  Create a NorthwestQuadrant instance from the safe blueprint.
+        1.  Create a NorthwestDiagonal instance from the safe blueprint.
 
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: NorthwestQuadrantBlueprint,) -> BuildResult[NorthwestQuadrant]
+        -   def execute(self, blueprint: NorthwestDiagonalBlueprint,) -> BuildResult[NorthwestDiagonal]
 
     Super Class:
-        QuadrantBuilder
+        DiagonalBuilder
     """
     
     @LoggingLevelRouter.monitor
-    def execute(self, blueprint: NorthwestQuadrantBlueprint,) -> BuildResult[NorthwestQuadrant]:
+    def execute(self, blueprint: NorthwestDiagonalBlueprint,) -> BuildResult[NorthwestDiagonal]:
         """
         Assemble a Northwest from the Blueprint's contents.
 
         Args:
-            blueprint: NorthwestQuadrantBlueprint
+            blueprint: NorthwestDiagonalBlueprint
         Returns:
-            BuildResult[NorthwestQuadrant]
+            BuildResult[NorthwestDiagonal]
         Raises:
         """
         method = f"{self.__class__.__name__}.execute"
-        return BuildResult.success(NorthwestQuadrant(origin=blueprint.origin))
+        return BuildResult.success(NorthwestDiagonal(origin=blueprint.origin))
         
         

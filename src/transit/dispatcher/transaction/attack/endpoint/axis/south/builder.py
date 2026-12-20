@@ -1,7 +1,7 @@
-# src/space/linear/segment/axis/space.py
+# src/space/linear/segment/axial/space.py
 
 """
-Module: space.linear.segment.axis.space
+Module: space.linear.segment.axial.space
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,22 +12,22 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from transit.dispatcher.transaction.attack import VectorValidator
-from err import SouthAxisEndPointAttackException
+from err import SouthAxialEndPointAttackException
 from domain.model import Vector
 from domain.struct.register import VectorRegister
 from artifcat import AttackResult
-from domain.schema.destination.axis import AxisDestination
+from domain.schema.destination.axial import AxialDestination
 from util import LoggingLevelRouter
 
 
-class SouthAxisEndpointAttack:
+class SouthAxialEndpointAttack:
     """
     Role:
         - Attack
         - Integrity Management
 
     Responsibilities:
-        1.  Create a VectoRegister for an Axis endpoints.
+        1.  Create a VectoRegister for an Axial endpoints.
 
     Attributes:
         delta: Vector
@@ -57,12 +57,12 @@ class SouthAxisEndpointAttack:
         self._origin = origin
         self._vector_validator = vector_validator
         self._delta = Vector(
-            x=origin.x + AxisDestination.SOUTH.origin.x,
-            y=origin.y + AxisDestination.SOUTH.origin.y,
+            x=origin.x + AxialDestination.SOUTH.origin.x,
+            y=origin.y + AxialDestination.SOUTH.origin.y,
         )
         self._destination = Vector(
             x=self._origin.x,
-            y=AxisDestination.SOUTH.origin.y
+            y=AxialDestination.SOUTH.origin.y
         )
         
     @property
@@ -80,7 +80,7 @@ class SouthAxisEndpointAttack:
     @LoggingLevelRouter.monitor
     def execute(self) -> AttackResult[VectorRegister]:
         """
-        Construct the endpoints for a SouthernAxis instance.
+        Construct the endpoints for a SouthernAxial instance.
 
         Action:
             1.  Send an exception chain in the AttackResult if the VectorValidator instance
@@ -90,7 +90,7 @@ class SouthAxisEndpointAttack:
         Returns:
             AttackResult[VectorRegister]
         Raises:
-             SouthernAxisEndPointAttackException
+             SouthernAxialEndPointAttackException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -99,11 +99,11 @@ class SouthAxisEndpointAttack:
         # Send the exception chain in the result.
         if validation.is_failure:
             return AttackResult.failure(
-                SouthAxisEndPointAttackException(
+                SouthAxialEndPointAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SouthAxisEndPointAttackException.MSG,
-                    err_code=SouthAxisEndPointAttackException.ERR_CODE,
+                    msg=SouthAxialEndPointAttackException.MSG,
+                    err_code=SouthAxialEndPointAttackException.ERR_CODE,
                     ex=validation.exception,
                 )
             )
@@ -118,7 +118,7 @@ class SouthAxisEndpointAttack:
     # @LoggingLevelRouter.monitor
     # def execute(self) -> AttackResult[VectorRegister]:
     #     """
-    #     Construct the endpoints for a SouthernAxis instance.
+    #     Construct the endpoints for a SouthernAxial instance.
     #
     #     Action:
     #         1.  Send an exception chain in the AttackResult if the VectorValidator instance
@@ -128,7 +128,7 @@ class SouthAxisEndpointAttack:
     #     Returns:
     #         AttackResult[VectorRegister]
     #     Raises:
-    #          SouthernAxisEndPointAttackException
+    #          SouthernAxialEndPointAttackException
     #     """
     #     method = f"{self.__class__.__name__}.execute"
     #
@@ -140,11 +140,11 @@ class SouthAxisEndpointAttack:
     #     # Handle the case that the request is not fulfilled.
     #     if result.is_failure:
     #         return AttackResult.failure(
-    #             SouthAxisEndPointAttackException(
+    #             SouthAxialEndPointAttackException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=SouthAxisEndPointAttackException.MSG,
-    #                 err_code=SouthAxisEndPointAttackException.ERR_CODE,
+    #                 msg=SouthAxialEndPointAttackException.MSG,
+    #                 err_code=SouthAxialEndPointAttackException.ERR_CODE,
     #                 ex=result.exception,
     #             )
     #         )

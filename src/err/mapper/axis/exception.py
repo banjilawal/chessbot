@@ -1,7 +1,7 @@
-# src/err/mapping/axis/exception.py
+# src/err/mapping/axial/exception.py
 
 """
-Module: err.mapping.axis.exception
+Module: err.mapping.axial.exception
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,19 +16,19 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# AXIS_MAPPING_FUNCTION_FAILURE #======================#
-    "AxisMappingFunctionException"
+    # ======================# AXIAL_MAPPING_FUNCTION_FAILURE #======================#
+    "AxialMappingFunctionException"
 ]
 
 
-# ======================# AXIS_MAPPING_FUNCTION_FAILURE #======================#
-class AxisMappingFunctionException(MappingFunctionException):
+# ======================# AXIAL_MAPPING_FUNCTION_FAILURE #======================#
+class AxialMappingFunctionException(MappingFunctionException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an AxisMappingFunction did not complete its task.
+        1.  Indicating an AxialMappingFunction did not complete its task.
 
     Attributes:
         msg: str
@@ -45,8 +45,8 @@ class AxisMappingFunctionException(MappingFunctionException):
     Super Class:
         MappingFunctionException
     """
-    MSG = "AxisMappingFunction failure."
-    ERR_CODE = "AXIS_MAPPING_FUNCTION_FAILURE"
+    MSG = "AxialMappingFunction failure."
+    ERR_CODE = "AXIAL_MAPPING_FUNCTION_FAILURE"
     
     def __init__(
             self,

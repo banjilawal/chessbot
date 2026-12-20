@@ -24,10 +24,10 @@ class DiagonalPlaneFactors:
 
     Responsibilities:
     1.  Derive the factors for computing the ray projections from an origin to its 
-            * Northeast (Quadrant 0)
-            * Northwest (Quadrant 1)
-            * Southwest (Quadrant 2)
-            * Southeast (Quadrant 3)
+            * Northeast (Diagonal 0)
+            * Northwest (Diagonal 1)
+            * Southwest (Diagonal 2)
+            * Southeast (Diagonal 3)
 
     Super Class:
     None

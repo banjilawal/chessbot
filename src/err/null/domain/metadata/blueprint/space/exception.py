@@ -1,4 +1,4 @@
-# src/err/null/domain/blueprint/space/quadrant/exception.py
+# src/err/null/domain/blueprint/space/diagonal/exception.py
 
 """
 Module: err.null.domain.blueprint.space.exception

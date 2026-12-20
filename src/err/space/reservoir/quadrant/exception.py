@@ -1,7 +1,7 @@
-# src/err/space/reservoir/quadrant/exception.py
+# src/err/space/reservoir/diagonal/exception.py
 
 """
-Module: err.space.reservoir.quadrant.exception
+Module: err.space.reservoir.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -17,16 +17,16 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# SPACE_RESERVOIR_ERROR #======================#
-    "QuadrantReservoirException",
+    "DiagonalReservoirException",
 ]
 # ======================# SPACE_RESERVOIR_ERROR #======================#
-class QuadrantReservoirException(SpaceReservoirException):
+class DiagonalReservoirException(SpaceReservoirException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in an QuadrantReservoir instance.
+        1.  Indicating an error occurred in an DiagonalReservoir instance.
 
     Attributes:
         msg: str
@@ -43,7 +43,7 @@ class QuadrantReservoirException(SpaceReservoirException):
     Super Class:
         SpaceReservoirException
     """
-    MSG = "QuadrantReservoir error."
+    MSG = "DiagonalReservoir error."
     ERR_CODE = "SPACE_RESERVOIR_ERROR"
     
     def __init__(

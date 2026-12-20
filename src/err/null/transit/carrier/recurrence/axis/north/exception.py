@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/recurrence/quadrant/north/exception.py
+# src/err/null/transit/carrier/recurrence/diagonal/north/exception.py
 
 """
-Module: err.null.transit.carrier.recurrence.quadrant.north.exception
+Module: err.null.transit.carrier.recurrence.diagonal.north.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceCarrierNullException
+from err import DiagonalRecurrenceCarrierNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTH_QUADRANT_RECURRENCE_CARRIER_NULL_ERROR #======================#
-    "NorthQuadrantRecurrenceCarrierNullException",
+    # ======================# NORTH_DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR #======================#
+    "NorthDiagonalRecurrenceCarrierNullException",
 ]
 
-# ======================# NORTH_QUADRANT_RECURRENCE_CARRIER_NULL_ERROR #======================#
-class NorthQuadrantRecurrenceCarrierNullException(QuadrantRecurrenceCarrierNullException):
+# ======================# NORTH_DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR #======================#
+class NorthDiagonalRecurrenceCarrierNullException(DiagonalRecurrenceCarrierNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required NorthQuadrantRecurrenceCarrier is null.
+        1.  Indicating a required NorthDiagonalRecurrenceCarrier is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class NorthQuadrantRecurrenceCarrierNullException(QuadrantRecurrenceCarrierNullE
     Provides:
 
     Super Class:
-        QuadrantRecurrenceCarrierNullException
+        DiagonalRecurrenceCarrierNullException
     """
-    MSG = "NorthQuadrantRecurrenceCarrier cannot be null."
-    ERR_CODE = "NORTH_QUADRANT_RECURRENCE_CARRIER_NULL_ERROR"
+    MSG = "NorthDiagonalRecurrenceCarrier cannot be null."
+    ERR_CODE = "NORTH_DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR"
     
     def __init__(
             self,

@@ -1,15 +1,15 @@
-# src/err/recurrence/table/quadrant/__init__.py
+# src/err/recurrence/table/diagonal/__init__.py
 
 """
-Module: err.recurrence.table.quadrant.__init__
+Module: err.recurrence.table.diagonal.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== ERR.RECURRENCE.TABLE.QUADRANT PACKAGE ===========#
+# =========== ERR.RECURRENCE.TABLE.DIAGONAL PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .exception import QuadrantRecurrenceTableException
+from .exception import DiagonalRecurrenceTableException

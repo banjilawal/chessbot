@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/space/axis/east/exception.py
+# src/err/null/transit/carrier/space/axial/east/exception.py
 
 """
-Module: err.null.transit.carrier.space.Axis is null.east.exception
+Module: err.null.transit.carrier.space.Axial is null.east.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisCarrierNullException
+from err import AxialCarrierNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# EAST_AXIS_CARRIER_NULL_ERROR #======================#
-    "EastAxisCarrierNullException",
+    # ======================# EAST_AXIAL_CARRIER_NULL_ERROR #======================#
+    "EastAxialCarrierNullException",
 ]
-# ======================# EAST_AXIS_CARRIER_NULL_ERROR #======================#
-class EastAxisCarrierNullException(AxisCarrierNullException):
+# ======================# EAST_AXIAL_CARRIER_NULL_ERROR #======================#
+class EastAxialCarrierNullException(AxialCarrierNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required EastAxis is null.
+        1.  Indicating a required EastAxial is null.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class EastAxisCarrierNullException(AxisCarrierNullException):
     Provides:
 
     Super Class:
-        AxisCarrierNullException
+        AxialCarrierNullException
     """
-    MSG = "EastAxisCarrier cannot be null."
-    ERR_CODE = "EAST_AXIS_CARRIER_NULL_ERROR"
+    MSG = "EastAxialCarrier cannot be null."
+    ERR_CODE = "EAST_AXIAL_CARRIER_NULL_ERROR"
     
     def __init__(
             self,

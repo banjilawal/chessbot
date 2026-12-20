@@ -1,7 +1,7 @@
-# src/err/space/axis/exception.py
+# src/err/space/axial/exception.py
 
 """
-Module: err.space.axis.exception
+Module: err.space.axial.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# AXIS_SPACE_ERROR #======================#
-    "AxisException",
+    # ======================# AXIAL_SPACE_ERROR #======================#
+    "AxialException",
 ]
-# ======================# AXIS_SPACE_ERROR #======================#
-class AxisException(SpaceException):
+# ======================# AXIAL_SPACE_ERROR #======================#
+class AxialException(SpaceException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a Axis instance.
+        1.  Indicating an error occurred in a Axial instance.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class AxisException(SpaceException):
     Super Class:
         SpaceException
     """
-    MSG = "Axis error."
-    ERR_CODE = "AXIS_SPACE_ERROR"
+    MSG = "Axial error."
+    ERR_CODE = "AXIAL_SPACE_ERROR"
     
     def __init__(
             self,

@@ -1,7 +1,7 @@
-# src/err/space/quadrant/northwest/exception.py
+# src/err/space/diagonal/northwest/exception.py
 
 """
-Module: err.space.quadrant.northwest.exception
+Module: err.space.diagonal.northwest.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantException
+from err import DiagonalException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHWEST_QUADRANT_ERROR #======================#
-    "NorthwestQuadrantException",
+    # ======================# NORTHWEST_DIAGONAL_ERROR #======================#
+    "NorthwestDiagonalException",
 ]
-# ======================# NORTHWEST_QUADRANT_ERROR #======================#
-class NorthwestQuadrantException(QuadrantException):
+# ======================# NORTHWEST_DIAGONAL_ERROR #======================#
+class NorthwestDiagonalException(DiagonalException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a NorthwestQuadrant.
+        1.  Indicating an error occurred in a NorthwestDiagonal.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class NorthwestQuadrantException(QuadrantException):
     Provides:
 
     Super Class:
-        QuadrantException
+        DiagonalException
     """
-    MSG = "NorthwestQuadrant error."
-    ERR_CODE = "NORTHWEST_QUADRANT_ERROR"
+    MSG = "NorthwestDiagonal error."
+    ERR_CODE = "NORTHWEST_DIAGONAL_ERROR"
     
     def __init__(
             self,

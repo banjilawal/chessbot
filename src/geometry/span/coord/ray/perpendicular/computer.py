@@ -32,7 +32,7 @@ class PerpendicularRayComputer:
                 *   Given a range of ith-points where i = [0 < i < N] and for some c
                         p_i = p(x_c, y_(i-1) + 1) = p(x_i, y_i)
                 *   These are points north and south of  p_c
-    4.  we can get the span by iterating over the quadrants with the in the range [0, BOARD_DIMENSION - 1]
+    4.  we can get the span by iterating over the diagonals with the in the range [0, BOARD_DIMENSION - 1]
 
     Responsibilities:
     1.  Computer the spanning subset in the horizontal and vertical plane with no duplicates.

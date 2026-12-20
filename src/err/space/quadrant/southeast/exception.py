@@ -1,7 +1,7 @@
-# src/err/space/quadrant/southeast/exception.py
+# src/err/space/diagonal/southeast/exception.py
 
 """
-Module: err.space.quadrant.southeast.exception
+Module: err.space.diagonal.southeast.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantException
+from err import DiagonalException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTHEAST_QUADRANT_ERROR #======================#
-    "SoutheastQuadrantException",
+    # ======================# SOUTHEAST_DIAGONAL_ERROR #======================#
+    "SoutheastDiagonalException",
 ]
-# ======================# SOUTHEAST_QUADRANT_ERROR #======================#
-class SoutheastQuadrantException(QuadrantException):
+# ======================# SOUTHEAST_DIAGONAL_ERROR #======================#
+class SoutheastDiagonalException(DiagonalException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a SoutheastQuadrant.
+        1.  Indicating an error occurred in a SoutheastDiagonal.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class SoutheastQuadrantException(QuadrantException):
     Provides:
 
     Super Class:
-        QuadrantException
+        DiagonalException
     """
-    MSG = "SoutheastQuadrant error."
-    ERR_CODE = "SOUTHEAST_QUADRANT_ERROR"
+    MSG = "SoutheastDiagonal error."
+    ERR_CODE = "SOUTHEAST_DIAGONAL_ERROR"
     
     def __init__(
             self,

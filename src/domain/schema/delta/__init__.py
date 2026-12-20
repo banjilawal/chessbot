@@ -12,5 +12,5 @@ version: 0.0.2
 # Packages
 
 # Modules
-from .schema import AxisDelta
+from .schema import AxialDelta
 

@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/space/quadrant/northwest/exception.py
+# src/err/null/transit/carrier/space/diagonal/northwest/exception.py
 
 """
-Module: err.null.transit.carrier.space.Quadrant is null.northwest.exception
+Module: err.null.transit.carrier.space.Diagonal is null.northwest.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantCarrierNullException
+from err import DiagonalCarrierNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHWEST_QUADRANT_CARRIER_NULL_ERROR #======================#
-    "NorthwestQuadrantCarrierNullException",
+    # ======================# NORTHWEST_DIAGONAL_CARRIER_NULL_ERROR #======================#
+    "NorthwestDiagonalCarrierNullException",
 ]
-# ======================# NORTHWEST_QUADRANT_CARRIER_NULL_ERROR #======================#
-class NorthwestQuadrantCarrierNullException(QuadrantCarrierNullException):
+# ======================# NORTHWEST_DIAGONAL_CARRIER_NULL_ERROR #======================#
+class NorthwestDiagonalCarrierNullException(DiagonalCarrierNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required NorthwestQuadrant is null.
+        1.  Indicating a required NorthwestDiagonal is null.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class NorthwestQuadrantCarrierNullException(QuadrantCarrierNullException):
     Provides:
 
     Super Class:
-        QuadrantCarrierNullException
+        DiagonalCarrierNullException
     """
-    MSG = "NorthwestQuadrantCarrier cannot be null."
-    ERR_CODE = "NORTHWEST_QUADRANT_CARRIER_NULL_ERROR"
+    MSG = "NorthwestDiagonalCarrier cannot be null."
+    ERR_CODE = "NORTHWEST_DIAGONAL_CARRIER_NULL_ERROR"
     
     def __init__(
             self,

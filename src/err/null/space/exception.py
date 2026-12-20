@@ -1,4 +1,4 @@
-# src/err/null/space/quadrant/exception.py
+# src/err/null/space/diagonal/exception.py
 
 """
 Module: err.null.space.exception

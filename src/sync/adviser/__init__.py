@@ -1,4 +1,4 @@
-# src/sync//adviser/__init__.py
+# src/sync/adviser/__init__.py
 
 """
 Module: sync..adviser.__init__

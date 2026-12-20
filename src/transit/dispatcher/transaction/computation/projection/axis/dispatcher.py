@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/projection/axis/dispatcher.py
+# src/transit/dispatcher/computation/projection/axial/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.projection.axis.dispatcher
+Module: transit.dispatcher.computation.projection.axial.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -13,14 +13,14 @@ from typing import Optional, cast
 
 from artifcat import ComputationResult
 from domain import VectorNode
-from operation import AxisProjector
-from request import AxisProjectionRequest
+from operation import AxialProjector
+from request import AxialProjectionRequest
 from transit import ProjectionDispatcher
 from util import LoggingLevelRouter
 
 
 
-class AxisProjectionDispatcher(ProjectionDispatcher[AxisProjectionRequest]):
+class AxialProjectionDispatcher(ProjectionDispatcher[AxialProjectionRequest]):
     """
     Role
         -   Performance Management
@@ -29,41 +29,41 @@ class AxisProjectionDispatcher(ProjectionDispatcher[AxisProjectionRequest]):
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: AxisProjector
+        worker: AxialProjector
     Provides:
-        -   def  execute(self, request: AxisProjectionRequest) -> ComputationResult
+        -   def  execute(self, request: AxialProjectionRequest) -> ComputationResult
 
     Super Class:
         ProjectionDispatcher
     """
     
-    def __init__(self, worker: Optional[AxisProjector] | None = None):
+    def __init__(self, worker: Optional[AxialProjector] | None = None):
         """
         Args:
-            worker: Optional[AxisProjector]
+            worker: Optional[AxialProjector]
         """
-        super().__init__(worker=worker or AxisProjector())
+        super().__init__(worker=worker or AxialProjector())
         
     @property
-    def worker(self) -> AxisProjector:
-        return cast(AxisProjector, super().worker)
+    def worker(self) -> AxialProjector:
+        return cast(AxialProjector, super().worker)
     
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: AxisProjectionRequest) -> ComputationResult:
+    def execute(self, request: AxialProjectionRequest) -> ComputationResult:
         """
-        Send AxisProjectionComputationRequest to a worker.
+        Send AxialProjectionComputationRequest to a worker.
 
         Action:
             1.  Send an exception chain in the ComputationResult if the worker fails.
             2.  If the Computation result is empy send a ComputationResult.empty otherwise, send
                 the success result.
         Args:
-            request: AxisProjectionComputationRequest
+            request: AxialProjectionComputationRequest
         Result:
-            ComputationResult[List[AxisProjection]]
+            ComputationResult[List[AxialProjection]]
         Raises:
-            AxisProjectionDispatcherException
+            AxialProjectionDispatcherException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -74,11 +74,11 @@ class AxisProjectionDispatcher(ProjectionDispatcher[AxisProjectionRequest]):
         if result.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                AxisProjectionDispatcherException(
+                AxialProjectionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=AxisProjectionDispatcherException.MSG,
-                    err_code=AxisProjectionDispatcherException.ERR_CODE,
+                    msg=AxialProjectionDispatcherException.MSG,
+                    err_code=AxialProjectionDispatcherException.ERR_CODE,
                     ex=result.exception
                 )
             )

@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/recurrence/quadrant/northwest/exception.py
+# src/err/null/transit/carrier/recurrence/diagonal/northwest/exception.py
 
 """
-Module: err.null.transit.carrier.recurrence.quadrant.northwest.exception
+Module: err.null.transit.carrier.recurrence.diagonal.northwest.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceCarrierNullException
+from err import DiagonalRecurrenceCarrierNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHWEST_QUADRANT_RECURRENCE_CARRIER_NULL_ERROR #======================#
-    "NorthwestQuadrantRecurrenceCarrierNullException",
+    # ======================# NORTHWEST_DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR #======================#
+    "NorthwestDiagonalRecurrenceCarrierNullException",
 ]
 
-# ======================# NORTHWEST_QUADRANT_RECURRENCE_CARRIER_NULL_ERROR #======================#
-class NorthwestQuadrantRecurrenceCarrierNullException(QuadrantRecurrenceCarrierNullException):
+# ======================# NORTHWEST_DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR #======================#
+class NorthwestDiagonalRecurrenceCarrierNullException(DiagonalRecurrenceCarrierNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required NorthwestQuadrantRecurrenceCarrier is null.
+        1.  Indicating a required NorthwestDiagonalRecurrenceCarrier is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class NorthwestQuadrantRecurrenceCarrierNullException(QuadrantRecurrenceCarrierN
     Provides:
 
     Super Class:
-        QuadrantRecurrenceCarrierNullException
+        DiagonalRecurrenceCarrierNullException
     """
-    MSG = "NorthwestQuadrantRecurrenceCarrier cannot be null."
-    ERR_CODE = "NORTHWEST_QUADRANT_RECURRENCE_CARRIER_NULL_ERROR"
+    MSG = "NorthwestDiagonalRecurrenceCarrier cannot be null."
+    ERR_CODE = "NORTHWEST_DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR"
     
     def __init__(
             self,

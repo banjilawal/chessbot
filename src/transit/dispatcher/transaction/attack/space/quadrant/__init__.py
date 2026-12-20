@@ -1,13 +1,13 @@
-# src/transit/dispatcher/attack/space/quadrant/__init__.py
+# src/transit/dispatcher/attack/space/diagonal/__init__.py
 
 """
-Module: transit.dispatcher.attack.space.quadrant.__init__
+Module: transit.dispatcher.attack.space.diagonal.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRANSIT.DISPATCHER.ATTACK.SPACE.QUADRANT PACKAGE ===========#
+# =========== TRANSIT.DISPATCHER.ATTACK.SPACE.DIAGONAL PACKAGE ===========#
 
 # Packages
 from .northeast import *
@@ -16,4 +16,4 @@ from .southeast import *
 from .southwest import *
 
 # Modules
-from .attack import QuadrantAttack
+from .attack import DiagonalAttack

@@ -1,7 +1,7 @@
-# src/space/quadrant/northeast/space.py
+# src/space/diagonal/northeast/space.py
 
 """
-Module: space.quadrant.northeast.space
+Module: space.diagonal.northeast.space
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from domain import QuadrantTerminus, Vector
+from domain import DiagonalTerminus, Vector
 from space import NortheastDiagonalStepFunction, DiagonalSpace
 
 
@@ -21,18 +21,18 @@ class NortheastDiagonal(DiagonalSpace):
         - Data Holder
 
     Responsibilities:
-        1.  Quadrant bounded between U(x_i, y_i) <= V(num_columns - 1 , 0).
+        1.  Diagonal bounded between U(x_i, y_i) <= V(num_columns - 1 , 0).
 
     Attributes:
         origin: Vector
-        endpoint_a: Vector = QuadrantTerminus.NORTHEAST.vector,
-        endpoint_b: Vector = QuadrantTerminus.SOUTHWEST.vector
+        endpoint_a: Vector = DiagonalTerminus.NORTHEAST.vector,
+        endpoint_b: Vector = DiagonalTerminus.SOUTHWEST.vector
         step_function: NortheastDiagonalStepFunction
         
     Provides:
 
     Super Class:
-        Quadrant
+        Diagonal
     """
     
     def __init__(
@@ -47,8 +47,8 @@ class NortheastDiagonal(DiagonalSpace):
         """
         super().__init__(
             origin=origin,
-            endpoint_a=QuadrantTerminus.NORTHEAST.vector,
-            endpoint_b=QuadrantTerminus.SOUTHWEST.vector,
+            endpoint_a=DiagonalTerminus.NORTHEAST.vector,
+            endpoint_b=DiagonalTerminus.SOUTHWEST.vector,
             step_function=step_function or NortheastDiagonalStepFunction()
         )
         

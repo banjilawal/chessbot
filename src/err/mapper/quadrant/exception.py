@@ -1,7 +1,7 @@
-# src/err/mapping/quadrant/exception.py
+# src/err/mapping/diagonal/exception.py
 
 """
-Module: err.mapping.quadrant.exception
+Module: err.mapping.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,19 +16,19 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_MAPPING_FUNCTION_FAILURE #======================#
-    "QuadrantMappingFunctionException"
+    # ======================# DIAGONAL_MAPPING_FUNCTION_FAILURE #======================#
+    "DiagonalMappingFunctionException"
 ]
 
 
-# ======================# QUADRANT_MAPPING_FUNCTION_FAILURE #======================#
-class QuadrantMappingFunctionException(MappingFunctionException):
+# ======================# DIAGONAL_MAPPING_FUNCTION_FAILURE #======================#
+class DiagonalMappingFunctionException(MappingFunctionException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an QuadrantMappingFunction did not complete its task.
+        1.  Indicating an DiagonalMappingFunction did not complete its task.
 
     Attributes:
         msg: str
@@ -45,8 +45,8 @@ class QuadrantMappingFunctionException(MappingFunctionException):
     Super Class:
         MappingFunctionException
     """
-    MSG = "QuadrantMappingFunction failure."
-    ERR_CODE = "QUADRANT_MAPPING_FUNCTION_FAILURE"
+    MSG = "DiagonalMappingFunction failure."
+    ERR_CODE = "DIAGONAL_MAPPING_FUNCTION_FAILURE"
     
     def __init__(
             self,

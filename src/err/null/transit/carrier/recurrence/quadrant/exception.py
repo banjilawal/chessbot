@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/recurrence/quadrant/exception.py
+# src/err/null/transit/carrier/recurrence/diagonal/exception.py
 
 """
-Module: err.null.transit.carrier.recurrence.quadrant.exception
+Module: err.null.transit.carrier.recurrence.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,18 +16,18 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_RECURRENCE_CARRIER_NULL_ERROR #======================#
-    "QuadrantRecurrenceCarrierNullException",
+    # ======================# DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR #======================#
+    "DiagonalRecurrenceCarrierNullException",
 ]
 
-# ======================# QUADRANT_RECURRENCE_CARRIER_NULL_ERROR #======================#
-class QuadrantRecurrenceCarrierNullException(RecurrenceCarrierNullException):
+# ======================# DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR #======================#
+class DiagonalRecurrenceCarrierNullException(RecurrenceCarrierNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required QuadrantRecurrenceCarrier is null.
+        1.  Indicating a required DiagonalRecurrenceCarrier is null.
 
     Attributes:
         msg: Optional[str]
@@ -44,8 +44,8 @@ class QuadrantRecurrenceCarrierNullException(RecurrenceCarrierNullException):
     Super Class:
         RecurrenceCarrierNullException
     """
-    MSG = "QuadrantRecurrenceCarrier cannot be null."
-    ERR_CODE = "QUADRANT_RECURRENCE_CARRIER_NULL_ERROR"
+    MSG = "DiagonalRecurrenceCarrier cannot be null."
+    ERR_CODE = "DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR"
     
     def __init__(
             self,

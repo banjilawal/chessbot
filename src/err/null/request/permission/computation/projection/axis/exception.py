@@ -1,7 +1,7 @@
-# src/err/bootstrap/authorization/computation/projection/axis/exception.py
+# src/err/bootstrap/authorization/computation/projection/axial/exception.py
 
 """
-Module: err.null.request.permission.computation.projection.axis.exception
+Module: err.null.request.permission.computation.projection.axial.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,12 +16,12 @@ from artifcat import MethodResultType
 from err import ProjectionPermissionRequestNullException
 
 __all__ = [
-    # ======================# AXIS_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
-    "AxisProjectionPermissionRequestNullException",
+    # ======================# AXIAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
+    "AxialProjectionPermissionRequestNullException",
 ]
 
-# ======================# AXIS_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
-class AxisProjectionPermissionRequestNullException(
+# ======================# AXIAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
+class AxialProjectionPermissionRequestNullException(
     ProjectionPermissionRequestNullException
 ):
     """
@@ -29,7 +29,7 @@ class AxisProjectionPermissionRequestNullException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an AxisProjectionPermissionRequest is null.
+        1.  Indicating that an AxialProjectionPermissionRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -46,8 +46,8 @@ class AxisProjectionPermissionRequestNullException(
     Super Class:
         ProjectionPermissionRequestNullException
     """
-    MSG = "AxisProjectionPermissionRequest cannot be null."
-    ERR_CODE = "AXIS_PROJECTION_AUTHORIZATION_LOADER_FAILURE"
+    MSG = "AxialProjectionPermissionRequest cannot be null."
+    ERR_CODE = "AXIAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.COMPUTATION_RESULT
     
     def __init__(

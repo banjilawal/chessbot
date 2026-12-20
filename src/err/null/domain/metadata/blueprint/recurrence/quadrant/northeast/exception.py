@@ -1,7 +1,7 @@
-# src/err/null/domain/carrier/recurrence/quadrant/northeast/exception.py
+# src/err/null/domain/carrier/recurrence/diagonal/northeast/exception.py
 
 """
-Module: err.null.domain.blueprint.recurrence.quadrant.northeast.exception
+Module: err.null.domain.blueprint.recurrence.diagonal.northeast.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceBlueprintNullException
+from err import DiagonalRecurrenceBlueprintNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHEAST_QUADRANT_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
-    "NortheastQuadrantRecurrenceBlueprintNullException",
+    # ======================# NORTHEAST_DIAGONAL_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
+    "NortheastDiagonalRecurrenceBlueprintNullException",
 ]
 
-# ======================# NORTHEAST_QUADRANT_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
-class NortheastQuadrantRecurrenceBlueprintNullException(QuadrantRecurrenceBlueprintNullException):
+# ======================# NORTHEAST_DIAGONAL_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
+class NortheastDiagonalRecurrenceBlueprintNullException(DiagonalRecurrenceBlueprintNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required NortheastQuadrantRecurrenceBlueprint is null.
+        1.  Indicating a required NortheastDiagonalRecurrenceBlueprint is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class NortheastQuadrantRecurrenceBlueprintNullException(QuadrantRecurrenceBluepr
     Provides:
 
     Super Class:
-        QuadrantRecurrenceBlueprintNullException
+        DiagonalRecurrenceBlueprintNullException
     """
-    MSG = "NortheastQuadrantRecurrenceBlueprint cannot be null."
-    ERR_CODE = "NORTHEAST_QUADRANT_RECURRENCE_BLUEPRINT_NULL_ERROR"
+    MSG = "NortheastDiagonalRecurrenceBlueprint cannot be null."
+    ERR_CODE = "NORTHEAST_DIAGONAL_RECURRENCE_BLUEPRINT_NULL_ERROR"
     
     def __init__(
             self,

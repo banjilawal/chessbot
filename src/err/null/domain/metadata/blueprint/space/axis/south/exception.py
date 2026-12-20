@@ -1,7 +1,7 @@
-# src/err/null/domain/blueprint/space/axis/south/exception.py
+# src/err/null/domain/blueprint/space/axial/south/exception.py
 
 """
-Module: err.null.domain.blueprint.space.axis.south.exception
+Module: err.null.domain.blueprint.space.axial.south.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisBlueprintNullException
+from err import AxialBlueprintNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTH_AXIS_BLUEPRINT_NULL_ERROR #======================#
-    "SouthAxisBlueprintNullException",
+    # ======================# SOUTH_AXIAL_BLUEPRINT_NULL_ERROR #======================#
+    "SouthAxialBlueprintNullException",
 ]
-# ======================# SOUTH_AXIS_BLUEPRINT_NULL_ERROR #======================#
-class SouthAxisBlueprintNullException(AxisBlueprintNullException):
+# ======================# SOUTH_AXIAL_BLUEPRINT_NULL_ERROR #======================#
+class SouthAxialBlueprintNullException(AxialBlueprintNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required SouthAxis is null.
+        1.  Indicating a required SouthAxial is null.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class SouthAxisBlueprintNullException(AxisBlueprintNullException):
     Provides:
 
     Super Class:
-        AxisBlueprintNullException
+        AxialBlueprintNullException
     """
-    MSG = "SouthAxisBlueprint cannot be null."
-    ERR_CODE = "SOUTH_AXIS_BLUEPRINT_NULL_ERROR"
+    MSG = "SouthAxialBlueprint cannot be null."
+    ERR_CODE = "SOUTH_AXIAL_BLUEPRINT_NULL_ERROR"
     
     def __init__(
             self,

@@ -1,7 +1,7 @@
-# src/err/mapping/quadrant/exception.py
+# src/err/mapping/diagonal/exception.py
 
 """
-Module: err.mapping.quadrant.exception
+Module: err.mapping.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,24 +11,24 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantMappingFunctionException
+from err import DiagonalMappingFunctionException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHNORTHEAST_QUADRANT_MAPPING_FUNCTION_FAILURE #======================#
-    "NorthnortheastQuadrantMappingFunctionException"
+    # ======================# NORTHNORTHEAST_DIAGONAL_MAPPING_FUNCTION_FAILURE #======================#
+    "NorthnortheastDiagonalMappingFunctionException"
 ]
 
 
-# ======================# NORTHNORTHEAST_QUADRANT_MAPPING_FUNCTION_FAILURE #======================#
-class NorthnortheastQuadrantMappingFunctionException(QuadrantMappingFunctionException):
+# ======================# NORTHNORTHEAST_DIAGONAL_MAPPING_FUNCTION_FAILURE #======================#
+class NorthnortheastDiagonalMappingFunctionException(DiagonalMappingFunctionException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an NorthnortheastQuadrantMappingFunction did not complete its task.
+        1.  Indicating an NorthnortheastDiagonalMappingFunction did not complete its task.
 
     Attributes:
         msg: str
@@ -43,10 +43,10 @@ class NorthnortheastQuadrantMappingFunctionException(QuadrantMappingFunctionExce
     Provides:
 
     Super Class:
-        QuadrantMappingFunctionException
+        DiagonalMappingFunctionException
     """
-    MSG = "NorthnortheastQuadrantMappingFunction failure."
-    ERR_CODE = "NORTHNORTHEAST_QUADRANT_MAPPING_FUNCTION_FAILURE"
+    MSG = "NorthnortheastDiagonalMappingFunction failure."
+    ERR_CODE = "NORTHNORTHEAST_DIAGONAL_MAPPING_FUNCTION_FAILURE"
     
     def __init__(
             self,

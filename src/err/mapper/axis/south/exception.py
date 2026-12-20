@@ -1,7 +1,7 @@
-# src/err/mapping/axis/exception.py
+# src/err/mapping/axial/exception.py
 
 """
-Module: err.mapping.axis.exception
+Module: err.mapping.axial.exception
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,24 +11,24 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisMappingFunctionException
+from err import AxialMappingFunctionException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTH_AXIS_MAPPING_FUNCTION_FAILURE #======================#
-    "SouthAxisMappingFunctionException"
+    # ======================# SOUTH_AXIAL_MAPPING_FUNCTION_FAILURE #======================#
+    "SouthAxialMappingFunctionException"
 ]
 
 
-# ======================# SOUTH_AXIS_MAPPING_FUNCTION_FAILURE #======================#
-class SouthAxisMappingFunctionException(AxisMappingFunctionException):
+# ======================# SOUTH_AXIAL_MAPPING_FUNCTION_FAILURE #======================#
+class SouthAxialMappingFunctionException(AxialMappingFunctionException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an SouthAxisMappingFunction did not complete its task.
+        1.  Indicating an SouthAxialMappingFunction did not complete its task.
 
     Attributes:
         msg: str
@@ -43,10 +43,10 @@ class SouthAxisMappingFunctionException(AxisMappingFunctionException):
     Provides:
 
     Super Class:
-        AxisMappingFunctionException
+        AxialMappingFunctionException
     """
-    MSG = "SouthAxisMappingFunction failure."
-    ERR_CODE = "SOUTH_AXIS_MAPPING_FUNCTION_FAILURE"
+    MSG = "SouthAxialMappingFunction failure."
+    ERR_CODE = "SOUTH_AXIAL_MAPPING_FUNCTION_FAILURE"
     
     def __init__(
             self,

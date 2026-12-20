@@ -1,7 +1,7 @@
-# src/err/mapping/stream/axis/exception.py
+# src/err/mapping/stream/axial/exception.py
 
 """
-Module: err.mapping.stream.axis.exception
+Module: err.mapping.stream.axial.exception
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,19 +16,19 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# AXIS_MAPPING_FUNCTION_STREAM_ERROR #======================#
-    "AxisMappingFunctionStreamException"
+    # ======================# AXIAL_MAPPING_FUNCTION_STREAM_ERROR #======================#
+    "AxialMappingFunctionStreamException"
 ]
 
 
-# ======================# AXIS_MAPPING_FUNCTION_STREAM_ERROR #======================#
-class AxisMappingFunctionStreamException(MappingFunctionException):
+# ======================# AXIAL_MAPPING_FUNCTION_STREAM_ERROR #======================#
+class AxialMappingFunctionStreamException(MappingFunctionException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a AxisMappingFunctionStream encountered an error.
+        1.  Indicating a AxialMappingFunctionStream encountered an error.
 
     Attributes:
         msg: str
@@ -45,8 +45,8 @@ class AxisMappingFunctionStreamException(MappingFunctionException):
     Super Class:
         MappingFunctionException
     """
-    MSG = "AxisMappingFunctionStream error."
-    ERR_CODE = "AXIS_MAPPING_FUNCTION_STREAM_ERROR"
+    MSG = "AxialMappingFunctionStream error."
+    ERR_CODE = "AXIAL_MAPPING_FUNCTION_STREAM_ERROR"
     
     def __init__(
             self,

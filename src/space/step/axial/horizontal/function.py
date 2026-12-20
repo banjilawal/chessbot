@@ -10,12 +10,12 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import Vector
-from space import AxialStepFunction, HorizontalAxis
+from space import AxialStepFunction, HorizontalAxial
 
 
-class HorizontalAxisStepFunction(
+class HorizontalAxialStepFunction(
     AxialStepFunction[
-        HorizontalAxis
+        HorizontalAxial
     ]
 ):
     """
@@ -31,7 +31,7 @@ class HorizontalAxisStepFunction(
     Provides:
 
     Super Class:
-        AxisStepFunction
+        AxialStepFunction
     """
     
     def __init__(

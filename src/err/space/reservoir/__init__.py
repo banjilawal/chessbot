@@ -10,8 +10,8 @@ version: 0.0.2
 # ============ ERR.SPACE.RESERVOIR PACKAGE ===========#
 
 # Packages
-from .axis import *
-from .quadrant import *
+from .axial import *
+from .diagonal import *
 
 # Modules
 from .exception import SpaceReservoirException

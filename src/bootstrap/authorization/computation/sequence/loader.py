@@ -33,8 +33,8 @@ class SequenceAuthorizationLoader(
         
     Attributes:
         vector_validator: VectorValidationService
-        axis_projection_authorizer: AxisProjectionAuthorizationLoader
-        quadrant_projection_authorizer: QuadrantProjectionAuthorizationLoader
+        axial_projection_authorizer: AxialProjectionAuthorizationLoader
+        diagonal_projection_authorizer: DiagonalProjectionAuthorizationLoader
         
     Provides:
         -   def execute(candidate: Any) -> SequenceDecision

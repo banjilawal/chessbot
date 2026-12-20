@@ -14,13 +14,13 @@ from enum import Enum
 from domain import Schema, Vector
 
 
-class AxisDelta(Schema, Enum):
+class AxialDelta(Schema, Enum):
     """
     Role:
         -   Metadata
 
     Responsibilities:
-        1.  Static information for defining invariant unit of advance on an Axis.
+        1.  Static information for defining invariant unit of advance on an Axial.
 
     Attributes:
         orientation: str

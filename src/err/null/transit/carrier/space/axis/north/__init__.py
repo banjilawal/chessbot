@@ -1,15 +1,15 @@
-# src/err/null/transit/carrier/space/axis/north/__init__.py
+# src/err/null/transit/carrier/space/axial/north/__init__.py
 
 """
-Module: err.null.transit.carrier.space.Axis is null.north.__init__
+Module: err.null.transit.carrier.space.Axial is null.north.__init__
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
 """
 
-# ============ ERR.NULL.TRANSIT.CARRIER.SPACE.Axis is null.NORTH PACKAGE ===========#
+# ============ ERR.NULL.TRANSIT.CARRIER.SPACE.Axial is null.NORTH PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .exception import NorthAxisCarrierNullException
+from .exception import NorthAxialCarrierNullException

@@ -1,7 +1,7 @@
-# src/err/bootstrap/authorization/computation/projection/quadrant/exception.py
+# src/err/bootstrap/authorization/computation/projection/diagonal/exception.py
 
 """
-Module: err.bootstrap.authorization.computation.projection.quadrant.exception
+Module: err.bootstrap.authorization.computation.projection.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,12 +16,12 @@ from artifcat import MethodResultType
 from err import ProjectionAuthorizationLoaderException
 
 __all__ = [
-    # ======================# QUADRANT_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
-    "QuadrantProjectionAuthorizationLoaderException",
+    # ======================# DIAGONAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
+    "DiagonalProjectionAuthorizationLoaderException",
 ]
 
-# ======================# QUADRANT_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
-class QuadrantProjectionAuthorizationLoaderException(
+# ======================# DIAGONAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
+class DiagonalProjectionAuthorizationLoaderException(
     ProjectionAuthorizationLoaderException
 ):
     """
@@ -29,7 +29,7 @@ class QuadrantProjectionAuthorizationLoaderException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an QuadrantProjectionAuthorizationLoader failed.
+        1.  Indicating that an DiagonalProjectionAuthorizationLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -46,8 +46,8 @@ class QuadrantProjectionAuthorizationLoaderException(
     Super Class:
         ProjectionAuthorizationLoaderException
     """
-    MSG = "QuadrantProjectionAuthorizationLoader failed."
-    ERR_CODE = "QUADRANT_PROJECTION_AUTHORIZATION_LOADER_FAILURE"
+    MSG = "DiagonalProjectionAuthorizationLoader failed."
+    ERR_CODE = "DIAGONAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.COMPUTATION_RESULT
     
     def __init__(

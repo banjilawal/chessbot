@@ -1,7 +1,7 @@
-# src/err/bootstrap/authorization/computation/projection/axis/exception.py
+# src/err/bootstrap/authorization/computation/projection/axial/exception.py
 
 """
-Module: err.bootstrap.authorization.computation.projection.axis.exception
+Module: err.bootstrap.authorization.computation.projection.axial.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,12 +16,12 @@ from artifcat import MethodResultType
 from err import ProjectionAuthorizationLoaderException
 
 __all__ = [
-    # ======================# AXIS_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
-    "AxisProjectionAuthorizationLoaderException",
+    # ======================# AXIAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
+    "AxialProjectionAuthorizationLoaderException",
 ]
 
-# ======================# AXIS_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
-class AxisProjectionAuthorizationLoaderException(
+# ======================# AXIAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
+class AxialProjectionAuthorizationLoaderException(
     ProjectionAuthorizationLoaderException
 ):
     """
@@ -29,7 +29,7 @@ class AxisProjectionAuthorizationLoaderException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an AxisProjectionAuthorizationLoader failed.
+        1.  Indicating that an AxialProjectionAuthorizationLoader failed.
 
     Attributes:
             msg: Optional[str]
@@ -46,8 +46,8 @@ class AxisProjectionAuthorizationLoaderException(
     Super Class:
         ProjectionAuthorizationLoaderException
     """
-    MSG = "AxisProjectionAuthorizationLoader failed."
-    ERR_CODE = "AXIS_PROJECTION_AUTHORIZATION_LOADER_FAILURE"
+    MSG = "AxialProjectionAuthorizationLoader failed."
+    ERR_CODE = "AXIAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.COMPUTATION_RESULT
     
     def __init__(

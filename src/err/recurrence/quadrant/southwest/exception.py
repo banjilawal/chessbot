@@ -1,7 +1,7 @@
-# src/err/recurrence/quadrant/southwest/exception.py
+# src/err/recurrence/diagonal/southwest/exception.py
 
 """
-Module: err.recurrence.quadrant.southwest.exception
+Module: err.recurrence.diagonal.southwest.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceException
+from err import DiagonalRecurrenceException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTHWEST_QUADRANT_RECURRENCE_ERROR #======================#
-    "SouthwestQuadrantRecurrenceException",
+    # ======================# SOUTHWEST_DIAGONAL_RECURRENCE_ERROR #======================#
+    "SouthwestDiagonalRecurrenceException",
 ]
 
-# ======================# SOUTHWEST_QUADRANT_RECURRENCE_ERROR #======================#
-class SouthwestQuadrantRecurrenceException(QuadrantRecurrenceException):
+# ======================# SOUTHWEST_DIAGONAL_RECURRENCE_ERROR #======================#
+class SouthwestDiagonalRecurrenceException(DiagonalRecurrenceException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a SouthwestQuadrantRecurrence encountered an error.
+        1.  Indicating a SouthwestDiagonalRecurrence encountered an error.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class SouthwestQuadrantRecurrenceException(QuadrantRecurrenceException):
     Provides:
 
     Super Class:
-        QuadrantRecurrenceException
+        DiagonalRecurrenceException
     """
-    MSG = "SouthwestQuadrantRecurrence error."
-    ERR_CODE = "SOUTHWEST_QUADRANT_RECURRENCE_ERROR"
+    MSG = "SouthwestDiagonalRecurrence error."
+    ERR_CODE = "SOUTHWEST_DIAGONAL_RECURRENCE_ERROR"
     
     def __init__(
             self,

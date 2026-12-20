@@ -10,7 +10,7 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.ATTACK.REGISTRY.SPACE PACKAGE ===========#
 
 # Packages
-from .axis import *
+from .axial import *
 
 # Modules
 from .attack import SpaceReservoirAttackDispatcher

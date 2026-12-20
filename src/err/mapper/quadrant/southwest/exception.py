@@ -1,7 +1,7 @@
-# src/err/mapping/quadrant/exception.py
+# src/err/mapping/diagonal/exception.py
 
 """
-Module: err.mapping.quadrant.exception
+Module: err.mapping.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,24 +11,24 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantMappingFunctionException
+from err import DiagonalMappingFunctionException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTHWEST_QUADRANT_MAPPING_FUNCTION_FAILURE #======================#
-    "SouthwestQuadrantMappingFunctionException"
+    # ======================# SOUTHWEST_DIAGONAL_MAPPING_FUNCTION_FAILURE #======================#
+    "SouthwestDiagonalMappingFunctionException"
 ]
 
 
-# ======================# SOUTHWEST_QUADRANT_MAPPING_FUNCTION_FAILURE #======================#
-class SouthwestQuadrantMappingFunctionException(QuadrantMappingFunctionException):
+# ======================# SOUTHWEST_DIAGONAL_MAPPING_FUNCTION_FAILURE #======================#
+class SouthwestDiagonalMappingFunctionException(DiagonalMappingFunctionException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an SouthwestQuadrantMappingFunction did not complete its task.
+        1.  Indicating an SouthwestDiagonalMappingFunction did not complete its task.
 
     Attributes:
         msg: str
@@ -43,10 +43,10 @@ class SouthwestQuadrantMappingFunctionException(QuadrantMappingFunctionException
     Provides:
 
     Super Class:
-        QuadrantMappingFunctionException
+        DiagonalMappingFunctionException
     """
-    MSG = "SouthwestQuadrantMappingFunction failure."
-    ERR_CODE = "SOUTHWEST_QUADRANT_MAPPING_FUNCTION_FAILURE"
+    MSG = "SouthwestDiagonalMappingFunction failure."
+    ERR_CODE = "SOUTHWEST_DIAGONAL_MAPPING_FUNCTION_FAILURE"
     
     def __init__(
             self,

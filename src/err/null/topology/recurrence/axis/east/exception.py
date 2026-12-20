@@ -1,7 +1,7 @@
-# src/err/null/recurrence/quadrant/east/exception.py
+# src/err/null/recurrence/diagonal/east/exception.py
 
 """
-Module: err.null.recurrence.quadrant.east.exception
+Module: err.null.recurrence.diagonal.east.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceNullException
+from err import DiagonalRecurrenceNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# EAST_QUADRANT_RECURRENCE_NULL_ERROR #======================#
-    "EastQuadrantRecurrenceNullException",
+    # ======================# EAST_DIAGONAL_RECURRENCE_NULL_ERROR #======================#
+    "EastDiagonalRecurrenceNullException",
 ]
 
-# ======================# EAST_QUADRANT_RECURRENCE_NULL_ERROR #======================#
-class EastQuadrantRecurrenceNullException(QuadrantRecurrenceNullException):
+# ======================# EAST_DIAGONAL_RECURRENCE_NULL_ERROR #======================#
+class EastDiagonalRecurrenceNullException(DiagonalRecurrenceNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required EastQuadrantRecurrence is null.
+        1.  Indicating a required EastDiagonalRecurrence is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class EastQuadrantRecurrenceNullException(QuadrantRecurrenceNullException):
     Provides:
 
     Super Class:
-        QuadrantRecurrenceNullException
+        DiagonalRecurrenceNullException
     """
-    MSG = "EastQuadrantRecurrence cannot be null."
-    ERR_CODE = "EAST_QUADRANT_RECURRENCE_NULL_ERROR"
+    MSG = "EastDiagonalRecurrence cannot be null."
+    ERR_CODE = "EAST_DIAGONAL_RECURRENCE_NULL_ERROR"
     
     def __init__(
             self,

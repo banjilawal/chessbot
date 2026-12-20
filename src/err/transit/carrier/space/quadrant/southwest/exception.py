@@ -1,7 +1,7 @@
-# src/err/domain/transit/carrier/space/quadrant/southwest/exception.py
+# src/err/domain/transit/carrier/space/diagonal/southwest/exception.py
 
 """
-Module: err.domain.transit.carrier.space.quadrantCarrier experienced an error.southwest.exception
+Module: err.domain.transit.carrier.space.diagonalCarrier experienced an error.southwest.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantCarrierException
+from err import DiagonalCarrierException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTHWEST_QUADRANT_CARRIER_ERROR #======================#
-    "SouthwestQuadrantCarrierException",
+    # ======================# SOUTHWEST_DIAGONAL_CARRIER_ERROR #======================#
+    "SouthwestDiagonalCarrierException",
 ]
-# ======================# SOUTHWEST_QUADRANT_CARRIER_ERROR #======================#
-class SouthwestQuadrantCarrierException(QuadrantCarrierException):
+# ======================# SOUTHWEST_DIAGONAL_CARRIER_ERROR #======================#
+class SouthwestDiagonalCarrierException(DiagonalCarrierException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a SouthwestQuadrantCarrier experienced an error.
+        1.  Indicating a SouthwestDiagonalCarrier experienced an error.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class SouthwestQuadrantCarrierException(QuadrantCarrierException):
     Provides:
 
     Super Class:
-        QuadrantCarrierException
+        DiagonalCarrierException
     """
-    MSG = "SouthwestQuadrantCarrier error."
-    ERR_CODE = "SOUTHWEST_QUADRANT_CARRIER_ERROR"
+    MSG = "SouthwestDiagonalCarrier error."
+    ERR_CODE = "SOUTHWEST_DIAGONAL_CARRIER_ERROR"
     
     def __init__(
             self,

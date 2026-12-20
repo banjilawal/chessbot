@@ -13,4 +13,4 @@ version: 0.0.2
 
 
 # Modules
-from .function import HorizontalAxisStepFunction
+from .function import HorizontalAxialStepFunction

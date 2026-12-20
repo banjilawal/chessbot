@@ -1,7 +1,7 @@
-# src/space/step/quadrant/function.py
+# src/space/step/diagonal/function.py
 
 """
-Module: space.step.quadrant.function
+Module: space.step.diagonal.function
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

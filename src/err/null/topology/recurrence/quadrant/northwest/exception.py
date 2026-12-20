@@ -1,7 +1,7 @@
-# src/err/null/recurrence/quadrant/northwest/exception.py
+# src/err/null/recurrence/diagonal/northwest/exception.py
 
 """
-Module: err.null.recurrence.quadrant.northwest.exception
+Module: err.null.recurrence.diagonal.northwest.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceNullException
+from err import DiagonalRecurrenceNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHWEST_QUADRANT_RECURRENCE_NULL_ERROR #======================#
-    "NorthwestQuadrantRecurrenceNullException",
+    # ======================# NORTHWEST_DIAGONAL_RECURRENCE_NULL_ERROR #======================#
+    "NorthwestDiagonalRecurrenceNullException",
 ]
 
-# ======================# NORTHWEST_QUADRANT_RECURRENCE_NULL_ERROR #======================#
-class NorthwestQuadrantRecurrenceNullException(QuadrantRecurrenceNullException):
+# ======================# NORTHWEST_DIAGONAL_RECURRENCE_NULL_ERROR #======================#
+class NorthwestDiagonalRecurrenceNullException(DiagonalRecurrenceNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required NorthwestQuadrantRecurrence is null.
+        1.  Indicating a required NorthwestDiagonalRecurrence is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class NorthwestQuadrantRecurrenceNullException(QuadrantRecurrenceNullException):
     Provides:
 
     Super Class:
-        QuadrantRecurrenceNullException
+        DiagonalRecurrenceNullException
     """
-    MSG = "NorthwestQuadrantRecurrence cannot be null."
-    ERR_CODE = "NORTHWEST_QUADRANT_RECURRENCE_NULL_ERROR"
+    MSG = "NorthwestDiagonalRecurrence cannot be null."
+    ERR_CODE = "NORTHWEST_DIAGONAL_RECURRENCE_NULL_ERROR"
     
     def __init__(
             self,

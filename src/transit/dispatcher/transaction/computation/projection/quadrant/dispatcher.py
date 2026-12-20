@@ -1,7 +1,7 @@
-# src/transit/dispatcher/computation/projection/quadrant/dispatcher.py
+# src/transit/dispatcher/computation/projection/diagonal/dispatcher.py
 
 """
-Module: transit.dispatcher.computation.projection.quadrant.dispatcher
+Module: transit.dispatcher.computation.projection.diagonal.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -13,14 +13,14 @@ from typing import Optional, cast
 
 from artifcat import ComputationResult
 from domain import VectorNode
-from operation import QuadrantProjector
-from request import QuadrantProjectionRequest
+from operation import DiagonalProjector
+from request import DiagonalProjectionRequest
 from transit import ProjectionDispatcher
 from util import LoggingLevelRouter
 
 
 
-class QuadrantProjectionDispatcher(ProjectionDispatcher[QuadrantProjectionRequest]):
+class DiagonalProjectionDispatcher(ProjectionDispatcher[DiagonalProjectionRequest]):
     """
     Role
         -   Performance Management
@@ -29,41 +29,41 @@ class QuadrantProjectionDispatcher(ProjectionDispatcher[QuadrantProjectionReques
         1.  Distribute requests among workers then send the result to the correct client
 
     Attributes:
-        worker: QuadrantProjector
+        worker: DiagonalProjector
     Provides:
-        -   def  execute(self, request: QuadrantProjectionRequest) -> ComputationResult
+        -   def  execute(self, request: DiagonalProjectionRequest) -> ComputationResult
 
     Super Class:
         ProjectionDispatcher
     """
     
-    def __init__(self, worker: Optional[QuadrantProjector] | None = None):
+    def __init__(self, worker: Optional[DiagonalProjector] | None = None):
         """
         Args:
-            worker: Optional[QuadrantProjector]
+            worker: Optional[DiagonalProjector]
         """
-        super().__init__(worker=worker or QuadrantProjector())
+        super().__init__(worker=worker or DiagonalProjector())
         
     @property
-    def worker(self) -> QuadrantProjector:
-        return cast(QuadrantProjector, super().worker)
+    def worker(self) -> DiagonalProjector:
+        return cast(DiagonalProjector, super().worker)
     
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: QuadrantProjectionRequest) -> ComputationResult:
+    def execute(self, request: DiagonalProjectionRequest) -> ComputationResult:
         """
-        Send QuadrantProjectionComputationRequest to a worker.
+        Send DiagonalProjectionComputationRequest to a worker.
 
         Action:
             1.  Send an exception chain in the ComputationResult if the worker fails.
             2.  If the Computation result is empy send a ComputationResult.empty otherwise, send
                 the success result.
         Args:
-            request: QuadrantProjectionComputationRequest
+            request: DiagonalProjectionComputationRequest
         Result:
-            ComputationResult[List[QuadrantProjection]]
+            ComputationResult[List[DiagonalProjection]]
         Raises:
-            QuadrantProjectionDispatcherException
+            DiagonalProjectionDispatcherException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -74,11 +74,11 @@ class QuadrantProjectionDispatcher(ProjectionDispatcher[QuadrantProjectionReques
         if result.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                QuadrantProjectionDispatcherException(
+                DiagonalProjectionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=QuadrantProjectionDispatcherException.MSG,
-                    err_code=QuadrantProjectionDispatcherException.ERR_CODE,
+                    msg=DiagonalProjectionDispatcherException.MSG,
+                    err_code=DiagonalProjectionDispatcherException.ERR_CODE,
                     ex=result.exception
                 )
             )

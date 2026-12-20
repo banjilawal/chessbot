@@ -1,7 +1,7 @@
-# src/fabrication/builder/space/axis/west/fabrication/builder.py
+# src/fabrication/builder/space/axial/west/fabrication/builder.py
 
 """
-Module: fabrication.builder.space.axis.west.builder
+Module: fabrication.builder.space.axial.west.builder
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,43 +9,43 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain.blueprint import WestAxisBlueprint
+from domain.blueprint import WestAxialBlueprint
 
 from artifcat import BuildResult
-from fabrication.builder import AxisBuilder
-from assurance.validator import WestAxis
+from fabrication.builder import AxialBuilder
+from assurance.validator import WestAxial
 from util import  LoggingLevelRouter
   
   
-class WestAxisBuilder(AxisBuilder[WestAxis]):
+class WestAxialBuilder(AxialBuilder[WestAxial]):
     """
     Role
         - Builder
 
     Responsibilities:
-        1.  Create a WestAxis instance from the safe blueprint.
+        1.  Create a WestAxial instance from the safe blueprint.
 
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: WestAxisBlueprint,) -> BuildResult[WestAxis]
+        -   def execute(self, blueprint: WestAxialBlueprint,) -> BuildResult[WestAxial]
 
     Super Class:
-        AxisBuilder
+        AxialBuilder
     """
     
     @LoggingLevelRouter.monitor
-    def execute(self, blueprint: WestAxisBlueprint,) -> BuildResult[WestAxis]:
+    def execute(self, blueprint: WestAxialBlueprint,) -> BuildResult[WestAxial]:
         """
         Assemble a West from the Blueprint's contents.
 
         Args:
-            blueprint: WestAxisBlueprint
+            blueprint: WestAxialBlueprint
         Returns:
-            BuildResult[WestAxis]
+            BuildResult[WestAxial]
         Raises:
         """
         method = f"{self.__class__.__name__}.execute"
-        return BuildResult.success(WestAxis(origin=blueprint.origin))
+        return BuildResult.success(WestAxial(origin=blueprint.origin))
         
         

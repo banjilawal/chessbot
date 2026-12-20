@@ -10,8 +10,8 @@ version: 0.0.2
 # =========== FABRICATION.BUILDER.SPACE.RESERVOIR PACKAGE ===========#
 
 # Packages
-from .axis import *
-from .quadrant import *
+from .axial import *
+from .diagonal import *
 
 # Modules
 from .builder import SpaceReservoirBuilder

@@ -1,4 +1,4 @@
-# src/domain/context/struct//vector/context.py
+# src/domain/context/struct/vector/context.py
 
 """
 Module: domain.context.struct.vector.context

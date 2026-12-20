@@ -10,10 +10,10 @@ version: 0.0.2
 # =========== ERR.NULL.RECURRENCE PACKAGE ===========#
 
 # Packages
-from .axis import *
+from .axial import *
 from .group import *
 from .registry import *
-from .quadrant import *
+from .diagonal import *
 
 # Modules
 from .exception import RecurrenceNullException

@@ -1,7 +1,7 @@
-# src/transit/dispatcher/attack/space/axis/east/dispatcher/attack.py
+# src/transit/dispatcher/attack/space/axial/east/dispatcher/attack.py
 
 """
-Module: transit.dispatcher.attack.space.axis.east.attack
+Module: transit.dispatcher.attack.space.axial.east.attack
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,63 +11,63 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from domain.blueprint import EastAxisBlueprint
-from transit.dispatcher.transaction.attack import AxisAttack
-from err import EastAxisAttackException
+from domain.blueprint import EastAxialBlueprint
+from transit.dispatcher.transaction.attack import AxialAttack
+from err import EastAxialAttackException
 from artifcat import AttackResult, MethodResultType
-from space import EastAxis
-from operation.toolkit import EastAxisAttackToolkit
+from space import EastAxial
+from operation.toolkit import EastAxialAttackToolkit
 from util import LoggingLevelRouter
 
 
-class EastAxisAttack(AxisAttack[EastAxis]):
+class EastAxialAttack(AxialAttack[EastAxial]):
     """
     Role:
         - Attack
         - Integrity Management
 
     Responsibilities:
-        1.  Create an EastAxis from the origin.
+        1.  Create an EastAxial from the origin.
 
     Attributes:
-            attack_toolkit: Optional[EastAxisAttackToolkit]
+            attack_toolkit: Optional[EastAxialAttackToolkit]
 
     Provides:
-        -   def execute(origin: Vector) -> AttackResult[EastAxis]
+        -   def execute(origin: Vector) -> AttackResult[EastAxial]
 
     Super Class:
-        AxisAttack
+        AxialAttack
     """
     def __init__(
             self, 
-            attack_toolkit: Optional[EastAxisAttackToolkit] |  None = None
+            attack_toolkit: Optional[EastAxialAttackToolkit] |  None = None
     ):
         """
         Args:
-            attack_toolkit: Optional[EastAxisAttackToolkit]
+            attack_toolkit: Optional[EastAxialAttackToolkit]
         """
-        super().__init__(attack_toolkit=attack_toolkit or EastAxisAttackToolkit())
+        super().__init__(attack_toolkit=attack_toolkit or EastAxialAttackToolkit())
     
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            blueprint: EastAxisBlueprint
-    ) -> AttackResult[EastAxis]:
+            blueprint: EastAxialBlueprint
+    ) -> AttackResult[EastAxial]:
         """
-        Attack a safe EastAxis.
+        Attack a safe EastAxial.
 
         Action:
             1.  Send an exception chain in the AttackResult if either
                     - The blueprint is flagged unsafe.
                     - The assembler does not return a product.
-            2.  Otherwise, cast the assembler product as a EastAxis then,
+            2.  Otherwise, cast the assembler product as a EastAxial then,
                 send in the success result,
         Args:
-            blueprint: EastAxisBlueprint
+            blueprint: EastAxialBlueprint
         Returns:
-            AttackResult[EastAxis]
+            AttackResult[EastAxial]
         Raises:
-            EastAxisAttackException
+            EastAxialAttackException
         """
         method = f"{self.__class__.__name__}.attack"
         
@@ -78,31 +78,31 @@ class EastAxisAttack(AxisAttack[EastAxis]):
         if validation.is_failure:
             # Send the exception chain on failure.
             return AttackResult.failure(
-                EastAxisAttackException(
+                EastAxialAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EastAxisAttackException.MSG,
-                    err_code=EastAxisAttackException.ERR_CODE,
+                    msg=EastAxialAttackException.MSG,
+                    err_code=EastAxialAttackException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.ATTACK_RESULT,
                     ex=validation.exception
                 )
             )
         # --- Handoff the validated blueprint to the assembler. ---#
         assembly = self.attack_toolkit.assembler.execute(
-            blueprint=cast(EastAxisBlueprint, validation.payload)
+            blueprint=cast(EastAxialBlueprint, validation.payload)
         )
         # Handle the case that assembler cannot satisfy the product request.
         if assembly.is_failure:
             # Send the exception chain on failure.
             return AttackResult.failure(
-                EastAxisAttackException(
+                EastAxialAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EastAxisAttackException.MSG,
-                    err_code=EastAxisAttackException.ERR_CODE,
+                    msg=EastAxialAttackException.MSG,
+                    err_code=EastAxialAttackException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.ATTACK_RESULT,
                     ex=assembly.exception
                 )
             )
         # --- Forward the work product to the caller. ---#
-        return AttackResult.success(cast(EastAxis, assembly.authorization_applicant))
+        return AttackResult.success(cast(EastAxial, assembly.authorization_applicant))

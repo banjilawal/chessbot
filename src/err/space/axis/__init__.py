@@ -1,13 +1,13 @@
-# src/err/space/axis/__init__.py
+# src/err/space/axial/__init__.py
 
 """
-Module: err.space.axis.__init__
+Module: err.space.axial.__init__
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
 """
 
-# ============ ERR.SPACE.AXIS PACKAGE ===========#
+# ============ ERR.SPACE.AXIAL PACKAGE ===========#
 
 # Packages
 from .north import *
@@ -16,4 +16,4 @@ from .southeast import *
 from .south import *
 
 # Modules
-from .exception import AxisException
+from .exception import AxialException

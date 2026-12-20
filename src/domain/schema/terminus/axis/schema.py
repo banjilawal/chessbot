@@ -1,7 +1,7 @@
-# src/domain/schema/destination/axis/schema.py
+# src/domain/schema/destination/axial/schema.py
 
 """
-Module: domain.schema.destination.axis.schema
+Module: domain.schema.destination.axial.schema
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,13 +15,13 @@ import config
 from domain import Schema, Vector
 
 
-class AxisTerminus(Schema, Enum):
+class AxialTerminus(Schema, Enum):
     """
     Role:
         -   Metadata
 
     Responsibilities:
-        1.  Static information for Axis destination terminals.
+        1.  Static information for Axial destination terminals.
 
     Attributes:
         orientation: str

@@ -1,7 +1,7 @@
-# src/err/null/domain/blueprint/space/reservoir/quadrant/exception.py
+# src/err/null/domain/blueprint/space/reservoir/diagonal/exception.py
 
 """
-Module: err.space.null.blueprint.reservoir.quadrant.exception
+Module: err.space.null.blueprint.reservoir.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -17,16 +17,16 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# SPACE_RESERVOIR_NULL_ERROR #======================#
-    "QuadrantReservoirNullException",
+    "DiagonalReservoirNullException",
 ]
 # ======================# SPACE_RESERVOIR_NULL_ERROR #======================#
-class QuadrantReservoirNullException(SpaceReservoirNullException):
+class DiagonalReservoirNullException(SpaceReservoirNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required QuadrantReservoirBlueprint is null.
+        1.  Indicating a required DiagonalReservoirBlueprint is null.
 
     Attributes:
         msg: str
@@ -43,7 +43,7 @@ class QuadrantReservoirNullException(SpaceReservoirNullException):
     Super Class:
         SpaceReservoirNullException
     """
-    MSG = "QuadrantReservoirBlueprint cannot be null."
+    MSG = "DiagonalReservoirBlueprint cannot be null."
     ERR_CODE = "SPACE_RESERVOIR_NULL_ERROR"
     
     def __init__(

@@ -1,7 +1,7 @@
-# src/err/null/container/space/reservoir/axis/exception.py
+# src/err/null/container/space/reservoir/axial/exception.py
 
 """
-Module: err.space.null.container.reservoir.axis.exception
+Module: err.space.null.container.reservoir.axial.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -17,16 +17,16 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# SPACE_RESERVOIR_NULL_ERROR #======================#
-    "AxisReservoirNullException",
+    "AxialReservoirNullException",
 ]
 # ======================# SPACE_RESERVOIR_NULL_ERROR #======================#
-class AxisReservoirNullException(SpaceReservoirNullException):
+class AxialReservoirNullException(SpaceReservoirNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required AxisReservoirContainer is null.
+        1.  Indicating a required AxialReservoirContainer is null.
 
     Attributes:
         msg: str
@@ -43,7 +43,7 @@ class AxisReservoirNullException(SpaceReservoirNullException):
     Super Class:
         SpaceReservoirNullException
     """
-    MSG = "AxisReservoirContainer cannot be null."
+    MSG = "AxialReservoirContainer cannot be null."
     ERR_CODE = "SPACE_RESERVOIR_NULL_ERROR"
     
     def __init__(

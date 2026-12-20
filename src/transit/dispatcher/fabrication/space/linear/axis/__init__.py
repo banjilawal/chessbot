@@ -1,15 +1,15 @@
-# src/transit/dispatcher/fabrication/space/linear/axis/__init__.py
+# src/transit/dispatcher/fabrication/space/linear/axial/__init__.py
 
 """
-Module: transit.dispatcher.fabrication.space.linear.axis.__init__
+Module: transit.dispatcher.fabrication.space.linear.axial.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRANSIT.DISPATCHER.FABRICATION.SPACE.LINEAR.AXIS PACKAGE ===========#
+# =========== TRANSIT.DISPATCHER.FABRICATION.SPACE.LINEAR.AXIAL PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .builder import AxisBuilder
+from .builder import AxialBuilder

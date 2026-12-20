@@ -1,7 +1,7 @@
-# src/err/space/axis/east/exception.py
+# src/err/space/axial/east/exception.py
 
 """
-Module: err.space.axis.east.exception
+Module: err.space.axial.east.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisException
+from err import AxialException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# EAST_AXIS_ERROR #======================#
-    "EastAxisException",
+    # ======================# EAST_AXIAL_ERROR #======================#
+    "EastAxialException",
 ]
-# ======================# EAST_AXIS_ERROR #======================#
-class EastAxisException(AxisException):
+# ======================# EAST_AXIAL_ERROR #======================#
+class EastAxialException(AxialException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a EastAxis.
+        1.  Indicating an error occurred in a EastAxial.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class EastAxisException(AxisException):
     Provides:
 
     Super Class:
-        AxisException
+        AxialException
     """
-    MSG = "EastAxis error."
-    ERR_CODE = "EAST_AXIS_ERROR"
+    MSG = "EastAxial error."
+    ERR_CODE = "EAST_AXIAL_ERROR"
     
     def __init__(
             self,

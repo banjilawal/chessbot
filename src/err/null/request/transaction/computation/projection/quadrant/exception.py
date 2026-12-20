@@ -15,12 +15,12 @@ from artifcat import MethodResultType
 from err import ProjectionRequestNullException
 
 __all__ = [
-    # ======================# QUADRANT_PROJECTION_REQUEST_NULL_ERROR #======================#
-    "QuadrantProjectionRequestNullException",
+    # ======================# DIAGONAL_PROJECTION_REQUEST_NULL_ERROR #======================#
+    "DiagonalProjectionRequestNullException",
 ]
 
-# ======================# QUADRANT_PROJECTION_REQUEST_NULL_ERROR #======================#
-class QuadrantProjectionRequestNullException(
+# ======================# DIAGONAL_PROJECTION_REQUEST_NULL_ERROR #======================#
+class DiagonalProjectionRequestNullException(
     ProjectionRequestNullException
 ):
     """
@@ -28,7 +28,7 @@ class QuadrantProjectionRequestNullException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that a QuadrantProjectionRequest is null.
+        1.  Indicating that a DiagonalProjectionRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -45,8 +45,8 @@ class QuadrantProjectionRequestNullException(
     Super Class:
         ProjectionRequestNullException
     """
-    MSG = "QuadrantProjectionRequest cannot be null."
-    ERR_CODE = "QUADRANT_PROJECTION_REQUEST_NULL_ERROR"
+    MSG = "DiagonalProjectionRequest cannot be null."
+    ERR_CODE = "DIAGONAL_PROJECTION_REQUEST_NULL_ERROR"
     
     def __init__(
             self,

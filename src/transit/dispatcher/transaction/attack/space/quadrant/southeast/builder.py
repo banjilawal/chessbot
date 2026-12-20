@@ -1,7 +1,7 @@
-# src/transit/dispatcher/attack/space/quadrant/southeast/dispatcher/attack.py
+# src/transit/dispatcher/attack/space/diagonal/southeast/dispatcher/attack.py
 
 """
-Module: transit.dispatcher.attack.space.quadrant.southeast.attack
+Module: transit.dispatcher.attack.space.diagonal.southeast.attack
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,64 +11,64 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from domain.blueprint import SoutheastQuadrantBlueprint
-from transit.dispatcher.transaction.attack import QuadrantAttack
-from err import SoutheastQuadrantAttackException
+from domain.blueprint import SoutheastDiagonalBlueprint
+from transit.dispatcher.transaction.attack import DiagonalAttack
+from err import SoutheastDiagonalAttackException
 from artifcat import AttackResult, MethodResultType
-from space import SoutheastQuadrant
-from operation.toolkit import SoutheastQuadrantAttackToolkit
+from space import SoutheastDiagonal
+from operation.toolkit import SoutheastDiagonalAttackToolkit
 from util import LoggingLevelRouter
 
 
-class SoutheastQuadrantAttack(QuadrantAttack[SoutheastQuadrant]):
+class SoutheastDiagonalAttack(DiagonalAttack[SoutheastDiagonal]):
     """
     Role:
         - Attack
         - Integrity Management
 
     Responsibilities:
-        1.  Create an EastAxis from the origin.
+        1.  Create an EastAxial from the origin.
 
     Attributes:
-            attack_toolkit: Optional[SoutheastQuadrantAttackToolkit]
+            attack_toolkit: Optional[SoutheastDiagonalAttackToolkit]
 
     Provides:
-        -   def execute(origin: Vector) -> AttackResult[EastAxis]
+        -   def execute(origin: Vector) -> AttackResult[EastAxial]
 
     Super Class:
-        QuadrantAttack
+        DiagonalAttack
     """
     def __init__(
             self, 
-            attack_toolkit: Optional[SoutheastQuadrantAttackToolkit] | 
-                             None = SoutheastQuadrantAttackToolkit()
+            attack_toolkit: Optional[SoutheastDiagonalAttackToolkit] | 
+                             None = SoutheastDiagonalAttackToolkit()
     ):
         """
         Args:
-            attack_toolkit: Optional[SoutheastQuadrantAttackToolkit]
+            attack_toolkit: Optional[SoutheastDiagonalAttackToolkit]
         """
         super().__init__(attack_toolkit=attack_toolkit)
     
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            blueprint: SoutheastQuadrantBlueprint
-    ) -> AttackResult[SoutheastQuadrant]:
+            blueprint: SoutheastDiagonalBlueprint
+    ) -> AttackResult[SoutheastDiagonal]:
         """
-        Attack a safe SoutheastQuadrant.
+        Attack a safe SoutheastDiagonal.
 
         Action:
             1.  Send an exception chain in the AttackResult if either
                     - The blueprint is flagged unsafe.
                     - The assembler does not return a product.
-            2.  Otherwise, cast the assembler product as a SoutheastQuadrant then,
+            2.  Otherwise, cast the assembler product as a SoutheastDiagonal then,
                 send in the success result,
         Args:
-            blueprint: SoutheastQuadrantBlueprint
+            blueprint: SoutheastDiagonalBlueprint
         Returns:
-            AttackResult[SoutheastQuadrant]
+            AttackResult[SoutheastDiagonal]
         Raises:
-            SoutheastQuadrantAttackException
+            SoutheastDiagonalAttackException
         """
         method = f"{self.__class__.__name__}.attack"
         
@@ -79,31 +79,31 @@ class SoutheastQuadrantAttack(QuadrantAttack[SoutheastQuadrant]):
         if validation.is_failure:
             # Send the exception chain on failure.
             return AttackResult.failure(
-                SoutheastQuadrantAttackException(
+                SoutheastDiagonalAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SoutheastQuadrantAttackException.MSG,
-                    err_code=SoutheastQuadrantAttackException.ERR_CODE,
+                    msg=SoutheastDiagonalAttackException.MSG,
+                    err_code=SoutheastDiagonalAttackException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.ATTACK_RESULT,
                     ex=validation.exception
                 )
             )
         # --- Handoff the validated blueprint to the assembler. ---#
         assembly = self.attack_toolkit.assembler.execute(
-            candidate=cast(SoutheastQuadrantBlueprint, validation.payload)
+            candidate=cast(SoutheastDiagonalBlueprint, validation.payload)
         )
         # Handle the case that assembler cannot satisfy the product request.
         if assembly.is_failure:
             # Send the exception chain on failure.
             return AttackResult.failure(
-                SoutheastQuadrantAttackException(
+                SoutheastDiagonalAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SoutheastQuadrantAttackException.MSG,
-                    err_code=SoutheastQuadrantAttackException.ERR_CODE,
+                    msg=SoutheastDiagonalAttackException.MSG,
+                    err_code=SoutheastDiagonalAttackException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.ATTACK_RESULT,
                     ex=assembly.exception
                 )
             )
         # --- Forward the work product to the caller. ---#
-        return AttackResult.success(cast(SoutheastQuadrant, assembly.authorization_applicant))
+        return AttackResult.success(cast(SoutheastDiagonal, assembly.authorization_applicant))

@@ -1,7 +1,7 @@
-# src/transit/dispatcher/attack/endpoint/quadrant/southeast/dispatcher/attack.py
+# src/transit/dispatcher/attack/endpoint/diagonal/southeast/dispatcher/attack.py
 
 """
-Module: transit.dispatcher.attack.endpoint.quadrant.southeast.attack
+Module: transit.dispatcher.attack.endpoint.diagonal.southeast.attack
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,19 +14,19 @@ from typing import Optional, cast
 from domain.model import Vector
 from domain.struct.register import VectorRegister
 from artifcat import AttackResult
-from domain.schema.destination.quadrant import QuadrantDestination
+from domain.schema.destination.diagonal import DiagonalDestination
 from util import LoggingLevelRouter
 from transit.dispatcher.validator import VectorValidator
 
 
-class SoutheastQuadrantEndpointAttack:
+class SoutheastDiagonalEndpointAttack:
     """
     Role:
         - Attack
         - Integrity Management
 
     Responsibilities:
-        1.  Create a VectorRegister for the quadrant southeast of the origin.
+        1.  Create a VectorRegister for the diagonal southeast of the origin.
 
     Attributes:
         origin: Vector
@@ -54,7 +54,7 @@ class SoutheastQuadrantEndpointAttack:
         """
         self._origin = origin
         self._vector_validator = vector_validator
-        self._destination = QuadrantDestination.SOUTHEAST.origin
+        self._destination = DiagonalDestination.SOUTHEAST.origin
         
     @property
     def origin(self) -> Vector:
@@ -67,7 +67,7 @@ class SoutheastQuadrantEndpointAttack:
     @LoggingLevelRouter.monitor
     def execute(self) -> AttackResult[VectorRegister]:
         """
-        Construct the endpoints for a SouthernAxis instance.
+        Construct the endpoints for a SouthernAxial instance.
 
         Action:
             1.  Send an exception chain in the AttackResult if the VectorValidator instance
@@ -77,7 +77,7 @@ class SoutheastQuadrantEndpointAttack:
         Returns:
             AttackResult[VectorRegister]
         Raises:
-             SouthernAxisEndPointAttackException
+             SouthernAxialEndPointAttackException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -86,11 +86,11 @@ class SoutheastQuadrantEndpointAttack:
         # Send the exception chain in the result.
         if validation.is_failure:
             return AttackResult.failure(
-                SoutheastQuadrantEndPointAttackException(
+                SoutheastDiagonalEndPointAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=SoutheastQuadrantEndPointAttackException.MSG,
-                    err_code=SoutheastQuadrantEndPointAttackException.ERR_CODE,
+                    msg=SoutheastDiagonalEndPointAttackException.MSG,
+                    err_code=SoutheastDiagonalEndPointAttackException.ERR_CODE,
                     ex=validation.exception,
                 )
             )

@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/recurrence/quadrant/west/exception.py
+# src/err/null/transit/carrier/recurrence/diagonal/west/exception.py
 
 """
-Module: err.null.transit.carrier.recurrence.quadrant.west.exception
+Module: err.null.transit.carrier.recurrence.diagonal.west.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceCarrierNullException
+from err import DiagonalRecurrenceCarrierNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# WEST_QUADRANT_RECURRENCE_CARRIER_NULL_ERROR #======================#
-    "WestQuadrantRecurrenceCarrierNullException",
+    # ======================# WEST_DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR #======================#
+    "WestDiagonalRecurrenceCarrierNullException",
 ]
 
-# ======================# WEST_QUADRANT_RECURRENCE_CARRIER_NULL_ERROR #======================#
-class WestQuadrantRecurrenceCarrierNullException(QuadrantRecurrenceCarrierNullException):
+# ======================# WEST_DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR #======================#
+class WestDiagonalRecurrenceCarrierNullException(DiagonalRecurrenceCarrierNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required WestQuadrantRecurrenceCarrier is null.
+        1.  Indicating a required WestDiagonalRecurrenceCarrier is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class WestQuadrantRecurrenceCarrierNullException(QuadrantRecurrenceCarrierNullEx
     Provides:
 
     Super Class:
-        QuadrantRecurrenceCarrierNullException
+        DiagonalRecurrenceCarrierNullException
     """
-    MSG = "WestQuadrantRecurrenceCarrier cannot be null."
-    ERR_CODE = "WEST_QUADRANT_RECURRENCE_CARRIER_NULL_ERROR"
+    MSG = "WestDiagonalRecurrenceCarrier cannot be null."
+    ERR_CODE = "WEST_DIAGONAL_RECURRENCE_CARRIER_NULL_ERROR"
     
     def __init__(
             self,

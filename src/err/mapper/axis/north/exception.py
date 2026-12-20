@@ -1,7 +1,7 @@
-# src/err/mapping/axis/exception.py
+# src/err/mapping/axial/exception.py
 
 """
-Module: err.mapping.axis.exception
+Module: err.mapping.axial.exception
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,24 +11,24 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisMappingFunctionException
+from err import AxialMappingFunctionException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTH_AXIS_MAPPING_FUNCTION_FAILURE #======================#
-    "NorthAxisMappingFunctionException"
+    # ======================# NORTH_AXIAL_MAPPING_FUNCTION_FAILURE #======================#
+    "NorthAxialMappingFunctionException"
 ]
 
 
-# ======================# NORTH_AXIS_MAPPING_FUNCTION_FAILURE #======================#
-class NorthAxisMappingFunctionException(AxisMappingFunctionException):
+# ======================# NORTH_AXIAL_MAPPING_FUNCTION_FAILURE #======================#
+class NorthAxialMappingFunctionException(AxialMappingFunctionException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an NorthAxisMappingFunction did not complete its task.
+        1.  Indicating an NorthAxialMappingFunction did not complete its task.
 
     Attributes:
         msg: str
@@ -43,10 +43,10 @@ class NorthAxisMappingFunctionException(AxisMappingFunctionException):
     Provides:
 
     Super Class:
-        AxisMappingFunctionException
+        AxialMappingFunctionException
     """
-    MSG = "NorthAxisMappingFunction failure."
-    ERR_CODE = "NORTH_AXIS_MAPPING_FUNCTION_FAILURE"
+    MSG = "NorthAxialMappingFunction failure."
+    ERR_CODE = "NORTH_AXIAL_MAPPING_FUNCTION_FAILURE"
     
     def __init__(
             self,

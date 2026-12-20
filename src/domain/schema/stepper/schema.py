@@ -14,13 +14,13 @@ from enum import Enum
 from domain import Schema
 
 
-class QuadrantStepFunction(Schema, Enum):
+class DiagonalStepFunction(Schema, Enum):
     """
     Role:
         -   Metadata
 
     Responsibilities:
-        1.  Static information for defining linear function for traversing a Quadrant.
+        1.  Static information for defining linear function for traversing a Diagonal.
 
     Attributes:
         orientation: str

@@ -1,7 +1,7 @@
-# src/err/space/quadrant/northeast/exception.py
+# src/err/space/diagonal/northeast/exception.py
 
 """
-Module: err.space.quadrant.northeast.exception
+Module: err.space.diagonal.northeast.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantException
+from err import DiagonalException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHEAST_QUADRANT_ERROR #======================#
-    "NortheastQuadrantException",
+    # ======================# NORTHEAST_DIAGONAL_ERROR #======================#
+    "NortheastDiagonalException",
 ]
-# ======================# NORTHEAST_QUADRANT_ERROR #======================#
-class NortheastQuadrantException(QuadrantException):
+# ======================# NORTHEAST_DIAGONAL_ERROR #======================#
+class NortheastDiagonalException(DiagonalException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a NortheastQuadrant.
+        1.  Indicating an error occurred in a NortheastDiagonal.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class NortheastQuadrantException(QuadrantException):
     Provides:
 
     Super Class:
-        QuadrantException
+        DiagonalException
     """
-    MSG = "NortheastQuadrant error."
-    ERR_CODE = "NORTHEAST_QUADRANT_ERROR"
+    MSG = "NortheastDiagonal error."
+    ERR_CODE = "NORTHEAST_DIAGONAL_ERROR"
     
     def __init__(
             self,

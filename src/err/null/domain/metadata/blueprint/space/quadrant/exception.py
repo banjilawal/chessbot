@@ -1,7 +1,7 @@
-# src/err/null/domain/blueprint/space/quadrant/exception.py
+# src/err/null/domain/blueprint/space/diagonal/exception.py
 
 """
-Module: err.null.domain.blueprint.space.quadrant.exception
+Module: err.null.domain.blueprint.space.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_SPACE_BLUEPRINT_NULL_ERROR #======================#
-    "QuadrantBlueprintNullException",
+    # ======================# DIAGONAL_SPACE_BLUEPRINT_NULL_ERROR #======================#
+    "DiagonalBlueprintNullException",
 ]
-# ======================# QUADRANT_SPACE_BLUEPRINT_NULL_ERROR #======================#
-class QuadrantBlueprintNullException(SpaceBlueprintNullException):
+# ======================# DIAGONAL_SPACE_BLUEPRINT_NULL_ERROR #======================#
+class DiagonalBlueprintNullException(SpaceBlueprintNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required Quadrant.
+        1.  Indicating a required Diagonal.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class QuadrantBlueprintNullException(SpaceBlueprintNullException):
     Super Class:
         SpaceBlueprintNullException
     """
-    MSG = "QuadrantBlueprint cannot be null."
-    ERR_CODE = "QUADRANT_SPACE_BLUEPRINT_NULL_ERROR"
+    MSG = "DiagonalBlueprint cannot be null."
+    ERR_CODE = "DIAGONAL_SPACE_BLUEPRINT_NULL_ERROR"
     
     def __init__(
             self,

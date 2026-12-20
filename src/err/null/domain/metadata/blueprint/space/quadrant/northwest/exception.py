@@ -1,7 +1,7 @@
-# src/err/null/domain/blueprint/space/quadrant/northwest/exception.py
+# src/err/null/domain/blueprint/space/diagonal/northwest/exception.py
 
 """
-Module: err.null.domain.blueprint.space.quadrant.northwest.exception
+Module: err.null.domain.blueprint.space.diagonal.northwest.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantBlueprintNullException
+from err import DiagonalBlueprintNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHWEST_QUADRANT_BLUEPRINT_NULL_ERROR #======================#
-    "NorthwestQuadrantBlueprintNullException",
+    # ======================# NORTHWEST_DIAGONAL_BLUEPRINT_NULL_ERROR #======================#
+    "NorthwestDiagonalBlueprintNullException",
 ]
-# ======================# NORTHWEST_QUADRANT_BLUEPRINT_NULL_ERROR #======================#
-class NorthwestQuadrantBlueprintNullException(QuadrantBlueprintNullException):
+# ======================# NORTHWEST_DIAGONAL_BLUEPRINT_NULL_ERROR #======================#
+class NorthwestDiagonalBlueprintNullException(DiagonalBlueprintNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required NorthwestQuadrant is null.
+        1.  Indicating a required NorthwestDiagonal is null.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class NorthwestQuadrantBlueprintNullException(QuadrantBlueprintNullException):
     Provides:
 
     Super Class:
-        QuadrantBlueprintNullException
+        DiagonalBlueprintNullException
     """
-    MSG = "NorthwestQuadrantBlueprint cannot be null."
-    ERR_CODE = "NORTHWEST_QUADRANT_BLUEPRINT_NULL_ERROR"
+    MSG = "NorthwestDiagonalBlueprint cannot be null."
+    ERR_CODE = "NORTHWEST_DIAGONAL_BLUEPRINT_NULL_ERROR"
     
     def __init__(
             self,

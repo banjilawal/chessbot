@@ -1,7 +1,7 @@
-# src/err/null/recurrence/quadrant/exception.py
+# src/err/null/recurrence/diagonal/exception.py
 
 """
-Module: err.null.recurrence.quadrant.exception
+Module: err.null.recurrence.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,18 +16,18 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_RECURRENCE_NULL_ERROR #======================#
-    "QuadrantRecurrenceNullException",
+    # ======================# DIAGONAL_RECURRENCE_NULL_ERROR #======================#
+    "DiagonalRecurrenceNullException",
 ]
 
-# ======================# QUADRANT_RECURRENCE_NULL_ERROR #======================#
-class QuadrantRecurrenceNullException(RecurrenceNullException):
+# ======================# DIAGONAL_RECURRENCE_NULL_ERROR #======================#
+class DiagonalRecurrenceNullException(RecurrenceNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required QuadrantRecurrence is null.
+        1.  Indicating a required DiagonalRecurrence is null.
 
     Attributes:
         msg: Optional[str]
@@ -44,8 +44,8 @@ class QuadrantRecurrenceNullException(RecurrenceNullException):
     Super Class:
         RecurrenceNullException
     """
-    MSG = "QuadrantRecurrence cannot be null."
-    ERR_CODE = "QUADRANT_RECURRENCE_NULL_ERROR"
+    MSG = "DiagonalRecurrence cannot be null."
+    ERR_CODE = "DIAGONAL_RECURRENCE_NULL_ERROR"
     
     def __init__(
             self,

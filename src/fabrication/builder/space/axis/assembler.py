@@ -1,7 +1,7 @@
-# src/fabrication/builder/space/axis/fabrication/builder.py
+# src/fabrication/builder/space/axial/fabrication/builder.py
 
 """
-Module: fabrication.builder.space.axis.builder
+Module: fabrication.builder.space.axial.builder
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,26 +13,26 @@ from abc import abstractmethod
 from typing import Generic, TypeVar
 
 from fabrication.builder import SpaceBuilder
-from domain.blueprint import AxisBlueprint
+from domain.blueprint import AxialBlueprint
 from artifcat import BuildResult
 
 from util import LoggingLevelRouter
 
 
-T = TypeVar("T", bound="Axis")
+T = TypeVar("T", bound="Axial")
 
-class AxisBuilder(SpaceBuilder, Generic[T]):
+class AxialBuilder(SpaceBuilder, Generic[T]):
     """
     Role
         - Builder
 
     Responsibilities:
-        1.  Create a Axis instance from the safe blueprint.
+        1.  Create a Axial instance from the safe blueprint.
 
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: AxisBlueprint,) -> BuildResult[Axis]
+        -   def execute(self, blueprint: AxialBlueprint,) -> BuildResult[Axial]
 
     Super Class:
         Builder
@@ -42,5 +42,5 @@ class AxisBuilder(SpaceBuilder, Generic[T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, blueprint: [AxisBlueprint[T]],) -> BuildResult[T]:
+    def execute(self, blueprint: [AxialBlueprint[T]],) -> BuildResult[T]:
         pass

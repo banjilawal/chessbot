@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/space/axis/west/exception.py
+# src/err/null/transit/carrier/space/axial/west/exception.py
 
 """
-Module: err.null.transit.carrier.space.Axis is null.west.exception
+Module: err.null.transit.carrier.space.Axial is null.west.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisCarrierNullException
+from err import AxialCarrierNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# WEST_AXIS_CARRIER_NULL_ERROR #======================#
-    "WestAxisCarrierNullException",
+    # ======================# WEST_AXIAL_CARRIER_NULL_ERROR #======================#
+    "WestAxialCarrierNullException",
 ]
-# ======================# WEST_AXIS_CARRIER_NULL_ERROR #======================#
-class WestAxisCarrierNullException(AxisCarrierNullException):
+# ======================# WEST_AXIAL_CARRIER_NULL_ERROR #======================#
+class WestAxialCarrierNullException(AxialCarrierNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required WestAxis is null.
+        1.  Indicating a required WestAxial is null.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class WestAxisCarrierNullException(AxisCarrierNullException):
     Provides:
 
     Super Class:
-        AxisCarrierNullException
+        AxialCarrierNullException
     """
-    MSG = "WestAxisCarrier cannot be null."
-    ERR_CODE = "WEST_AXIS_CARRIER_NULL_ERROR"
+    MSG = "WestAxialCarrier cannot be null."
+    ERR_CODE = "WEST_AXIAL_CARRIER_NULL_ERROR"
     
     def __init__(
             self,

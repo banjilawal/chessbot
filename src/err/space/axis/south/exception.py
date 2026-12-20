@@ -1,7 +1,7 @@
-# src/err/space/axis/south/exception.py
+# src/err/space/axial/south/exception.py
 
 """
-Module: err.space.axis.south.exception
+Module: err.space.axial.south.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisException
+from err import AxialException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTH_AXIS_ERROR #======================#
-    "SouthAxisException",
+    # ======================# SOUTH_AXIAL_ERROR #======================#
+    "SouthAxialException",
 ]
-# ======================# SOUTH_AXIS_ERROR #======================#
-class SouthAxisException(AxisException):
+# ======================# SOUTH_AXIAL_ERROR #======================#
+class SouthAxialException(AxialException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a SouthAxis.
+        1.  Indicating an error occurred in a SouthAxial.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class SouthAxisException(AxisException):
     Provides:
 
     Super Class:
-        AxisException
+        AxialException
     """
-    MSG = "SouthAxis error."
-    ERR_CODE = "SOUTH_AXIS_ERROR"
+    MSG = "SouthAxial error."
+    ERR_CODE = "SOUTH_AXIAL_ERROR"
     
     def __init__(
             self,

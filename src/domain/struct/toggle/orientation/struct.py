@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, Dict, Optional, cast
 
 from domain import Toggle
-from domain.schema import AxisOrientation, QuadrantOrientation
+from domain.schema import AxialOrientation, DiagonalOrientation
 
 
 
@@ -31,59 +31,59 @@ class OrientationToggle(Toggle):
         orientation: Optional[Orientation]
         coord: Optional[Coord]
         entity: Optional[Coord|Orientation]
-        is_axis_toggle: bool
+        is_axial_toggle: bool
         is_orientation_point: bool
 
     Provides:
         
         - _equal_orientation_points(point: Point) -> bool
-        - _equal_axis_toggles(self, point: Point) -> bool
+        - _equal_axial_toggles(self, point: Point) -> bool
     Super Class:
         Toggle
     """
-    _axis: Optional[AxisOrientation]
-    _quadrant: Optional[QuadrantOrientation]
+    _axial: Optional[AxialOrientation]
+    _diagonal: Optional[DiagonalOrientation]
 
     
     def __init__(
             self,
-            axis: Optional[AxisOrientation] | None = None,
-            quadrant: Optional[QuadrantOrientation] | None = None,
+            axial: Optional[AxialOrientation] | None = None,
+            diagonal: Optional[DiagonalOrientation] | None = None,
     ):
         """
         Args:
-            axis:  Optional[AxisOrientation]
-            quadrant: Optional[QuadrantOrientation]
+            axial:  Optional[AxialOrientation]
+            diagonal: Optional[DiagonalOrientation]
         """
         super().__init__()
-        self._axis = axis
-        self._quadrant = quadrant
+        self._axial = axial
+        self._diagonal = diagonal
         
     @property
-    def entity(self) -> Optional[AxisOrientation| QuadrantOrientation]:
-        return self._axis or self._quadrant
+    def entity(self) -> Optional[AxialOrientation| DiagonalOrientation]:
+        return self._axial or self._diagonal
     
     @property
     def to_dict(self) -> Dict[str, Any]:
         return {
-            "axis": self._axis,
-            "quadrant": self._quadrant,
+            "axial": self._axial,
+            "diagonal": self._diagonal,
         }
     
     @property
-    def is_axis_toggle(self) -> bool:
+    def is_axial_toggle(self) -> bool:
         return (
-                self._quadrant is None and
-                self._axis is not None and
-                isinstance(self._axis, AxisOrientation)
+                self._diagonal is None and
+                self._axial is not None and
+                isinstance(self._axial, AxialOrientation)
         )
     
     @property
-    def is_quadrant_toggle(self) -> bool:
+    def is_diagonal_toggle(self) -> bool:
         return (
-                self._quadrant is not None and
-                self._axis is None and
-                isinstance(self._quadrant, QuadrantOrientation)
+                self._diagonal is not None and
+                self._axial is None and
+                isinstance(self._diagonal, DiagonalOrientation)
         )
 
     def __eq__(self, other):
@@ -93,7 +93,7 @@ class OrientationToggle(Toggle):
             point = cast(OrientationToggle, other)
             if point.is_orientation_point:
                 return self._equal_orientation_points(point)
-            return self._equal_axis_toggles(self)
+            return self._equal_axial_toggles(self)
         return False
         
     def _equal_orientation_points(self, point: OrientationToggle) -> bool:
@@ -101,8 +101,8 @@ class OrientationToggle(Toggle):
             return self.entity == point.entity
         return False
     
-    def _equal_axis_toggles(self, point: OrientationToggle) -> bool:
-        if self.is_axis_toggle and point.is_axis_toggle:
+    def _equal_axial_toggles(self, point: OrientationToggle) -> bool:
+        if self.is_axial_toggle and point.is_axial_toggle:
             return self.entity == point.entity
         return False
     

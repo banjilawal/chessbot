@@ -1,7 +1,7 @@
-# src/err/recurrence/table/axis/exception.py
+# src/err/recurrence/table/axial/exception.py
 
 """
-Module: err.recurrence.table.axis.exception
+Module: err.recurrence.table.axial.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,18 +16,18 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# AXIS_RECURRENCE_TABLE_ERROR #======================#
-    "AxisRecurrenceTableException",
+    # ======================# AXIAL_RECURRENCE_TABLE_ERROR #======================#
+    "AxialRecurrenceTableException",
 ]
 
-# ======================# AXIS_RECURRENCE_TABLE_ERROR #======================#
-class AxisRecurrenceTableException(RecurrenceTableException):
+# ======================# AXIAL_RECURRENCE_TABLE_ERROR #======================#
+class AxialRecurrenceTableException(RecurrenceTableException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a AxisRecurrenceTable encountered an error.
+        1.  Indicating a AxialRecurrenceTable encountered an error.
 
     Attributes:
         msg: Optional[str]
@@ -44,8 +44,8 @@ class AxisRecurrenceTableException(RecurrenceTableException):
     Super Class:
         RecurrenceTableException
     """
-    MSG = "AxisRecurrenceTable error."
-    ERR_CODE = "AXIS_RECURRENCE_TABLE_ERROR"
+    MSG = "AxialRecurrenceTable error."
+    ERR_CODE = "AXIAL_RECURRENCE_TABLE_ERROR"
     
     def __init__(
             self,

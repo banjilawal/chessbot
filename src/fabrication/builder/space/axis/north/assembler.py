@@ -1,7 +1,7 @@
-# src/fabrication/builder/space/axis/north/fabrication/builder.py
+# src/fabrication/builder/space/axial/north/fabrication/builder.py
 
 """
-Module: fabrication.builder.space.axis.north.builder
+Module: fabrication.builder.space.axial.north.builder
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,43 +9,43 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain.blueprint import NorthAxisBlueprint
+from domain.blueprint import NorthAxialBlueprint
 
 from artifcat import BuildResult
-from fabrication.builder import AxisBuilder
-from space import NorthAxis
+from fabrication.builder import AxialBuilder
+from space import NorthAxial
 from util import  LoggingLevelRouter
   
   
-class NorthAxisBuilder(AxisBuilder[NorthAxis]):
+class NorthAxialBuilder(AxialBuilder[NorthAxial]):
     """
     Role
         - Builder
 
     Responsibilities:
-        1.  Create a NorthAxis instance from the safe blueprint.
+        1.  Create a NorthAxial instance from the safe blueprint.
 
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: NorthAxisBlueprint,) -> BuildResult[NorthAxis]
+        -   def execute(self, blueprint: NorthAxialBlueprint,) -> BuildResult[NorthAxial]
 
     Super Class:
-        AxisBuilder
+        AxialBuilder
     """
     
     @LoggingLevelRouter.monitor
-    def execute(self, blueprint: NorthAxisBlueprint,) -> BuildResult[NorthAxis]:
+    def execute(self, blueprint: NorthAxialBlueprint,) -> BuildResult[NorthAxial]:
         """
         Assemble a North from the Blueprint's contents.
 
         Args:
-            blueprint: NorthAxisBlueprint
+            blueprint: NorthAxialBlueprint
         Returns:
-            BuildResult[NorthAxis]
+            BuildResult[NorthAxial]
         Raises:
         """
         method = f"{self.__class__.__name__}.execute"
-        return BuildResult.success(NorthAxis(endpoint_a=blueprint.origin))
+        return BuildResult.success(NorthAxial(endpoint_a=blueprint.origin))
         
         

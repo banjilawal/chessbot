@@ -1,4 +1,4 @@
-# src/err/null/transit/carrier/space/quadrant/exception.py
+# src/err/null/transit/carrier/space/diagonal/exception.py
 
 """
 Module: err.null.transit.carrier.space.exception

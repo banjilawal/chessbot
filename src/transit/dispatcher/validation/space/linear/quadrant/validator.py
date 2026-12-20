@@ -1,7 +1,7 @@
-# src/transit/dispatcher/validator/space/linear/quadrant/dispatcher.py
+# src/transit/dispatcher/validator/space/linear/diagonal/dispatcher.py
 
 """
-Module: transit.dispatcher.validator.space.linear.quadrant.validator
+Module: transit.dispatcher.validator.space.linear.diagonal.validator
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,15 +13,15 @@ from __future__ import annotations
 from typing import Any
 
 from artifcat import ValidationResult
-from space import QuadrantTraversalPattern
+from space import DiagonalTraversalPattern
 from util import LoggingLevelRouter
 from transit.dispatcher.validator import LinearSpaceValidator
 
 
-class QuadrantValidator(LinearSpaceValidator[QuadrantTraversalPattern]):
+class DiagonalValidator(LinearSpaceValidator[DiagonalTraversalPattern]):
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> ValidationResult[QuadrantTraversalPattern]:
+    def execute(self, candidate: Any) -> ValidationResult[DiagonalTraversalPattern]:
         pass
     
     

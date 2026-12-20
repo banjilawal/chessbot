@@ -1,7 +1,7 @@
-# src/err/null/space/quadrant/southwest/exception.py
+# src/err/null/space/diagonal/southwest/exception.py
 
 """
-Module: err.null.space.quadrant is null.southwest.exception
+Module: err.null.space.diagonal is null.southwest.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantNullException
+from err import DiagonalNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTHWEST_QUADRANT_NULL_ERROR #======================#
-    "SouthwestQuadrantNullException",
+    # ======================# SOUTHWEST_DIAGONAL_NULL_ERROR #======================#
+    "SouthwestDiagonalNullException",
 ]
-# ======================# SOUTHWEST_QUADRANT_NULL_ERROR #======================#
-class SouthwestQuadrantNullException(QuadrantNullException):
+# ======================# SOUTHWEST_DIAGONAL_NULL_ERROR #======================#
+class SouthwestDiagonalNullException(DiagonalNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required SouthwestQuadrant Is Null.
+        1.  Indicating a required SouthwestDiagonal Is Null.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class SouthwestQuadrantNullException(QuadrantNullException):
     Provides:
 
     Super Class:
-        QuadrantNullException
+        DiagonalNullException
     """
-    MSG = "SouthwestQuadrant cannot be null."
-    ERR_CODE = "SOUTHWEST_QUADRANT_NULL_ERROR"
+    MSG = "SouthwestDiagonal cannot be null."
+    ERR_CODE = "SOUTHWEST_DIAGONAL_NULL_ERROR"
     
     def __init__(
             self,

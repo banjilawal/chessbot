@@ -1,7 +1,7 @@
-# src/err/space/reservoir/axis/exception.py
+# src/err/space/reservoir/axial/exception.py
 
 """
-Module: err.space.reservoir.axis.exception
+Module: err.space.reservoir.axial.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -17,16 +17,16 @@ from artifcat import MethodResultType
 
 __all__ = [
     # ======================# SPACE_RESERVOIR_ERROR #======================#
-    "AxisReservoirException",
+    "AxialReservoirException",
 ]
 # ======================# SPACE_RESERVOIR_ERROR #======================#
-class AxisReservoirException(SpaceReservoirException):
+class AxialReservoirException(SpaceReservoirException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in an AxisReservoir instance.
+        1.  Indicating an error occurred in an AxialReservoir instance.
 
     Attributes:
         msg: str
@@ -43,7 +43,7 @@ class AxisReservoirException(SpaceReservoirException):
     Super Class:
         SpaceReservoirException
     """
-    MSG = "AxisReservoir error."
+    MSG = "AxialReservoir error."
     ERR_CODE = "SPACE_RESERVOIR_ERROR"
     
     def __init__(

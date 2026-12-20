@@ -1,7 +1,7 @@
-# src/err/recurrence/quadrant/northeast/exception.py
+# src/err/recurrence/diagonal/northeast/exception.py
 
 """
-Module: err.recurrence.quadrant.northeast.exception
+Module: err.recurrence.diagonal.northeast.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceException
+from err import DiagonalRecurrenceException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTHEAST_QUADRANT_RECURRENCE_ERROR #======================#
-    "NortheastQuadrantRecurrenceException",
+    # ======================# NORTHEAST_DIAGONAL_RECURRENCE_ERROR #======================#
+    "NortheastDiagonalRecurrenceException",
 ]
 
-# ======================# NORTHEAST_QUADRANT_RECURRENCE_ERROR #======================#
-class NortheastQuadrantRecurrenceException(QuadrantRecurrenceException):
+# ======================# NORTHEAST_DIAGONAL_RECURRENCE_ERROR #======================#
+class NortheastDiagonalRecurrenceException(DiagonalRecurrenceException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a NortheastQuadrantRecurrence encountered an error.
+        1.  Indicating a NortheastDiagonalRecurrence encountered an error.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class NortheastQuadrantRecurrenceException(QuadrantRecurrenceException):
     Provides:
 
     Super Class:
-        QuadrantRecurrenceException
+        DiagonalRecurrenceException
     """
-    MSG = "NortheastQuadrantRecurrence error."
-    ERR_CODE = "NORTHEAST_QUADRANT_RECURRENCE_ERROR"
+    MSG = "NortheastDiagonalRecurrence error."
+    ERR_CODE = "NORTHEAST_DIAGONAL_RECURRENCE_ERROR"
     
     def __init__(
             self,

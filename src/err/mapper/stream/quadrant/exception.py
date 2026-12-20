@@ -1,7 +1,7 @@
-# src/err/mapping/stream/quadrant/exception.py
+# src/err/mapping/stream/diagonal/exception.py
 
 """
-Module: err.mapping.stream.quadrant.exception
+Module: err.mapping.stream.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -16,19 +16,19 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_MAPPING_FUNCTION_STREAM_ERROR #======================#
-    "QuadrantMappingFunctionStreamException"
+    # ======================# DIAGONAL_MAPPING_FUNCTION_STREAM_ERROR #======================#
+    "DiagonalMappingFunctionStreamException"
 ]
 
 
-# ======================# QUADRANT_MAPPING_FUNCTION_STREAM_ERROR #======================#
-class QuadrantMappingFunctionStreamException(MappingFunctionException):
+# ======================# DIAGONAL_MAPPING_FUNCTION_STREAM_ERROR #======================#
+class DiagonalMappingFunctionStreamException(MappingFunctionException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a QuadrantMappingFunctionStream encountered an error.
+        1.  Indicating a DiagonalMappingFunctionStream encountered an error.
 
     Attributes:
         msg: str
@@ -45,8 +45,8 @@ class QuadrantMappingFunctionStreamException(MappingFunctionException):
     Super Class:
         MappingFunctionException
     """
-    MSG = "QuadrantMappingFunctionStream error."
-    ERR_CODE = "QUADRANT_MAPPING_FUNCTION_STREAM_ERROR"
+    MSG = "DiagonalMappingFunctionStream error."
+    ERR_CODE = "DIAGONAL_MAPPING_FUNCTION_STREAM_ERROR"
     
     def __init__(
             self,

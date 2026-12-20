@@ -1,7 +1,7 @@
-# src/space/linear/segment/axis/space.py
+# src/space/linear/segment/axial/space.py
 
 """
-Module: space.linear.segment.axis.space
+Module: space.linear.segment.axial.space
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,18 +14,18 @@ from typing import cast
 from domain.model import Vector
 from domain.struct.register import VectorRegister
 from artifcat import AttackResult
-from domain.schema.destination.axis import AxisDestination
+from domain.schema.destination.axial import AxialDestination
 from util import LoggingLevelRouter
 
 
-class EastAxisEndpointAttack:
+class EastAxialEndpointAttack:
     """
     Role:
         - Attack
         - Integrity Management
 
     Responsibilities:
-        1.  Create a VectoRegister for an Axis endpoints.
+        1.  Create a VectoRegister for an Axial endpoints.
 
     Attributes:
         origin: Vector
@@ -44,7 +44,7 @@ class EastAxisEndpointAttack:
             origin: Vector
         """
         self._origin = origin
-        self._destination = AxisDestination.EAST.origin
+        self._destination = AxialDestination.EAST.origin
         
     @property
     def origin(self) -> Vector:
@@ -57,7 +57,7 @@ class EastAxisEndpointAttack:
     @LoggingLevelRouter.monitor
     def execute(self) -> AttackResult[VectorRegister]:
         """
-        Construct the endpoints for a EasternAxis instance.
+        Construct the endpoints for a EasternAxial instance.
 
         Action:
             1.  Send an exception chain in the AttackResult if the VectorValidator instance
@@ -67,7 +67,7 @@ class EastAxisEndpointAttack:
         Returns:
             AttackResult[VectorRegister]
         Raises:
-             EasternAxisEndPointAttackException
+             EasternAxialEndPointAttackException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -76,11 +76,11 @@ class EastAxisEndpointAttack:
         # Send the exception chain in the result.
         if validation.is_failure:
             return AttackResult.failure(
-                EastAxisEndPointAttackException(
+                EastAxialEndPointAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EastAxisEndPointAttackException.MSG,
-                    err_code=EastAxisEndPointAttackException.ERR_CODE,
+                    msg=EastAxialEndPointAttackException.MSG,
+                    err_code=EastAxialEndPointAttackException.ERR_CODE,
                     ex=validation.exception,
                 )
             )
@@ -95,7 +95,7 @@ class EastAxisEndpointAttack:
     # @LoggingLevelRouter.monitor
     # def execute(self) -> AttackResult[VectorRegister]:
     #     """
-    #     Construct the endpoints for a EastAxis instance.
+    #     Construct the endpoints for a EastAxial instance.
     #
     #     Action:
     #         1.  Send an exception chain in the AttackResult if the VectorValidator instance
@@ -105,7 +105,7 @@ class EastAxisEndpointAttack:
     #     Returns:
     #         AttackResult[VectorRegister]
     #     Raises:
-    #          EastAxisEndPointAttackException
+    #          EastAxialEndPointAttackException
     #     """
     #     method = f"{self.__class__.__name__}.execute"
     #
@@ -117,11 +117,11 @@ class EastAxisEndpointAttack:
     #     # Handle the case that the request is not fulfilled.
     #     if result.is_failure:
     #         return AttackResult.failure(
-    #             EastAxisEndPointAttackException(
+    #             EastAxialEndPointAttackException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=EastAxisEndPointAttackException.MSG,
-    #                 err_code=EastAxisEndPointAttackException.ERR_CODE,
+    #                 msg=EastAxialEndPointAttackException.MSG,
+    #                 err_code=EastAxialEndPointAttackException.ERR_CODE,
     #                 ex=result.exception,
     #             )
     #         )

@@ -1,7 +1,7 @@
-# src/err/null/domain/carrier/recurrence/quadrant/west/exception.py
+# src/err/null/domain/carrier/recurrence/diagonal/west/exception.py
 
 """
-Module: err.null.domain.blueprint.recurrence.quadrant.west.exception
+Module: err.null.domain.blueprint.recurrence.diagonal.west.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceBlueprintNullException
+from err import DiagonalRecurrenceBlueprintNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# WEST_QUADRANT_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
-    "WestQuadrantRecurrenceBlueprintNullException",
+    # ======================# WEST_DIAGONAL_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
+    "WestDiagonalRecurrenceBlueprintNullException",
 ]
 
-# ======================# WEST_QUADRANT_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
-class WestQuadrantRecurrenceBlueprintNullException(QuadrantRecurrenceBlueprintNullException):
+# ======================# WEST_DIAGONAL_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
+class WestDiagonalRecurrenceBlueprintNullException(DiagonalRecurrenceBlueprintNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required WestQuadrantRecurrenceBlueprint is null.
+        1.  Indicating a required WestDiagonalRecurrenceBlueprint is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class WestQuadrantRecurrenceBlueprintNullException(QuadrantRecurrenceBlueprintNu
     Provides:
 
     Super Class:
-        QuadrantRecurrenceBlueprintNullException
+        DiagonalRecurrenceBlueprintNullException
     """
-    MSG = "WestQuadrantRecurrenceBlueprint cannot be null."
-    ERR_CODE = "WEST_QUADRANT_RECURRENCE_BLUEPRINT_NULL_ERROR"
+    MSG = "WestDiagonalRecurrenceBlueprint cannot be null."
+    ERR_CODE = "WEST_DIAGONAL_RECURRENCE_BLUEPRINT_NULL_ERROR"
     
     def __init__(
             self,

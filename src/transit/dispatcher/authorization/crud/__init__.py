@@ -1,4 +1,4 @@
-# src/transit/dispatcher/authorization/crud//__init__.py
+# src/transit/dispatcher/authorization/crud/__init__.py
 
 """
 Module: transit.dispatcher.authorization.crud.__init__

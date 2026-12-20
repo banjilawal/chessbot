@@ -1,4 +1,4 @@
-# src/err/null/space/quadrant/__init__.py
+# src/err/null/space/diagonal/__init__.py
 
 """
 Module: err.null.space.__init__
@@ -10,8 +10,8 @@ version: 0.0.2
 # ============ ERR.NULL.SPACE PACKAGE ===========#
 
 # Packages
-from .axis import *
-from .quadrant import *
+from .axial import *
+from .diagonal import *
 from .reservoir import *
 
 # Modules

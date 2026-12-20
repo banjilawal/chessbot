@@ -12,10 +12,10 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import VerticalSequenceDecision
-from assurance import VerticalAxisValidator
+from assurance import VerticalAxialValidator
 from bootstrap import AxialSequenceAuthorizationLoader
 from request import VerticalSequencePermissionRequest, VerticalSequenceRequest
-from space import VerticalAxis
+from space import VerticalAxial
 from util import LoggingLevelRouter
 
 
@@ -42,17 +42,17 @@ class VerticalSequenceAuthorizationLoader(
     
     def __init__(
         self,
-        space_validator: Optional[VerticalAxisValidator] | None = None,
+        space_validator: Optional[VerticalAxialValidator] | None = None,
     ):
         """
         Args:
-            space_validator: Optional[VerticalAxisValidator]
+            space_validator: Optional[VerticalAxialValidator]
         """
-        super().__init__(space_validator=space_validator or VerticalAxisValidator())
+        super().__init__(space_validator=space_validator or VerticalAxialValidator())
         
     @property
-    def space_validator(self) -> VerticalAxisValidator:
-        return cast(VerticalAxisValidator, super().space_validator)
+    def space_validator(self) -> VerticalAxialValidator:
+        return cast(VerticalAxialValidator, super().space_validator)
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> VerticalSequenceDecision:
@@ -65,9 +65,9 @@ class VerticalSequenceAuthorizationLoader(
                     -   The candidate is null or the wrong type.
                     -   The bundled transaction_request is null or the wrong type.
                     -   Validating either
-                            -   quadrant_sequence_request.node
-                            -   quadrant_sequence_request.x_step
-                            -   quadrant_prjection_request.slope
+                            -   diagonal_sequence_request.node
+                            -   diagonal_sequence_request.x_step
+                            -   diagonal_prjection_request.slope
                         fails.
                     -   The node is empty.
             2.  Otherwise, send an approval.
@@ -161,7 +161,7 @@ class VerticalSequenceAuthorizationLoader(
             )
 
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        space = cast(VerticalAxis, space_validation.payload)
+        space = cast(VerticalAxial, space_validation.payload)
         
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = VerticalSequenceRequest(

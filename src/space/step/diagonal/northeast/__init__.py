@@ -1,13 +1,13 @@
-# src/space/step/quadrant/northeast/__init__.py
+# src/space/step/diagonal/northeast/__init__.py
 
 """
-Module: space.step.quadrant.northeast.__init__
+Module: space.step.diagonal.northeast.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# ========== SPACE.STEP.QUADRANT.NORTHEAST PACKAGE ===========#
+# ========== SPACE.STEP.DIAGONAL.NORTHEAST PACKAGE ===========#
 
 # Packages
 

@@ -36,9 +36,9 @@ class DiagonalRayComputer:
     5. Since x_i = y_i, we can express the series in terms of x_(i-i)
             y_i = (x_(i-1) + delta_x) + x_(i-1)
             y_i = 2x_(i-1)
-    6. In the quadrant(x<0, y>0) delta_x = -1.
-    7. For thr quadrant (x<0, y>0) delta_x = 1.
-    8. So for each quadrant we change the slope.
+    6. In the diagonal(x<0, y>0) delta_x = -1.
+    7. For thr diagonal (x<0, y>0) delta_x = 1.
+    8. So for each diagonal we change the slope.
 
     Responsibilities:
     1.  Computer the spanning subset in the horizontal and vertical plane with no duplicates.

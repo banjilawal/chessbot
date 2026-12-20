@@ -1,7 +1,7 @@
-# src/err/space/axis/west/exception.py
+# src/err/space/axial/west/exception.py
 
 """
-Module: err.space.axis.west.exception
+Module: err.space.axial.west.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisException
+from err import AxialException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# WEST_AXIS_ERROR #======================#
-    "WestAxisException",
+    # ======================# WEST_AXIAL_ERROR #======================#
+    "WestAxialException",
 ]
-# ======================# WEST_AXIS_ERROR #======================#
-class WestAxisException(AxisException):
+# ======================# WEST_AXIAL_ERROR #======================#
+class WestAxialException(AxialException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a WestAxis.
+        1.  Indicating an error occurred in a WestAxial.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class WestAxisException(AxisException):
     Provides:
 
     Super Class:
-        AxisException
+        AxialException
     """
-    MSG = "WestAxis error."
-    ERR_CODE = "WEST_AXIS_ERROR"
+    MSG = "WestAxial error."
+    ERR_CODE = "WEST_AXIAL_ERROR"
     
     def __init__(
             self,

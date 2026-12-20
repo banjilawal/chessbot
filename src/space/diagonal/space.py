@@ -1,7 +1,7 @@
-# src/space/quadrant/space.py
+# src/space/diagonal/space.py
 
 """
-Module: space.quadrant.space
+Module: space.diagonal.space
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -22,7 +22,7 @@ class DiagonalSpace(Space):
 
     Responsibilities:
         1.  A diagonal line whose root is the Space's origin.
-        2.  A quadrant is bounded by two axis.
+        2.  A diagonal is bounded by two axial.
 
     Attributes:
         origin: Vector

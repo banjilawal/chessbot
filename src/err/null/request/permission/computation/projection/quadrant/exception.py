@@ -1,7 +1,7 @@
-# src/err/bootstrap/authorization/computation/projection/quadrant/exception.py
+# src/err/bootstrap/authorization/computation/projection/diagonal/exception.py
 
 """
-Module: err.null.request.permission.computation.projection.quadrant.exception
+Module: err.null.request.permission.computation.projection.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,12 +16,12 @@ from artifcat import MethodResultType
 from err import ProjectionPermissionRequestNullException
 
 __all__ = [
-    # ======================# QUADRANT_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
-    "QuadrantProjectionPermissionRequestNullException",
+    # ======================# DIAGONAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
+    "DiagonalProjectionPermissionRequestNullException",
 ]
 
-# ======================# QUADRANT_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
-class QuadrantProjectionPermissionRequestNullException(
+# ======================# DIAGONAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE #======================#
+class DiagonalProjectionPermissionRequestNullException(
     ProjectionPermissionRequestNullException
 ):
     """
@@ -29,7 +29,7 @@ class QuadrantProjectionPermissionRequestNullException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an QuadrantProjectionPermissionRequest is null.
+        1.  Indicating that an DiagonalProjectionPermissionRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -46,8 +46,8 @@ class QuadrantProjectionPermissionRequestNullException(
     Super Class:
         ProjectionPermissionRequestNullException
     """
-    MSG = "QuadrantProjectionPermissionRequest cannot be null."
-    ERR_CODE = "QUADRANT_PROJECTION_AUTHORIZATION_LOADER_FAILURE"
+    MSG = "DiagonalProjectionPermissionRequest cannot be null."
+    ERR_CODE = "DIAGONAL_PROJECTION_AUTHORIZATION_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.COMPUTATION_RESULT
     
     def __init__(

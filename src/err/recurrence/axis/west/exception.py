@@ -1,7 +1,7 @@
-# src/err/recurrence/quadrant/west/exception.py
+# src/err/recurrence/diagonal/west/exception.py
 
 """
-Module: err.recurrence.quadrant.west.exception
+Module: err.recurrence.diagonal.west.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceException
+from err import DiagonalRecurrenceException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# WEST_QUADRANT_RECURRENCE_ERROR #======================#
-    "WestQuadrantRecurrenceException",
+    # ======================# WEST_DIAGONAL_RECURRENCE_ERROR #======================#
+    "WestDiagonalRecurrenceException",
 ]
 
-# ======================# WEST_QUADRANT_RECURRENCE_ERROR #======================#
-class WestQuadrantRecurrenceException(QuadrantRecurrenceException):
+# ======================# WEST_DIAGONAL_RECURRENCE_ERROR #======================#
+class WestDiagonalRecurrenceException(DiagonalRecurrenceException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a WestQuadrantRecurrence encountered an error.
+        1.  Indicating a WestDiagonalRecurrence encountered an error.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class WestQuadrantRecurrenceException(QuadrantRecurrenceException):
     Provides:
 
     Super Class:
-        QuadrantRecurrenceException
+        DiagonalRecurrenceException
     """
-    MSG = "WestQuadrantRecurrence error."
-    ERR_CODE = "WEST_QUADRANT_RECURRENCE_ERROR"
+    MSG = "WestDiagonalRecurrence error."
+    ERR_CODE = "WEST_DIAGONAL_RECURRENCE_ERROR"
     
     def __init__(
             self,

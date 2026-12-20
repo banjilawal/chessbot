@@ -1,7 +1,7 @@
-# src/fabrication/builder/space/reservoir/quadrant/fabrication/builder.py
+# src/fabrication/builder/space/reservoir/diagonal/fabrication/builder.py
 
 """
-Module: fabrication.builder.space.reservoir.quadrant.builder
+Module: fabrication.builder.space.reservoir.diagonal.builder
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -10,15 +10,15 @@ version: 0.0.2
 from __future__ import annotations
 
 from fabrication.builder import SpaceReservoirBuilder
-from domain.blueprint import QuadrantReservoirBlueprint
-from surface.topology import QuadrantReservoir
+from domain.blueprint import DiagonalReservoirBlueprint
+from surface.topology import DiagonalReservoir
 from artifcat import BuildResult
 
 from util import LoggingLevelRouter
 
 
 
-class QuadrantReservoirBuilder(SpaceReservoirBuilder[QuadrantReservoir]):
+class DiagonalReservoirBuilder(SpaceReservoirBuilder[DiagonalReservoir]):
     """
     Role
         - Builder
@@ -39,5 +39,5 @@ class QuadrantReservoirBuilder(SpaceReservoirBuilder[QuadrantReservoir]):
     
     
     @LoggingLevelRouter.monitor
-    def execute(self, blueprint: QuadrantReservoirBlueprint,) -> BuildResult[QuadrantReservoir]:
-        return BuildResult.success(QuadrantReservoir(origin=blueprint.origin))
+    def execute(self, blueprint: DiagonalReservoirBlueprint,) -> BuildResult[DiagonalReservoir]:
+        return BuildResult.success(DiagonalReservoir(origin=blueprint.origin))

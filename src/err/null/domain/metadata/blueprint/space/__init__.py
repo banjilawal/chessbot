@@ -1,4 +1,4 @@
-# src/err/null/domain/blueprint/space/quadrant/__init__.py
+# src/err/null/domain/blueprint/space/diagonal/__init__.py
 
 """
 Module: err.null.domain.blueprint.space.__init__
@@ -10,8 +10,8 @@ version: 0.0.2
 # ============ ERR.NULL.DOMAIN.BLUEPRINT.SPACE PACKAGE ===========#
 
 # Packages
-from .axis import *
-from .quadrant import *
+from .axial import *
+from .diagonal import *
 
 # Modules
 from .exception import SpaceBlueprintNullException

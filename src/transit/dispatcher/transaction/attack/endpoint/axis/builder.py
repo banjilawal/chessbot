@@ -16,10 +16,10 @@ from domain.struct.register import VectorRegister
 from artifcat import AttackResult
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="AxisTraversalPattern")
+T = TypeVar("T", bound="AxialTraversalPattern")
 
 
-class AxisEndpointAttack(EndpointAttack, Generic[T]):
+class AxialEndpointAttack(EndpointAttack, Generic[T]):
     """
     Role
         - Transaction Worker

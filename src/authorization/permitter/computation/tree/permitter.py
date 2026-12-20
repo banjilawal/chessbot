@@ -1,4 +1,4 @@
-# src/authorization/permitter/computation/tree//permitter.py
+# src/authorization/permitter/computation/tree/permitter.py
 
 """
 Module: authorization.permitter.computation.tree.ermitter

@@ -1,13 +1,13 @@
-# src/err/space/quadrant/__init__.py
+# src/err/space/diagonal/__init__.py
 
 """
-Module: err.space.quadrant.__init__
+Module: err.space.diagonal.__init__
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
 """
 
-# ============ ERR.SPACE.QUADRANT PACKAGE ===========#
+# ============ ERR.SPACE.DIAGONAL PACKAGE ===========#
 
 # Packages
 from .northeast import *
@@ -16,4 +16,4 @@ from .southeast import *
 from .southwest import *
 
 # Modules
-from .exception import QuadrantException
+from .exception import DiagonalException

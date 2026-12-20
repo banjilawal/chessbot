@@ -1,13 +1,13 @@
-# src/err/null/domain/blueprint/space/axis/__init__.py
+# src/err/null/domain/blueprint/space/axial/__init__.py
 
 """
-Module: err.null.domain.blueprint.space.axis.__init__
+Module: err.null.domain.blueprint.space.axial.__init__
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
 """
 
-# ============ ERR.NULL.DOMAIN.BLUEPRINT.SPACE.AXIS PACKAGE ===========#
+# ============ ERR.NULL.DOMAIN.BLUEPRINT.SPACE.AXIAL PACKAGE ===========#
 
 # Packages
 from .north import *
@@ -16,4 +16,4 @@ from .east import *
 from .south import *
 
 # Modules
-from .exception import AxisBlueprintNullException
+from .exception import AxialBlueprintNullException

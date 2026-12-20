@@ -1,7 +1,7 @@
-# src/err/null/space/quadrant/exception.py
+# src/err/null/space/diagonal/exception.py
 
 """
-Module: err.null.space.quadrant is null.exception
+Module: err.null.space.diagonal is null.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_SPACE_NULL_ERROR #======================#
-    "QuadrantNullException",
+    # ======================# DIAGONAL_SPACE_NULL_ERROR #======================#
+    "DiagonalNullException",
 ]
-# ======================# QUADRANT_SPACE_NULL_ERROR #======================#
-class QuadrantNullException(SpaceNullException):
+# ======================# DIAGONAL_SPACE_NULL_ERROR #======================#
+class DiagonalNullException(SpaceNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required Quadrant is null.
+        1.  Indicating a required Diagonal is null.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class QuadrantNullException(SpaceNullException):
     Super Class:
         SpaceNullException
     """
-    MSG = "Quadrant cannot be null."
-    ERR_CODE = "QUADRANT_SPACE_NULL_ERROR"
+    MSG = "Diagonal cannot be null."
+    ERR_CODE = "DIAGONAL_SPACE_NULL_ERROR"
     
     def __init__(
             self,

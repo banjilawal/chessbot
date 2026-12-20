@@ -1,7 +1,7 @@
-# src/err/space/axis/north/exception.py
+# src/err/space/axial/north/exception.py
 
 """
-Module: err.space.axis.north.exception
+Module: err.space.axial.north.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisException
+from err import AxialException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# NORTH_AXIS_ERROR #======================#
-    "NorthAxisException",
+    # ======================# NORTH_AXIAL_ERROR #======================#
+    "NorthAxialException",
 ]
-# ======================# NORTH_AXIS_ERROR #======================#
-class NorthAxisException(AxisException):
+# ======================# NORTH_AXIAL_ERROR #======================#
+class NorthAxialException(AxialException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a NorthAxis.
+        1.  Indicating an error occurred in a NorthAxial.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class NorthAxisException(AxisException):
     Provides:
 
     Super Class:
-        AxisException
+        AxialException
     """
-    MSG = "NorthAxis error."
-    ERR_CODE = "NORTH_AXIS_ERROR"
+    MSG = "NorthAxial error."
+    ERR_CODE = "NORTH_AXIAL_ERROR"
     
     def __init__(
             self,

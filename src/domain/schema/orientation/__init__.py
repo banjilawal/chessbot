@@ -10,8 +10,8 @@ version: 0.0.2
 # =========== DOMAIN.SCHEMA.ORIENTATION PACKAGE ===========#
 
 # Packages
-from .axis import *
-from .quadrant import *
+from .axial import *
+from .diagonal import *
 
 # Modules
 

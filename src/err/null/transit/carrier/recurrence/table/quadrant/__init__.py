@@ -1,15 +1,15 @@
-# src/err/null/transit/carrier/recurrence/table/quadrant/__init__.py
+# src/err/null/transit/carrier/recurrence/table/diagonal/__init__.py
 
 """
-Module: err.null.transit.carrier.recurrence.table.quadrant.__init__
+Module: err.null.transit.carrier.recurrence.table.diagonal.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== ERR.NULL.TRANSIT.CARRIER.RECURRENCE.TABLE.QUADRANT PACKAGE ===========#
+# =========== ERR.NULL.TRANSIT.CARRIER.RECURRENCE.TABLE.DIAGONAL PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .exception import QuadrantRecurrenceTableException
+from .exception import DiagonalRecurrenceTableException

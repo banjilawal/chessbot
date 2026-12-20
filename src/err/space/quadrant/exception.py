@@ -1,7 +1,7 @@
-# src/err/space/quadrant/exception.py
+# src/err/space/diagonal/exception.py
 
 """
-Module: err.space.quadrant.exception
+Module: err.space.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_SPACE_ERROR #======================#
-    "QuadrantException",
+    # ======================# DIAGONAL_SPACE_ERROR #======================#
+    "DiagonalException",
 ]
-# ======================# QUADRANT_SPACE_ERROR #======================#
-class QuadrantException(SpaceException):
+# ======================# DIAGONAL_SPACE_ERROR #======================#
+class DiagonalException(SpaceException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating an error occurred in a Quadrant instance.
+        1.  Indicating an error occurred in a Diagonal instance.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class QuadrantException(SpaceException):
     Super Class:
         SpaceException
     """
-    MSG = "Quadrant error."
-    ERR_CODE = "QUADRANT_SPACE_ERROR"
+    MSG = "Diagonal error."
+    ERR_CODE = "DIAGONAL_SPACE_ERROR"
     
     def __init__(
             self,

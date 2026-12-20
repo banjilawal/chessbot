@@ -1,15 +1,15 @@
-# src/err/null/recurrence/quadrant/south/__init__.py
+# src/err/null/recurrence/diagonal/south/__init__.py
 
 """
-Module: err.null.recurrence.quadrant.south.__init__
+Module: err.null.recurrence.diagonal.south.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== ERR.NULL.RECURRENCE.QUADRANT.SOUTH PACKAGE ===========#
+# =========== ERR.NULL.RECURRENCE.DIAGONAL.SOUTH PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .exception import SouthQuadrantRecurrenceNullException
+from .exception import SouthDiagonalRecurrenceNullException

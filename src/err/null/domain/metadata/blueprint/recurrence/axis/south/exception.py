@@ -1,7 +1,7 @@
-# src/err/null/domain/carrier/recurrence/quadrant/south/exception.py
+# src/err/null/domain/carrier/recurrence/diagonal/south/exception.py
 
 """
-Module: err.null.domain.blueprint.recurrence.quadrant.south.exception
+Module: err.null.domain.blueprint.recurrence.diagonal.south.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceBlueprintNullException
+from err import DiagonalRecurrenceBlueprintNullException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# SOUTH_QUADRANT_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
-    "SouthQuadrantRecurrenceBlueprintNullException",
+    # ======================# SOUTH_DIAGONAL_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
+    "SouthDiagonalRecurrenceBlueprintNullException",
 ]
 
-# ======================# SOUTH_QUADRANT_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
-class SouthQuadrantRecurrenceBlueprintNullException(QuadrantRecurrenceBlueprintNullException):
+# ======================# SOUTH_DIAGONAL_RECURRENCE_BLUEPRINT_NULL_ERROR #======================#
+class SouthDiagonalRecurrenceBlueprintNullException(DiagonalRecurrenceBlueprintNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required SouthQuadrantRecurrenceBlueprint is null.
+        1.  Indicating a required SouthDiagonalRecurrenceBlueprint is null.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class SouthQuadrantRecurrenceBlueprintNullException(QuadrantRecurrenceBlueprintN
     Provides:
 
     Super Class:
-        QuadrantRecurrenceBlueprintNullException
+        DiagonalRecurrenceBlueprintNullException
     """
-    MSG = "SouthQuadrantRecurrenceBlueprint cannot be null."
-    ERR_CODE = "SOUTH_QUADRANT_RECURRENCE_BLUEPRINT_NULL_ERROR"
+    MSG = "SouthDiagonalRecurrenceBlueprint cannot be null."
+    ERR_CODE = "SOUTH_DIAGONAL_RECURRENCE_BLUEPRINT_NULL_ERROR"
     
     def __init__(
             self,

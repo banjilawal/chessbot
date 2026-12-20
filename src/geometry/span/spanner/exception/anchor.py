@@ -1,4 +1,4 @@
-# src/geometry/span/spanner//anchor.py
+# src/geometry/span/spanner/anchor.py
 
 """
 Module: geometry.span.spanner.anchor

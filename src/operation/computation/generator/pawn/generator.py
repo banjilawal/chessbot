@@ -27,7 +27,7 @@ class PawnTreeRequestGenerator(
 
      Responsibilities:
         1.  Creates a VectorNodeTreeRequest for a Pawn from a set of SequenceRequests
-            built for each Quadrant.
+            built for each Diagonal.
 
      Attributes:
         root: VectorNode

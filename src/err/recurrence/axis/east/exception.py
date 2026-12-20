@@ -1,7 +1,7 @@
-# src/err/recurrence/quadrant/east/exception.py
+# src/err/recurrence/diagonal/east/exception.py
 
 """
-Module: err.recurrence.quadrant.east.exception
+Module: err.recurrence.diagonal.east.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,23 +11,23 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import QuadrantRecurrenceException
+from err import DiagonalRecurrenceException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# EAST_QUADRANT_RECURRENCE_ERROR #======================#
-    "EastQuadrantRecurrenceException",
+    # ======================# EAST_DIAGONAL_RECURRENCE_ERROR #======================#
+    "EastDiagonalRecurrenceException",
 ]
 
-# ======================# EAST_QUADRANT_RECURRENCE_ERROR #======================#
-class EastQuadrantRecurrenceException(QuadrantRecurrenceException):
+# ======================# EAST_DIAGONAL_RECURRENCE_ERROR #======================#
+class EastDiagonalRecurrenceException(DiagonalRecurrenceException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a EastQuadrantRecurrence encountered an error.
+        1.  Indicating a EastDiagonalRecurrence encountered an error.
 
     Attributes:
         msg: Optional[str]
@@ -42,10 +42,10 @@ class EastQuadrantRecurrenceException(QuadrantRecurrenceException):
     Provides:
 
     Super Class:
-        QuadrantRecurrenceException
+        DiagonalRecurrenceException
     """
-    MSG = "EastQuadrantRecurrence error."
-    ERR_CODE = "EAST_QUADRANT_RECURRENCE_ERROR"
+    MSG = "EastDiagonalRecurrence error."
+    ERR_CODE = "EAST_DIAGONAL_RECURRENCE_ERROR"
     
     def __init__(
             self,

@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/space/quadrant/exception.py
+# src/err/null/transit/carrier/space/diagonal/exception.py
 
 """
-Module: err.null.transit.carrier.space.Quadrant is null.exception
+Module: err.null.transit.carrier.space.Diagonal is null.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_SPACE_CARRIER_NULL_ERROR #======================#
-    "QuadrantCarrierNullException",
+    # ======================# DIAGONAL_SPACE_CARRIER_NULL_ERROR #======================#
+    "DiagonalCarrierNullException",
 ]
-# ======================# QUADRANT_SPACE_CARRIER_NULL_ERROR #======================#
-class QuadrantCarrierNullException(SpaceCarrierNullException):
+# ======================# DIAGONAL_SPACE_CARRIER_NULL_ERROR #======================#
+class DiagonalCarrierNullException(SpaceCarrierNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required Quadrant.
+        1.  Indicating a required Diagonal.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class QuadrantCarrierNullException(SpaceCarrierNullException):
     Super Class:
         SpaceCarrierNullException
     """
-    MSG = "QuadrantCarrier cannot be null."
-    ERR_CODE = "QUADRANT_SPACE_CARRIER_NULL_ERROR"
+    MSG = "DiagonalCarrier cannot be null."
+    ERR_CODE = "DIAGONAL_SPACE_CARRIER_NULL_ERROR"
     
     def __init__(
             self,

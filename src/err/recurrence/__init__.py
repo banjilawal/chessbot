@@ -10,10 +10,10 @@ version: 0.0.2
 # =========== ERR.RECURRENCE PACKAGE ===========#
 
 # Packages
-from .axis import *
+from .axial import *
 from .group import *
 from .table import *
-from .quadrant import *
+from .diagonal import *
 
 # Modules
 from .exception import RecurrenceException

@@ -1,7 +1,7 @@
-# src/err/domain/transit/carrier/space/quadrant/exception.py
+# src/err/domain/transit/carrier/space/diagonal/exception.py
 
 """
-Module: err.domain.transit.carrier.space.quadrantCarrier experienced an error.exception
+Module: err.domain.transit.carrier.space.diagonalCarrier experienced an error.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_SPACE_CARRIER_ERROR #======================#
-    "QuadrantCarrierException",
+    # ======================# DIAGONAL_SPACE_CARRIER_ERROR #======================#
+    "DiagonalCarrierException",
 ]
-# ======================# QUADRANT_SPACE_CARRIER_ERROR #======================#
-class QuadrantCarrierException(SpaceCarrierException):
+# ======================# DIAGONAL_SPACE_CARRIER_ERROR #======================#
+class DiagonalCarrierException(SpaceCarrierException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a QuadrantCarrier experienced an error.
+        1.  Indicating a DiagonalCarrier experienced an error.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class QuadrantCarrierException(SpaceCarrierException):
     Super Class:
         SpaceCarrierException
     """
-    MSG = "QuadrantCarrier error."
-    ERR_CODE = "QUADRANT_SPACE_CARRIER_ERROR"
+    MSG = "DiagonalCarrier error."
+    ERR_CODE = "DIAGONAL_SPACE_CARRIER_ERROR"
     
     def __init__(
             self,

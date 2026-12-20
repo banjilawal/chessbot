@@ -1,7 +1,7 @@
-# src/transit/dispatcher/attack/space/quadrant/northeast/dispatcher/attack.py
+# src/transit/dispatcher/attack/space/diagonal/northeast/dispatcher/attack.py
 
 """
-Module: transit.dispatcher.attack.space.quadrant.northeast.attack
+Module: transit.dispatcher.attack.space.diagonal.northeast.attack
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,17 +11,17 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from domain.blueprint import NortheastQuadrantBlueprint
-from transit.dispatcher.transaction.attack import QuadrantAttack
-from err import NortheastQuadrantAttackException
+from domain.blueprint import NortheastDiagonalBlueprint
+from transit.dispatcher.transaction.attack import DiagonalAttack
+from err import NortheastDiagonalAttackException
 from artifcat import AttackResult, MethodResultType
 from space import NortheastDiagonal
-from operation.toolkit import NortheastQuadrantAttackToolkit
+from operation.toolkit import NortheastDiagonalAttackToolkit
 from util import LoggingLevelRouter
 
 
-class NorthEastQuadrantAttack(
-    QuadrantAttack[NortheastDiagonal]
+class NorthEastDiagonalAttack(
+    DiagonalAttack[NortheastDiagonal]
 ):
     """
     Role:
@@ -29,48 +29,48 @@ class NorthEastQuadrantAttack(
         - Integrity Management
 
     Responsibilities:
-        1.  Create an EastAxis from the origin.
+        1.  Create an EastAxial from the origin.
 
     Attributes:
-            attack_toolkit: Optional[NortheastQuadrantAttackToolkit]
+            attack_toolkit: Optional[NortheastDiagonalAttackToolkit]
 
     Provides:
-        -   def execute(origin: Vector) -> AttackResult[EastAxis]
+        -   def execute(origin: Vector) -> AttackResult[EastAxial]
 
     Super Class:
-        QuadrantAttack
+        DiagonalAttack
     """
     def __init__(
             self, 
-            attack_toolkit: Optional[NortheastQuadrantAttackToolkit] | 
-                             None = NortheastQuadrantAttackToolkit()
+            attack_toolkit: Optional[NortheastDiagonalAttackToolkit] | 
+                             None = NortheastDiagonalAttackToolkit()
     ):
         """
         Args:
-            attack_toolkit: Optional[NortheastQuadrantAttackToolkit]
+            attack_toolkit: Optional[NortheastDiagonalAttackToolkit]
         """
         super().__init__(attack_toolkit=attack_toolkit)
     
     @LoggingLevelRouter.monitor
     def execute(
             self,
-            blueprint: NortheastQuadrantBlueprint
+            blueprint: NortheastDiagonalBlueprint
     ) -> AttackResult[NortheastDiagonal]:
         """
-        Attack a safe NortheastQuadrant.
+        Attack a safe NortheastDiagonal.
 
         Action:
             1.  Send an exception chain in the AttackResult if either
                     - The blueprint is flagged unsafe.
                     - The assembler does not return a product.
-            2.  Otherwise, cast the assembler product as a NortheastQuadrant then,
+            2.  Otherwise, cast the assembler product as a NortheastDiagonal then,
                 send in the success result,
         Args:
-            blueprint: NortheastQuadrantBlueprint
+            blueprint: NortheastDiagonalBlueprint
         Returns:
-            AttackResult[NortheastQuadrant]
+            AttackResult[NortheastDiagonal]
         Raises:
-            NortheastQuadrantAttackException
+            NortheastDiagonalAttackException
         """
         method = f"{self.__class__.__name__}.attack"
         
@@ -81,28 +81,28 @@ class NorthEastQuadrantAttack(
         if validation.is_failure:
             # Send the exception chain on failure.
             return AttackResult.failure(
-                NortheastQuadrantAttackException(
+                NortheastDiagonalAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NortheastQuadrantAttackException.MSG,
-                    err_code=NortheastQuadrantAttackException.ERR_CODE,
+                    msg=NortheastDiagonalAttackException.MSG,
+                    err_code=NortheastDiagonalAttackException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.ATTACK_RESULT,
                     ex=validation.exception
                 )
             )
         # --- Handoff the validated blueprint to the assembler. ---#
         assembly = self.attack_toolkit.assembler.execute(
-            candidate=cast(NortheastQuadrantBlueprint, validation.payload)
+            candidate=cast(NortheastDiagonalBlueprint, validation.payload)
         )
         # Handle the case that assembler cannot satisfy the product request.
         if assembly.is_failure:
             # Send the exception chain on failure.
             return AttackResult.failure(
-                NortheastQuadrantAttackException(
+                NortheastDiagonalAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NortheastQuadrantAttackException.MSG,
-                    err_code=NortheastQuadrantAttackException.ERR_CODE,
+                    msg=NortheastDiagonalAttackException.MSG,
+                    err_code=NortheastDiagonalAttackException.ERR_CODE,
                     mthd_rslt_type=MethodResultType.ATTACK_RESULT,
                     ex=assembly.exception
                 )

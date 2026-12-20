@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/space/axis/exception.py
+# src/err/null/transit/carrier/space/axial/exception.py
 
 """
-Module: err.null.transit.carrier.space.Axis is null.exception
+Module: err.null.transit.carrier.space.Axial is null.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# AXIS_SPACE_CARRIER_NULL_ERROR #======================#
-    "AxisCarrierNullException",
+    # ======================# AXIAL_SPACE_CARRIER_NULL_ERROR #======================#
+    "AxialCarrierNullException",
 ]
-# ======================# AXIS_SPACE_CARRIER_NULL_ERROR #======================#
-class AxisCarrierNullException(SpaceCarrierNullException):
+# ======================# AXIAL_SPACE_CARRIER_NULL_ERROR #======================#
+class AxialCarrierNullException(SpaceCarrierNullException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a required Axis.
+        1.  Indicating a required Axial.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class AxisCarrierNullException(SpaceCarrierNullException):
     Super Class:
         SpaceCarrierNullException
     """
-    MSG = "AxisCarrier cannot be null."
-    ERR_CODE = "AXIS_SPACE_CARRIER_NULL_ERROR"
+    MSG = "AxialCarrier cannot be null."
+    ERR_CODE = "AXIAL_SPACE_CARRIER_NULL_ERROR"
     
     def __init__(
             self,

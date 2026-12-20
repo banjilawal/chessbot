@@ -1,7 +1,7 @@
-# src/err/domain/transit/carrier/space/axis/west/exception.py
+# src/err/domain/transit/carrier/space/axial/west/exception.py
 
 """
-Module: err.domain.transit.carrier.space.axisCarrier experienced an error.west.exception
+Module: err.domain.transit.carrier.space.axialCarrier experienced an error.west.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -11,22 +11,22 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from err import AxisCarrierException
+from err import AxialCarrierException
 from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# WEST_AXIS_CARRIER_ERROR #======================#
-    "WestAxisCarrierException",
+    # ======================# WEST_AXIAL_CARRIER_ERROR #======================#
+    "WestAxialCarrierException",
 ]
-# ======================# WEST_AXIS_CARRIER_ERROR #======================#
-class WestAxisCarrierException(AxisCarrierException):
+# ======================# WEST_AXIAL_CARRIER_ERROR #======================#
+class WestAxialCarrierException(AxialCarrierException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a WestAxisCarrier experienced an error.
+        1.  Indicating a WestAxialCarrier experienced an error.
 
     Attributes:
         msg: str
@@ -41,10 +41,10 @@ class WestAxisCarrierException(AxisCarrierException):
     Provides:
 
     Super Class:
-        AxisCarrierException
+        AxialCarrierException
     """
-    MSG = "WestAxisCarrier error."
-    ERR_CODE = "WEST_AXIS_CARRIER_ERROR"
+    MSG = "WestAxialCarrier error."
+    ERR_CODE = "WEST_AXIAL_CARRIER_ERROR"
     
     def __init__(
             self,

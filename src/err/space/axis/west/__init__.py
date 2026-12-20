@@ -1,15 +1,15 @@
-# src/err/space/axis/west/__init__.py
+# src/err/space/axial/west/__init__.py
 
 """
-Module: err.space.axis.west.__init__
+Module: err.space.axial.west.__init__
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
 """
 
-# ============ ERR.SPACE.AXIS.WEST PACKAGE ===========#
+# ============ ERR.SPACE.AXIAL.WEST PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .exception import WestAxisException
+from .exception import WestAxialException

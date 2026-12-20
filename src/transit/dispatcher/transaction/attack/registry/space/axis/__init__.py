@@ -1,15 +1,15 @@
-# src/transit/dispatcher/attack/registry/space/axis/__init__.py
+# src/transit/dispatcher/attack/registry/space/axial/__init__.py
 
 """
-Module: transit.dispatcher.attack.registry.space.axis.__init__
+Module: transit.dispatcher.attack.registry.space.axial.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRANSIT.DISPATCHER.ATTACK.REGISTRY.SPACE.AXIS PACKAGE ===========#
+# =========== TRANSIT.DISPATCHER.ATTACK.REGISTRY.SPACE.AXIAL PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .attack import AxisReservoirAttack
+from .attack import AxialReservoirAttack

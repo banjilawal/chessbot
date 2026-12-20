@@ -1,7 +1,7 @@
-# src/domain/schema/destination/quadrant/schema.py
+# src/domain/schema/destination/diagonal/schema.py
 
 """
-Module: domain.schema.destination.quadrant.schema
+Module: domain.schema.destination.diagonal.schema
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,13 +15,13 @@ import config
 from domain import Schema, Vector
 
 
-class QuadrantTerminus(Schema, Enum):
+class DiagonalTerminus(Schema, Enum):
     """
     Role:
         -   Metadata
 
     Responsibilities:
-        1.  Static information for Quadrant destination terminals.
+        1.  Static information for Diagonal destination terminals.
 
     Attributes:
         orientation: str

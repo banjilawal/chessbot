@@ -1,7 +1,7 @@
-# src/err/null/transit/carrier/recurrence/table/quadrant/exception.py
+# src/err/null/transit/carrier/recurrence/table/diagonal/exception.py
 
 """
-Module: err.null.transit.carrier.recurrence.table.quadrant.exception
+Module: err.null.transit.carrier.recurrence.table.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,18 +16,18 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_RECURRENCE_TABLE_ERROR #======================#
-    "QuadrantRecurrenceTableException",
+    # ======================# DIAGONAL_RECURRENCE_TABLE_ERROR #======================#
+    "DiagonalRecurrenceTableException",
 ]
 
-# ======================# QUADRANT_RECURRENCE_TABLE_ERROR #======================#
-class QuadrantRecurrenceTableException(RecurrenceTableException):
+# ======================# DIAGONAL_RECURRENCE_TABLE_ERROR #======================#
+class DiagonalRecurrenceTableException(RecurrenceTableException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required QuadrantRecurrenceTable is null.
+        1.  Indicating a required DiagonalRecurrenceTable is null.
 
     Attributes:
         msg: Optional[str]
@@ -44,8 +44,8 @@ class QuadrantRecurrenceTableException(RecurrenceTableException):
     Super Class:
         RecurrenceTableException
     """
-    MSG = "QuadrantRecurrenceTableCarrier cannot be null."
-    ERR_CODE = "QUADRANT_RECURRENCE_TABLE_ERROR"
+    MSG = "DiagonalRecurrenceTableCarrier cannot be null."
+    ERR_CODE = "DIAGONAL_RECURRENCE_TABLE_ERROR"
     
     def __init__(
             self,

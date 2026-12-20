@@ -1,7 +1,7 @@
-# src/err/domain/transit/carrier/space/axis/exception.py
+# src/err/domain/transit/carrier/space/axial/exception.py
 
 """
-Module: err.domain.transit.carrier.space.axisCarrier experienced an error.exception
+Module: err.domain.transit.carrier.space.axialCarrier experienced an error.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,17 +16,17 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# AXIS_SPACE_CARRIER_ERROR #======================#
-    "AxisCarrierException",
+    # ======================# AXIAL_SPACE_CARRIER_ERROR #======================#
+    "AxialCarrierException",
 ]
-# ======================# AXIS_SPACE_CARRIER_ERROR #======================#
-class AxisCarrierException(SpaceCarrierException):
+# ======================# AXIAL_SPACE_CARRIER_ERROR #======================#
+class AxialCarrierException(SpaceCarrierException):
     """
     Role:
         - Failure Tracing
 
     Responsibilities:
-        1.  Indicating a AxisCarrier experienced an error.
+        1.  Indicating a AxialCarrier experienced an error.
 
     Attributes:
         msg: str
@@ -43,8 +43,8 @@ class AxisCarrierException(SpaceCarrierException):
     Super Class:
         SpaceCarrierException
     """
-    MSG = "AxisCarrier error."
-    ERR_CODE = "AXIS_SPACE_CARRIER_ERROR"
+    MSG = "AxialCarrier error."
+    ERR_CODE = "AXIAL_SPACE_CARRIER_ERROR"
     
     def __init__(
             self,

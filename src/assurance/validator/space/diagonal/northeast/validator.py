@@ -14,14 +14,14 @@ from typing import Any, cast
 from artifcat import ValidationResult
 from assurance import DiagonalSpaceValidator
 from domain import Vector
-from space import NortheastAxis
+from space import NortheastAxial
 from util import LoggingLevelRouter
 
 
 
-class NortheastAxisValidator(
+class NortheastAxialValidator(
     DiagonalSpaceValidator[
-        NortheastAxis
+        NortheastAxial
     ]
 ):
     """
@@ -37,7 +37,7 @@ class NortheastAxisValidator(
     Attributes:
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[NortheastAxis]
+        -   def execute(item: Any) -> ValidationResult[NortheastAxial]
 
     Super Class:
         DiagonalSpaceValidator
@@ -49,38 +49,38 @@ class NortheastAxisValidator(
         super().__init__()
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[NortheastAxis]:
+    def execute(self, bootstrap: Any) -> ValidationResult[NortheastAxial]:
         """
         Extract a safe SpaceBlueprint from the candidate.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[NortheastAxis]
+            ValidationResult[NortheastAxial]
         Raises:
-            NortheastAxisValidatorException
+            NortheastAxialValidatorException
         """
         method = f"{self.__class__.__name__}.execution"
         
         # --- RUN_THE_EXECUTION_PRIMING ---#
         priming = super().priming_validator.execute(
             candidate=bootstrap,
-            target_model=NortheastAxis,
-            null_exception=NortheastAxisNullException()
+            target_model=NortheastAxial,
+            null_exception=NortheastAxialNullException()
         )
         # Handle the case that priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return ValidationResult.failure(
-                exception=NortheastAxisException(
+                exception=NortheastAxialException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NortheastAxisException.MSG,
-                    err_code=NortheastAxisException.ERR_CODE,
+                    msg=NortheastAxialException.MSG,
+                    err_code=NortheastAxialException.ERR_CODE,
                     ex=priming.exception
                 )
             )
         # --- Cast the candidate to a permission_form for additional processing. ---#
-        space = cast(NortheastAxis, priming.payload)
+        space = cast(NortheastAxial, priming.payload)
         
         # --- PROCESS_ORIGIN_ATTRIBUTE. ---#
         origin_validator = super().vector_validator.concrete_extractor.execute(
@@ -90,11 +90,11 @@ class NortheastAxisValidator(
         if origin_validator.is_failure:
             # Send the exception chain in the denial.
             return ValidationResult.failure(
-                exception=NortheastAxisException(
+                exception=NortheastAxialException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NortheastAxisException.MSG,
-                    err_code=NortheastAxisException.ERR_CODE,
+                    msg=NortheastAxialException.MSG,
+                    err_code=NortheastAxialException.ERR_CODE,
                     ex=origin_validator.exception
                 )
             )
@@ -105,5 +105,5 @@ class NortheastAxisValidator(
         
         # --- FORWARD_THE_APPROVAL. ---#
         return ValidationResult.success(
-            NortheastAxis(origin=origin)
+            NortheastAxial(origin=origin)
         )

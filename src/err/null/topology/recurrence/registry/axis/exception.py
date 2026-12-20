@@ -1,7 +1,7 @@
-# src/err/null/recurrence/table/axis/exception.py
+# src/err/null/recurrence/table/axial/exception.py
 
 """
-Module: err.null.recurrence.table.axis.exception
+Module: err.null.recurrence.table.axial.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,18 +16,18 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# AXIS_RECURRENCE_TABLE_ERROR #======================#
-    "AxisRecurrenceRegistryNullException",
+    # ======================# AXIAL_RECURRENCE_TABLE_ERROR #======================#
+    "AxialRecurrenceRegistryNullException",
 ]
 
-# ======================# AXIS_RECURRENCE_TABLE_ERROR #======================#
-class AxisRecurrenceRegistryNullException(RecurrenceRegistryNullException):
+# ======================# AXIAL_RECURRENCE_TABLE_ERROR #======================#
+class AxialRecurrenceRegistryNullException(RecurrenceRegistryNullException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a required AxisRecurrenceTable is null.
+        1.  Indicating a required AxialRecurrenceTable is null.
 
     Attributes:
         msg: Optional[str]
@@ -44,8 +44,8 @@ class AxisRecurrenceRegistryNullException(RecurrenceRegistryNullException):
     Super Class:
         RecurrenceTableNullException
     """
-    MSG = "AxisRecurrenceTable cannot be null."
-    ERR_CODE = "AXIS_RECURRENCE_TABLE_ERROR"
+    MSG = "AxialRecurrenceTable cannot be null."
+    ERR_CODE = "AXIAL_RECURRENCE_TABLE_ERROR"
     
     def __init__(
             self,

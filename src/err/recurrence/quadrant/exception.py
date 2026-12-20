@@ -1,7 +1,7 @@
-# src/err/recurrence/quadrant/exception.py
+# src/err/recurrence/diagonal/exception.py
 
 """
-Module: err.recurrence.quadrant.exception
+Module: err.recurrence.diagonal.exception
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
@@ -16,18 +16,18 @@ from artifcat import MethodResultType
 
 
 __all__ = [
-    # ======================# QUADRANT_RECURRENCE_ERROR #======================#
-    "QuadrantRecurrenceException",
+    # ======================# DIAGONAL_RECURRENCE_ERROR #======================#
+    "DiagonalRecurrenceException",
 ]
 
-# ======================# QUADRANT_RECURRENCE_ERROR #======================#
-class QuadrantRecurrenceException(RecurrenceException):
+# ======================# DIAGONAL_RECURRENCE_ERROR #======================#
+class DiagonalRecurrenceException(RecurrenceException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating a QuadrantRecurrence encountered an error.
+        1.  Indicating a DiagonalRecurrence encountered an error.
 
     Attributes:
         msg: Optional[str]
@@ -44,8 +44,8 @@ class QuadrantRecurrenceException(RecurrenceException):
     Super Class:
         RecurrenceException
     """
-    MSG = "QuadrantRecurrence error."
-    ERR_CODE = "QUADRANT_RECURRENCE_ERROR"
+    MSG = "DiagonalRecurrence error."
+    ERR_CODE = "DIAGONAL_RECURRENCE_ERROR"
     
     def __init__(
             self,

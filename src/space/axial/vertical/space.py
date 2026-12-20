@@ -11,47 +11,47 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from domain import AxisTerminus, Vector
-from space import Axis, VerticalAxisStepFunction
+from domain import AxialTerminus, Vector
+from space import Axial, VerticalAxialStepFunction
 
 
-class VerticalAxis(Axis):
+class VerticalAxial(Axial):
     """
     Role:
         - Data Holder
 
     Responsibilities:
-        1.  Axis bounded between U(x_i, y_i) <= V(num_columns - 1, y_i).
+        1.  Axial bounded between U(x_i, y_i) <= V(num_columns - 1, y_i).
 
     Attributes:
         origin: Vector
-        endpoint_a: Vector(x=0, y=AxisTerminus.SOUTH.vector.y)
+        endpoint_a: Vector(x=0, y=AxialTerminus.SOUTH.vector.y)
         endpoint_b: Vector(x=origin.x, y=0)
-        step_function: VerticalAxisStepFunction
+        step_function: VerticalAxialStepFunction
         
     Provides:
 
     Super Class:
-        Axis
+        Axial
     """
 
     def __init__(
             self,
             origin: Vector,
-            step_function: Optional[VerticalAxisStepFunction] | None = None,
+            step_function: Optional[VerticalAxialStepFunction] | None = None,
     ):
         """
         Args:
             origin: Vector,
-            step_function: Optional[VerticalAxisStepFunction]
+            step_function: Optional[VerticalAxialStepFunction]
         """
         super().__init__(
             origin=origin,
-            endpoint_a=Vector(x=0, y=AxisTerminus.SOUTH.vector.y),
+            endpoint_a=Vector(x=0, y=AxialTerminus.SOUTH.vector.y),
             endpoint_b=Vector(x=origin.x, y=0),
-            step_function=step_function or VerticalAxisStepFunction(),
+            step_function=step_function or VerticalAxialStepFunction(),
         )
     
     @property
-    def step_function(self) -> VerticalAxisStepFunction:
-        return cast(VerticalAxisStepFunction, super().step_function)
+    def step_function(self) -> VerticalAxialStepFunction:
+        return cast(VerticalAxialStepFunction, super().step_function)

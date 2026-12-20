@@ -1,15 +1,15 @@
-# src/err/null/domain/blueprint/space/axis/west/__init__.py
+# src/err/null/domain/blueprint/space/axial/west/__init__.py
 
 """
-Module: err.null.domain.blueprint.space.axis.west.__init__
+Module: err.null.domain.blueprint.space.axial.west.__init__
 Author: Banji Lawal
 Created: 2026-04-04
 version: 0.0.2
 """
 
-# ============ ERR.NULL.DOMAIN.BLUEPRINT.SPACE.AXIS.WEST PACKAGE ===========#
+# ============ ERR.NULL.DOMAIN.BLUEPRINT.SPACE.AXIAL.WEST PACKAGE ===========#
 
 # Packages
 
 # Modules
-from .exception import WestAxisBlueprintNullException
+from .exception import WestAxialBlueprintNullException

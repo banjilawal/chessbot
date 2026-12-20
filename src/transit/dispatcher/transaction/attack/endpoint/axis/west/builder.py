@@ -1,7 +1,7 @@
-# src/space/linear/segment/axis/space.py
+# src/space/linear/segment/axial/space.py
 
 """
-Module: space.linear.segment.axis.space
+Module: space.linear.segment.axial.space
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,25 +11,25 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from transit.dispatcher.transaction.attack.endpoint.axis import AxisEndpointAttack
+from transit.dispatcher.transaction.attack.endpoint.axial import AxialEndpointAttack
 from domain.model import Vector
 from domain.struct.register import VectorRegister
 from artifcat import AttackResult, ComputationResult
-from domain.schema import AxisTerminus
+from domain.schema import AxialTerminus
 from space import WestTraversalPattern
 from operation.toolkit import MathToolkit
 from util import LoggingLevelRouter
 from transit.dispatcher.validator import VectorValidator
 
 
-class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
+class WestAxialEndpointAttack(AxialEndpointAttack[WestTraversalPattern]):
     """
     Role:
         - Attack
         - Integrity Management
 
     Responsibilities:
-        1.  Create a VectoRegister for an Axis endpoints.
+        1.  Create a VectoRegister for an Axial endpoints.
 
     Attributes:
         math_toolkit: Optional[MathToolkit]
@@ -56,18 +56,18 @@ class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
         self._math_toolkit = math_toolkit
         self._vector_validator = vector_validator
         self._delta = Vector(
-            x=origin.x + AxisTerminus.WEST.vector.x,
+            x=origin.x + AxialTerminus.WEST.vector.x,
             y=0,
         )
         self._destination =  Vector(
-            x=AxisTerminus.WEST.vector.x,
+            x=AxialTerminus.WEST.vector.x,
             y=origin.y
         )
 
     @LoggingLevelRouter.monitor
     def execute(self, origin: Vector) -> ComputationResult[VectorRegister]:
         """
-        Construct the endpoints for a WesternAxis instance.
+        Construct the endpoints for a WesternAxial instance.
 
         Action:
             1.  Send an exception chain in the AttackResult if the VectorValidator instance
@@ -77,7 +77,7 @@ class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
         Returns:
             AttackResult[VectorRegister]
         Raises:
-             WesternAxisEndPointAttackException
+             WesternAxialEndPointAttackException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -86,16 +86,16 @@ class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
         # Send the exception chain in the result.
         if validation.is_failure:
             return AttackResult.failure(
-                WestAxisEndPointAttackException(
+                WestAxialEndPointAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=WestAxisEndPointAttackException.MSG,
-                    err_code=WestAxisEndPointAttackException.ERR_CODE,
+                    msg=WestAxialEndPointAttackException.MSG,
+                    err_code=WestAxialEndPointAttackException.ERR_CODE,
                     ex=validation.exception,
                 )
             )
         delta = Vector(
-            x=origin.x + AxisTerminus.WEST.vector.x,
+            x=origin.x + AxialTerminus.WEST.vector.x,
             y=0,
         )
         destination_request = self._math_toolkit.vector.attack.execute(
@@ -104,11 +104,11 @@ class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
         )
         if destination_request.is_failure:
             return AttackResult.failure(
-                WestAxisEndPointAttackException(
+                WestAxialEndPointAttackException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=WestAxisEndPointAttackException.MSG,
-                    err_code=WestAxisEndPointAttackException.ERR_CODE,
+                    msg=WestAxialEndPointAttackException.MSG,
+                    err_code=WestAxialEndPointAttackException.ERR_CODE,
                     ex=destination_request.exception,
                 )
             )
@@ -123,7 +123,7 @@ class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
     # @LoggingLevelRouter.monitor
     # def execute(self) -> AttackResult[VectorRegister]:
     #     """
-    #     Construct the endpoints for a WesternAxis instance.
+    #     Construct the endpoints for a WesternAxial instance.
     #
     #     Action:
     #         1.  Send an exception chain in the AttackResult if the VectorValidator instance
@@ -133,7 +133,7 @@ class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
     #     Returns:
     #         AttackResult[VectorRegister]
     #     Raises:
-    #          WesternAxisEndPointAttackException
+    #          WesternAxialEndPointAttackException
     #     """
     #     method = f"{self.__class__.__name__}.execute"
     #
@@ -145,11 +145,11 @@ class WestAxisEndpointAttack(AxisEndpointAttack[WestTraversalPattern]):
     #     # Handle the case that the request is not fulfilled.
     #     if result.is_failure:
     #         return AttackResult.failure(
-    #             WestAxisEndPointAttackException(
+    #             WestAxialEndPointAttackException(
     #                 cls_mthd=method,
     #                 cls_name=self.__class__.__name__,
-    #                 msg=WestAxisEndPointAttackException.MSG,
-    #                 err_code=WestAxisEndPointAttackException.ERR_CODE,
+    #                 msg=WestAxialEndPointAttackException.MSG,
+    #                 err_code=WestAxialEndPointAttackException.ERR_CODE,
     #                 ex=result.exception,
     #             )
     #         )

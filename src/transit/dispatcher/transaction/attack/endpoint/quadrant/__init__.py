@@ -1,13 +1,13 @@
-# src/transit/dispatcher/attack/endpoint/quadrant/__init__.py
+# src/transit/dispatcher/attack/endpoint/diagonal/__init__.py
 
 """
-Module: transit.dispatcher.attack.endpoint.quadrant.__init__
+Module: transit.dispatcher.attack.endpoint.diagonal.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== TRANSIT.DISPATCHER.ATTACK.ENDPOINT.QUADRANT PACKAGE ===========#
+# =========== TRANSIT.DISPATCHER.ATTACK.ENDPOINT.DIAGONAL PACKAGE ===========#
 
 # Packages
 from .northeast import *
