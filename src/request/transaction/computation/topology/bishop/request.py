@@ -28,7 +28,6 @@ class BishopTopologyRequest(
      Attributes:
         id: int
         root: VectorNode
-        bishop_requests: Tuple[Bishop,]
         
      Provides:
 

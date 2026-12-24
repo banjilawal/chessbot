@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/offset/request.py
+# src/request/transaction/computation/topology/rook/request.py
 
 """
-Module: request.transaction.computation.topology.offset.request
+Module: request.transaction.computation.topology.rook.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,12 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from collection import VectorBasis
-from domain import VectorNode
+from typing import Tuple
+
+from domain import Rook, VectorNode
 from request import TopologyRequest
 
 
-class OffsetTopologyRequest(TopologyRequest[VectorBasis]):
+class RookTopologyRequest(
+    TopologyRequest[Rook]
+):
     """
      Role:
          -  Messaging
@@ -23,37 +26,31 @@ class OffsetTopologyRequest(TopologyRequest[VectorBasis]):
          1. Provide a Computer details about a job.
 
      Attributes:
-        offsets: VectorBasis
+        id: int
+        root: VectorNode
         
      Provides:
 
      Super Class:
         TopologyRequest
      """
-    _basis: VectorBasis
+    _rook_requests: Tuple[Rook,]
     
-    def __init__(
-            self,
-            id: int,
-            root: VectorNode,
-            basis: VectorBasis,
-    ):
+    def __init__(self, id: int, root: VectorNode):
         """
         Args:
             id: int
-            root: VectorNode
-            basis: VectorBasis
+            root: VectorNod
         """
         super().__init__(id=id, root=root)
-        self._basis = basis
         
     @property
-    def basis(self) -> VectorBasis:
-        return self._basis
+    def root(self) -> VectorNode:
+        return self._root
     
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, OffsetTopologyRequest):
+        if isinstance(other, RookTopologyRequest):
             return self.id == other.id
         return False
