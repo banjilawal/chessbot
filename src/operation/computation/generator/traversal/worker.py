@@ -14,7 +14,7 @@ from typing import Generic, Optional, TypeVar
 
 from artifcat import ComputationResult
 from operation import Sequencer, Topology
-from production import SequenceRequestTupler
+from production import SequenceRequestBaser
 from request import TraversalTopologyRequest
 from transit import TraversalTopologyPermissionDispatcher
 from util import LoggingLevelRouter
@@ -32,38 +32,39 @@ class TraversalTopology(Topology[T], ABC, Generic[T]):
 
      Attributes:
         sequencer: Sequencer
+        baser: SequenceRequestBaser[T]
 
      Provides:
 
      Super Class:
-        TraversalTopology
+        Topology
      """
     _sequencer: Sequencer
-    _request_tupler: SequenceRequestTupler[T]
+    _baser: SequenceRequestBaser[T]
     
     def __init__(
             self,
             permitter: TraversalTopologyPermissionDispatcher[T],
-            request_tupler: SequenceRequestTupler[T],
+            baser: SequenceRequestBaser[T],
             sequencer: Optional[Sequencer] | None = None,
     ):
         """
         Args:
             permitter: TraversalTopologyPermissionDispatcher[T]
-            request_tupler: SequenceRequestTupler[T]
+            baser: SequenceRequestBaser[T]
             sequencer: Optional[Sequencer]
         """
         super().__init__(permitter=permitter)
         self._sequencer = sequencer or Sequencer()
-        self._request_tupler = request_tupler
+        self._baser = baser
     
     @property
     def sequencer(self) -> Sequencer:
         return self._sequencer
     
     @property
-    def request_tupler(self) :
-        return self._request_tupler
+    def baser(self) :
+        return self._baser
     
     @abstractmethod
     @LoggingLevelRouter.monitor

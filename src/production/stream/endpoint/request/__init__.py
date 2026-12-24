@@ -15,4 +15,4 @@ from .queen import *
 from .rook import *
 
 # Modules
-from .endpoint import SequenceRequestTupler
+from .endpoint import SequenceRequestBaser

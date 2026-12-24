@@ -52,7 +52,7 @@ class Offset(Schema, Enum):
                 Vector(2, 1), Vector(2, -1), Vector(-2, 1), Vector(-2, -1),
             )
         )
-    ),
+    )
     KING = (
         VectorBasis(
             (
@@ -79,6 +79,22 @@ class Offset(Schema, Enum):
     OPENING_PAWN_ATTACK = (
         VectorBasis(
             (
+                Vector(x=-1, y=1), Vector(x=1, y=1),
+                Vector(x=-1, y=2), Vector(x=1, y=2),
+            )
+        )
+    )
+    DEVELOPED_PAWN = (
+        VectorBasis(
+            (
+                Vector(x=0, y=1), Vector(x=-1, y=1),  Vector(x=1, y=1),
+            )
+        )
+    )
+    OPENING_PAWN = (
+        VectorBasis(
+            (
+                Vector(x=0, y=1), Vector(x=0, y=2),
                 Vector(x=-1, y=1), Vector(x=1, y=1),
                 Vector(x=-1, y=2), Vector(x=1, y=2),
             )

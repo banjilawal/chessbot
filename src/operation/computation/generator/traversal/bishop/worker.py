@@ -15,7 +15,7 @@ from artifcat import ComputationResult
 from collection import DiagonalSequenceRequestBasis, VectorNodeChain, VectorNodeTree
 from domain import VectorNode
 from operation import TraversalTopology
-from production import BishopSequenceRequestTupler
+from production import BishopSequenceRequestBaser
 from request import BishopTopologyPermissionRequest, BishopTopologyRequest
 from transit import BishopTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
@@ -45,23 +45,23 @@ class BishopTopology(
     
     def __init__(
             self,
-            request_tupler: Optional[BishopSequenceRequestTupler] | None = None,
+            baser: Optional[BishopSequenceRequestBaser] | None = None,
             permitter: Optional[BishopTopologyPermissionDispatcher] | None = None,
     ):
         """
         Args:
             permitter: Optional[BishopTopologyPermissionDispatcher]
-            request_tupler: Optional[BishopSequenceRequestTupler]
+            baser: Optional[BishopSequenceRequestBaser]
         """
         super().__init__(
             permitter=permitter or BishopTopologyPermissionDispatcher(),
-            request_tupler=request_tupler or BishopSequenceRequestTupler()
+            baser=baser or BishopSequenceRequestBaser()
         )
         
         
     @property
-    def request_tupler(self) -> BishopSequenceRequestTupler:
-        return cast(BishopSequenceRequestTupler, super().request_tupler)
+    def baser(self) -> BishopSequenceRequestBaser:
+        return cast(BishopSequenceRequestBaser, super().baser)
     
     @property
     def permitter(self) -> BishopTopologyPermissionDispatcher:
@@ -121,10 +121,10 @@ class BishopTopology(
             )
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
-        tupler = self.request_tupler.execute(transaction_request)
+        baser = self.baser.execute(transaction_request)
         
         # Handle the case where sequence requests are not generated.
-        if tupler.is_failure:
+        if baser.is_failure:
             # Send the exception chain in the result.
             return ComputationResult.failure(
                 exception=BishopTopologyException(
@@ -132,10 +132,10 @@ class BishopTopology(
                     cls_name=self.__class__.__name__,
                     msg=BishopTopologyException.MSG,
                     err_code=BishopTopologyException.ERR_CODE,
-                    ex=tupler.exception,
+                    ex=baser.exception,
                 )
             )
-        basis = cast(DiagonalSequenceRequestBasis, tupler.payload)
+        basis = cast(DiagonalSequenceRequestBasis, baser.payload)
         
         # Handle the case where the basis-set is empty.
         if basis.is_empty:

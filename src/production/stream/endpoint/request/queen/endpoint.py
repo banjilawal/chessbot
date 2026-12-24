@@ -13,7 +13,7 @@ from typing import Tuple
 
 from artifcat import ComputationResult
 from collection import SequenceRequestBasis
-from production import SequenceRequestTupler
+from production import SequenceRequestBaser
 from request import (
     HorizontalSequenceRequest, QueenTopologyRequest, NortheastSequenceRequest,
     NorthwestSequenceRequest, SequenceRequest, VerticalSequenceRequest,
@@ -22,8 +22,8 @@ from space import HorizontalAxial, NortheastDiagonal, NorthwestDiagonal, Vertica
 from util import IdFactory, LoggingLevelRouter
 
 
-class QueenSequenceRequestTupler(
-    SequenceRequestTupler[
+class QueenSequenceRequestBaser(
+    SequenceRequestBaser[
         QueenTopologyRequest
     ]
 ):
@@ -37,7 +37,7 @@ class QueenSequenceRequestTupler(
         Returns:
             ComputationResult[DiagonalSequenceRequestBasis]
         Raises:
-            QueenSequenceRequestTuplerException
+            QueenSequenceRequestBaserException
         """
         method = f"{self.__class__.__name__}.execute"
         

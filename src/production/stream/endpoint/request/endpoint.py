@@ -19,7 +19,7 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="TraversalTopologyRequest")
 
 
-class SequenceRequestTupler(ABC, Generic[T]):
+class SequenceRequestBaser(ABC, Generic[T]):
     
     @abstractmethod
     @LoggingLevelRouter.monitor

@@ -15,7 +15,7 @@ from artifcat import ComputationResult
 from collection import DiagonalSequenceRequestBasis, VectorNodeChain, VectorNodeTree
 from domain import VectorNode
 from operation import TraversalTopology
-from production import RookSequenceRequestTupler
+from production import RookSequenceRequestBaser
 from request import RookTopologyPermissionRequest, RookTopologyRequest,
 from transit import RookTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
@@ -45,23 +45,23 @@ class RookTopology(
     
     def __init__(
             self,
-            request_tupler: Optional[RookSequenceRequestTupler] | None = None,
+            baser: Optional[RookSequenceRequestBaser] | None = None,
             permitter: Optional[RookTopologyPermissionDispatcher] | None = None,
     ):
         """
         Args:
             permitter: Optional[RookTopologyPermissionDispatcher]
-            request_tupler: Optional[RookSequenceRequestTupler]
+            baser: Optional[RookSequenceRequestBaser]
         """
         super().__init__(
             permitter=permitter or RookTopologyPermissionDispatcher(),
-            request_tupler=request_tupler or RookSequenceRequestTupler()
+            baser=baser or RookSequenceRequestBaser()
         )
         
         
     @property
-    def request_tupler(self) -> RookSequenceRequestTupler:
-        return cast(RookSequenceRequestTupler, super().request_tupler)
+    def baser(self) -> RookSequenceRequestBaser:
+        return cast(RookSequenceRequestBaser, super().baser)
     
     @property
     def permitter(self) -> RookTopologyPermissionDispatcher:
@@ -121,10 +121,10 @@ class RookTopology(
             )
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
-        tupler = self.request_tupler.execute(transaction_request)
+        baser = self.baser.execute(transaction_request)
         
         # Handle the case where sequence requests are not generated.
-        if tupler.is_failure:
+        if baser.is_failure:
             # Send the exception chain in the result.
             return ComputationResult.failure(
                 exception=RookTopologyException(
@@ -132,10 +132,10 @@ class RookTopology(
                     cls_name=self.__class__.__name__,
                     msg=RookTopologyException.MSG,
                     err_code=RookTopologyException.ERR_CODE,
-                    ex=tupler.exception,
+                    ex=baser.exception,
                 )
             )
-        basis = cast(DiagonalSequenceRequestBasis, tupler.payload)
+        basis = cast(DiagonalSequenceRequestBasis, baser.payload)
         
         # Handle the case where the basis-set is empty.
         if basis.is_empty:

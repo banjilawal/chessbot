@@ -13,7 +13,7 @@ from typing import List, Tuple
 
 from artifcat import ComputationResult
 from collection import DiagonalSequenceRequestBasis
-from production import SequenceRequestTupler
+from production import SequenceRequestBaser
 from request import (
     BishopTopologyRequest, DiagonalSequenceRequest,
     NortheastSequenceRequest, NorthwestSequenceRequest,
@@ -22,8 +22,8 @@ from space import NortheastDiagonal, NorthwestDiagonal
 from util import IdFactory, LoggingLevelRouter
 
 
-class BishopSequenceRequestTupler(
-    SequenceRequestTupler[
+class BishopSequenceRequestBaser(
+    SequenceRequestBaser[
         BishopTopologyRequest
     ]
 ):
@@ -37,7 +37,7 @@ class BishopSequenceRequestTupler(
         Returns:
             ComputationResult[DiagonalSequenceRequestBasis]
         Raises:
-            BishopSequenceRequestTuplerException
+            BishopSequenceRequestBaserException
         """
         method = f"{self.__class__.__name__}.execute"
         

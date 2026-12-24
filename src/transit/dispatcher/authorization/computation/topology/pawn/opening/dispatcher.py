@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
+
 from typing import Any, Generic, Optional, TypeVar, cast
 
 from artifcat import PawnTopologyDecision
@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="OpeningTopologyPermissionRequest")
 
 class OpeningTopologyPermissionDispatcher(
-    PawnTopologyPermissionDispatcher[T], ABC, Generic[T]
+    PawnTopologyPermissionDispatcher[T], Generic[T]
 ):
     """
     Role

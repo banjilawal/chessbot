@@ -15,7 +15,7 @@ from artifcat import ComputationResult
 from collection import SequenceRequestBasis, VectorNodeChain, VectorNodeTree
 from domain import VectorNode
 from operation import TraversalTopology
-from production import QueenSequenceRequestTupler
+from production import QueenSequenceRequestBaser
 from request import QueenTopologyPermissionRequest, QueenTopologyRequest
 from transit import QueenTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
@@ -45,23 +45,23 @@ class QueenTopology(
     
     def __init__(
             self,
-            request_tupler: Optional[QueenSequenceRequestTupler] | None = None,
+            baser: Optional[QueenSequenceRequestBaser] | None = None,
             permitter: Optional[QueenTopologyPermissionDispatcher] | None = None,
     ):
         """
         Args:
             permitter: Optional[QueenTopologyPermissionDispatcher]
-            request_tupler: Optional[QueenSequenceRequestTupler]
+            baser: Optional[QueenSequenceRequestBaser]
         """
         super().__init__(
             permitter=permitter or QueenTopologyPermissionDispatcher(),
-            request_tupler=request_tupler or QueenSequenceRequestTupler()
+            baser=baser or QueenSequenceRequestBaser()
         )
         
         
     @property
-    def request_tupler(self) -> QueenSequenceRequestTupler:
-        return cast(QueenSequenceRequestTupler, super().request_tupler)
+    def baser(self) -> QueenSequenceRequestBaser:
+        return cast(QueenSequenceRequestBaser, super().baser)
     
     @property
     def permitter(self) -> QueenTopologyPermissionDispatcher:
@@ -121,10 +121,10 @@ class QueenTopology(
             )
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
-        tupler = self.request_tupler.execute(transaction_request)
+        baser = self.baser.execute(transaction_request)
         
         # Handle the case where sequence requests are not generated.
-        if tupler.is_failure:
+        if baser.is_failure:
             # Send the exception chain in the result.
             return ComputationResult.failure(
                 exception=QueenTopologyException(
@@ -132,10 +132,10 @@ class QueenTopology(
                     cls_name=self.__class__.__name__,
                     msg=QueenTopologyException.MSG,
                     err_code=QueenTopologyException.ERR_CODE,
-                    ex=tupler.exception,
+                    ex=baser.exception,
                 )
             )
-        basis = cast(SequenceRequestBasis, tupler.payload)
+        basis = cast(SequenceRequestBasis, baser.payload)
         
         # Handle the case where the basis-set is empty.
         if basis.is_empty:

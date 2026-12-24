@@ -37,7 +37,7 @@ class KnightTopologyRequest(
         """
         Args:
             id: int
-            origin: VectorNod
+            origin: VectorNode
         """
         super().__init__(id=id, origin=origin)
     

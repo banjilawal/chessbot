@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="DevelopedTopologyPermissionRequest")
 
 class DevelopedTopologyPermissionDispatcher(
-    PawnTopologyPermissionDispatcher[T], ABC, Generic[T]
+    PawnTopologyPermissionDispatcher[T], Generic[T]
 ):
     """
     Role

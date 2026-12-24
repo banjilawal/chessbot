@@ -13,7 +13,7 @@ from typing import Tuple
 
 from artifcat import ComputationResult
 from collection import AxialSequenceRequestBasis
-from production import SequenceRequestTupler
+from production import SequenceRequestBaser
 from request import (
     RookTopologyRequest, AxialSequenceRequest,
     HorizontalSequenceRequest, VerticalSequenceRequest,
@@ -22,8 +22,8 @@ from space import HorizontalAxial, VerticalAxial
 from util import IdFactory, LoggingLevelRouter
 
 
-class RookSequenceRequestTupler(
-    SequenceRequestTupler[
+class RookSequenceRequestBaser(
+    SequenceRequestBaser[
         RookTopologyRequest
     ]
 ):
@@ -37,7 +37,7 @@ class RookSequenceRequestTupler(
         Returns:
             ComputationResult[DiagonalSequenceRequestBasis]
         Raises:
-            RookSequenceRequestTuplerException
+            RookSequenceRequestBaserException
         """
         method = f"{self.__class__.__name__}.execute"
         
