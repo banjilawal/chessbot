@@ -1,7 +1,7 @@
-# src/operation/computation/generator/traversal/bishop/traversal.py
+# src/operation/computation/generator/traversal/rook/traversal.py
 
 """
-Module: operation.computation.generator.traversal.bishop.worker
+Module: operation.computation.generator.traversal.rook.worker
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -12,28 +12,29 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorNodeTree
+from collection import DiagonalSequenceRequestBasis, VectorNodeChain, VectorNodeTree
 from domain import VectorNode
 from operation import TraversalTopology
+from production import RookSequenceRequestTupler
 from request import (
-    BishopTopologyPermissionRequest,
-    BishopTopologyRequest,
+    RookTopologyPermissionRequest,
+    RookTopologyRequest,
     NortheastSequenceRequest,
 )
-from space import NortheastDiagonal
-from transit import BishopTopologyPermissionDispatcher
+from space import NortheastDiagonal, NorthwestDiagonal
+from transit import RookTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class BishopTopology(
-    TraversalTopology[BishopTopologyRequest]
+class RookTopology(
+    TraversalTopology[RookTopologyRequest]
 ):
     """
      Role:
          -  Generator
 
      Responsibilities:
-        1.  Creates a VectorNodeTreeRequest for a Bishop from a set of SequenceRequests
+        1.  Creates a VectorNodeTreeRequest for a Rook from a set of SequenceRequests
             built for each Diagonal.
 
      Attributes:
@@ -49,37 +50,45 @@ class BishopTopology(
     
     def __init__(
             self,
-            permitter: Optional[BishopTopologyPermissionDispatcher] | None = None,
+            request_tupler: Optional[RookSequenceRequestTupler] | None = None,
+            permitter: Optional[RookTopologyPermissionDispatcher] | None = None,
     ):
         """
         Args:
-            permitter: Optional[BishopTopologyPermissionDispatcher]
+            permitter: Optional[RookTopologyPermissionDispatcher]
+            request_tupler: Optional[RookSequenceRequestTupler]
         """
         super().__init__(
-            permitter=permitter or BishopTopologyPermissionDispatcher()
+            permitter=permitter or RookTopologyPermissionDispatcher(),
+            request_tupler=request_tupler or RookSequenceRequestTupler()
         )
+        
+        
+    @property
+    def request_tupler(self) -> RookSequenceRequestTupler:
+        return cast(RookSequenceRequestTupler, super().request_tupler)
     
     @property
-    def permitter(self) -> BishopTopologyPermissionDispatcher:
-        return cast(BishopTopologyPermissionDispatcher, super().permitter)
+    def permitter(self) -> RookTopologyPermissionDispatcher:
+        return cast(RookTopologyPermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: BishopTopologyRequest) -> ComputationResult:
+    def execute(self, request: RookTopologyRequest) -> ComputationResult:
         """
         Get the next Vector using addition.
 
         Args:
-            request: BishopTopologyRequest
+            request: RookTopologyRequest
         Returns:
             ComputationResult[VectorNodeTree]
         Raises:
-             BishopTopologyException
+             RookTopologyException
         """
         method = f"{self.__class__.__name__}.execute"
         
         # --- Get work authorization. ---#
         decision = self.permitter.execute(
-            candidate=BishopTopologyPermissionRequest(
+            candidate=RookTopologyPermissionRequest(
                 authorization_applicant=request,
                 id=IdFactory.next_id(class_name="Request")
             )
@@ -87,11 +96,11 @@ class BishopTopology(
         # Handle the case that the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
-                BishopTopologyException(
+                RookTopologyException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=BishopTopologyException.MSG,
-                    err_code=BishopTopologyException.ERR_CODE,
+                    msg=RookTopologyException.MSG,
+                    err_code=RookTopologyException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
@@ -102,71 +111,74 @@ class BishopTopology(
         if transaction_request is None:
             # Send the exception chain in the denial.
             return ComputationResult.failure(
-                exception=BishopTopologyException(
+                exception=RookTopologyException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=BishopTopologyException.MSG,
-                    err_code=BishopTopologyException.ERR_CODE,
-                    ex=BishopTopologyRequestNullException(
+                    msg=RookTopologyException.MSG,
+                    err_code=RookTopologyException.ERR_CODE,
+                    ex=RookTopologyRequestNullException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=BishopTopologyRequestNullException.MSG,
-                        err_code=BishopTopologyRequestNullException.ERR_CODE,
+                        msg=RookTopologyRequestNullException.MSG,
+                        err_code=RookTopologyRequestNullException.ERR_CODE,
                     )
                 )
             )
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
+        tupler = self.request_tupler.execute(transaction_request)
         
+        # Handle the case where sequence requests are not generated.
+        if tupler.is_failure:
+            # Send the exception chain in the result.
+            return ComputationResult.failure(
+                exception=RookTopologyException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=RookTopologyException.MSG,
+                    err_code=RookTopologyException.ERR_CODE,
+                    ex=tupler.exception,
+                )
+            )
+        basis = cast(DiagonalSequenceRequestBasis, tupler.payload)
+        
+        # Handle the case where the basis-set is empty.
+        if basis.is_empty:
+            # Send the exception chain in the result.
+            return ComputationResult.failure(
+                exception=RookTopologyException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=RookTopologyException.MSG,
+                    err_code=RookTopologyException.ERR_CODE,
+                    ex=EmptyDiagonalSequenceRequestBasisException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=EmptyDiagonalSequenceRequestBasisException.MSG,
+                        err_code=EmptyDiagonalSequenceRequestBasisException.ERR_CODE,
+                    ),
+                )
+            )
         # --- Perform transaction and state management work. ---#
-        
-        # Acquire the northeast diagonal chain.
-        northeast_result = self.sequencer.execute(
-            request=NortheastSequenceRequest(
-                space=NortheastDiagonal(origin),
-                id=IdFactory.next_id(class_name="Request")
-            )
-        )
-        # Handle the case where the northeast sequence request is denied.
-        if northeast_result.is_failure:
-            # Send the exception chain in the denial.
-            return ComputationResult.failure(
-                exception=BishopTopologyException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=BishopTopologyException.MSG,
-                    err_code=BishopTopologyException.ERR_CODE,
-                    ex=northeast_result.exception,
-                )
-            )
-        # Acquire the northwest diagonal chain.
-        northwest_result = self.sequencer.execute(
-            request=NorthwestSequenceRequest(
-                space=NorthwestDiagonal(origin),
-                id=IdFactory.next_id(class_name="Request")
-            )
-        )
-        # Handle the case where the northwest sequence request is denied.
-        if northwest_result.is_failure:
-            # Send the exception chain in the denial.
-            return ComputationResult.failure(
-                exception=BishopTopologyException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=BishopTopologyException.MSG,
-                    err_code=BishopTopologyException.ERR_CODE,
-                    ex=nortwest_result.exception,
-                )
-            )
-        # --- Extract the VectorNodeTree Components. ---#
         root = VectorNode(origin)
-        northeast = cast(VectorNodeChain, northeast_result.payload)
-        northwest = cast(VectorNodeChain, northwest_result.payload)
+        tree = VectorNodeTree(root)
         
-        # --- Create the Tree. ---#
-        tree = VectorNodeTree(root=root)
-        tree.branches.append(northeast)
-        tree.branches.append(northwest)
+        for request in basis.items:
+            sequence = self.sequencer.execute(request)
+            # Handle the case where the sequence request is denied.
+            if sequence.is_failure:
+                # Send the exception chain in the result.
+                return ComputationResult.failure(
+                    exception=RookTopologyException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=RookTopologyException.MSG,
+                        err_code=RookTopologyException.ERR_CODE,
+                        ex=sequence.exception,
+                    )
+                )
+            branch = cast(VectorNodeChain, sequence.payload)
+            tree.branches.append(branch)
         
         # --- Forward the work product to the caller. ---#
         return ComputationResult(tree)

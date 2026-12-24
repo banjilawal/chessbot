@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorNodeTree
+from collection import DiagonalSequenceRequestBasis, VectorNodeChain, VectorNodeTree
 from domain import VectorNode
 from operation import TraversalTopology
 from production import BishopSequenceRequestTupler
@@ -126,8 +126,6 @@ class BishopTopology(
             )
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
-        root = VectorNode(origin)
-        tree = VectorNodeTree(root)
         tupler = self.request_tupler.execute(transaction_request)
         
         # Handle the case where sequence requests are not generated.
@@ -142,22 +140,10 @@ class BishopTopology(
                     ex=tupler.exception,
                 )
             )
-        requests = cast(Tuple[])
+        basis = cast(DiagonalSequenceRequestBasis, tupler.payload)
         
-        # --- Perform transaction and state management work. ---#
-    
-        for
-        northeast_sequence_request = NortheastSequenceRequest(
-            space=NortheastDiagonal(origin),
-            id=IdFactory.next_id(class_name="Request")
-        )
-        
-        # Acquire the northeast diagonal chain.
-        northeast_result = self.sequencer.execute(
-            request=N
-        )
-        # Handle the case where the northeast sequence request is denied.
-        if northeast_result.is_failure:
+        # Handle the case where the basis-set is empty.
+        if basis.is_empty:
             # Send the exception chain in the result.
             return ComputationResult.failure(
                 exception=BishopTopologyException(
@@ -165,37 +151,34 @@ class BishopTopology(
                     cls_name=self.__class__.__name__,
                     msg=BishopTopologyException.MSG,
                     err_code=BishopTopologyException.ERR_CODE,
-                    ex=northeast_result.exception,
+                    ex=EmptyDiagonalSequenceRequestBasisException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=EmptyDiagonalSequenceRequestBasisException.MSG,
+                        err_code=EmptyDiagonalSequenceRequestBasisException.ERR_CODE,
+                    ),
                 )
             )
-        # Acquire the northwest diagonal chain.
-        northwest_result = self.sequencer.execute(
-            request=NorthwestSequenceRequest(
-                space=NorthwestDiagonal(origin),
-                id=IdFactory.next_id(class_name="Request")
-            )
-        )
-        # Handle the case where the northwest sequence request is denied.
-        if northwest_result.is_failure:
-            # Send the exception chain in the denial.
-            return ComputationResult.failure(
-                exception=BishopTopologyException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=BishopTopologyException.MSG,
-                    err_code=BishopTopologyException.ERR_CODE,
-                    ex=nortwest_result.exception,
-                )
-            )
-        # --- Extract the VectorNodeTree Components. ---#
+        # --- Perform transaction and state management work. ---#
         root = VectorNode(origin)
-        northeast = cast(VectorNodeChain, northeast_result.payload)
-        northwest = cast(VectorNodeChain, northwest_result.payload)
+        tree = VectorNodeTree(root)
         
-        # --- Create the Tree. ---#
-        tree = VectorNodeTree(root=root)
-        tree.branches.append(northeast)
-        tree.branches.append(northwest)
+        for request in basis.items:
+            sequence = self.sequencer.execute(request)
+            # Handle the case where the sequence request is denied.
+            if sequence.is_failure:
+                # Send the exception chain in the result.
+                return ComputationResult.failure(
+                    exception=BishopTopologyException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=BishopTopologyException.MSG,
+                        err_code=BishopTopologyException.ERR_CODE,
+                        ex=sequence.exception,
+                    )
+                )
+            branch = cast(VectorNodeChain, sequence.payload)
+            tree.branches.append(branch)
         
         # --- Forward the work product to the caller. ---#
         return ComputationResult(tree)
