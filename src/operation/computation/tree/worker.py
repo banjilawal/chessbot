@@ -116,7 +116,7 @@ class Tree(Computer[SequenceTreeRequest]):
                 )
             )
         # --- Extract the transaction participants. ---#
-        root = request.root
+        root = request.origin
         sequence_requests = request.sequence_requests
         branches: List[VectorNodeChain] = []
         

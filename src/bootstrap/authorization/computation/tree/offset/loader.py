@@ -152,7 +152,7 @@ class OffsetTreeAuthorizationLoader(
         
         # --- PROCESS_THE_ROOT_ATTRIBUTE. ---#
         root_validation = super().vector_node_validator.concrete_extractor.execute(
-            candidate=applicant.root,
+            candidate=applicant.origin,
         )
         # Handle the case that applicant.root is unsafe.
         if root_validation.is_failure:
@@ -247,7 +247,7 @@ class OffsetTreeAuthorizationLoader(
           
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = OffsetTreeRequest(
-            root=root,
+            origin=root,
             basis=basis,
             id=id_table["transaction_id"],
         )

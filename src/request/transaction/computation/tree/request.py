@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Generic, TypeVar
 
-from domain import VectorNode
+from domain import Vector, VectorNode
 from request import ComputationRequest
 
 T = TypeVar("T")
@@ -27,27 +27,27 @@ class TreeRequest(ComputationRequest[T], Generic[T]):
 
      Attributes:
         id: int
-        root: VectorNode
+        origin: Vector
         
      Provides:
 
      Super Class:
         ComputationRequest
      """
-    _root: VectorNode
+    _origin: Vector
     
-    def __init__(self, id:int, root: VectorNode):
+    def __init__(self, id:int, origin: Vector):
         """
         Args:
             id: int
-            root: VectorNode
+            origin: VectorNode
         """
         super().__init__(id=id)
-        self._root = root
+        self._origin = origin
         
     @property
-    def root(self) -> VectorNode:
-        return self._root
+    def origin(self) -> Vector:
+        return self._origin
     
     def __eq__(self, other):
         if other is self: return True

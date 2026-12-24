@@ -140,7 +140,7 @@ class OffsetTree(Computer[OffsetTreeRequest]):
                 )
             )
         # --- Extract the transaction participants. ---#
-        root = transaction_request.root
+        root = transaction_request.origin
         offsets = transaction_request.offsets
         branches: List[VectorNodeChain] = []
         u = root.content

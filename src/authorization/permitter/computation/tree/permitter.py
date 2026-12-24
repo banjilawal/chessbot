@@ -91,7 +91,7 @@ class TreePermitter(
         transaction_request = cast(TreeRequest, bootstrap.transaction_request)
         
         # Handle the case that the root is empty
-        if transaction_request.root.is_empty:
+        if transaction_request.origin.is_empty:
             # Send the exception chain in the denial.
             return TreeDecision.denial(
                 exception=TreePermitterException(

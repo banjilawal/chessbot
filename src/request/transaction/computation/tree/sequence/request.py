@@ -40,21 +40,21 @@ class SequenceTreeRequest(
     def __init__(
             self,
             id: int,
-            root: VectorNode,
+            origin: VectorNode,
             sequence_requests: Tuple[SequenceRequest,] | None = None,
     ):
         """
         Args:
             id: int
-            root: VectorNod
+            origin: VectorNod
             sequence_request: Tuple[SequenceRequest,]
         """
-        super().__init__(id=id, root=root)
+        super().__init__(id=id, origin=origin)
         self._sequence_requests = sequence_requests or Tuple()
         
     @property
-    def root(self) -> VectorNode:
-        return self._root
+    def origin(self) -> VectorNode:
+        return self._origin
         
     @property
     def sequence_requests(self) -> Tuple[SequenceRequest,]:

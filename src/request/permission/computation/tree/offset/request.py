@@ -64,7 +64,7 @@ class OffsetTreePermissionRequest(
         ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
-                root=root,
+                origin=root,
                 basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
             ),
@@ -79,7 +79,7 @@ class OffsetTreePermissionRequest(
     ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
-                root=root,
+                origin=root,
                 basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
             ),
@@ -94,7 +94,7 @@ class OffsetTreePermissionRequest(
     ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
-                root=root,
+                origin=root,
                 basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
             ),
@@ -109,7 +109,7 @@ class OffsetTreePermissionRequest(
     ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
             authorization_applicant=OffsetTreeRequest(
-                root=root,
+                origin=root,
                 basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
             ),

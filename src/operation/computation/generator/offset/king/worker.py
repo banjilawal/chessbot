@@ -12,19 +12,23 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorNodeTree
-from domain import Offset, Vector, VectorNode
+from collection import VectorNodeTree
+from domain import Offset
 from operation import OffsetTopology
 from request import (
-    AppendVectorNodeRequest, KingTopologyPermissionRequest,
-    KingTopologyRequest, OffsetTreeRequest, VectorAdditionRequest,
+    KingTopologyPermissionRequest,
+    KingTopologyRequest,
+    OffsetTreeRequest,
 )
 from transit import KingTopologyPermissionDispatcher
+
 from util import IdFactory, LoggingLevelRouter
 
 
 class KingTopology(
-    OffsetTopology[KingTopologyRequest]
+    OffsetTopology[
+        KingTopologyRequest
+    ]
 ):
     """
      Role:
@@ -122,7 +126,7 @@ class KingTopology(
         # --- Perform transaction and state management work. ---#
         offset = self.offsetter.execute(
             OffsetTreeRequest(
-                root=VectorNode(origin),
+                origin=origin,
                 basis=basis,
                 id=IdFactory.next_id(class_name="Request")
             )

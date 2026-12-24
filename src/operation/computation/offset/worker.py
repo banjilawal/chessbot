@@ -140,36 +140,17 @@ class Offsetter(Computer[OffsetTreeRequest]):
                 )
             )
         # --- Extract the transaction participants. ---#
-        root = transaction_request.root
-        offsets = transaction_request.offsets
-        branches: List[VectorNodeChain] = []
-        u = root.content
-        
-        # Handle the case that the root_node does not contain a Vector.
-        if u is None:
-            # Send an exception chain in the result.
-            return ComputationResult.failure(
-                OffsetTreeException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=OffsetTreeException.MSG,
-                    err_code=OffsetTreeException.ERR_CODE,
-                    mthd_rslt_type=MethodResultType.COMPUTATION_RESULT,
-                    ex=VectorNullException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=VectorNullException.MSG,
-                        err_code=VectorNullException.ERR_CODE,
-                    )
-                )
-            )
+        origin = transaction_request.origin
+        basis = transaction_request.basis
+        tree = VectorNodeTree(root=VectorNode(origin))
+
         # --- Perform transaction and state management work. ---#
-        for offset in offsets.to_list:
+        for delta in basis.items:
             # --- Compute the destination vector from the root. ---#
-            Computation = self._compute.addition.execute(
+            computation = self._compute.addition.execute(
                 request=VectorAdditionRequest(
-                    u=u,
-                    v=offset,
+                    u=origin,
+                    v=delta,
                     id=IdFactory.next_id(class_name="Request")
                 )
             )
@@ -188,6 +169,7 @@ class Offsetter(Computer[OffsetTreeRequest]):
             # --- Build a VectorNode from the destination vector. ---#
             content = cast(Vector, computation.payload)
             node = VectorNode(content=content)
+            
             # --- Create the VectorNodeChain which will contains destination_node. ---#
             chain = VectorNodeChain()
             insertion = self.inserter.execute(
@@ -210,8 +192,7 @@ class Offsetter(Computer[OffsetTreeRequest]):
                     ),
                 )
             # --- Add the chain to any exiting branches. ---#
-            branches.append(chain)
+            tree.branches.append(chain)
             
         # --- Send the work product. ---#
-        tree = VectorNodeTree(root=root, branches=branches)
         return ComputationResult.success(tree)

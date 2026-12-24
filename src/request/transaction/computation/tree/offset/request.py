@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from collection import VectorBasis
-from domain import VectorNode
+from domain import Vector
 from request import TreeRequest
 
 
@@ -23,7 +23,7 @@ class OffsetTreeRequest(TreeRequest[VectorBasis]):
          1. Provide a Computer details about a job.
 
      Attributes:
-        offsets: VectorBasis
+        basis: VectorBasis
         
      Provides:
 
@@ -35,16 +35,16 @@ class OffsetTreeRequest(TreeRequest[VectorBasis]):
     def __init__(
             self,
             id: int,
-            root: VectorNode,
+            origin: Vector,
             basis: VectorBasis,
     ):
         """
         Args:
             id: int
-            root: VectorNode
+            origin: Vector
             basis: VectorBasis
         """
-        super().__init__(id=id, root=root)
+        super().__init__(id=id, origin=origin)
         self._basis = basis
         
     @property

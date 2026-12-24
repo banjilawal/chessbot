@@ -156,7 +156,7 @@ class TreeAuthorizationLoader(
         
         # --- PROCESS_THE_ROOT_ATTRIBUTE. ---#
         root_validation = self._vector_node_validator.concrete_extractor.execute(
-            candidate=applicant.root,
+            candidate=applicant.origin,
         )
         # Handle the case that applicant.root is unsafe.
         if root_validation.is_failure:
@@ -195,7 +195,7 @@ class TreeAuthorizationLoader(
           
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = TreeRequest(
-            root=root,
+            origin=root,
             id=id_table["transaction_id"],
         )
         permission_request = TreePermissionRequest(
