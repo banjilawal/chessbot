@@ -15,4 +15,4 @@ from .queen import *
 from .rook import *
 
 # Modules
-from .generator import SequenceTreeRequestGenerator
+from .worker import TraversalTopology

@@ -12,13 +12,13 @@ from __future__ import annotations
 from typing import Optional, Tuple, cast
 
 from domain import AxialDelta, Rook, AxialTerminus, VectorNode
-from operation import AxialProjector, SequenceTreeRequestGenerator
+from operation import AxialProjector, TraversalTopology
 from request import AxialProjectionRequest, SequenceRequest
 from util import IdFactory
 
 
 class RookTreeRequestGenerator(
-    SequenceTreeRequestGenerator[Rook]
+    TraversalTopology[Rook]
 ):
     """
      Role:

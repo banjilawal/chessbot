@@ -12,13 +12,13 @@ from __future__ import annotations
 from typing import Optional, Tuple, cast
 
 from domain import Bishop, DiagonalTerminus, DiagonalStepFunction, VectorNode
-from operation import DiagonalProjector, SequenceTreeRequestGenerator
+from operation import DiagonalProjector, TraversalTopology
 from request import DiagonalProjectionRequest, SequenceRequest
 from util import IdFactory
 
 
 class BishopTreeRequestGenerator(
-    SequenceTreeRequestGenerator[Bishop]
+    TraversalTopology[Bishop]
 ):
     """
      Role:

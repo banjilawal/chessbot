@@ -9,20 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import abstractmethod
-from typing import Generic, Optional, Tuple, TypeVar
+from abc import ABC
+from typing import Generic, TypeVar
 
-from domain import TraversalRank, VectorNode
-from operation import Sequencer, Topology, SpaceProjector
-from request import SequenceRequest, SequenceTreeRequest
-from util import IdFactory
+from operation import Topology
 
-T = TypeVar("T", bound="TraversalRank")
+T = TypeVar("T", bound="TopologyRequest")
 
-class SequenceTreeRequestGenerator(
-    Topology[SequenceTreeRequest],
-    Generic[T]
-):
+class TraversalTopology(Topology[T], ABC, Generic[T]):
     """
      Role:
          -  Generator

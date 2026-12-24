@@ -12,13 +12,13 @@ from __future__ import annotations
 from typing import Optional, Tuple, cast
 
 from domain import AxialDelta, AxialTerminus, DiagonalTerminus, DiagonalStepFunction, Queen, VectorNode
-from operation import AxialProjector, DiagonalProjector, SequenceTreeRequestGenerator
+from operation import AxialProjector, DiagonalProjector, TraversalTopology
 from request import AxialProjectionRequest, DiagonalProjectionRequest, SequenceRequest
 from util import IdFactory
 
 
 class QueenTreeRequestGenerator(
-    SequenceTreeRequestGenerator[Queen]
+    TraversalTopology[Queen]
 ):
     """
      Role:
