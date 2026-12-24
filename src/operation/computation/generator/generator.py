@@ -13,11 +13,11 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from domain import VectorNode
-from request import TreeRequest
+from request import TopologyRequest
 
-T = TypeVar("T", bound="TreeRequest")
+T = TypeVar("T", bound="TopologyRequest")
 
-class TreeRequestGenerator(ABC, Generic[T]):
+class Topology(ABC, Generic[T]):
     """
      Role:
          -  Generator

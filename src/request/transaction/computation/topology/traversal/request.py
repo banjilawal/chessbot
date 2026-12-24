@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/pawn/developed/request.py
+# src/request/transaction/computation/topology/traversal/request.py
 
 """
-Module: request.transaction.computation.topology.pawn.developed.request
+Module: request.transaction.computation.topology.traversal.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,11 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import VectorNode
-from request import PawnTopologyRequest
+from abc import ABC
+from typing import Generic, TypeVar
 
+from domain import TraversalRank, VectorNode
+from request import TopologyRequest
 
-class DevelopedPawnTopologyRequest(PawnTopologyRequest):
+T = TypeVar("T", bound="TraversalRank")
+
+class TraversalTopologyRequest(TopologyRequest[T], ABC, Generic[T]):
     """
      Role:
          -  Messaging
@@ -28,20 +32,20 @@ class DevelopedPawnTopologyRequest(PawnTopologyRequest):
      Provides:
 
      Super Class:
-        PawnTopologyRequest
+        TraversalTopologyRequest
      """
     
-    def __init__(self, id: int, root: VectorNode):
+    def __init__(self, id:int, root: VectorNode):
         """
         Args:
             id: int
-            root: VectorNod
+            root: VectorNode
         """
         super().__init__(id=id, root=root)
     
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, PawnTopologyRequest):
+        if isinstance(other, TopologyRequest):
             return self.id == other.id
         return False

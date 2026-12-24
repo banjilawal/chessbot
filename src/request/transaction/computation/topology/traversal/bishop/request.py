@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/king/request.py
+# src/request/transaction/computation/topology/traversal/bishop/request.py
 
 """
-Module: request.transaction.computation.topology.king.request
+Module: request.transaction.computation.topology.traversal.bishop.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,12 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import King, VectorNode
-from request import TopologyRequest
+from domain import Bishop, VectorNode
 
 
-class KingTopologyRequest(
-    TopologyRequest[King]
+class BishopTopologyRequest(
+    TraversalTopologyRequest[Bishop]
 ):
     """
      Role:
@@ -30,7 +29,7 @@ class KingTopologyRequest(
      Provides:
 
      Super Class:
-        TopologyRequest
+        TraversalTopologyRequest
      """
     
     def __init__(self, id: int, root: VectorNode):
@@ -44,6 +43,6 @@ class KingTopologyRequest(
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, KingTopologyRequest):
+        if isinstance(other, BishopTopologyRequest):
             return self.id == other.id
         return False

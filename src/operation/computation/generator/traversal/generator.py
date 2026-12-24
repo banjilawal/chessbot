@@ -13,14 +13,14 @@ from abc import abstractmethod
 from typing import Generic, Optional, Tuple, TypeVar
 
 from domain import TraversalRank, VectorNode
-from operation import Sequencer, TreeRequestGenerator, SpaceProjector
+from operation import Sequencer, Topology, SpaceProjector
 from request import SequenceRequest, SequenceTreeRequest
 from util import IdFactory
 
 T = TypeVar("T", bound="TraversalRank")
 
 class SequenceTreeRequestGenerator(
-    TreeRequestGenerator[SequenceTreeRequest], 
+    Topology[SequenceTreeRequest],
     Generic[T]
 ):
     """

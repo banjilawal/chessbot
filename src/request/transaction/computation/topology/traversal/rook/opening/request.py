@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/pawn/opening/request.py
+# src/request/transaction/computation/topology/traversal/rook/opening/request.py
 
 """
-Module: request.transaction.computation.topology.pawn.opening.request
+Module: request.transaction.computation.topology.traversal.rook.opening.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -10,10 +10,10 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import VectorNode
-from request import PawnTopologyRequest
+from request import RookTopologyRequest
 
 
-class OpeningPawnTopologyRequest(PawnTopologyRequest):
+class OpeningRookTopologyRequest(RookTopologyRequest):
     """
      Role:
          -  Messaging
@@ -28,7 +28,7 @@ class OpeningPawnTopologyRequest(PawnTopologyRequest):
      Provides:
 
      Super Class:
-        PawnTopologyRequest
+        RookTopologyRequest
      """
     
     def __init__(self, id: int, root: VectorNode):
@@ -42,6 +42,6 @@ class OpeningPawnTopologyRequest(PawnTopologyRequest):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, PawnTopologyRequest):
+        if isinstance(other, RookTopologyRequest):
             return self.id == other.id
         return False

@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/pawn/request.py
+# src/request/transaction/computation/topology/offset/knight/request.py
 
 """
-Module: request.transaction.computation.topology.pawn.request
+Module: request.transaction.computation.topology.offset.knight.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,14 +9,12 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
-
-from domain import Pawn, VectorNode
-from request import TopologyRequest
+from domain import Knight, VectorNode
+from request import OffsetTopologyRequest
 
 
-class PawnTopologyRequest(
-    TopologyRequest[Pawn], ABC
+class KnightTopologyRequest(
+    OffsetTopologyRequest[Knight]
 ):
     """
      Role:
@@ -32,7 +30,7 @@ class PawnTopologyRequest(
      Provides:
 
      Super Class:
-        TopologyRequest
+        OffsetTopologyRequest
      """
     
     def __init__(self, id: int, root: VectorNode):
@@ -46,6 +44,6 @@ class PawnTopologyRequest(
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, PawnTopologyRequest):
+        if isinstance(other, KnightTopologyRequest):
             return self.id == other.id
         return False

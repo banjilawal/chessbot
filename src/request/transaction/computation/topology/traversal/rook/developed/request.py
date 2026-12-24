@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/rook/request.py
+# src/request/transaction/computation/topology/traversal/rook/developed/request.py
 
 """
-Module: request.transaction.computation.topology.rook.request
+Module: request.transaction.computation.topology.traversal.rook.developed.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,13 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import Rook, VectorNode
-from request import TopologyRequest
+from domain import VectorNode
+from request import RookTopologyRequest
 
 
-class RookTopologyRequest(
-    TopologyRequest[Rook]
-):
+class DevelopedRookTopologyRequest(RookTopologyRequest):
     """
      Role:
          -  Messaging
@@ -30,7 +28,7 @@ class RookTopologyRequest(
      Provides:
 
      Super Class:
-        TopologyRequest
+        RookTopologyRequest
      """
     
     def __init__(self, id: int, root: VectorNode):

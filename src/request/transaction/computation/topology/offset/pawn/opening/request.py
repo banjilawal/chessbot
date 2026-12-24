@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/queen/request.py
+# src/request/transaction/computation/topology/offset/pawn/opening/request.py
 
 """
-Module: request.transaction.computation.topology.queen.request
+Module: request.transaction.computation.topology.offset.pawn.opening.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,13 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import Queen, VectorNode
-from request import TopologyRequest
+from domain import VectorNode
+from request import PawnTopologyRequest
 
 
-class QueenTopologyRequest(
-    TopologyRequest[Queen]
-):
+class OpeningPawnTopologyRequest(PawnTopologyRequest):
     """
      Role:
          -  Messaging
@@ -30,7 +28,7 @@ class QueenTopologyRequest(
      Provides:
 
      Super Class:
-        TopologyRequest
+        PawnTopologyRequest
      """
     
     def __init__(self, id: int, root: VectorNode):
@@ -44,6 +42,6 @@ class QueenTopologyRequest(
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, QueenTopologyRequest):
+        if isinstance(other, PawnTopologyRequest):
             return self.id == other.id
         return False

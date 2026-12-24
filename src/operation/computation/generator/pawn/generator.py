@@ -13,13 +13,13 @@ from typing import List, Tuple
 
 from collection import VectorBasis
 from domain import Offset, Vector, VectorNode
-from operation import PawnBasisCategory, TreeRequestGenerator
+from operation import PawnBasisCategory, Topology
 from request import OffsetTreeRequest
 from util import IdFactory
 
 
 class PawnTreeRequestGenerator(
-    TreeRequestGenerator[OffsetTreeRequest]
+    Topology[OffsetTreeRequest]
 ):
     """
      Role:
