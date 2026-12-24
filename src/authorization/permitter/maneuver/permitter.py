@@ -17,6 +17,8 @@ from authorization.checker.maneuver.destination import ManeuverTokenDestinationC
 from authorization.checker.maneuver.origin import ManeuverTokenOriginChecker
 from bootstrap import ManeuverAuthorizationLoader
 from exchange import ManeuverPermissionRequest, ManeuverRequest
+
+from err import ManeuverPermitterException
 from util import LoggingLevelRouter
 
 
