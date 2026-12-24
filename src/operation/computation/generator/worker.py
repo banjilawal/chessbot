@@ -12,12 +12,14 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
-from domain import VectorNode
+from artifcat import ComputationResult
+from operation import Computer
 from request import TopologyRequest
+from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="TopologyRequest")
 
-class Topology(ABC, Generic[T]):
+class Topology(Computer[TopologyRequest], Generic[T]):
     """
      Role:
          -  Generator
@@ -27,26 +29,14 @@ class Topology(ABC, Generic[T]):
             from a common VectorNode.
 
      Attributes:
-        root: VectorNode
-
+     
      Provides:
 
      Super Class:
+        Computer
      """
-    _root: VectorNode
     
-    def __init__(self, root: VectorNode):
-        """
-        Args:
-            root: VectorNode
-        """
-        self._root = root
-        
-    @property
-    def root(self) -> VectorNode:
-        return self._root
-    
-    @property
     @abstractmethod
-    def tree_request(self) -> T:
+    @LoggingLevelRouter.monitor
+    def execute(self, request: T) -> ComputationResult:
         pass

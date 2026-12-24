@@ -12,9 +12,10 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from operation import Topology
+from operation import Sequencer, Topology
+from request import TraversalTopologyRequest
 
-T = TypeVar("T", bound="TopologyRequest")
+T = TypeVar("T", bound="TraversalTopologyRequest")
 
 class TraversalTopology(Topology[T], ABC, Generic[T]):
     """
@@ -32,7 +33,7 @@ class TraversalTopology(Topology[T], ABC, Generic[T]):
         sequence_requests: Tuple[SequenceRequest]
 
      Super Class:
-        TreeGenerator
+        TraversalTopology
      """
     _sequencer: Sequencer
     
@@ -53,15 +54,3 @@ class TraversalTopology(Topology[T], ABC, Generic[T]):
     def sequencer(self) -> Sequencer:
         return self._sequencer
     
-    @property
-    @abstractmethod
-    def sequence_requests(self) -> Tuple[SequenceRequest]:
-        pass
-    
-    @property
-    def tree_request(self) -> SequenceTreeRequest:
-       return  SequenceTreeRequest(
-            root=self.root,
-            sequence_requests=self.sequence_requests,
-            id=IdFactory.next_id(class_name="Request")
-        )
