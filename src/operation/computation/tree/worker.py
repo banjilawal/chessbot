@@ -122,7 +122,7 @@ class Tree(Computer[SequenceTreeRequest]):
         
         # --- Perform transaction and state management work. ---#
         for request in sequence_requests:
-            Computation = self._sequencer.execute(request=request)
+            computation = self._sequencer.execute(request=request)
             if computation.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(

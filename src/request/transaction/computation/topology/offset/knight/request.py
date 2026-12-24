@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from domain import Knight, VectorNode
+from domain import Knight, Vector
 from request import OffsetTopologyRequest
 
 
@@ -25,7 +25,7 @@ class KnightTopologyRequest(
 
      Attributes:
         id: int
-        root: VectorNode
+        origin: Vector
         
      Provides:
 
@@ -33,13 +33,13 @@ class KnightTopologyRequest(
         OffsetTopologyRequest
      """
     
-    def __init__(self, id: int, root: VectorNode):
+    def __init__(self, id: int, origin: Vector):
         """
         Args:
             id: int
-            root: VectorNod
+            origin: VectorNod
         """
-        super().__init__(id=id, root=root)
+        super().__init__(id=id, origin=origin)
     
     def __eq__(self, other):
         if other is self: return True

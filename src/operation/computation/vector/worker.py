@@ -42,14 +42,14 @@ class VectorComputer(Computer[T], ABC, Generic[T]):
     Super Class:
         Computer
     """
-    _vector_builder: VectorBuilder
     _compute: VectorController
+    _vector_builder: VectorBuilder
     
     def __init__(
             self,
             permitter: VectorPermissionDispatcher,
-            vector_builder: Optional[VectorBuilder] | None = None,
             compute: Optional[VectorController] | None = None,
+            vector_builder: Optional[VectorBuilder] | None = None,
     ):
         """
         Args:
@@ -58,8 +58,8 @@ class VectorComputer(Computer[T], ABC, Generic[T]):
             compute: Optional[VectorController]
         """
         super().__init__(permitter=permitter)
-        self._vector_builder = vector_builder or VectorBuilder()
         self._compute = compute or VectorController()
+        self._vector_builder = vector_builder or VectorBuilder()
     
     @property
     def vector_builder(self) -> VectorBuilder:

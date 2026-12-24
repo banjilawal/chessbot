@@ -13,9 +13,9 @@ from abc import ABC
 from typing import Generic, TypeVar
 
 from request import SequenceRequest
-from space.diagonal import Axial
+from space import DiagonalSpace
 
-T = TypeVar("T", bound="Axial")
+T = TypeVar("T", bound="DiagonalSpace")
 
 class DiagonalSequenceRequest(SequenceRequest[T], ABC, Generic[T]):
     """
@@ -26,38 +26,24 @@ class DiagonalSequenceRequest(SequenceRequest[T], ABC, Generic[T]):
          1. Provide a Computer details about a job.
 
      Attributes:
-        id: int,
-        terminus: Vector
-        projection_request: ProjectionRequest
-        step_function: SpaceProjector
 
      Provides:
 
      Super Class:
-        ComputationRequest
+        SequenceRequest
      """
-    _space: T
     
-    def __init__(
-            self,
-            id: int,
-            space: T,
-    ):
+    def __init__(self, id: int, space: T):
         """
         Args:
-            id: int,
+            id: int
             space T
         """
-        super().__init__(id)
-        self._space = space
-    
-    @property
-    def space(self) ->T:
-        return
+        super().__init__(id, space=space)
     
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, SequenceRequest):
+        if isinstance(other, DiagonalSequenceRequest):
             return self.id == other.id
         return False

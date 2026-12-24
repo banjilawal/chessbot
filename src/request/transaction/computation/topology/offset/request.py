@@ -12,7 +12,7 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from domain import OffsetRank, VectorNode
+from domain import OffsetRank, Vector
 from request import TopologyRequest
 
 T = TypeVar("T", bound="OffsetRank")
@@ -27,7 +27,7 @@ class OffsetTopologyRequest(TopologyRequest[T], ABC, Generic[T]):
 
      Attributes:
         id: int
-        root: VectorNode
+        origin: Vector
         
      Provides:
 
@@ -35,13 +35,13 @@ class OffsetTopologyRequest(TopologyRequest[T], ABC, Generic[T]):
         OffsetTopologyRequest
      """
     
-    def __init__(self, id:int, root: VectorNode):
+    def __init__(self, id:int, origin: Vector):
         """
         Args:
             id: int
-            root: VectorNode
+            origin: Vector
         """
-        super().__init__(id=id, root=root)
+        super().__init__(id=id, origin=origin)
     
     def __eq__(self, other):
         if other is self: return True

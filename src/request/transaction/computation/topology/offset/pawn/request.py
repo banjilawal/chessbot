@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from abc import ABC
 
-from domain import Pawn, VectorNode
+from domain import Pawn, Vector
 from request import OffsetTopologyRequest
 
 
@@ -27,7 +27,7 @@ class PawnTopologyRequest(
 
      Attributes:
         id: int
-        root: VectorNode
+        origin: Vector
         
      Provides:
 
@@ -35,13 +35,13 @@ class PawnTopologyRequest(
         OffsetTopologyRequest
      """
     
-    def __init__(self, id: int, root: VectorNode):
+    def __init__(self, id: int, origin: Vector):
         """
         Args:
             id: int
-            root: VectorNod
+            origin: VectorNod
         """
-        super().__init__(id=id, root=root)
+        super().__init__(id=id, origin=origin)
     
     def __eq__(self, other):
         if other is self: return True

@@ -9,11 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
-from typing import Generic, TypeVar
+from abc import ABC, abstractmethod
+from typing import Generic, Optional, TypeVar
 
+from artifcat import ComputationResult
 from operation import Sequencer, Topology
 from request import TraversalTopologyRequest
+from transit import TraversalTopologyPermissionDispatcher
+from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="TraversalTopologyRequest")
 
@@ -30,7 +33,6 @@ class TraversalTopology(Topology[T], ABC, Generic[T]):
         sequencer: Sequencer
 
      Provides:
-        sequence_requests: Tuple[SequenceRequest]
 
      Super Class:
         TraversalTopology
@@ -39,18 +41,33 @@ class TraversalTopology(Topology[T], ABC, Generic[T]):
     
     def __init__(
             self,
-            root: VectorNode,
+            permitter: TraversalTopologyPermissionDispatcher[T],
             sequencer: Optional[Sequencer] | None = None,
     ):
         """
         Args:
-            root: VectorNode,
+            permitter: TraversalTopologyPermissionDispatcher[T]
             sequencer: Optional[Sequencer]
         """
-        super().__init__(root=root)
+        super().__init__(permitter=permitter)
         self._sequencer = sequencer or Sequencer()
     
     @property
     def sequencer(self) -> Sequencer:
         return self._sequencer
+    
+    @abstractmethod
+    @LoggingLevelRouter.monitor
+    def execute(self, request: T) -> ComputationResult:
+        """
+        Get the next Vector using addition.
+
+        Args:
+            request: T
+        Returns:
+            ComputationResult[VectorNodeTree]
+        Raises:
+             TraversalopologyException
+        """
+        pass
     

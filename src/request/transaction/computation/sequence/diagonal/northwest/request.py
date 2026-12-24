@@ -12,12 +12,12 @@ from __future__ import annotations
 from typing import cast
 
 from request import DiagonalSequenceRequest
-from space.diagonal import NorthwestAxial
+from space import NorthwestDiagonal
 
 
 class NorthwestSequenceRequest(
     DiagonalSequenceRequest[
-        NorthwestAxial
+        NorthwestDiagonal
     ]
 ):
     """
@@ -29,7 +29,7 @@ class NorthwestSequenceRequest(
 
      Attributes:
         id: int
-        space: NorthwestAxial
+        space: NorthwestDiagonal
 
      Provides:
 
@@ -40,18 +40,18 @@ class NorthwestSequenceRequest(
     def __init__(
             self,
             id: int,
-            space: NorthwestAxial,
+            space: NorthwestDiagonal,
     ):
         """
         Args:
             id: int
-            space: NorthwestAxial
+            space: NorthwestDiagonal
         """
         super().__init__(id, space=space)
 
     @property
-    def space(self) -> NorthwestAxial:
-        return cast(NorthwestAxial, super().space)
+    def space(self) -> NorthwestDiagonal:
+        return cast(NorthwestDiagonal, super().space)
     
     def __eq__(self, other):
         if other is self: return True

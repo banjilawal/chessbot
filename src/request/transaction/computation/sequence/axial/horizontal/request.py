@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import cast
 
 from request import AxialSequenceRequest
-from space.axial import HorizontalAxial
+from space import HorizontalAxial
 
 
 class HorizontalSequenceRequest(
