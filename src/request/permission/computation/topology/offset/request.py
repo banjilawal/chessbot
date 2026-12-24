@@ -9,16 +9,15 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from collection import VectorBasis
-from domain import Offset, VectorNode
-from request import ComputationPermissionRequest, OffsetTopologyRequest
-from util import IdFactory
+from abc import ABC
+from typing import Generic, TypeVar
 
+from request import OffsetTopologyRequest, TopologyPermissionRequest
+
+T = TypeVar("T", bound="OffsetTopologyRequest")
 
 class OffsetTopologyPermissionRequest(
-    ComputationPermissionRequest[
-        OffsetTopologyRequest
-    ]
+    TopologyPermissionRequest[T], ABC, Generic[T]
 ):
     """
      Role:
@@ -29,91 +28,23 @@ class OffsetTopologyPermissionRequest(
 
      Attributes:
         id: int
-        authorization_applicant: OffsetTopologyRequest
+        authorization_applicant: T
 
      Provides:
 
      Super Class:
-        ComputationPermissionRequest
+        TopologyPermissionRequest
      """
     
-    def __init__(
-            self,
-            id: int, 
-            authorization_applicant: OffsetTopologyRequest
-    ):
+    def __init__(self, id: int, authorization_applicant: T):
         """
         Args:
             id: int
-            authorization_applicant: OffsetTopologyRequest
+            authorization_applicant: T
         """
         super().__init__(
-            id=id, 
-            authorization_applicant=authorization_applicant,
-        )
-        
-    @property
-    def applicant(self) -> OffsetTopologyRequest:
-        return super().authorization_applicant
-        
-    @classmethod
-    def king(
-            cls,
-            root: VectorNode,
-            offsets: VectorBasis = Offset.KING.basis,
-        ) -> OffsetTopologyPermissionRequest:
-        return OffsetTopologyPermissionRequest(
-            authorization_applicant=OffsetTopologyRequest(
-                root=root,
-                basis=offsets,
-                id=IdFactory.next_id(class_name="TopologyRequest")
-            ),
-            id=IdFactory.next_id(class_name="PermissionRequest")
-        )
-    
-    @classmethod
-    def knight(
-            cls,
-            root: VectorNode,
-            offsets: VectorBasis = Offset.KNIGHT.basis,
-    ) -> OffsetTopologyPermissionRequest:
-        return OffsetTopologyPermissionRequest(
-            authorization_applicant=OffsetTopologyRequest(
-                root=root,
-                basis=offsets,
-                id=IdFactory.next_id(class_name="TopologyRequest")
-            ),
-            id=IdFactory.next_id(class_name="PermissionRequest")
-        )
-    
-    @classmethod
-    def developed_pawn(
-            cls,
-            root: VectorNode,
-            offsets: VectorBasis = Offset.developed_pawn_basis(),
-    ) -> OffsetTopologyPermissionRequest:
-        return OffsetTopologyPermissionRequest(
-            authorization_applicant=OffsetTopologyRequest(
-                root=root,
-                basis=offsets,
-                id=IdFactory.next_id(class_name="TopologyRequest")
-            ),
-            id=IdFactory.next_id(class_name="PermissionRequest")
-        )
-    
-    @classmethod
-    def opening_pawn(
-            cls,
-            root: VectorNode,
-            offsets: VectorBasis = Offset.opening_pawn_basis(),
-    ) -> OffsetTopologyPermissionRequest:
-        return OffsetTopologyPermissionRequest(
-            authorization_applicant=OffsetTopologyRequest(
-                root=root,
-                basis=offsets,
-                id=IdFactory.next_id(class_name="TopologyRequest")
-            ),
-            id=IdFactory.next_id(class_name="PermissionRequest")
+            id=id,
+            authorization_applicant=authorization_applicant
         )
 
     def __eq__(self, other):

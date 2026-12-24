@@ -10,6 +10,9 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.COMPUTATION.TOPOLOGY.OFFSET PACKAGE ===========#
 
 # Packages
+from .king import *
+from .knight import *
+from .pawn import *
 
 # Modules
 from .request import OffsetTopologyPermissionRequest

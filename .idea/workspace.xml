@@ -5,16 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/request.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/request.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/traversal/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/traversal/bishop/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/traversal/bishop/request.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/traversal/request.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/bishop/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/bishop/request.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/queen/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/queen/request.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/rook/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/rook/request.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/request.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/request/permission/computation/topology/offset/request.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,61 +57,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000001786946775" />
-      <entry key="S2" value="1.0205612763377783" />
-      <entry key="S5" value="1.2211922137606481" />
-      <entry key="S10" value="1.704205486720402" />
-      <entry key="S30" value="4.402209465857551" />
-      <entry key="S60" value="7.986251341180545" />
-      <entry key="M2" value="13.884841526848856" />
-      <entry key="M5" value="36.49586968934075" />
-      <entry key="M10" value="91.12577201556486" />
-      <entry key="M15" value="148.55451697849725" />
-      <entry key="M30" value="294.8146428618823" />
-      <entry key="H1" value="486.42424058172435" />
-      <entry key="H2" value="669.4726121866822" />
-      <entry key="H4" value="805.821922505285" />
-      <entry key="D1" value="1724.487785837853" />
-      <entry key="W1" value="20132.967069734685" />
+      <entry key="MS100" value="1.0370900455136332" />
+      <entry key="MS500" value="1.8895828215805812" />
+      <entry key="S2" value="4.5061278798700055" />
+      <entry key="S5" value="9.526395577408277" />
+      <entry key="S10" value="17.824041270493705" />
+      <entry key="S30" value="45.849264073413984" />
+      <entry key="S60" value="74.36977219503459" />
+      <entry key="M2" value="103.20314581819255" />
+      <entry key="M5" value="141.73723097737087" />
+      <entry key="M10" value="196.2620729207536" />
+      <entry key="M15" value="252.48603327883305" />
+      <entry key="M30" value="400.3642518795869" />
+      <entry key="H1" value="599.2557356724064" />
+      <entry key="H2" value="792.6432414749" />
+      <entry key="H4" value="938.0691934615189" />
+      <entry key="D1" value="1865.6404335380896" />
+      <entry key="W1" value="20270.994861893487" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.0007863851606095E-114" />
-      <entry key="S2" value="6.062735551551645E-29" />
-      <entry key="S5" value="7.703872158001107E-12" />
-      <entry key="S10" value="3.914467978070787E-6" />
-      <entry key="S30" value="0.025003132016300493" />
-      <entry key="S60" value="0.22509320662318302" />
-      <entry key="M2" value="0.7408288378192396" />
-      <entry key="M5" value="2.3257256895910694" />
-      <entry key="M10" value="4.454563959413778" />
-      <entry key="M15" value="6.069117625324724" />
-      <entry key="M30" value="10.513438454287625" />
-      <entry key="H1" value="17.488823339600046" />
-      <entry key="H2" value="24.65624977129351" />
-      <entry key="H4" value="30.157553277176795" />
-      <entry key="D1" value="75.951426965539" />
-      <entry key="W1" value="737.5307615316264" />
+      <entry key="MS500" value="4.539590428471718E-116" />
+      <entry key="S2" value="2.1933742158818394E-29" />
+      <entry key="S5" value="6.296469051846238E-12" />
+      <entry key="S10" value="4.736735164436804E-6" />
+      <entry key="S30" value="0.041729802393698064" />
+      <entry key="S60" value="0.4119507300335608" />
+      <entry key="M2" value="1.3774956048648526" />
+      <entry key="M5" value="3.5806561180647165" />
+      <entry key="M10" value="6.172917731781192" />
+      <entry key="M15" value="8.087482287768857" />
+      <entry key="M30" value="12.911846229044377" />
+      <entry key="H1" value="20.215111346214734" />
+      <entry key="H2" value="27.775147369269625" />
+      <entry key="H4" value="33.62285192039364" />
+      <entry key="D1" value="79.73510926824146" />
+      <entry key="W1" value="741.2382269768062" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8766057213160351" />
-      <entry key="MS500" value="0.974004443317978" />
-      <entry key="S2" value="1.0138841903880391" />
-      <entry key="S5" value="1.2171594969720372" />
-      <entry key="S10" value="1.6875224698702038" />
-      <entry key="S30" value="4.360048743631046" />
-      <entry key="S60" value="8.124244657105686" />
-      <entry key="M2" value="14.542181658153726" />
-      <entry key="M5" value="38.756838865421784" />
-      <entry key="M10" value="95.52583054111327" />
-      <entry key="M15" value="154.5751138567912" />
-      <entry key="M30" value="305.2894756753658" />
-      <entry key="H1" value="503.8839780593498" />
-      <entry key="H2" value="694.1093664499385" />
-      <entry key="H4" value="835.96776119484" />
-      <entry key="D1" value="1800.4321195208167" />
-      <entry key="W1" value="20870.482029391394" />
+      <entry key="MS100" value="0.9550254872077528" />
+      <entry key="MS500" value="1.859977572866608" />
+      <entry key="S2" value="4.488618434314934" />
+      <entry key="S5" value="9.511647066088837" />
+      <entry key="S10" value="17.810214556822764" />
+      <entry key="S30" value="45.877190262835235" />
+      <entry key="S60" value="74.76039163284874" />
+      <entry key="M2" value="104.54653304004273" />
+      <entry key="M5" value="145.2724870982945" />
+      <entry key="M10" value="202.38847218313987" />
+      <entry key="M15" value="260.52922799681687" />
+      <entry key="M30" value="413.238498442672" />
+      <entry key="H1" value="619.4416652046558" />
+      <entry key="H2" value="820.3985303595899" />
+      <entry key="H4" value="971.6800194229902" />
+      <entry key="D1" value="1945.3683844660843" />
+      <entry key="W1" value="21012.217281133213" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -149,7 +147,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "/home/griot/PycharmProjects/chessbot/src/request/permission/computation/topology/traversal",
+    "last_opened_file_path": "/home/griot/PycharmProjects/chessbot/src/request/permission/computation/topology",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -164,11 +162,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/request/permission/computation/topology" />
       <recent name="$PROJECT_DIR$/src/request/permission/computation/topology/traversal" />
       <recent name="$PROJECT_DIR$/src/request/permission/computation/topology/traversal/bishop" />
       <recent name="$PROJECT_DIR$/src/request/permission/computation" />
       <recent name="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation" />
-      <recent name="$PROJECT_DIR$/src/request/transaction/computation/topology" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/request/transaction/computation/topology/offset" />
@@ -999,7 +997,7 @@
       <workItem from="1797015157772" duration="117341000" />
       <workItem from="1797276375672" duration="37055000" />
       <workItem from="1797683449605" duration="16028000" />
-      <workItem from="1798104695964" duration="8602000" />
+      <workItem from="1798104695964" duration="8906000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
