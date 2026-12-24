@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/topology/diagonal/decision.py
+# src/artifact/decision/computation/topology/traversal/decision.py
 
 """
-Module: artfifact.decision.computation.topology.diagonal.decision
+Module: artfifact.decision.computation.topology.traversal.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,12 +13,12 @@ from abc import ABC
 from typing import Generic, Optional, TypeVar
 
 from artifcat import Permission, TopologyDecision
-from request import DiagonalTopologyPermissionRequest, DiagonalTopologyRequest
+from request import TraversalTopologyPermissionRequest, TraversalTopologyRequest
 
-P = TypeVar("P", bound="DiagonalTopologyPermissionRequest")
-T = TypeVar("T", bound="DiagonalTopologyRequest")
+P = TypeVar("P", bound="TraversalTopologyPermissionRequest")
+T = TypeVar("T", bound="TraversalTopologyRequest")
 
-class DiagonalTopologyDecision(TopologyDecision[P, T], ABC, Generic[P, T]):
+class TraversalTopologyDecision(TopologyDecision[P, T], ABC, Generic[P, T]):
     """
     Role:
         - Permission Reporting

@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/topology/offset/decision.py
+# src/artifact/decision/computation/topology/offset/knight/decision.py
 
 """
-Module: artfifact.decision.computation.topology.offset.decision
+Module: artfifact.decision.computation.topology.offset.knight.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

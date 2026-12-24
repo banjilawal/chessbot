@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/topology/offset/decision.py
+# src/artifact/decision/computation/topology/offset/pawn/decision.py
 
 """
-Module: artfifact.decision.computation.topology.offset.decision
+Module: artfifact.decision.computation.topology.offset.pawn.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,17 +9,17 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional, cast
+from abc import ABC
+from typing import Generic, Optional, TypeVar, cast
 
 from artifcat import OffsetTopologyDecision, Permission
-from request import KnightTopologyPermissionRequest, KnightTopologyRequest
+from request import PawnTopologyPermissionRequest, PawnTopologyRequest
 
+P = TypeVar("P", bound="PawnTopologyPermissionRequest")
+T = TypeVar("T", bound="PawnTopologyRequest")
 
-class KnightTopologyDecision(
-    OffsetTopologyDecision[
-        KnightTopologyPermissionRequest,
-        KnightTopologyRequest,
-    ]
+class PawnTopologyDecision(
+    OffsetTopologyDecision[P , T], ABC, Generic[P, T]
 ):
     """
     Role:
@@ -29,8 +29,8 @@ class KnightTopologyDecision(
         1.  Report if a Computation transaction is permitted.
 
     Attributes:
-        transaction_request: KnightTopologyRequest
-        permission_request: KnightTopologyPermissionRequest
+        transaction_request: T
+        permission_request: P
         
     Provides:
 
@@ -42,15 +42,15 @@ class KnightTopologyDecision(
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            transaction_request: Optional[KnightTopologyRequest] | None = None,
-            permission_request: Optional[KnightTopologyPermissionRequest] | None = None,
+            transaction_request: Optional[T] | None = None,
+            permission_request: Optional[P] | None = None,
     ):
         """
         Args:
             permission: Permission
             exception: Optional[Exception]
-            transaction_request: Optional[KnightTopologyRequest]
-            permission_request: Optional[KnightTopologyPermissionRequest]
+            transaction_request: Optional[T]
+            permission_request: Optional[P]
         """
         super().__init__(
             exception=exception,
@@ -58,11 +58,11 @@ class KnightTopologyDecision(
             permission_request=permission_request,
             transaction_request=transaction_request,
         )
-    
-    @property
-    def transaction_request(self) -> Optional[KnightTopologyRequest]:
-        return cast(KnightTopologyRequest, super().transaction_request)
-    
-    @property
-    def permission_request(self) -> Optional[KnightTopologyPermissionRequest]:
-        return cast(KnightTopologyPermissionRequest, super().transaction_request)
+    #
+    # @property
+    # def transaction_request(self) -> Optional[T]:
+    #     return cast(T, super().transaction_request)
+    #
+    # @property
+    # def permission_request(self) -> Optional[P]:
+    #     return cast(P, super().transaction_request)

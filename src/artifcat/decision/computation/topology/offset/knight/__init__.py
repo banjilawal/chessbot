@@ -7,7 +7,7 @@ Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== ARTIFACT.DECISION.COMPUTATION.TOPOLOGY.KNIGHT PACKAGE ===========#
+# =========== ARTIFACT.DECISION.COMPUTATION.TOPOLOGY.OFFSET.KNIGHT PACKAGE ===========#
 
 # Packages
 

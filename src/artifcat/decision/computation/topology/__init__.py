@@ -11,7 +11,7 @@ version: 0.0.2
 
 # Packages
 from .offset import *
-from .diagonal import *
+from .traversal import *
 
 # Modules
 from .decision import TopologyDecision
