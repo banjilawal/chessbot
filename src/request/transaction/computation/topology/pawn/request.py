@@ -9,14 +9,14 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Tuple
+from abc import ABC
 
 from domain import Pawn, VectorNode
 from request import TopologyRequest
 
 
 class PawnTopologyRequest(
-    TopologyRequest[Pawn]
+    TopologyRequest[Pawn], ABC
 ):
     """
      Role:
@@ -34,7 +34,6 @@ class PawnTopologyRequest(
      Super Class:
         TopologyRequest
      """
-    _pawn_requests: Tuple[Pawn,]
     
     def __init__(self, id: int, root: VectorNode):
         """
@@ -43,10 +42,6 @@ class PawnTopologyRequest(
             root: VectorNod
         """
         super().__init__(id=id, root=root)
-        
-    @property
-    def root(self) -> VectorNode:
-        return self._root
     
     def __eq__(self, other):
         if other is self: return True

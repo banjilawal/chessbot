@@ -9,8 +9,6 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Tuple
-
 from domain import Bishop, VectorNode
 from request import TopologyRequest
 
@@ -34,7 +32,6 @@ class BishopTopologyRequest(
      Super Class:
         TopologyRequest
      """
-    _bishop_requests: Tuple[Bishop,]
     
     def __init__(self, id: int, root: VectorNode):
         """
@@ -43,10 +40,6 @@ class BishopTopologyRequest(
             root: VectorNod
         """
         super().__init__(id=id, root=root)
-        
-    @property
-    def root(self) -> VectorNode:
-        return self._root
     
     def __eq__(self, other):
         if other is self: return True

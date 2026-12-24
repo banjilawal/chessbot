@@ -1,7 +1,7 @@
-# src/request/transaction/computation/topology/knight/request.py
+# src/request/transaction/computation/topology/pawn/developed/request.py
 
 """
-Module: request.transaction.computation.topology.knight.request
+Module: request.transaction.computation.topology.pawn.developed.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,15 +9,11 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Tuple
-
-from domain import Knight, VectorNode
-from request import TopologyRequest
+from domain import VectorNode
+from request import PawnTopologyRequest
 
 
-class KnightTopologyRequest(
-    TopologyRequest[Knight]
-):
+class DevelopedPawnTopologyRequest(PawnTopologyRequest):
     """
      Role:
          -  Messaging
@@ -32,9 +28,8 @@ class KnightTopologyRequest(
      Provides:
 
      Super Class:
-        TopologyRequest
+        PawnTopologyRequest
      """
-    _knight_requests: Tuple[Knight,]
     
     def __init__(self, id: int, root: VectorNode):
         """
@@ -43,14 +38,10 @@ class KnightTopologyRequest(
             root: VectorNod
         """
         super().__init__(id=id, root=root)
-        
-    @property
-    def root(self) -> VectorNode:
-        return self._root
     
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, KnightTopologyRequest):
+        if isinstance(other, PawnTopologyRequest):
             return self.id == other.id
         return False
