@@ -15,6 +15,7 @@ from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorNodeTree
 from domain import VectorNode
 from operation import TraversalTopology
+from production import BishopSequenceRequestTupler
 from request import (
     BishopTopologyPermissionRequest,
     BishopTopologyRequest,
@@ -49,15 +50,23 @@ class BishopTopology(
     
     def __init__(
             self,
+            request_tupler: Optional[BishopSequenceRequestTupler] | None = None,
             permitter: Optional[BishopTopologyPermissionDispatcher] | None = None,
     ):
         """
         Args:
             permitter: Optional[BishopTopologyPermissionDispatcher]
+            request_tupler: Optional[BishopSequenceRequestTupler]
         """
         super().__init__(
-            permitter=permitter or BishopTopologyPermissionDispatcher()
+            permitter=permitter or BishopTopologyPermissionDispatcher(),
+            request_tupler=request_tupler or BishopSequenceRequestTupler()
         )
+        
+        
+    @property
+    def request_tupler(self) -> BishopSequenceRequestTupler:
+        return cast(BishopSequenceRequestTupler, super().request_tupler)
     
     @property
     def permitter(self) -> BishopTopologyPermissionDispatcher:
@@ -119,10 +128,25 @@ class BishopTopology(
         origin = transaction_request.origin
         root = VectorNode(origin)
         tree = VectorNodeTree(root)
-        northeast_space = NortheastDiagonal(origin)
-        northwest_space = NorthwestDiagonal(origin)
+        tupler = self.request_tupler.execute(transaction_request)
+        
+        # Handle the case where sequence requests are not generated.
+        if tupler.is_failure:
+            # Send the exception chain in the result.
+            return ComputationResult.failure(
+                exception=BishopTopologyException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=BishopTopologyException.MSG,
+                    err_code=BishopTopologyException.ERR_CODE,
+                    ex=tupler.exception,
+                )
+            )
+        requests = cast(Tuple[])
         
         # --- Perform transaction and state management work. ---#
+    
+        for
         northeast_sequence_request = NortheastSequenceRequest(
             space=NortheastDiagonal(origin),
             id=IdFactory.next_id(class_name="Request")
@@ -134,7 +158,7 @@ class BishopTopology(
         )
         # Handle the case where the northeast sequence request is denied.
         if northeast_result.is_failure:
-            # Send the exception chain in the denial.
+            # Send the exception chain in the result.
             return ComputationResult.failure(
                 exception=BishopTopologyException(
                     cls_mthd=method,

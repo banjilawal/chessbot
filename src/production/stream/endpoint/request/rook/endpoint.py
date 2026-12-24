@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Tuple
 
 from artifcat import ComputationResult
+from collection import AxialSequenceRequestBasis
 from production import SequenceRequestTupler
 from request import (
     RookTopologyRequest, AxialSequenceRequest,
@@ -30,6 +31,16 @@ class RookSequenceRequestTupler(
 
     @LoggingLevelRouter.monitor
     def execute(self, request: RookTopologyRequest) -> ComputationResult:
+        """
+        Args:
+            request: rookTopologyRequest
+        Returns:
+            ComputationResult[DiagonalSequenceRequestBasis]
+        Raises:
+            RookSequenceRequestTuplerException
+        """
+        method = f"{self.__class__.__name__}.execute"
+        
         # --- Extract the originating vector. ---#
         origin = request.origin
         
@@ -47,10 +58,11 @@ class RookSequenceRequestTupler(
             id=IdFactory.next_id(class_name="Request")
         )
         
-        requests: Tuple[AxialSequenceRequest,] = tuple(
+        items: Tuple[AxialSequenceRequest,] = tuple(
             [
                 horizontal_sequence_request,
                 vertical_sequence_request,
             ]
         )
-        return ComputationResult.success(requests)
+        basis = AxialSequenceRequestBasis(items)
+        return ComputationResult.success(basis)

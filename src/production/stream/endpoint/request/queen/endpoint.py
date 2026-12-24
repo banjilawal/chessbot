@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Tuple
 
 from artifcat import ComputationResult
+from collection import SequenceRequestBasis
 from production import SequenceRequestTupler
 from request import (
     HorizontalSequenceRequest, QueenTopologyRequest, NortheastSequenceRequest,
@@ -30,6 +31,16 @@ class QueenSequenceRequestTupler(
 
     @LoggingLevelRouter.monitor
     def execute(self, request: QueenTopologyRequest) -> ComputationResult:
+        """
+        Args:
+            request: QueenTopologyRequest
+        Returns:
+            ComputationResult[DiagonalSequenceRequestBasis]
+        Raises:
+            QueenSequenceRequestTuplerException
+        """
+        method = f"{self.__class__.__name__}.execute"
+        
         # --- Extract the originating vector. ---#
         origin = request.origin
         
@@ -61,7 +72,7 @@ class QueenSequenceRequestTupler(
             id=IdFactory.next_id(class_name="Request")
         )
         
-        requests: Tuple[SequenceRequest,] = tuple(
+        items: Tuple[SequenceRequest,] = tuple(
             [
                 northeast_sequence_request,
                 northwest_sequence_request,
@@ -69,4 +80,5 @@ class QueenSequenceRequestTupler(
                 vertical_sequence_request,
             ]
         )
-        return ComputationResult.success(requests)
+        basis = SequenceRequestBasis(items)
+        return ComputationResult.success(basis)
