@@ -15,8 +15,12 @@ from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorNodeTree
 from domain import VectorNode
 from operation import TraversalTopology
-from request import BishopTopologyRequest, NortheastSequenceRequest
-from space import NortheastDiagonal
+from request import (
+    BishopTopologyPermissionRequest,
+    BishopTopologyRequest,
+    NortheastSequenceRequest,
+)
+from space import NortheastDiagonal, NorthwestDiagonal
 from transit import BishopTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
@@ -113,15 +117,20 @@ class BishopTopology(
             )
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
+        root = VectorNode(origin)
+        tree = VectorNodeTree(root)
+        northeast_space = NortheastDiagonal(origin)
+        northwest_space = NorthwestDiagonal(origin)
         
         # --- Perform transaction and state management work. ---#
+        northeast_sequence_request = NortheastSequenceRequest(
+            space=NortheastDiagonal(origin),
+            id=IdFactory.next_id(class_name="Request")
+        )
         
         # Acquire the northeast diagonal chain.
         northeast_result = self.sequencer.execute(
-            request=NortheastSequenceRequest(
-                space=NortheastDiagonal(origin),
-                id=IdFactory.next_id(class_name="Request")
-            )
+            request=N
         )
         # Handle the case where the northeast sequence request is denied.
         if northeast_result.is_failure:

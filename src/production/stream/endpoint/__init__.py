@@ -12,6 +12,7 @@ version: 0.0.2
 # Packages
 from .extractor import *
 from .fabrication import *
+from .request import *
 from .sensor import *
 from .validation import *
 
