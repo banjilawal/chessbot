@@ -16,12 +16,7 @@ from collection import DiagonalSequenceRequestBasis, VectorNodeChain, VectorNode
 from domain import VectorNode
 from operation import TraversalTopology
 from production import BishopSequenceRequestTupler
-from request import (
-    BishopTopologyPermissionRequest,
-    BishopTopologyRequest,
-    NortheastSequenceRequest,
-)
-from space import NortheastDiagonal, NorthwestDiagonal
+from request import BishopTopologyPermissionRequest, BishopTopologyRequest
 from transit import BishopTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 

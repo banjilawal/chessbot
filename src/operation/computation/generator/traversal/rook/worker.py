@@ -16,12 +16,7 @@ from collection import DiagonalSequenceRequestBasis, VectorNodeChain, VectorNode
 from domain import VectorNode
 from operation import TraversalTopology
 from production import RookSequenceRequestTupler
-from request import (
-    RookTopologyPermissionRequest,
-    RookTopologyRequest,
-    NortheastSequenceRequest,
-)
-from space import NortheastDiagonal, NorthwestDiagonal
+from request import RookTopologyPermissionRequest, RookTopologyRequest,
 from transit import RookTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
