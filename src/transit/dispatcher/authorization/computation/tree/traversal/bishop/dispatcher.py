@@ -19,7 +19,9 @@ from util import LoggingLevelRouter
 
 
 class BishopTreePermissionDispatcher(
-    TraversalTreePermissionDispatcher[BishopTreePermissionRequest]
+    TraversalTreePermissionDispatcher[
+        BishopTreePermissionRequest
+    ]
 ):
     """
     Role

@@ -22,6 +22,7 @@ from request import (
     AppendVectorNodeRequest, OffsetTreePermissionRequest, OffsetTreeRequest,
     VectorAdditionRequest
 )
+from transit import OffsetTreePermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 

@@ -16,7 +16,7 @@ from collection import VectorNodeChain
 from domain import VectorNode
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
-from request import AppendVectorNodeRequest, ProjectionRequest, SequencePermissionRequest, SequenceRequest
+from request import AppendVectorNodeRequest, SequencePermissionRequest, SequenceRequest
 from transit import SequencePermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 

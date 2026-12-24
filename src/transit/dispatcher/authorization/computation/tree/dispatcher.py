@@ -21,7 +21,9 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="TreePermissionRequest")
 
 
-class TreePermissionDispatcher(ComputationPermissionDispatcher[T], ABC, Generic[T]):
+class TreePermissionDispatcher(
+    ComputationPermissionDispatcher[T], ABC, Generic[T]
+):
     """
     Role
         -   Authorization Process Flow

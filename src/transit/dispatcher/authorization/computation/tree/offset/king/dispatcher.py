@@ -19,7 +19,9 @@ from util import LoggingLevelRouter
 
 
 class KingTreePermissionDispatcher(
-    OffsetTreePermissionDispatcher[KingTreePermissionRequest]
+    OffsetTreePermissionDispatcher[
+        KingTreePermissionRequest
+    ]
 ):
     """
     Role
