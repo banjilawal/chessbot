@@ -1,0 +1,56 @@
+# src/production/stream/endpoint/request/rook/endpoint.py
+
+"""
+Module: production.stream.endpoint.request.rook.endpoint
+Author: Banji Lawal
+Created: 2026-04-03
+version: 0.0.2
+"""
+
+from __future__ import annotations
+
+from typing import Tuple
+
+from artifcat import ComputationResult
+from production import SequenceRequestTupler
+from request import (
+    RookTopologyRequest, AxialSequenceRequest,
+    HorizontalSequenceRequest, VerticalSequenceRequest,
+)
+from space import HorizontalAxial, VerticalAxial
+from util import IdFactory, LoggingLevelRouter
+
+
+class RookSequenceRequestTupler(
+    SequenceRequestTupler[
+        RookTopologyRequest
+    ]
+):
+    
+
+    @LoggingLevelRouter.monitor
+    def execute(self, request: RookTopologyRequest) -> ComputationResult:
+        # --- Extract the originating vector. ---#
+        origin = request.origin
+        
+        # --- Create the spaces. ---#
+        horizontal_space = HorizontalAxial(origin)
+        vertical_space = VerticalAxial(origin)
+        
+        # --- Build the requests. ---#
+        horizontal_sequence_request = HorizontalSequenceRequest(
+            space=horizontal_space,
+            id=IdFactory.next_id(class_name="Request")
+        )
+        vertical_sequence_request = VerticalSequenceRequest(
+            space=vertical_space,
+            id=IdFactory.next_id(class_name="Request")
+        )
+        
+        requests: Tuple[AxialSequenceRequest,] = tuple(
+            [
+                horizontal_sequence_request,
+                vertical_sequence_request,
+            ]
+        )
+        return ComputationResult.success(requests)

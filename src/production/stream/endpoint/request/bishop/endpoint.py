@@ -14,9 +14,8 @@ from typing import Tuple
 from artifcat import ComputationResult
 from production import SequenceRequestTupler
 from request import (
-    BishopTopologyRequest,
-    DiagonalSequenceRequest, NortheastSequenceRequest,
-    NorthwestSequenceRequest,
+    BishopTopologyRequest, DiagonalSequenceRequest,
+    NortheastSequenceRequest, NorthwestSequenceRequest,
 )
 from space import NortheastDiagonal, NorthwestDiagonal
 from util import IdFactory, LoggingLevelRouter
