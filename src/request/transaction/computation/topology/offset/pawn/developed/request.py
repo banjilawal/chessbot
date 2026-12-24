@@ -13,7 +13,7 @@ from domain import VectorNode
 from request import PawnTopologyRequest
 
 
-class DevelopedPawnTopologyRequest(PawnTopologyRequest):
+class DevelopedTopologyRequest(PawnTopologyRequest):
     """
      Role:
          -  Messaging
