@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== BOOTSTRAP.AUTHORIZATION.COMPUTATION.TREE PACKAGE ===========#
 
 # Packages
-from .offset import *
 
 # Modules
 from .loader import TreeAuthorizationLoader

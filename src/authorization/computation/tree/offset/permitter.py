@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import BatchOffsetDecision
 from authorization import TreePermitter
-from bootstrap import OffsetTreeAuthorizationLoader
+from bootstrap import BatchOffsetAuthorizationLoader
 from err import EmptyVectorNodeException, OffsetTreePermitterException
 from request import BatchOffsetPermissionRequest, BatchOffsetRequest
 from util import LoggingLevelRouter
@@ -40,17 +40,17 @@ class OffsetTreePermitter(TreePermitter):
     
     def __init__(
         self,
-        loader: Optional[OffsetTreeAuthorizationLoader] | None = None,
+        loader: Optional[BatchOffsetAuthorizationLoader] | None = None,
     ):
         """
         Args:
             loader: Optional[OffsetTreeAuthorizationLoader]
         """
-        super().__init__(loader=loader or OffsetTreeAuthorizationLoader())
+        super().__init__(loader=loader or BatchOffsetAuthorizationLoader())
     
     @property
-    def loader(self) -> OffsetTreeAuthorizationLoader:
-        return cast(OffsetTreeAuthorizationLoader, super().loader)
+    def loader(self) -> BatchOffsetAuthorizationLoader:
+        return cast(BatchOffsetAuthorizationLoader, super().loader)
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> BatchOffsetDecision:

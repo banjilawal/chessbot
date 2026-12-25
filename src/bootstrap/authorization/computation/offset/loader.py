@@ -1,7 +1,7 @@
-# src/bootstrap/authorization/tree/offset/loader.py
+# src/bootstrap/authorization/offset/loader.py
 
 """
-Module: bootstrap.authorization.tree.offset.loader
+Module: bootstrap.authorization.offset.loader
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -12,12 +12,12 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import BatchOffsetDecision
-from bootstrap import TreeAuthorizationLoader
+from bootstrap import ComputationAuthorizationLoader, TreeAuthorizationLoader
 from collection import VectorBasis
 from domain import Vector, VectorNode
 from err import (
-    EmptyVectorBasisException, EmptyVectorNodeException, OffsetTreeAuthorizationLoaderException,
-    OffsetTreePermissionRequestNullException,
+    EmptyVectorBasisException, EmptyVectorNodeException, BatchOffsetAuthorizationLoaderException,
+    BatchOffsetPermissionRequestNullException,
     BatchOffsetRequestNullException
 )
 from microservice import VectorValidationService
@@ -25,8 +25,10 @@ from request import BatchOffsetPermissionRequest, BatchOffsetRequest
 from util import LoggingLevelRouter
 
 
-class OffsetTreeAuthorizationLoader(
-    TreeAuthorizationLoader
+class BatchOffsetAuthorizationLoader(
+    ComputationAuthorizationLoader[
+        BatchOffsetPermissionRequest
+    ]
 ):
     """
     Role:
@@ -39,7 +41,7 @@ class OffsetTreeAuthorizationLoader(
         vector_validator: VectorValidationService
         
     Provides:
-        -   def execute(candidate: Any) -> OffsetTreeDecision
+        -   def execute(candidate: Any) -> BatchOffsetDecision
 
     Super Class:
         TreeAuthorizationLoader
@@ -79,9 +81,9 @@ class OffsetTreeAuthorizationLoader(
         Args:
             candidate: Any
         Returns:
-           OffsetTreeDecision
+           BatchOffsetDecision
         Raises:
-            OffsetTreeAuthorizationLoaderException
+            BatchOffsetAuthorizationLoaderException
         """
         method = f"{self.__class__.__name__}.execution"
         
@@ -89,17 +91,17 @@ class OffsetTreeAuthorizationLoader(
         priming = self.priming_validator.execute(
             candidate=candidate,
             target_model=BatchOffsetPermissionRequest,
-            null_exception=OffsetTreePermissionRequestNullException()
+            null_exception=BatchOffsetPermissionRequestNullException()
         )
         # Handle the case that priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return BatchOffsetDecision.denial(
-                exception=OffsetTreeAuthorizationLoaderException(
+                exception=BatchOffsetAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=OffsetTreeAuthorizationLoaderException.MSG,
-                    err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
+                    msg=BatchOffsetAuthorizationLoaderException.MSG,
+                    err_code=BatchOffsetAuthorizationLoaderException.ERR_CODE,
                     ex=priming.exception
                 )
             )
@@ -116,11 +118,11 @@ class OffsetTreeAuthorizationLoader(
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return BatchOffsetDecision.denial(
-                exception=OffsetTreeAuthorizationLoaderException(
+                exception=BatchOffsetAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=OffsetTreeAuthorizationLoaderException.MSG,
-                    err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
+                    msg=BatchOffsetAuthorizationLoaderException.MSG,
+                    err_code=BatchOffsetAuthorizationLoaderException.ERR_CODE,
                     ex=applicant_signature.exception,
                 )
             )
@@ -135,11 +137,11 @@ class OffsetTreeAuthorizationLoader(
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
                 return BatchOffsetDecision.denial(
-                    exception=OffsetTreeAuthorizationLoaderException(
+                    exception=BatchOffsetAuthorizationLoaderException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=OffsetTreeAuthorizationLoaderException.MSG,
-                        err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
+                        msg=BatchOffsetAuthorizationLoaderException.MSG,
+                        err_code=BatchOffsetAuthorizationLoaderException.ERR_CODE,
                         ex=id_validation.exception
                     )
                 )
@@ -150,20 +152,20 @@ class OffsetTreeAuthorizationLoader(
             "transaction_id": values[1],
         }
         
-        # --- PROCESS_THE_ROOT_ATTRIBUTE. ---#
-        root_validation = super().vector_node_validator.concrete_extractor.execute(
+        # --- PROCESS_THE_ORIGIN_ATTRIBUTE. ---#
+        origin_validation = self._vector_validator.concrete_extractor.execute(
             candidate=applicant.origin,
         )
-        # Handle the case that applicant.root is unsafe.
-        if root_validation.is_failure:
+        # Handle the case that applicant.origin is unsafe.
+        if origin_validation.is_failure:
             # Send an exception chain in the denial.
             return BatchOffsetDecision.denial(
-                exception=OffsetTreeAuthorizationLoaderException(
+                exception=BatchOffsetAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=OffsetTreeAuthorizationLoaderException.MSG,
-                    err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
-                    ex=root_validation.exception,
+                    msg=BatchOffsetAuthorizationLoaderException.MSG,
+                    err_code=BatchOffsetAuthorizationLoaderException.ERR_CODE,
+                    ex=origin_validation.exception,
                 )
             )
         # --- PROCESS_BASIS_ATTRIBUTE. ---#
@@ -176,26 +178,27 @@ class OffsetTreeAuthorizationLoader(
         if basis_validation.is_failure:
             # Send the exception stack in the denial.
             return BatchOffsetDecision.denial(
-                exception=OffsetTreeAuthorizationLoaderException(
+                exception=BatchOffsetAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=OffsetTreeAuthorizationLoaderException.MSG,
-                    err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
+                    msg=BatchOffsetAuthorizationLoaderException.MSG,
+                    err_code=BatchOffsetAuthorizationLoaderException.ERR_CODE,
                     ex=basis_validation.exception
                 )
             )
-        # --- Cast basis for additional processing. ---#
+        # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
+        origin = cast(Vector, origin_validation.payload)
         basis = cast(VectorBasis, basis_validation.payload)
-        
+
         # Handle the case that applicant.basis is empty.
         if basis.is_empty:
             # Send the exception chain in the denial.
             return BatchOffsetDecision.denial(
-                exception=OffsetTreeAuthorizationLoaderException(
+                exception=BatchOffsetAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=OffsetTreeAuthorizationLoaderException.MSG,
-                    err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
+                    msg=BatchOffsetAuthorizationLoaderException.MSG,
+                    err_code=BatchOffsetAuthorizationLoaderException.ERR_CODE,
                     ex=EmptyVectorBasisException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -204,8 +207,7 @@ class OffsetTreeAuthorizationLoader(
                     )
                 )
             )
-        # --- PROCESS_BASIS_ITEMS. ---#    
-        vectors = []
+        # --- ASSURE_THE_BASIS_ONLY_CONTAINS_SAFE_VECTORS ---#
         for item in basis.items:
             # Handle the case that either quantity is unsafe.
             item_validation = self._vector_validator.concrete_extractor.execute(
@@ -214,40 +216,17 @@ class OffsetTreeAuthorizationLoader(
             if item_validation.is_failure:
                 # Send the exception chain in the denial.
                 return BatchOffsetDecision.denial(
-                    exception=OffsetTreeAuthorizationLoaderException(
+                    exception=BatchOffsetAuthorizationLoaderException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=OffsetTreeAuthorizationLoaderException.MSG,
-                        err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
+                        msg=BatchOffsetAuthorizationLoaderException.MSG,
+                        err_code=BatchOffsetAuthorizationLoaderException.ERR_CODE,
                         ex=item_validation.exception
                     )
                 )
-            vectors.append(cast(Vector, item_validation.payload))
-
-        # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        root = cast(VectorNode, root_validation.payload)
-        
-        # Handle the case that the root does not contain a Vector.
-        if root.is_empty:
-            # Send an exception chain in the denial.
-            return BatchOffsetDecision.denial(
-                exception=OffsetTreeAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=OffsetTreeAuthorizationLoaderException.MSG,
-                    err_code=OffsetTreeAuthorizationLoaderException.ERR_CODE,
-                    ex=EmptyVectorNodeException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=EmptyVectorNodeException.MSG,
-                        err_code=EmptyVectorNodeException.ERR_CODE,
-                    )
-                )
-            )
-          
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = BatchOffsetRequest(
-            origin=root,
+            origin=origin,
             basis=basis,
             id=id_table["transaction_id"],
         )

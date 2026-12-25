@@ -9,13 +9,13 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, cast
 
-from artifcat import Permission, TreeDecision
+from artifcat import Permission, ComputationDecision
 from request import BatchOffsetPermissionRequest, BatchOffsetRequest
 
 
-class BatchOffsetDecision(TreeDecision):
+class BatchOffsetDecision(ComputationDecision):
     """
     Role:
         - Permission Reporting
@@ -25,12 +25,12 @@ class BatchOffsetDecision(TreeDecision):
 
     Attributes:
         transaction_request: Optional[BatchOffsetRequest]
-        permission_request: Optional[OffsetTreePermissionRequest]
+        permission_request: Optional[BatchOffsetPermissionRequest]
         
     Provides:
 
     Super Class:
-        TreeDecision
+        ComputationDecision
     """
     
     def __init__(
@@ -45,7 +45,7 @@ class BatchOffsetDecision(TreeDecision):
             permission: Permission
             exception: Optional[Exception]
             transaction_request: Optional[BatchOffsetRequest]
-            permission_request: Optional[OffsetTreePermissionRequest]
+            permission_request: Optional[BatchOffsetPermissionRequest]
         """
         super().__init__(
             exception=exception,
@@ -56,8 +56,8 @@ class BatchOffsetDecision(TreeDecision):
     
     @property
     def transaction_request(self) -> Optional[BatchOffsetRequest]:
-        return super().transaction_request
+        return cast(BatchOffsetRequest, super().transaction_request)
     
     @property
     def permission_request(self) -> Optional[BatchOffsetPermissionRequest]:
-        return super().permission_request
+        return cast(BatchOffsetPermissionRequest, super().permission_request)
