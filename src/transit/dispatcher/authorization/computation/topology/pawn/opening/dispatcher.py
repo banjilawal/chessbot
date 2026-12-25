@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Any, Generic, Optional, TypeVar, cast
 
-from artifcat import PawnTopologyDecision
+from artifcat import OpeningTopologyDecision, PawnTopologyDecision
 from authorization import PawnTopologyPermitter
 from request import OpeningTopologyPermissionRequest
 from transit import PawnTopologyPermissionDispatcher
@@ -53,7 +53,7 @@ class OpeningTopologyPermissionDispatcher(
         return cast(OpeningTopologyPermitter, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> PawnTopologyDecision:
+    def execute(self, candidate: Any) -> OpeningTopologyDecision:
         """
         Make a decision about a TopologyPawnTopologyRequest.
         

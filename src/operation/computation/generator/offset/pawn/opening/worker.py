@@ -12,19 +12,19 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain, VectorNodeTree
-from domain import Offset, Vector, VectorNode
-from operation import OffsetTopology
+from collection import VectorNodeTree
+from domain import Offset
+from operation import PawnTopology
 from request import (
-    AppendVectorNodeRequest, OpeningTopologyPermissionRequest,
-    OpeningTopologyRequest, VectorAdditionRequest,
+    OpeningTopologyPermissionRequest, OpeningTopologyRequest, OffsetTreeRequest,
 )
+
 from transit import OpeningTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class OpeningTopology(
-    OffsetTopology[OpeningTopologyRequest]
+class OpeningPawnTopology(
+    PawnTopology[OpeningTopologyRequest]
 ):
     """
      Role:
@@ -41,7 +41,7 @@ class OpeningTopology(
      Provides:
 
      Super Class:
-        OffsetTopology
+        PawnTopology
      """
     
     def __init__(
@@ -55,7 +55,7 @@ class OpeningTopology(
             permitter: Optional[OpeningTopologyPermissionDispatcher]
         """
         super().__init__(
-            offset_schema=offset_schema or Offset.OPENING,
+            offset_schema=offset_schema or Offset.OPENING_PAWN,
             permitter=permitter or OpeningTopologyPermissionDispatcher(),
         )
     
@@ -117,59 +117,28 @@ class OpeningTopology(
             )
         # --- Extract the transaction participants. ---#
         origin = transaction_request.origin
-        basis = self.offset.pawn_schema.basis
- 
+        basis = self.offset_schema.basis
+        
         # --- Perform transaction and state management work. ---#
-        tree = VectorNodeTree(root=VectorNode(origin))
-        
-        for delta in basis.items:
-            # --- Compute the destination vector from the root. ---#
-            computation = self.compute.addition.execute(
-                request=VectorAdditionRequest(
-                    u=origin,
-                    v=delta,
-                    id=IdFactory.next_id(class_name="Request")
-                )
+        offset = self.offsetter.execute(
+            OffsetTreeRequest(
+                origin=origin,
+                basis=basis,
+                id=IdFactory.next_id(class_name="Request")
             )
-            # Handle the case that the addition request is not granted.
-            if computation.is_failure:
-                # Send an exception chain in the result.
-                return ComputationResult.failure(
-                    OpeningTopologyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=OpeningTopologyException.MSG,
-                        err_code=OpeningTopologyException.ERR_CODE,
-                        ex=computation.exception
-                    ),
-                )
-            # --- Build a VectorNode from the destination vector. ---#
-            content = cast(Vector, computation.payload)
-            node = VectorNode(content=content)
-            
-            # --- Create the VectorNodeChain which will contains destination_node. ---#
-            chain = VectorNodeChain()
-            insertion = self.inserter.execute(
-                request=AppendVectorNodeRequest(
-                    item=node,
-                    collection=chain,
-                    id=IdFactory.next_id(class_name="Request")
-                )
+        )
+        # Handle the case where the offset request is not granted
+        if offset.is_failure:
+            # Send an exception chain in the result.
+            return ComputationResult.failure(
+                OpeningTopologyException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=OpeningTopologyException.MSG,
+                    err_code=OpeningTopologyException.ERR_CODE,
+                    ex=offset.exception
+                ),
             )
-            # Handle the case that the insertion request is not granted.
-            if insertion.is_failure:
-                # Send an exception chain in the result.
-                return ComputationResult.failure(
-                    OpeningTopologyException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=OpeningTopologyException.MSG,
-                        err_code=OpeningTopologyException.ERR_CODE,
-                        ex=insertion.exception
-                    ),
-                )
-            # --- Add the chain to any exiting branches. ---#
-            tree.branches.append(chain)
-        
+        tree = cast(VectorNodeTree, offset.payload)
         # --- Send the work product. ---#
         return ComputationResult.success(tree)

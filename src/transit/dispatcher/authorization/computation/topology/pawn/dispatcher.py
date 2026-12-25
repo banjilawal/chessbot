@@ -15,13 +15,13 @@ from typing import Any, Generic, TypeVar
 from artifcat import PawnTopologyDecision
 from authorization import PawnTopologyPermitter
 from request import PawnTopologyPermissionRequest
-from transit import TopologyPermissionDispatcher
+from transit import OffsetTopologyPermissionDispatcher
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="PawnTopologyPermissionRequest")
 
 class PawnTopologyPermissionDispatcher(
-    TopologyPermissionDispatcher[T], ABC, Generic[T]
+    OffsetTopologyPermissionDispatcher[T], ABC, Generic[T]
 ):
     """
     Role
@@ -38,7 +38,7 @@ class PawnTopologyPermissionDispatcher(
         -   def  execute(candidate: Any) -> PawnTopologyDecision
 
     Super Class:
-       TopologyPermissionDispatcher
+       OffsetTopologyPermissionDispatche
     """
     
     def __init__(self, permitter: PawnTopologyPermitter[T]):
