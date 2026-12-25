@@ -1,7 +1,7 @@
-# src/artifact/decision/computation/tree/offset/decision.py
+# src/artifact/decision/computation/offset/decision.py
 
 """
-Module: artfifact.decision.computation.tree.offset.decision
+Module: artfifact.decision.computation.offset.decision
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,7 +15,7 @@ from artifcat import Permission, TreeDecision
 from request import BatchOffsetPermissionRequest, BatchOffsetRequest
 
 
-class OffsetTreeDecision(TreeDecision):
+class BatchOffsetDecision(TreeDecision):
     """
     Role:
         - Permission Reporting

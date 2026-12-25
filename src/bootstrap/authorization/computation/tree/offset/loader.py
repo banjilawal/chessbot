@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import OffsetTreeDecision
+from artifcat import BatchOffsetDecision
 from bootstrap import TreeAuthorizationLoader
 from collection import VectorBasis
 from domain import Vector, VectorNode
@@ -60,7 +60,7 @@ class OffsetTreeAuthorizationLoader(
 
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> OffsetTreeDecision:
+    def execute(self, candidate: Any) -> BatchOffsetDecision:
         """
         Checks if the Request is the right type.
 
@@ -94,7 +94,7 @@ class OffsetTreeAuthorizationLoader(
         # Handle the case that priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
-            return OffsetTreeDecision.denial(
+            return BatchOffsetDecision.denial(
                 exception=OffsetTreeAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -115,7 +115,7 @@ class OffsetTreeAuthorizationLoader(
         # Handle the case that the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
-            return OffsetTreeDecision.denial(
+            return BatchOffsetDecision.denial(
                 exception=OffsetTreeAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -134,7 +134,7 @@ class OffsetTreeAuthorizationLoader(
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
-                return OffsetTreeDecision.denial(
+                return BatchOffsetDecision.denial(
                     exception=OffsetTreeAuthorizationLoaderException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -157,7 +157,7 @@ class OffsetTreeAuthorizationLoader(
         # Handle the case that applicant.root is unsafe.
         if root_validation.is_failure:
             # Send an exception chain in the denial.
-            return OffsetTreeDecision.denial(
+            return BatchOffsetDecision.denial(
                 exception=OffsetTreeAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -175,7 +175,7 @@ class OffsetTreeAuthorizationLoader(
         # Handle the case that the basis is broken.
         if basis_validation.is_failure:
             # Send the exception stack in the denial.
-            return OffsetTreeDecision.denial(
+            return BatchOffsetDecision.denial(
                 exception=OffsetTreeAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -190,7 +190,7 @@ class OffsetTreeAuthorizationLoader(
         # Handle the case that applicant.basis is empty.
         if basis.is_empty:
             # Send the exception chain in the denial.
-            return OffsetTreeDecision.denial(
+            return BatchOffsetDecision.denial(
                 exception=OffsetTreeAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -213,7 +213,7 @@ class OffsetTreeAuthorizationLoader(
             )
             if item_validation.is_failure:
                 # Send the exception chain in the denial.
-                return OffsetTreeDecision.denial(
+                return BatchOffsetDecision.denial(
                     exception=OffsetTreeAuthorizationLoaderException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -230,7 +230,7 @@ class OffsetTreeAuthorizationLoader(
         # Handle the case that the root does not contain a Vector.
         if root.is_empty:
             # Send an exception chain in the denial.
-            return OffsetTreeDecision.denial(
+            return BatchOffsetDecision.denial(
                 exception=OffsetTreeAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -257,7 +257,7 @@ class OffsetTreeAuthorizationLoader(
         )
         
         # --- FORWARD_THE_APPROVAL. ---#
-        return OffsetTreeDecision.grant(
+        return BatchOffsetDecision.grant(
             transaction_request=approved_applicant,
             permission_request=permission_request,
         )

@@ -9,6 +9,8 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from typing import cast
+
 from collection import VectorBasis
 from domain import Offset, VectorNode
 from request import ComputationPermissionRequest, BatchOffsetRequest
@@ -54,67 +56,7 @@ class BatchOffsetPermissionRequest(
         
     @property
     def applicant(self) -> BatchOffsetRequest:
-        return super().authorization_applicant
-        
-    @classmethod
-    def king(
-            cls,
-            root: VectorNode,
-            offsets: VectorBasis = Offset.KING.basis,
-        ) -> BatchOffsetPermissionRequest:
-        return BatchOffsetPermissionRequest(
-            authorization_applicant=BatchOffsetRequest(
-                origin=root,
-                basis=offsets,
-                id=IdFactory.next_id(class_name="TreeRequest")
-            ),
-            id=IdFactory.next_id(class_name="PermissionRequest")
-        )
-    
-    @classmethod
-    def knight(
-            cls,
-            root: VectorNode,
-            offsets: VectorBasis = Offset.KNIGHT.basis,
-    ) -> BatchOffsetPermissionRequest:
-        return BatchOffsetPermissionRequest(
-            authorization_applicant=BatchOffsetRequest(
-                origin=root,
-                basis=offsets,
-                id=IdFactory.next_id(class_name="TreeRequest")
-            ),
-            id=IdFactory.next_id(class_name="PermissionRequest")
-        )
-    
-    @classmethod
-    def developed_pawn(
-            cls,
-            root: VectorNode,
-            offsets: VectorBasis = Offset.developed_pawn_basis(),
-    ) -> BatchOffsetPermissionRequest:
-        return BatchOffsetPermissionRequest(
-            authorization_applicant=BatchOffsetRequest(
-                origin=root,
-                basis=offsets,
-                id=IdFactory.next_id(class_name="TreeRequest")
-            ),
-            id=IdFactory.next_id(class_name="PermissionRequest")
-        )
-    
-    @classmethod
-    def opening_pawn(
-            cls,
-            root: VectorNode,
-            offsets: VectorBasis = Offset.opening_pawn_basis(),
-    ) -> BatchOffsetPermissionRequest:
-        return BatchOffsetPermissionRequest(
-            authorization_applicant=BatchOffsetRequest(
-                origin=root,
-                basis=offsets,
-                id=IdFactory.next_id(class_name="TreeRequest")
-            ),
-            id=IdFactory.next_id(class_name="PermissionRequest")
-        )
+        return cast(BatchOffsetRequest, super().authorization_applicant)
 
     def __eq__(self, other):
         if other is self: return True

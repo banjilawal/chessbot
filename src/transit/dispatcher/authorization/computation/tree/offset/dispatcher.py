@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from artifcat import OffsetTreeDecision
+from artifcat import BatchOffsetDecision
 from authorization import OffsetTreePermitter
 from request import BatchOffsetPermissionRequest
 from transit import TreePermissionDispatcher
@@ -50,7 +50,7 @@ class OffsetTreePermissionDispatcher(
 
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> OffsetTreeDecision:
+    def execute(self, candidate: Any) -> BatchOffsetDecision:
         """
         Make a decision about a TreeBatchOffsetRequest.
         

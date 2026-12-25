@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import OffsetTreeDecision
+from artifcat import BatchOffsetDecision
 from authorization import TreePermitter
 from bootstrap import OffsetTreeAuthorizationLoader
 from err import EmptyVectorNodeException, OffsetTreePermitterException
@@ -53,7 +53,7 @@ class OffsetTreePermitter(TreePermitter):
         return cast(OffsetTreeAuthorizationLoader, super().loader)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> OffsetTreeDecision:
+    def execute(self, candidate: Any) -> BatchOffsetDecision:
         """
         Checks if a OffsetTreePermissionRequest can be granted.
 
@@ -76,7 +76,7 @@ class OffsetTreePermitter(TreePermitter):
         # Handle the case that loader does not bootstrap the process.
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
-            return OffsetTreeDecision.denial(
+            return BatchOffsetDecision.denial(
                 exception=OffsetTreePermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -97,7 +97,7 @@ class OffsetTreePermitter(TreePermitter):
         # Handle the case that the root is empty
         if transaction_request.origin.is_empty:
             # Send the exception chain in the denial.
-            return OffsetTreeDecision.denial(
+            return BatchOffsetDecision.denial(
                 exception=OffsetTreePermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -113,7 +113,7 @@ class OffsetTreePermitter(TreePermitter):
             )
 
         # --- Forward the approval. ---#
-        return OffsetTreeDecision.grant(
+        return BatchOffsetDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
         )
