@@ -10,7 +10,11 @@ version: 0.0.2
 # =========== AUTHORIZATION PACKAGE ===========#
 
 # Packages
-from .interface import *
-from .permitter import *
+from .attack import *
+from .computation import *
+from .crud import *
+from .maneuver import *
+from .promotion import *
 
 # Modules
+from .permitter import  Permitter
