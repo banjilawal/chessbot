@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Generic, Optional, TypeVar
+from typing import Any, Generic, TypeVar
 
 from artifcat import ComputationDecision
 from assurance import NumberValidator
@@ -31,7 +31,6 @@ class ComputationAuthorizationLoader(
         1.  Ensure the correct Request type is loaded into a ComputationAuthorization module.
 
     Attributes:
-        number_validator: NumberValidator
 
     Provides:
         -   def execute(candidate: Any) -> ComputationDecision
@@ -41,17 +40,18 @@ class ComputationAuthorizationLoader(
     """
     _number_validator: NumberValidator
     
-    def __init__(self, number_validator: Optional[NumberValidator] | None = None):
+    def __init__(self):
+        # , number_validator: Optional[NumberValidator] | None = None):
         """
         Args:
-            number_validator: Optional[NumberValidator]
+            # number_validator: Optional[NumberValidator]
         """
         super().__init__()
-        self._number_validator = number_validator or NumberValidator()
-    
-    @property
-    def number_validator(self) -> NumberValidator:
-        return self._number_validator
+        # self._number_validator = number_validator or NumberValidator()
+    #
+    # @property
+    # def number_validator(self) -> NumberValidator:
+    #     return self._number_validator
     
     @abstractmethod
     @LoggingLevelRouter.monitor
