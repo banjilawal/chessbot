@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from collection import VectorBasis
 from domain import Offset, VectorNode
-from request import ComputationPermissionRequest, OffsetTreeRequest
+from request import ComputationPermissionRequest, BatchOffsetRequest
 from util import IdFactory
 
 
 class OffsetTreePermissionRequest(
     ComputationPermissionRequest[
-        OffsetTreeRequest
+        BatchOffsetRequest
     ]
 ):
     """
@@ -40,7 +40,7 @@ class OffsetTreePermissionRequest(
     def __init__(
             self,
             id: int, 
-            authorization_applicant: OffsetTreeRequest
+            authorization_applicant: BatchOffsetRequest
     ):
         """
         Args:
@@ -53,7 +53,7 @@ class OffsetTreePermissionRequest(
         )
         
     @property
-    def applicant(self) -> OffsetTreeRequest:
+    def applicant(self) -> BatchOffsetRequest:
         return super().authorization_applicant
         
     @classmethod
@@ -63,7 +63,7 @@ class OffsetTreePermissionRequest(
             offsets: VectorBasis = Offset.KING.basis,
         ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
-            authorization_applicant=OffsetTreeRequest(
+            authorization_applicant=BatchOffsetRequest(
                 origin=root,
                 basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
@@ -78,7 +78,7 @@ class OffsetTreePermissionRequest(
             offsets: VectorBasis = Offset.KNIGHT.basis,
     ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
-            authorization_applicant=OffsetTreeRequest(
+            authorization_applicant=BatchOffsetRequest(
                 origin=root,
                 basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
@@ -93,7 +93,7 @@ class OffsetTreePermissionRequest(
             offsets: VectorBasis = Offset.developed_pawn_basis(),
     ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
-            authorization_applicant=OffsetTreeRequest(
+            authorization_applicant=BatchOffsetRequest(
                 origin=root,
                 basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")
@@ -108,7 +108,7 @@ class OffsetTreePermissionRequest(
             offsets: VectorBasis = Offset.opening_pawn_basis(),
     ) -> OffsetTreePermissionRequest:
         return OffsetTreePermissionRequest(
-            authorization_applicant=OffsetTreeRequest(
+            authorization_applicant=BatchOffsetRequest(
                 origin=root,
                 basis=offsets,
                 id=IdFactory.next_id(class_name="TreeRequest")

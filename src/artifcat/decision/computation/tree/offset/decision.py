@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Optional
 
 from artifcat import Permission, TreeDecision
-from request import OffsetTreePermissionRequest, OffsetTreeRequest
+from request import OffsetTreePermissionRequest, BatchOffsetRequest
 
 
 class OffsetTreeDecision(TreeDecision):
@@ -37,7 +37,7 @@ class OffsetTreeDecision(TreeDecision):
             self,
             permission: Permission,
             exception: Optional[Exception] | None = None,
-            transaction_request: Optional[OffsetTreeRequest] | None = None,
+            transaction_request: Optional[BatchOffsetRequest] | None = None,
             permission_request: Optional[OffsetTreePermissionRequest] | None = None,
     ):
         """
@@ -55,7 +55,7 @@ class OffsetTreeDecision(TreeDecision):
         )
     
     @property
-    def transaction_request(self) -> Optional[OffsetTreeRequest]:
+    def transaction_request(self) -> Optional[BatchOffsetRequest]:
         return super().transaction_request
     
     @property

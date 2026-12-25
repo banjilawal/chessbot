@@ -14,12 +14,12 @@ from typing import List, Tuple
 from collection import VectorBasis
 from domain import Offset, Vector, VectorNode
 from operation import PawnBasisCategory, Topology
-from request import OffsetTreeRequest
+from request import BatchOffsetRequest
 from util import IdFactory
 
 
 class PawnTreeRequestTopology(
-    Topology[OffsetTreeRequest]
+    Topology[BatchOffsetRequest]
 ):
     """
      Role:
@@ -80,8 +80,8 @@ class PawnTreeRequestTopology(
         return VectorBasis(Tuple(vectors))
         
     @property
-    def tree_request(self) -> OffsetTreeRequest:
-        return  OffsetTreeRequest(
+    def tree_request(self) -> BatchOffsetRequest:
+        return  BatchOffsetRequest(
                 origin=self.root,
                 basis= self.basis,
                 id=IdFactory.next_id(class_name="Request"),

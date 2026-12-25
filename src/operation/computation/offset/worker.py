@@ -18,14 +18,14 @@ from domain import Vector, VectorNode
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
 from request import (
-    AppendVectorNodeRequest, OffsetTreePermissionRequest, OffsetTreeRequest,
+    AppendVectorNodeRequest, OffsetTreePermissionRequest, BatchOffsetRequest,
     VectorAdditionRequest
 )
 from transit import OffsetTreePermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class BatchOffsetter(Computer[OffsetTreeRequest]):
+class BatchOffsetter(Computer[BatchOffsetRequest]):
     """
     Role:
         -   Transaction Worker
@@ -76,7 +76,7 @@ class BatchOffsetter(Computer[OffsetTreeRequest]):
         return cast(OffsetTreePermissionDispatcher, super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: OffsetTreeRequest) -> ComputationResult:
+    def execute(self, request: BatchOffsetRequest) -> ComputationResult:
         """
         Generate a VectorNodeTree.
 

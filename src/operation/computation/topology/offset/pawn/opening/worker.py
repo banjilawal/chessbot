@@ -16,7 +16,7 @@ from collection import VectorNodeTree
 from domain import Offset
 from operation import PawnTopology
 from request import (
-    OpeningTopologyPermissionRequest, OpeningTopologyRequest, OffsetTreeRequest,
+    OpeningTopologyPermissionRequest, OpeningTopologyRequest, BatchOffsetRequest,
 )
 
 from transit import OpeningTopologyPermissionDispatcher
@@ -121,7 +121,7 @@ class OpeningPawnTopology(
         
         # --- Perform transaction and state management work. ---#
         offset = self.offsetter.execute(
-            OffsetTreeRequest(
+            BatchOffsetRequest(
                 origin=origin,
                 basis=basis,
                 id=IdFactory.next_id(class_name="Request")

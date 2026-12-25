@@ -21,7 +21,7 @@ from err import (
     OffsetTreeRequestNullException
 )
 from microservice import VectorValidationService
-from request import OffsetTreePermissionRequest, OffsetTreeRequest
+from request import OffsetTreePermissionRequest, BatchOffsetRequest
 from util import LoggingLevelRouter
 
 
@@ -109,7 +109,7 @@ class OffsetTreeAuthorizationLoader(
         # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant,
-            target_model=OffsetTreeRequest,
+            target_model=BatchOffsetRequest,
             null_exception=OffsetTreeRequestNullException()
         )
         # Handle the case that the applicant signature is wrong.
@@ -125,7 +125,7 @@ class OffsetTreeAuthorizationLoader(
                 )
             )
         # --- Cast applicant transaction to inspect its fields. ---#
-        applicant = cast(OffsetTreeRequest, applicant_signature.payload)
+        applicant = cast(BatchOffsetRequest, applicant_signature.payload)
         
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
@@ -246,7 +246,7 @@ class OffsetTreeAuthorizationLoader(
             )
           
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
-        approved_applicant = OffsetTreeRequest(
+        approved_applicant = BatchOffsetRequest(
             origin=root,
             basis=basis,
             id=id_table["transaction_id"],

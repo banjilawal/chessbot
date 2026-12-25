@@ -18,7 +18,7 @@ from operation import OffsetTopology
 from request import (
     KingTopologyPermissionRequest,
     KingTopologyRequest,
-    OffsetTreeRequest,
+    BatchOffsetRequest,
 )
 from transit import KingTopologyPermissionDispatcher
 
@@ -125,7 +125,7 @@ class KingTopology(
  
         # --- Perform transaction and state management work. ---#
         offset = self.offsetter.execute(
-            OffsetTreeRequest(
+            BatchOffsetRequest(
                 origin=origin,
                 basis=basis,
                 id=IdFactory.next_id(class_name="Request")

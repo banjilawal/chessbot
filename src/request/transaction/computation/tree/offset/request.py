@@ -14,7 +14,7 @@ from domain import Vector
 from request import TreeRequest
 
 
-class OffsetTreeRequest(TreeRequest[VectorBasis]):
+class BatchOffsetRequest(TreeRequest[VectorBasis]):
     """
      Role:
          -  Messaging
@@ -54,6 +54,6 @@ class OffsetTreeRequest(TreeRequest[VectorBasis]):
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, OffsetTreeRequest):
+        if isinstance(other, BatchOffsetRequest):
             return self.id == other.id
         return False
