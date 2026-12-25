@@ -25,7 +25,7 @@ from transit import OffsetTreePermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class Offsetter(Computer[OffsetTreeRequest]):
+class BatchOffsetter(Computer[OffsetTreeRequest]):
     """
     Role:
         -   Transaction Worker

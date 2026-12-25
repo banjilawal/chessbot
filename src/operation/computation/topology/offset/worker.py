@@ -16,7 +16,7 @@ from artifcat import ComputationResult
 from controller import VectorController
 from domain import Offset
 from microservice import VectorNodeInsertionMicroservice
-from operation import Offset_Schema, Offsetter, Topology
+from operation import Offset_Schema, BatchOffsetter, Topology
 from production import Offset_SchemaequestBaser
 from request import OffsetTopologyRequest
 from transit import OffsetTopologyPermissionDispatcher
@@ -42,7 +42,7 @@ class OffsetTopology(Topology[T], ABC, Generic[T]):
         Topology
      """
     _offset_schema: Offset
-    _offsetter: Offsetter
+    _offsetter: BatchOffsetter
     _compute: VectorController
     _inserter: VectorNodeInsertionMicroservice
     
@@ -50,7 +50,7 @@ class OffsetTopology(Topology[T], ABC, Generic[T]):
             self,
             offset_schema: Offset,
             permitter: OffsetTopologyPermissionDispatcher,
-            offsetter: Optional[Offsetter] | None = None,
+            offsetter: Optional[BatchOffsetter] | None = None,
             compute: Optional[VectorController] | None = None,
             inserter: Optional[VectorNodeInsertionMicroservice] | None = None,
     ):
@@ -64,7 +64,7 @@ class OffsetTopology(Topology[T], ABC, Generic[T]):
         """
         super().__init__(permitter=permitter)
         self._offset_schema = offset_schema
-        self._offsetter = offsetter or Offsetter()
+        self._offsetter = offsetter or BatchOffsetter()
         self._compute = compute or VectorController()
         self._inserter = inserter or VectorNodeInsertionMicroservice()
     
@@ -77,7 +77,7 @@ class OffsetTopology(Topology[T], ABC, Generic[T]):
         return self._compute
     
     @property
-    def offsetter(self) -> Offsetter:
+    def offsetter(self) -> BatchOffsetter:
         return self._offsetter
     
     @property
