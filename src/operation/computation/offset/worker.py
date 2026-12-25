@@ -18,7 +18,7 @@ from domain import Vector, VectorNode
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
 from request import (
-    AppendVectorNodeRequest, OffsetTreePermissionRequest, BatchOffsetRequest,
+    AppendVectorNodeRequest, BatchOffsetPermissionRequest, BatchOffsetRequest,
     VectorAdditionRequest
 )
 from transit import OffsetTreePermissionDispatcher
@@ -100,7 +100,7 @@ class BatchOffsetter(Computer[BatchOffsetRequest]):
         
         # --- GET_WORK_AUTHORIZATION ---#
         decision = self.permitter.execute(
-            candidate=OffsetTreePermissionRequest(
+            candidate=BatchOffsetPermissionRequest(
                 authorization_applicant=request,
                 id=IdFactory.next_id(class_name="Request")
             )

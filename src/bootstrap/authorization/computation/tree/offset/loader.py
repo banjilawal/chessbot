@@ -21,7 +21,7 @@ from err import (
     BatchOffsetRequestNullException
 )
 from microservice import VectorValidationService
-from request import OffsetTreePermissionRequest, BatchOffsetRequest
+from request import BatchOffsetPermissionRequest, BatchOffsetRequest
 from util import LoggingLevelRouter
 
 
@@ -88,7 +88,7 @@ class OffsetTreeAuthorizationLoader(
         # --- RUN_THE_EXECUTION_PRIMING ---#
         priming = self.priming_validator.execute(
             candidate=candidate,
-            target_model=OffsetTreePermissionRequest,
+            target_model=BatchOffsetPermissionRequest,
             null_exception=OffsetTreePermissionRequestNullException()
         )
         # Handle the case that priming is not completed.
@@ -104,7 +104,7 @@ class OffsetTreeAuthorizationLoader(
                 )
             )
         # --- Cast the candidate to a permission_form for additional processing. ---#
-        permission_form = cast(OffsetTreePermissionRequest, priming.payload)
+        permission_form = cast(BatchOffsetPermissionRequest, priming.payload)
 
         # --- AQUIRE_THE_APPLICANT_SIGNATURE ---#
         applicant_signature = self.priming_validator.execute(
@@ -251,7 +251,7 @@ class OffsetTreeAuthorizationLoader(
             basis=basis,
             id=id_table["transaction_id"],
         )
-        permission_request = OffsetTreePermissionRequest(
+        permission_request = BatchOffsetPermissionRequest(
             id=id_table["permission_id"],
             authorization_applicant=approved_applicant,
         )

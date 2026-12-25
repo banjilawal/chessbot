@@ -1,7 +1,7 @@
-# src/request/permission/computation/tree/offset/request.py
+# src/request/permission/computation/offset/request.py
 
 """
-Module: request.permission.computation.tree.offset.request
+Module: request.permission.computation.offset.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -15,7 +15,7 @@ from request import ComputationPermissionRequest, BatchOffsetRequest
 from util import IdFactory
 
 
-class OffsetTreePermissionRequest(
+class BatchOffsetPermissionRequest(
     ComputationPermissionRequest[
         BatchOffsetRequest
     ]
@@ -61,8 +61,8 @@ class OffsetTreePermissionRequest(
             cls,
             root: VectorNode,
             offsets: VectorBasis = Offset.KING.basis,
-        ) -> OffsetTreePermissionRequest:
-        return OffsetTreePermissionRequest(
+        ) -> BatchOffsetPermissionRequest:
+        return BatchOffsetPermissionRequest(
             authorization_applicant=BatchOffsetRequest(
                 origin=root,
                 basis=offsets,
@@ -76,8 +76,8 @@ class OffsetTreePermissionRequest(
             cls,
             root: VectorNode,
             offsets: VectorBasis = Offset.KNIGHT.basis,
-    ) -> OffsetTreePermissionRequest:
-        return OffsetTreePermissionRequest(
+    ) -> BatchOffsetPermissionRequest:
+        return BatchOffsetPermissionRequest(
             authorization_applicant=BatchOffsetRequest(
                 origin=root,
                 basis=offsets,
@@ -91,8 +91,8 @@ class OffsetTreePermissionRequest(
             cls,
             root: VectorNode,
             offsets: VectorBasis = Offset.developed_pawn_basis(),
-    ) -> OffsetTreePermissionRequest:
-        return OffsetTreePermissionRequest(
+    ) -> BatchOffsetPermissionRequest:
+        return BatchOffsetPermissionRequest(
             authorization_applicant=BatchOffsetRequest(
                 origin=root,
                 basis=offsets,
@@ -106,8 +106,8 @@ class OffsetTreePermissionRequest(
             cls,
             root: VectorNode,
             offsets: VectorBasis = Offset.opening_pawn_basis(),
-    ) -> OffsetTreePermissionRequest:
-        return OffsetTreePermissionRequest(
+    ) -> BatchOffsetPermissionRequest:
+        return BatchOffsetPermissionRequest(
             authorization_applicant=BatchOffsetRequest(
                 origin=root,
                 basis=offsets,
@@ -119,6 +119,6 @@ class OffsetTreePermissionRequest(
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, OffsetTreePermissionRequest):
+        if isinstance(other, BatchOffsetPermissionRequest):
             return self.id == other.id
         return False

@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== REQUEST.PERMISSION.COMPUTATION.TREE PACKAGE ===========#
 
 # Packages
-from .offset import *
 from .sequence import *
 
 # Modules

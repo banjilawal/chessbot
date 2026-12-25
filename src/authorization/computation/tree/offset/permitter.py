@@ -15,7 +15,7 @@ from artifcat import OffsetTreeDecision
 from authorization import TreePermitter
 from bootstrap import OffsetTreeAuthorizationLoader
 from err import EmptyVectorNodeException, OffsetTreePermitterException
-from request import OffsetTreePermissionRequest, BatchOffsetRequest
+from request import BatchOffsetPermissionRequest, BatchOffsetRequest
 from util import LoggingLevelRouter
 
 
@@ -87,7 +87,7 @@ class OffsetTreePermitter(TreePermitter):
             )
         # --- EXTRACT_THE_PERMISSION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         permission_request = cast(
-            OffsetTreePermissionRequest, 
+            BatchOffsetPermissionRequest,
             bootstrap.permission_request,
         )
         transaction_request = cast(BatchOffsetRequest,

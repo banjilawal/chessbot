@@ -13,12 +13,12 @@ from typing import Any, Optional
 
 from artifcat import OffsetTreeDecision
 from authorization import OffsetTreePermitter
-from request import OffsetTreePermissionRequest
+from request import BatchOffsetPermissionRequest
 from transit import TreePermissionDispatcher
 from util import LoggingLevelRouter
 
 class OffsetTreePermissionDispatcher(
-    TreePermissionDispatcher[OffsetTreePermissionRequest]
+    TreePermissionDispatcher[BatchOffsetPermissionRequest]
 ):
     """
     Role
