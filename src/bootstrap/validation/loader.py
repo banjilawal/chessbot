@@ -26,7 +26,8 @@ class ValidationLoader(Loader[ValidationResult], ABC, Generic[T]):
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Run type and null checks on items requiring validation.
+        1.  Run type and validation checks on Transaction approval applicant
+            and its fields.
 
     Attributes:
         toolkit: LayerToolkit[T]

@@ -27,8 +27,8 @@ class PawnTopologyPermitter(
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a topologyDecision about a TopologyPermissionRequest then forward
-            that topologyDecision to a TopologyWorker.
+        1.  Perform state and consistency checks on a computation applicant for
+            VectorNodeTree corresponding to a Pawn offset.
 
     Attributes:
          loader: PawnTopologyAuthorizationLoader[T]

@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== AUTHORIZATION.COMPUTATION.TREE PACKAGE ===========#
 
 # Packages
-from .offset import *
 
 # Modules
 from  import TreePermitter

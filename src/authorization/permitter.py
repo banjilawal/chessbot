@@ -14,7 +14,7 @@ from typing import Any, Generic, TypeVar
 
 from artifcat import Decision
 from bootstrap import AuthorizationLoader
-from exchange import PermissionRequest
+from request import PermissionRequest
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="PermissionRequest")
@@ -25,7 +25,7 @@ class Permitter(ABC, Generic[T]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Grant permission to perform an activity.
+        1.  Perform state and consistency checks on a transaction applicant.
 
     Attributes:
         loader: AuthorizationLoader[T]

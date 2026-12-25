@@ -29,8 +29,8 @@ class DiagonalSequencePermitter(
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a sequenceDecision about a SequencePermissionRequest then forward
-            that sequenceDecision to a SequenceWorker.
+        1.  Perform state and consistency checks on a diagonal spanning
+            VectorNodeChain computation applicant.
 
     Attributes:
         loader: DiagonalSequenceAuthorizationLoader[T]
@@ -88,7 +88,7 @@ class DiagonalSequencePermitter(
         permission_request = cast(DiagonalSequencePermissionRequest, bootstrap.permission_request)
         transaction_request = cast(DiagonalSequenceRequest, bootstrap.transaction_request)
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return DiagonalSequenceDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

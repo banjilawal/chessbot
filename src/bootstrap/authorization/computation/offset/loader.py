@@ -12,13 +12,12 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import BatchOffsetDecision
-from bootstrap import ComputationAuthorizationLoader, TreeAuthorizationLoader
+from bootstrap import ComputationAuthorizationLoader
 from collection import VectorBasis
-from domain import Vector, VectorNode
+from domain import Vector
 from err import (
-    EmptyVectorBasisException, EmptyVectorNodeException, BatchOffsetAuthorizationLoaderException,
-    BatchOffsetPermissionRequestNullException,
-    BatchOffsetRequestNullException
+    BatchOffsetAuthorizationLoaderException,
+    BatchOffsetPermissionRequestNullException, BatchOffsetRequestNullException
 )
 from microservice import VectorValidationService
 from request import BatchOffsetPermissionRequest, BatchOffsetRequest
@@ -35,7 +34,8 @@ class BatchOffsetAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run type and validation checks on a PermissionRequest applicant
+            and its fields.
         
     Attributes:
         vector_validator: VectorValidationService
@@ -44,7 +44,7 @@ class BatchOffsetAuthorizationLoader(
         -   def execute(candidate: Any) -> BatchOffsetDecision
 
     Super Class:
-        TreeAuthorizationLoader
+        ComputationAuthorizationLoader
     """
     _vector_validator: VectorValidationService
     
@@ -59,6 +59,10 @@ class BatchOffsetAuthorizationLoader(
         """
         super().__init__()
         self._vector_validator = vector_validator or VectorValidationService()
+        
+    @property
+    def vector_validator(self):
+        return self._vector_validator
 
     
     @LoggingLevelRouter.monitor
@@ -71,12 +75,8 @@ class BatchOffsetAuthorizationLoader(
                 occur.
                     -   The candidate is null or the wrong type.
                     -   The bundled transaction_request is null or the wrong type.
-                    -   Validating either
-                            -   offset_tree_request.node
-                            -   offset_tree_request.x_step
-                            -   offset_prjection_request.slope
-                        fails.
-                    -   The node is empty.
+                    -   The transaction_request.origin is not a safe vector.
+                    -   The transaction_request.basis is null or the wrong type.
             2.  Otherwise, send an approval.
         Args:
             candidate: Any
@@ -190,40 +190,6 @@ class BatchOffsetAuthorizationLoader(
         origin = cast(Vector, origin_validation.payload)
         basis = cast(VectorBasis, basis_validation.payload)
 
-        # Handle the case that applicant.basis is empty.
-        if basis.is_empty:
-            # Send the exception chain in the denial.
-            return BatchOffsetDecision.denial(
-                exception=BatchOffsetAuthorizationLoaderException(
-                    cls_mthd=method,
-                    cls_name=self.__class__.__name__,
-                    msg=BatchOffsetAuthorizationLoaderException.MSG,
-                    err_code=BatchOffsetAuthorizationLoaderException.ERR_CODE,
-                    ex=EmptyVectorBasisException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=EmptyVectorBasisException.MSG,
-                        err_code=EmptyVectorBasisException.ERR_CODE,
-                    )
-                )
-            )
-        # --- ASSURE_THE_BASIS_ONLY_CONTAINS_SAFE_VECTORS ---#
-        for item in basis.items:
-            # Handle the case that either quantity is unsafe.
-            item_validation = self._vector_validator.concrete_extractor.execute(
-                candidate=item
-            )
-            if item_validation.is_failure:
-                # Send the exception chain in the denial.
-                return BatchOffsetDecision.denial(
-                    exception=BatchOffsetAuthorizationLoaderException(
-                        cls_mthd=method,
-                        cls_name=self.__class__.__name__,
-                        msg=BatchOffsetAuthorizationLoaderException.MSG,
-                        err_code=BatchOffsetAuthorizationLoaderException.ERR_CODE,
-                        ex=item_validation.exception
-                    )
-                )
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = BatchOffsetRequest(
             origin=origin,

@@ -108,7 +108,7 @@ class TreePermitter(
                 )
             )
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return TreeDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

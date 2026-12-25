@@ -34,8 +34,7 @@ class ManeuverAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Run basic type and validation checks on items entering the maneuver 
-            permitting process.
+        1.  Run validation checks on a Maneuver applicant and its fields.
 
     Attributes:
         path_validator: PathValidationService
@@ -209,7 +208,7 @@ class ManeuverAuthorizationLoader(
             authorization_applicant=approved_applicant,
         )
         
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return ManeuverDecision.grant(
             transaction_request=approved_applicant,
             permission_request=permission_request,

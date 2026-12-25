@@ -28,7 +28,7 @@ class AttackAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure only not-null PermissionRequest is processed.
+        1.  Run validation checks on an attack applicant and its fields.
 
     Attributes:
 
@@ -84,7 +84,7 @@ class AttackAuthorizationLoader(
         #     id=approved_request.id,
         #     authorization_applicant=approved_request,
         # )
-        # # --- Forward the approval. ---#
+        # # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         # return AttackDecision.grant(
         #     approval
         # )

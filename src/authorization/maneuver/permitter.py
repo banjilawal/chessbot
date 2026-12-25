@@ -28,7 +28,7 @@ class ManeuverPermitter(Permitter[ManeuverPermissionRequest]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Grant a Token permission for a Maneuver.
+        1.  Perform state and consistency checks on a maneuver applicant.
 
     Attributes:
         loader: ManeuverAuthorizationLoader
@@ -178,7 +178,7 @@ class ManeuverPermitter(Permitter[ManeuverPermissionRequest]):
             id=form_id,
             authorization_applicant=transaction_request,
         )
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return ManeuverDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

@@ -57,7 +57,7 @@ class ComputationAuthorizationLoader(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ComputationDecision:
         """
-        Validates and type checks the candidate and its contents for the ComputationPermitter.
+        1.  Run validation checks on a computation applicant and its fields.
         
         Action:
             1.  Send an exception chain in the Decision denial if either;

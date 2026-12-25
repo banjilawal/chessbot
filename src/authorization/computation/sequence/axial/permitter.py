@@ -29,8 +29,8 @@ class AxialSequencePermitter(
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a sequenceDecision about a SequencePermissionRequest then forward
-            that sequenceDecision to a SequenceWorker.
+        1.  Perform state and consistency checks on a VectorChain computation
+            applicant which spans a cartesian axis.
 
     Attributes:
         loader: AxialSequenceAuthorizationLoader[T]
@@ -88,7 +88,7 @@ class AxialSequencePermitter(
         permission_request = cast(AxialSequencePermissionRequest, bootstrap.permission_request)
         transaction_request = cast(AxialSequenceRequest, bootstrap.transaction_request)
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return AxialSequenceDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

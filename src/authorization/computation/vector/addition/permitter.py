@@ -24,8 +24,7 @@ class VectorAdditionPermitter(VectorPermitter[VectorAdditionPermissionRequest]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a scalarDecision about a ScalarPermissionRequest then forward
-            that scalarDecision to a ScalarWorker.
+        1.  Perform state and consistency checks on a vector addition applicant.
 
     Attributes:
         loader: ComputationAuthorizationLoader[T]
@@ -83,7 +82,7 @@ class VectorAdditionPermitter(VectorPermitter[VectorAdditionPermissionRequest]):
         permission_request = cast(VectorAdditionPermissionRequest, bootstrap.permission_request)
         transaction_request = cast(VectorAdditionRequest, bootstrap.transaction_request)
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return VectorAdditionDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

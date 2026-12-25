@@ -27,7 +27,7 @@ class CrudPermitter(Permitter[T], ABC, Generic[T]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a decision about a CrudPermissionRequest.
+        1.  Perform state and consistency checks on a CRUD applicant.
 
     Attributes:
         loader: CrudAuthorizationLoader[T]

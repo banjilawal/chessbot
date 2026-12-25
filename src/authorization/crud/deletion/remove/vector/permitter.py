@@ -140,7 +140,7 @@ class RemoveVectorNodePermitter(RemoveNodePermitter[VectorNodeRemovalPermissionR
             id=form_id,
             authorization_applicant=transaction_request,
         )
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return VectorNodeRemovalDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

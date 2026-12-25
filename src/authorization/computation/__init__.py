@@ -10,10 +10,11 @@ version: 0.0.2
 # =========== AUTHORIZATION.COMPUTATION PACKAGE ===========#
 
 # Packages
+from .offset import *
 from .sequence import *
 from .topology import *
 from .tree import *
 from .vector import *
 
 # Modules
-from  import ComputationPermitter
+from  .permitter import ComputationPermitter

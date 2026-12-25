@@ -22,8 +22,8 @@ class ScalarProductPermitter(VectorPermitter[ScalarProductPermissionRequest]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a scalarDecision about a ScalarPermissionRequest then forward
-            that scalarDecision to a ScalarWorker.
+        1.  Perform state and consistency checks on a scalar multiplication
+            applicant.
 
     Attributes:
         loader: ComputationAuthorizationLoader[T]
@@ -81,7 +81,7 @@ class ScalarProductPermitter(VectorPermitter[ScalarProductPermissionRequest]):
         permission_request = cast(ScalarProductPermissionRequest, bootstrap.permission_request)
         transaction_request = cast(ScalarProductRequest, bootstrap.transaction_request)
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return ScalarProductDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

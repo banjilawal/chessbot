@@ -29,8 +29,8 @@ class NortheastSequencePermitter(
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a sequenceDecision about a SequencePermissionRequest then forward
-            that sequenceDecision to a SequenceWorker.
+        1.  Perform state and consistency checks on a northeast diagonal spanning
+            VectorNodeChain computation applicant.
 
     Attributes:
          loader: NortheastSequenceAuthorizationLoader
@@ -98,7 +98,7 @@ class NortheastSequencePermitter(
             bootstrap.transaction_request,
         )
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return NortheastSequenceDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

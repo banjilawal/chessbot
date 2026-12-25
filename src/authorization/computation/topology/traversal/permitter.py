@@ -29,8 +29,8 @@ class TraversalTopologyPermitter(
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a topologyDecision about a TopologyPermissionRequest then forward
-            that topologyDecision to a TopologyWorker.
+        1.  Perform state and consistency checks on a computation applicant for
+            VectorNodeTree corresponding to a TraversalRank topology.
 
     Attributes:
         loader: TraversalTopologyAuthorizationLoader[T]

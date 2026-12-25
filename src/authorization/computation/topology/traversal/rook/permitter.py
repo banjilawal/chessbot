@@ -29,8 +29,8 @@ class RookTopologyPermitter(
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a topologyDecision about a TopologyPermissionRequest then forward
-            that topologyDecision to a TopologyWorker.
+        1.  Perform state and consistency checks on a computation applicant for
+            VectorNodeTree corresponding to a Rook topology.
 
     Attributes:
          loader: RookTopologyAuthorizationLoader
@@ -98,7 +98,7 @@ class RookTopologyPermitter(
             bootstrap.transaction_request,
         )
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return RookTopologyDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

@@ -27,7 +27,8 @@ class TopologyPermitter(ComputationPermitter[T], ABC, Generic[T]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a decision about a TopologyPermissionRequest.
+        1.  Perform state and consistency checks on a VectorNodeTree computation
+            applicant.
 
     Attributes:
         loader: TopologyAuthorizationLoader[T]

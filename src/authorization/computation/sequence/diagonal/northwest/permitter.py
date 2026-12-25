@@ -29,8 +29,8 @@ class NorthwestSequencePermitter(
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a sequenceDecision about a SequencePermissionRequest then forward
-            that sequenceDecision to a SequenceWorker.
+        1.  Perform state and consistency checks on a northwest diagonal spanning
+            VectorNodeChain computation applicant.
 
     Attributes:
          loader: NorthwestSequenceAuthorizationLoader
@@ -98,7 +98,7 @@ class NorthwestSequencePermitter(
             bootstrap.transaction_request,
         )
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return NorthwestSequenceDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

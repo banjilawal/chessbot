@@ -34,8 +34,7 @@ class PromotionAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Run basic type and validation checks on items entering the
-            permitting process.
+        1.  Run validation checks on a Promotion applicant and its fields.
 
     Attributes:
 
@@ -249,7 +248,7 @@ class PromotionAuthorizationLoader(
             id=permission_id,
             authorization_applicant=approved_applicant,
         )
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return PromotionDecision.grant(
             transaction_request=approved_applicant,
             permission_request=permission_request,

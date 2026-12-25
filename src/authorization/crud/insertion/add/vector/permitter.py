@@ -107,7 +107,7 @@ class AddVectorNodePermitter(AddNodePermitter[AppendVectorNodePermissionRequest]
             id=form_id,
             authorization_applicant=transaction_request,
         )
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return AppendVectorNodeDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

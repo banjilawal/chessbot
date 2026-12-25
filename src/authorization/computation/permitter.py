@@ -27,7 +27,7 @@ class ComputationPermitter(Permitter[T], ABC, Generic[T]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a decision about a ComputationPermissionRequest.
+        1.  Perform state and consistency checks on a computation applicant.
 
     Attributes:
         loader: ComputationAuthorizationLoader[T]

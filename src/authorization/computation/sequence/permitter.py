@@ -27,7 +27,8 @@ class SequencePermitter(ComputationPermitter[T], ABC, Generic[T]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a decision about a SequencePermissionRequest.
+        1.  Perform state and consistency checks on a VectorNodeChain computation
+            applicant.
 
     Attributes:
         loader: SequenceAuthorizationLoader[T]

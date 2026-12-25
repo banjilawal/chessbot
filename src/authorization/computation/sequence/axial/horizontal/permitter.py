@@ -29,8 +29,8 @@ class HorizontalSequencePermitter(
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a sequenceDecision about a SequencePermissionRequest then forward
-            that sequenceDecision to a SequenceWorker.
+        1.  Perform state and consistency checks on a horizontal axis spanning
+            VectorNodeChain computation applicant.
 
     Attributes:
          loader: HorizontalSequenceAuthorizationLoader
@@ -98,7 +98,7 @@ class HorizontalSequencePermitter(
             bootstrap.transaction_request,
         )
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return HorizontalSequenceDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

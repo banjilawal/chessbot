@@ -85,5 +85,5 @@ class EncounterWarningDispatcher(EncounterDispatcher[WarningRequest]):
             activity=approved_request.activity,
             applicant=approved_request.traveler,
         )
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return WarningDecision.grant(approval)

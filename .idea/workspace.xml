@@ -5,14 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/authorization/computation/offset/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/tree/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/tree/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/tree/offset/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/offset/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/artifcat/decision/computation/tree/offset/decision.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/artifcat/decision/computation/offset/decision.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/authorization/computation/tree/offset/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/computation/tree/offset/permitter.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/offset/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/offset/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/offset/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/tree/offset/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/computation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/computation/tree/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/computation/tree/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/computation/tree/offset/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/computation/tree/offset/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/computation/offset/permitter.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bootstrap/authorization/computation/offset/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/bootstrap/authorization/computation/offset/loader.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,61 +56,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="3.873471517578939E-33" />
-      <entry key="MS500" value="3.293214912757531E-7" />
-      <entry key="S2" value="0.023957334627299345" />
-      <entry key="S5" value="0.2324354328407257" />
-      <entry key="S10" value="0.5980940293733036" />
-      <entry key="S30" value="1.7104197056898602" />
-      <entry key="S60" value="3.4119637269031573" />
-      <entry key="M2" value="13.191375590118248" />
-      <entry key="M5" value="75.24886512190794" />
-      <entry key="M10" value="170.82555132288212" />
-      <entry key="M15" value="239.14504623706358" />
-      <entry key="M30" value="359.3024168893537" />
-      <entry key="H1" value="491.2824219695866" />
-      <entry key="H2" value="658.5219708821375" />
-      <entry key="H4" value="896.3796233319604" />
-      <entry key="D1" value="3123.3653574756518" />
-      <entry key="W1" value="21275.478443533153" />
+      <entry key="MS100" value="1.0000209891131777" />
+      <entry key="MS500" value="1.1238680873775537" />
+      <entry key="S2" value="2.3234677147116924" />
+      <entry key="S5" value="4.148172029870004" />
+      <entry key="S10" value="5.7310274536485935" />
+      <entry key="S30" value="10.570368703550441" />
+      <entry key="S60" value="16.60524622430256" />
+      <entry key="M2" value="24.98790537289663" />
+      <entry key="M5" value="40.481617809911604" />
+      <entry key="M10" value="72.67047276241435" />
+      <entry key="M15" value="117.9881181075918" />
+      <entry key="M30" value="254.93959015132532" />
+      <entry key="H1" value="445.4304998944646" />
+      <entry key="H2" value="672.481825050418" />
+      <entry key="H4" value="955.6731381880948" />
+      <entry key="D1" value="3227.1622176646324" />
+      <entry key="W1" value="21381.683918790917" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000004708219754" />
-      <entry key="S10" value="1.0009695294679952" />
-      <entry key="S30" value="1.157081736784574" />
-      <entry key="S60" value="1.5619501513424283" />
-      <entry key="M2" value="2.1223078913075435" />
-      <entry key="M5" value="3.337626600425292" />
-      <entry key="M10" value="4.706769849647673" />
-      <entry key="M15" value="5.493070424187256" />
-      <entry key="M30" value="6.760913597555433" />
-      <entry key="H1" value="9.535040862144717" />
-      <entry key="H2" value="15.934395574324435" />
-      <entry key="H4" value="26.178440353580953" />
-      <entry key="D1" value="118.33868883813298" />
-      <entry key="W1" value="781.6887648837615" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="7.971592985084736E-127" />
+      <entry key="S2" value="2.988039120197936E-32" />
+      <entry key="S5" value="2.4555823980174063E-13" />
+      <entry key="S10" value="4.955383333323031E-7" />
+      <entry key="S30" value="0.007913778161854347" />
+      <entry key="S60" value="0.09007962072944684" />
+      <entry key="M2" value="0.3556785035220508" />
+      <entry key="M5" value="1.2569353226321476" />
+      <entry key="M10" value="2.6073590748241746" />
+      <entry key="M15" value="3.8820010734782553" />
+      <entry key="M30" value="6.819921890283324" />
+      <entry key="H1" value="10.97413829446084" />
+      <entry key="H2" value="18.13468193821104" />
+      <entry key="H4" value="29.09304424200258" />
+      <entry key="D1" value="122.09897400238484" />
+      <entry key="W1" value="785.6022922998499" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="8.579238021554101E-16" />
-      <entry key="MS500" value="9.698173436313115E-4" />
-      <entry key="S2" value="0.18108732076445783" />
-      <entry key="S5" value="0.6236167407089129" />
-      <entry key="S10" value="1.1726826929825924" />
-      <entry key="S30" value="2.6707296356995136" />
-      <entry key="S60" value="4.857229440598782" />
-      <entry key="M2" value="15.244295894811971" />
-      <entry key="M5" value="78.54578122103702" />
-      <entry key="M10" value="175.50114661019805" />
-      <entry key="M15" value="244.61229432745066" />
-      <entry key="M30" value="366.0461385794189" />
-      <entry key="H1" value="500.80491613592574" />
-      <entry key="H2" value="674.4453643477457" />
-      <entry key="H4" value="922.5470582687601" />
-      <entry key="D1" value="3241.690132424837" />
-      <entry key="W1" value="22057.15067975983" />
+      <entry key="MS100" value="0.9202053002956203" />
+      <entry key="MS500" value="1.1032406693986667" />
+      <entry key="S2" value="2.3092901998913753" />
+      <entry key="S5" value="4.137609267584824" />
+      <entry key="S10" value="5.723825662152254" />
+      <entry key="S30" value="10.571502074003085" />
+      <entry key="S60" value="16.67504883437803" />
+      <entry key="M2" value="25.30097566607586" />
+      <entry key="M5" value="41.68615613850691" />
+      <entry key="M10" value="75.23228038425103" />
+      <entry key="M15" value="121.82965355846734" />
+      <entry key="M30" value="261.7287557289002" />
+      <entry key="H1" value="456.3826803136279" />
+      <entry key="H2" value="690.60010250241" />
+      <entry key="H4" value="984.75235939321" />
+      <entry key="D1" value="3349.246844499611" />
+      <entry key="W1" value="22167.269627109385" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -169,11 +168,11 @@
       <recent name="$PROJECT_DIR$/src/authorization/permitter/computation" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/authorization/computation" />
       <recent name="$PROJECT_DIR$/src/bootstrap/authorization/computation" />
       <recent name="$PROJECT_DIR$/src/artifcat/decision/computation" />
       <recent name="$PROJECT_DIR$/src/request/permission/computation" />
       <recent name="$PROJECT_DIR$/src/request/transaction/computation" />
-      <recent name="$PROJECT_DIR$/src/authorization" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -997,7 +996,7 @@
       <workItem from="1797015157772" duration="117341000" />
       <workItem from="1797276375672" duration="37055000" />
       <workItem from="1797683449605" duration="16028000" />
-      <workItem from="1798104695964" duration="68118000" />
+      <workItem from="1798104695964" duration="70428000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -3560,7 +3559,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/authorization/computation/__init__.py</url>
-          <line>15</line>
+          <line>16</line>
           <option name="timeStamp" value="863" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">

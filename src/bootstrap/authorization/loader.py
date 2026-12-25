@@ -27,7 +27,7 @@ class AuthorizationLoader(Loader[T], ABC, Generic[T]):
         -   Loader, Bootstrap
 
     Responsibilities:
-        1.  Run basic type and validation checks on items entering the permitting process.
+        1.  Run validation checks on a transaction applicant and its fields.
 
     Attributes:
         identity_service: IdentityService

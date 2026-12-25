@@ -26,7 +26,7 @@ class PromotionPermitter(Permitter[PromotionPermissionRequest]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Grant a Token permission for a Promotion.
+        1.  Perform state and consistency checks on promotion applicant.
 
     Attributes:
         loader: PromotionAuthorizationLoader
@@ -182,7 +182,7 @@ class PromotionPermitter(Permitter[PromotionPermissionRequest]):
             id=form_id,
             authorization_applicant=transaction_request,
         )
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return PromotionDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

@@ -139,5 +139,5 @@ class AttackPermitter(Permitter[AttackPermissionRequest]):
             activity=approved_request.activity,
             authorization_applicant=approved_request.traveler,
         )
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return AttackDecision.grant(approval)

@@ -23,8 +23,8 @@ class DistancePermitter(VectorPermitter[DistancePermissionRequest]):
         -   Permission Authorization
 
     Responsibilities:
-        1.  Issue a scalarDecision about a ScalarPermissionRequest then forward
-            that scalarDecision to a ScalarWorker.
+        1.  Perform state and consistency checks on a distance computation
+            applicant.
 
     Attributes:
         loader: ComputationAuthorizationLoader[T]
@@ -82,7 +82,7 @@ class DistancePermitter(VectorPermitter[DistancePermissionRequest]):
         permission_request = cast(DistancePermissionRequest, bootstrap.permission_request)
         transaction_request = cast(VectorDistanceRequest, bootstrap.transaction_request)
 
-        # --- Forward the approval. ---#
+        # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return DistanceDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

@@ -28,7 +28,7 @@ class CrudAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a CrudAuthorization module.
+        1.  Run validation checks on a CRUD applicant and its fields.
 
     Attributes:
         validation_service: ValidationService

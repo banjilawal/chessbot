@@ -23,7 +23,7 @@ class Loader(ABC, Generic[T]):
         -   Loader, Bootstrap
 
     Responsibilities:
-        1.  Run basic type and validation checks on process entrants.
+        1.  Run basic type, null and validation checks on process entrants.
 
     Attributes:
 
