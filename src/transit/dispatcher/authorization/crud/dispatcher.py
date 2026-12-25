@@ -22,11 +22,10 @@ T = TypeVar("T", bound="CrudPermissionRequest")
 class CrudPermissionDispatcher(PermissionDispatcher[T]):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between CrudPermitters then send the results back
-            to clients.
+        1.  Distribute authorization jobs among CrudPermitter instances.
 
     Attributes:
         permitter: CrudPermitter[T]

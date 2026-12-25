@@ -25,11 +25,10 @@ class PushPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between PushPermitters then send the results back
-            to clients.
+        1.  Distribute authorization jobs among StackPushPermitter instances.
 
     Attributes:
         permitter: PushPermitter[T]

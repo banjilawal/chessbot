@@ -25,11 +25,10 @@ class AxialSequencePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between AxialSequencePermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among AxialSequencePermitter instances.
 
     Attributes:
         permitter: AxialSequencePermitter

@@ -26,11 +26,10 @@ class NorthwestSequencePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between NorthwestSequencePermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among NorthwestSequencePermitter instances.
 
     Attributes:
         permitter: NorthwestSequencePermitter

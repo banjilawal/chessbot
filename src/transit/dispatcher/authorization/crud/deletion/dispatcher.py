@@ -28,8 +28,7 @@ class DeletionPermissionDispatcher(
         -   Authorization Management
 
     Responsibilities:
-        1.  Direct jobs towards an DeletionPermitters then send the results back
-            to clients.
+        1.  Distribute authorization jobs among DeletionPermitter instances.
 
     Attributes:
         permitter: DeletionPermitter[T]

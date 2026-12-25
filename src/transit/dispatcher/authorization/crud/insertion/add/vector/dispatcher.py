@@ -20,15 +20,16 @@ from util import LoggingLevelRouter
 
 
 class AddVectorNodePermissionDispatcher(
-    AddNodePermissionDispatcher[AppendVectorNodePermissionRequest]
+    AddNodePermissionDispatcher[
+        AppendVectorNodePermissionRequest
+    ]
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Direct jobs towards an AddVectorNodePermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among AppendVectorNodePermitter instances.
 
     Attributes:
         permitter: AddVectorNodePermitter

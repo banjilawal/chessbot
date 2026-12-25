@@ -26,7 +26,7 @@ class TraversalTreePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute jobs between TraversalTreePermitters then send the results

@@ -23,10 +23,10 @@ from util import LoggingLevelRouter
 class AddVectorNodeDispatcher(AddNodeDispatcher[AppendVectorNodeRequest]):
     """
     Role
-        -   Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between worker then forward the results to clients.
+        1.  Distribute jobs among workers.
 
     Attributes:
         worker: VectorNodeAdder

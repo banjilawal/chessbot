@@ -26,11 +26,10 @@ class NortheastSequencePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between NortheastSequencePermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among NortheastSequencePermitter instances.
 
     Attributes:
         permitter: NortheastSequencePermitter

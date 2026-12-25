@@ -23,11 +23,10 @@ class RookTopologyPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between RookTopologyPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among RookTopologyPermitter instances.
 
     Attributes:
         permitter: RookTopologyPermitter

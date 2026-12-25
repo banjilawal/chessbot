@@ -28,8 +28,7 @@ class InsertionPermissionDispatcher(
         -   Authorization Management
 
     Responsibilities:
-        1.  Direct jobs towards an InsertionPermitters then send the results back
-            to clients.
+        1.  Distribute authorization jobs among InsertionPermitter instances.
 
     Attributes:
         permitter: InsertionPermitter[T]

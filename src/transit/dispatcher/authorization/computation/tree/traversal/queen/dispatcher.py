@@ -23,7 +23,7 @@ class QueenTreePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute jobs between QueenTreePermitters then send the results

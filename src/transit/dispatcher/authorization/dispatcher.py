@@ -22,10 +22,10 @@ T = TypeVar("T", bound="PermissionRequest")
 class PermissionDispatcher(ABC, Generic[T]):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between Permitters then send the results to clients.
+        1.  Distribute authorization jobs among Permitter instances.
 
     Attributes:
         permitter: Permitter[T]

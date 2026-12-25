@@ -25,11 +25,10 @@ class RemoveNodePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between RemoveNodePermitters then send the results back
-            to clients.
+        1.  Distribute authorization jobs among NodeRemovalPermitter instances.
 
     Attributes:
         permitter: RemoveNodePermitter[T]

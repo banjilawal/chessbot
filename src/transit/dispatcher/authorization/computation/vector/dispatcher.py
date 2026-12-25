@@ -21,23 +21,24 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="VectorPermissionRequest")
 
 
-class VectorPermissionDispatcher(ComputationPermissionDispatcher[T], ABC, Generic[T]):
+class VectorPermissionDispatcher(
+    ComputationPermissionDispatcher[T], ABC, Generic[T]
+):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between VectorPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among VectorPermitter instances.
 
     Attributes:
         permitter: VectorPermitter[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> VectorDecision
+        -   def  execute(candidate: Any) -> ComputationDecision
 
     Super Class:
-       ComputationPermissionDispatcher
+        ComputationPermissionDispatcher
     """
     
     def __init__(self, permitter: VectorPermitter[T]):

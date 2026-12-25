@@ -23,7 +23,7 @@ class OpeningAttackPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute jobs between PawnTopologyPermitters then send the results

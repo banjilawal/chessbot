@@ -28,8 +28,7 @@ class SearchPermissionDispatcher(
         -   Authorization Management
 
     Responsibilities:
-        1.  Distribute jobs between SearchPermitters then send the results back
-            to clients.
+        1.  Distribute authorization jobs among SearchPermitter instances.
 
     Attributes:
         permitter: SearchPermitter[T]

@@ -25,7 +25,7 @@ class BishopTreePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute jobs between BishopTreePermitters then send the results

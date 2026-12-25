@@ -27,7 +27,7 @@ class ValidationDispatcher(Dispatcher[ValidationResult], ABC, Generic[T]):
         -   Performance Management
 
     Responsibilities:
-        1.  Distribute validation jobs among workers the forward their results.
+        1.  Distribute job among validators.
 
     Attributes:
         validator: Validator[T]

@@ -12,7 +12,6 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import PromotionDecision
-from authorization import PromotionPermitter
 from err import PromotionPermissionDispatcherException
 from request import PromotionPermissionRequest
 from transit import PermissionDispatcher
@@ -24,11 +23,10 @@ class PromotionPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between PromotionPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among PromotionPermitter instances.
 
     Attributes:
         permitter: PromotionPermitter

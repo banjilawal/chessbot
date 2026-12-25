@@ -25,11 +25,10 @@ class BishopTopologyPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between BishopTopologyPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among BishopTopologyPermitter instances.
 
     Attributes:
         permitter: BishopTopologyPermitter

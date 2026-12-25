@@ -25,7 +25,7 @@ class DevelopedTreePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute jobs between PawnTreePermitters then send the results

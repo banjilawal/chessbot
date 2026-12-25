@@ -26,11 +26,10 @@ class HorizontalSequencePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between HorizontalSequencePermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among HorizontalSequencePermitter instances.
 
     Attributes:
         permitter: HorizontalSequencePermitter

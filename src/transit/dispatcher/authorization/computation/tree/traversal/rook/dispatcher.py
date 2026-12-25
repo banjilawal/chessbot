@@ -23,7 +23,7 @@ class RookTreePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute jobs between RookTreePermitters then send the results

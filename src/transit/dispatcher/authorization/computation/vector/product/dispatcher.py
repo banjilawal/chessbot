@@ -19,15 +19,16 @@ from util import LoggingLevelRouter
 
 
 class ScalarProductPermissionDispatcher(
-    VectorPermissionDispatcher[ScalarProductPermissionRequest]
+    VectorPermissionDispatcher[
+        ScalarProductPermissionRequest
+    ]
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between ScalarProductPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among ScalarProductPermitter instances.
 
     Attributes:
         permitter: ScalarProductPermitter

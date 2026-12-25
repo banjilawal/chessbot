@@ -21,10 +21,10 @@ T = TypeVar("T", bound="TransactionResult")
 class TransactionDispatcher(Dispatcher[T], ABC, Generic[T]):
     """
     Role
-        -   Performance Management,
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute requests among workers then send the result to the correct client
+        1.  Distribute transaction jobs among workers
 
     Attributes:
         worker: Worker

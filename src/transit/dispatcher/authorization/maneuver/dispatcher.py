@@ -24,11 +24,10 @@ class ManeuverPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between ManeuverPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among ManeuverPermitter instances.
 
     Attributes:
         permitter: ManeuverPermitter

@@ -22,11 +22,10 @@ class OffsetTopologyPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between OffsetTopologyPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among OffsetTopologyPermitter instances.
 
     Attributes:
         permitter: OffsetTopologyPermitter

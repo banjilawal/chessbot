@@ -24,10 +24,10 @@ T = TypeVar("T", bound="InsertionRequest")
 class InsertionDispatcher(CrudDispatcher[T], ABC, Generic[T]):
     """
     Role
-        -   Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between worker then forward the results to clients.
+        1.  Distribute jobs among workers.
 
     Attributes:
         worker: Inserter[T]

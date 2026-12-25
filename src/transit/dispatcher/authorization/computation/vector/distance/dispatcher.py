@@ -19,15 +19,16 @@ from util import LoggingLevelRouter
 
 
 class DistancePermissionDispatcher(
-    VectorPermissionDispatcher[DistancePermissionRequest]
+    VectorPermissionDispatcher[
+        DistancePermissionRequest
+    ]
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between DistancePermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among DistancePermitter instances.
 
     Attributes:
         permitter: DistancePermitter

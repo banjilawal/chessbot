@@ -24,11 +24,10 @@ class AccountPushPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Direct jobs towards an AccountPushPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among AccountPushPermitter instances.
 
     Attributes:
         permitter: AccountPushPermitter

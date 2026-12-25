@@ -23,10 +23,10 @@ T = TypeVar("T", bound="NodeRemovalRequest")
 class RemoveNodeDispatcher(DeletionDispatcher[T], ABC, Generic[T]):
     """
     Role
-        -   Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between worker then forward the results to clients.
+        1.  Distribute jobs among workers.
 
     Attributes:
         worker: NodeRemover[T]

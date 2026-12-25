@@ -25,11 +25,10 @@ class DiagonalSequencePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between DiagonalSequencePermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among DiagonalSequencePermitter instances.
 
     Attributes:
         permitter: DiagonalSequencePermitter

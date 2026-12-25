@@ -9,7 +9,8 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, TypeVar, cast
+from abc import ABC
+from typing import Any, Generic, TypeVar, cast
 
 from artifcat import ComputationDecision
 from authorization import ComputationPermitter
@@ -19,14 +20,15 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="ComputationPermissionRequest")
 
-class ComputationPermissionDispatcher(PermissionDispatcher[T]):
+class ComputationPermissionDispatcher(
+    PermissionDispatcher[T], ABC, Generic[T]
+):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between ComputationPermitters then send the results back
-            to clients.
+        1.  Distribute authorization jobs among ComputationPermitter instances.
 
     Attributes:
         permitter: ComputationPermitter[T]

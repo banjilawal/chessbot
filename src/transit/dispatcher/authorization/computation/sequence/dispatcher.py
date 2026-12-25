@@ -13,7 +13,6 @@ from abc import ABC
 from typing import Any, Generic, TypeVar
 
 from artifcat import SequenceDecision
-from authorization import SequencePermitter
 from request import SequencePermissionRequest
 from transit import ComputationPermissionDispatcher
 from util import LoggingLevelRouter
@@ -26,11 +25,10 @@ class SequencePermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between SequencePermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among SequencePermitter instances.
 
     Attributes:
         permitter: SequencePermitter[T]

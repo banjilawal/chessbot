@@ -24,11 +24,10 @@ class VectorNodeSearchPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Direct jobs towards an VectorNodeSearchPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among VectorSearchPermitter instances.
 
     Attributes:
         permitter: VectorNodeSearchPermitter

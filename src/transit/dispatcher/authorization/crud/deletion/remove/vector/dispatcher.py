@@ -21,15 +21,16 @@ from util import LoggingLevelRouter
 
 
 class RemoveVectorNodePermissionDispatcher(
-    RemoveNodePermissionDispatcher[VectorNodeRemovalPermissionRequest]
+    RemoveNodePermissionDispatcher[
+        VectorNodeRemovalPermissionRequest
+    ]
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Direct jobs towards an RemoveVectorNodePermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among VectorNodeRemovalPermitter instances.
 
     Attributes:
         permitter: RemoveVectorNodePermitter

@@ -26,11 +26,10 @@ class TraversalTopologyPermissionDispatcher(
 ):
     """
     Role
-        -   Authorization Process Flow
+        -   Work Distribution
 
     Responsibilities:
-        1.  Distribute jobs between TraversalTopologyPermitters then send the results
-            back to clients.
+        1.  Distribute authorization jobs among TraversalTopologyPermitter instances.
 
     Attributes:
         permitter: TraversalTopologyPermitter

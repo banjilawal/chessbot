@@ -27,7 +27,7 @@ class ComputationDispatcher(TransactionDispatcher[ComputationResult], ABC, Gener
         -   Performance Management
 
     Responsibilities:
-        1.  Distribute requests among workers then send the result to the correct client
+        1.  Distribute transaction jobs among workers
 
     Attributes:
         worker: Computer[T]

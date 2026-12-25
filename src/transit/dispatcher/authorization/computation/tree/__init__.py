@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.AUTHORIZATION.COMPUTATION.TREE PACKAGE ===========#
 
 # Packages
-from .offset import *
 from .pawn import *
 from .traversal import *
 
