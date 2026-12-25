@@ -10,7 +10,6 @@ version: 0.0.2
 # =========== AUTHORIZATION PACKAGE ===========#
 
 # Packages
-from .checker import *
 from .interface import *
 from .permitter import *
 

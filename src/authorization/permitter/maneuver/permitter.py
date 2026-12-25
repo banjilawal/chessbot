@@ -13,8 +13,8 @@ from typing import Any, Optional, cast
 
 from artifcat import ManeuverDecision
 from authorization import Permitter, ReadyTokenChecker
-from authorization.checker.maneuver.destination import ManeuverTokenDestinationChecker
-from authorization.checker.maneuver.origin import ManeuverTokenOriginChecker
+from production.stream.endpoint.authorization.maneuver.destination import ManeuverTokenDestinationChecker
+from production.stream.endpoint.authorization.maneuver.origin import ManeuverTokenOriginChecker
 from bootstrap import ManeuverAuthorizationLoader
 from exchange import ManeuverPermissionRequest, ManeuverRequest
 

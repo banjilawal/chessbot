@@ -1,7 +1,7 @@
-# src/authorization/checker/checker.py
+# src/production/stream/endpoint/authorization/checker.py
 
 """
-Module: authorization.checker.checker
+Module: production.stream.endpoint.authorization.checker
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2

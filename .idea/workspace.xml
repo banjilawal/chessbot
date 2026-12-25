@@ -5,30 +5,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/king/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/king/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/knight/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/knight/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/pawn/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/pawn/developed/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/pawn/developed/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/pawn/opening/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/pawn/opening/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/pawn/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/offset/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/traversal/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/traversal/bishop/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/traversal/bishop/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/traversal/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/traversal/queen/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/traversal/queen/permitter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/traversal/rook/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/topology/traversal/rook/permitter.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/maneuver/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/maneuver/destination/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/maneuver/origin/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/maneuver/token/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/token/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/computation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/checker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/checker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/maneuver/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/maneuver/checker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/maneuver/checker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/maneuver/destination/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/maneuver/destination/checker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/maneuver/destination/checker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/maneuver/origin/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/maneuver/origin/checker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/maneuver/origin/checker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/maneuver/token/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/maneuver/token/checker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/maneuver/token/checker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/token/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/checker/token/checker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/production/stream/endpoint/checker/token/checker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/authorization/permitter/maneuver/permitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/authorization/permitter/maneuver/permitter.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,61 +70,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000000000004448" />
-      <entry key="S2" value="1.001452352520267" />
-      <entry key="S5" value="1.0750002934571954" />
-      <entry key="S10" value="1.3254743121552437" />
-      <entry key="S30" value="2.8033110354554713" />
-      <entry key="S60" value="5.670993886683441" />
-      <entry key="M2" value="10.335389018114931" />
-      <entry key="M5" value="21.195781694128858" />
-      <entry key="M10" value="39.43367747491427" />
-      <entry key="M15" value="56.51682222461467" />
-      <entry key="M30" value="95.36022012894904" />
-      <entry key="H1" value="136.3815540720488" />
-      <entry key="H2" value="181.1126547793642" />
-      <entry key="H4" value="338.29084387820905" />
-      <entry key="D1" value="2520.7186182587484" />
-      <entry key="W1" value="20698.0466100399" />
+      <entry key="MS100" value="1.6659812097477453" />
+      <entry key="MS500" value="3.8828684088931995" />
+      <entry key="S2" value="7.617191424868818" />
+      <entry key="S5" value="13.704766412422359" />
+      <entry key="S10" value="19.477073424273396" />
+      <entry key="S30" value="31.507962610450285" />
+      <entry key="S60" value="39.60628748043112" />
+      <entry key="M2" value="47.6524045749906" />
+      <entry key="M5" value="61.66283212840394" />
+      <entry key="M10" value="81.04642999757293" />
+      <entry key="M15" value="98.70531487759952" />
+      <entry key="M30" value="139.1450363385981" />
+      <entry key="H1" value="182.50947500078678" />
+      <entry key="H2" value="229.21981176819259" />
+      <entry key="H4" value="386.6969944398294" />
+      <entry key="D1" value="2568.31100586412" />
+      <entry key="W1" value="20744.88445300455" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="8.152009151849307E-123" />
-      <entry key="MS500" value="3.8216677874469425E-25" />
-      <entry key="S2" value="7.862546608620728E-7" />
-      <entry key="S5" value="0.003615973950640522" />
-      <entry key="S10" value="0.06013296891589939" />
-      <entry key="S30" value="0.3917763609327849" />
-      <entry key="S60" value="0.6270270766593733" />
-      <entry key="M2" value="0.8390701950170012" />
-      <entry key="M5" value="1.479500013178527" />
-      <entry key="M10" value="2.681146511753383" />
-      <entry key="M15" value="3.8680616375746806" />
-      <entry key="M30" value="7.072814359682523" />
-      <entry key="H1" value="11.155159826757663" />
-      <entry key="H2" value="15.038569860693451" />
-      <entry key="H4" value="21.645186231715332" />
-      <entry key="D1" value="110.72601165377696" />
-      <entry key="W1" value="773.6657286039347" />
+      <entry key="MS100" value="1.3057692082594314E-210" />
+      <entry key="MS500" value="1.0548076834568932E-42" />
+      <entry key="S2" value="3.204743837989985E-11" />
+      <entry key="S5" value="6.343330337597934E-5" />
+      <entry key="S10" value="0.007964519671937998" />
+      <entry key="S30" value="0.20227324864628468" />
+      <entry key="S60" value="0.49766209551050916" />
+      <entry key="M2" value="0.9072740982739262" />
+      <entry key="M5" value="1.746157978275821" />
+      <entry key="M10" value="3.0078764701170497" />
+      <entry key="M15" value="4.219019005476657" />
+      <entry key="M30" value="7.477886371839585" />
+      <entry key="H1" value="11.684171586272964" />
+      <entry key="H2" value="15.720161988599594" />
+      <entry key="H4" value="22.416331317095562" />
+      <entry key="D1" value="111.53235106905791" />
+      <entry key="W1" value="774.4727559541441" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8950250709279725" />
-      <entry key="MS500" value="0.9780634734488882" />
-      <entry key="S2" value="0.9955859348792488" />
-      <entry key="S5" value="1.0669349941701363" />
-      <entry key="S10" value="1.3484456548100718" />
-      <entry key="S30" value="3.113410098593582" />
-      <entry key="S60" value="6.211209450691936" />
-      <entry key="M2" value="11.096451064594735" />
-      <entry key="M5" value="22.614490812392415" />
-      <entry key="M10" value="42.068891319969886" />
-      <entry key="M15" value="60.34585031863678" />
-      <entry key="M30" value="102.40193651852132" />
-      <entry key="H1" value="147.51350858049693" />
-      <entry key="H2" value="196.135585085555" />
-      <entry key="H4" value="359.92257105114896" />
-      <entry key="D1" value="2631.430031694232" />
-      <entry key="W1" value="21471.695677840333" />
+      <entry key="MS100" value="1.5385687243361352" />
+      <entry key="MS500" value="3.8263395204231325" />
+      <entry key="S2" value="7.58938975443504" />
+      <entry key="S5" value="13.683384843948724" />
+      <entry key="S10" value="19.467553536003138" />
+      <entry key="S30" value="31.684024582403595" />
+      <entry key="S60" value="40.071905290259636" />
+      <entry key="M2" value="48.51950679031806" />
+      <entry key="M5" value="63.363220745288935" />
+      <entry key="M10" value="84.01372971224137" />
+      <entry key="M15" value="102.88800429823105" />
+      <entry key="M30" value="146.59262233495576" />
+      <entry key="H1" value="194.17053154393253" />
+      <entry key="H2" value="244.9242247524705" />
+      <entry key="H4" value="409.09978941408605" />
+      <entry key="D1" value="2679.8287478266775" />
+      <entry key="W1" value="21519.34054711434" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -185,11 +182,11 @@
       <recent name="$PROJECT_DIR$/src/authorization/permitter/computation" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/production/stream/endpoint" />
+      <recent name="$PROJECT_DIR$/src/authorization/permitter/computation/topology" />
       <recent name="$PROJECT_DIR$/src/bootstrap/authorization/computation/topology" />
       <recent name="$PROJECT_DIR$/src/operation/computation/generator/offset" />
       <recent name="$PROJECT_DIR$/src/request/transaction/computation/topology/offset" />
-      <recent name="$PROJECT_DIR$/src/authorization/permitter/computation/tree/axial" />
-      <recent name="$PROJECT_DIR$/src/authorization/permitter/computation/tree" />
     </key>
   </component>
   <component name="RunManager" selected="Python.request">
@@ -1013,7 +1010,7 @@
       <workItem from="1797015157772" duration="117341000" />
       <workItem from="1797276375672" duration="37055000" />
       <workItem from="1797683449605" duration="16028000" />
-      <workItem from="1798104695964" duration="62624000" />
+      <workItem from="1798104695964" duration="63302000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -2640,7 +2637,7 @@
           <option name="timeStamp" value="577" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/authorization/checker/load/__init__.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/endpoint/checker/load/__init__.py</url>
           <line>12</line>
           <option name="timeStamp" value="578" />
         </line-breakpoint>
@@ -2670,7 +2667,7 @@
           <option name="timeStamp" value="589" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/authorization/checker/maneuver/destination/checker.py</url>
+          <url>file://$PROJECT_DIR$/src/production/stream/endpoint/checker/maneuver/destination/checker.py</url>
           <line>11</line>
           <option name="timeStamp" value="590" />
         </line-breakpoint>

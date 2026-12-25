@@ -1,7 +1,7 @@
-# src/authorization/checker/maneuver/destination/checker.py
+# src/production/stream/endpoint/authorization/maneuver/destination/checker.py
 
 """
-Module: authorization.checker.maneuver.destination.checker
+Module: production.stream.endpoint.authorization.maneuver.destination.checker
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
