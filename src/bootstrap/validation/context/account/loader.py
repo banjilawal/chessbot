@@ -188,7 +188,7 @@ class AccountContextValidationLoader(
             )
         request_id = cast(int, id_validation.payload)
         fingerprint.flag_state = FlagState.VALID_SIZE
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = AccountContextTrace(
             request_id=request_id,
             reference=carrier,

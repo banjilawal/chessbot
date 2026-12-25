@@ -119,5 +119,5 @@ class SquareRegisterLoader(RegisterValidationLoader[SquareRegister]):
             )
         # --- Cast model_validation payload to carrier then model blueprint. ---#
         model = cast(SquareRegister, model_validation.payload)
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         return ValidationResult.success(model)

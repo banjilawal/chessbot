@@ -107,7 +107,7 @@ class ScalarValidationService(
                     ex=validation.exception,
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         concrete_item = cast(Scalar, validation.payload)
         return ValidationResult.success(concrete_item)
         
@@ -146,6 +146,6 @@ class ScalarValidationService(
                     ex=validation.exception,
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         blueprint = cast(ScalarBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

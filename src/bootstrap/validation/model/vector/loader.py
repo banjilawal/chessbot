@@ -141,7 +141,7 @@ class VectorValidationLoader(
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = VectorTrace(
             reference=carrier,
             blueprint=blueprint,

@@ -85,7 +85,7 @@ class RankBuilder(ModelBuilder[Rank]):
         blueprint = cast(RankBlueprint, bootstrap.authorization_applicant)
         persona = blueprint.persona
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         if persona == Persona.BISHOP:
             return BuildResult.success(Bishop())
         if persona == Persona.KING:

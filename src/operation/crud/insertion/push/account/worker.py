@@ -88,14 +88,14 @@ class AccountPusher(ModelPusher[AccountPushRequest]):
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = cast(AccountPushRequest, decision.transaction_request)
 
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         item = transaction_request.item
         collection = transaction_request.collection
         
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         collection.items.append(item)
         # --- Forward the work product to the client. ---#
         return InsertionResult.success()

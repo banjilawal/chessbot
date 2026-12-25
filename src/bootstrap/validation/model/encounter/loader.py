@@ -139,6 +139,6 @@ class EncounterValidationLoader(ModelValidationLoader[Encounter]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = EncounterTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

@@ -52,7 +52,7 @@ class OffsetTreePermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> OffsetTreeDecision:
         """
-        Make a decision about a TreeOffsetTreeRequest.
+        Make a decision about a TreeBatchOffsetRequest.
         
         Args:
             candidate: Any

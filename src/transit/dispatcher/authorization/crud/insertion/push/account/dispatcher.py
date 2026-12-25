@@ -85,7 +85,7 @@ class AccountPushPermissionDispatcher(
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         permission_request = cast(AccountPushPermissionRequest, decision.permission_request)
         transaction_request = cast(AccountPushRequest, decision.transaction_request)
 

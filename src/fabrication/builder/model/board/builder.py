@@ -85,7 +85,7 @@ class BoardBuilder(ModelBuilder[Board]):
         blueprint = cast(BoardBlueprint, bootstrap.authorization_applicant)
         id = blueprint.id or IdFactory.next_id(class_name="Board")
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         product = Board(
             id=id,
             arena=blueprint.arena,

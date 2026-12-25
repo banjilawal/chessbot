@@ -74,7 +74,7 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Get work authorization. ---#
+        # --- GET_WORK_AUTHORIZATION ---#
         decision = self.permitter.execute(
             candidate=ScalarProductPermissionRequest(
                 authorization_applicant=request,
@@ -107,11 +107,11 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
                     ex=ScalarProductRequestNullException()
                 )
             )
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         scalar = transaction_request.scalar
         vector = transaction_request.vector
         
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         x = scalar.magnitude * vector.x
         y = scalar.magnitude * vector.y
         # Safely build the new vector.

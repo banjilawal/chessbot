@@ -89,15 +89,15 @@ class VectorNodeAdder(NodeAdder[AppendVectorNodeRequest]):
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = cast(AppendVectorNodeRequest, decision.transaction_request)
         
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         node = transaction_request.item
         offset = transaction_request.offset
         collection = transaction_request.collection
         
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         counter = 0
         size = collectzion.size
         cursor = collection.iterator

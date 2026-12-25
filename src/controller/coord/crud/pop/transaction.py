@@ -69,5 +69,5 @@ class CoordStackPop:
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         return DeletionResult.success(coord_stack.items.pop(-1))

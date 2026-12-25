@@ -156,6 +156,6 @@ class PlayerBinderLoader(BinderValidationLoader[PlayerBinder]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = PlayerBinderTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

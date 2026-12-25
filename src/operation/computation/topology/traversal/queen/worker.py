@@ -81,7 +81,7 @@ class QueenTopology(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Get work authorization. ---#
+        # --- GET_WORK_AUTHORIZATION ---#
         decision = self.permitter.execute(
             candidate=QueenTopologyPermissionRequest(
                 authorization_applicant=request,
@@ -99,7 +99,7 @@ class QueenTopology(
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = decision.transaction_request
         
         # Handle the case that the transaction_request is null.
@@ -119,7 +119,7 @@ class QueenTopology(
                     )
                 )
             )
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         origin = transaction_request.origin
         baser = self.baser.execute(transaction_request)
         
@@ -154,7 +154,7 @@ class QueenTopology(
                     ),
                 )
             )
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         root = VectorNode(origin)
         tree = VectorNodeTree(root)
         

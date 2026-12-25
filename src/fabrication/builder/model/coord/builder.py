@@ -84,7 +84,7 @@ class CoordBuilder(ModelBuilder[Coord]):
         # --- Cast result payload for the product assembly. ---#
         blueprint = cast(CoordBlueprint, bootstrap.authorization_applicant)
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         product = Coord(
             row=blueprint.row,
             column=blueprint.column,

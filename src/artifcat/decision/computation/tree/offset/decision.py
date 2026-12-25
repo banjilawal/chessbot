@@ -24,7 +24,7 @@ class OffsetTreeDecision(TreeDecision):
         1.  Report if a Computation transaction is permitted.
 
     Attributes:
-        transaction_request: Optional[OffsetTreeRequest]
+        transaction_request: Optional[BatchOffsetRequest]
         permission_request: Optional[OffsetTreePermissionRequest]
         
     Provides:
@@ -44,7 +44,7 @@ class OffsetTreeDecision(TreeDecision):
         Args:
             permission: Permission
             exception: Optional[Exception]
-            transaction_request: Optional[OffsetTreeRequest]
+            transaction_request: Optional[BatchOffsetRequest]
             permission_request: Optional[OffsetTreePermissionRequest]
         """
         super().__init__(

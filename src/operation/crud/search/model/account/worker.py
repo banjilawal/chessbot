@@ -93,12 +93,12 @@ class AccountSearcher(ModelSearcher[AccountSearchRequest]):
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = cast(
             AccountSearchRequest,
             decision.transaction_request
         )
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         context = transaction_request.context
         collection = transaction_request.collection
         
@@ -116,7 +116,7 @@ class AccountSearcher(ModelSearcher[AccountSearchRequest]):
                 cls_name=self.__class__.__name__,
             )
         )
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         
         # Entry point int finding by account id.
         if id is not None:
@@ -147,7 +147,7 @@ class AccountSearcher(ModelSearcher[AccountSearchRequest]):
                     ex=result.exception,
                 )
             )
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         
         # Handle the case that no matches were found.
         if result.is_empty:

@@ -139,6 +139,6 @@ class GameValidationLoader(ModelValidationLoader[Game]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = GameTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

@@ -138,6 +138,6 @@ class PlayerValidationLoader(ModelValidationLoader[Player]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = PlayerTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

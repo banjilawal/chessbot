@@ -81,7 +81,7 @@ class KnightTopology(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Get work authorization. ---#
+        # --- GET_WORK_AUTHORIZATION ---#
         decision = self.permitter.execute(
             candidate=KnightTopologyPermissionRequest(
                 authorization_applicant=request,
@@ -99,7 +99,7 @@ class KnightTopology(
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = decision.transaction_request
         
         # Handle the case that the transaction_request is null.
@@ -119,11 +119,11 @@ class KnightTopology(
                     )
                 )
             )
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         origin = transaction_request.origin
         basis = self.offset_schema.basis
  
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         offset = self.offsetter.execute(
             BatchOffsetRequest(
                 origin=origin,
@@ -144,5 +144,5 @@ class KnightTopology(
                 ),
             )
         tree = cast(VectorNodeTree, offset.payload)
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         return ComputationResult.success(tree)

@@ -107,7 +107,7 @@ class VectorValidationService(
                     ex=validation.exception,
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         concrete_item = cast(Vector, validation.payload)
         return ValidationResult.success(concrete_item)
         
@@ -146,6 +146,6 @@ class VectorValidationService(
                     ex=validation.exception,
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         blueprint = cast(VectorBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

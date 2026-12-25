@@ -85,7 +85,7 @@ class GameBuilder(ModelBuilder[Game]):
         blueprint = cast(GameBlueprint, bootstrap.authorization_applicant)
         id = blueprint.id or IdFactory.next_id(class_name="Game")
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         product = Game(
             id=id,
             arena=blueprint.arena,

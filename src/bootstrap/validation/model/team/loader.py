@@ -139,6 +139,6 @@ class TeamValidationLoader(ModelValidationLoader[Team]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = TeamTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

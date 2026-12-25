@@ -118,5 +118,5 @@ class CoordRegisterLoader(RegisterValidationLoader[CoordRegister]):
             )
         # --- Cast model_validation payload to carrier then model blueprint. ---#
         model = cast(CoordRegister, model_validation.payload)
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         return ValidationResult.success(model)

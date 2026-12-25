@@ -74,7 +74,7 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Get work authorization. ---#
+        # --- GET_WORK_AUTHORIZATION ---#
         decision = self.permitter.execute(
             candidate=VectorAdditionPermissionRequest(
                 authorization_applicant=request,
@@ -107,11 +107,11 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
                     ex=VectorAdditionRequestNullException()
                 )
             )
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         u = transaction_request.u
         v = transaction_request.v
         
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         x = u.x + v.x
         y = u.y + v.y
         # Safely build the new vector.

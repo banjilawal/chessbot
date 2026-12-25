@@ -60,7 +60,7 @@ class Promoter(Worker[PromotionResult]):
     def execute(self, request: PromotionRequest) -> PromotionResult:
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Get work authorization. ---#
+        # --- GET_WORK_AUTHORIZATION ---#
         decision = self.permitter.execute(
             candidate=PromotionPermissionRequest(
                 authorization_applicant=request,
@@ -93,12 +93,12 @@ class Promoter(Worker[PromotionResult]):
                     ex=PromotionRequestNullException()
                 )
             )
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         pawn_token = transaction_request.token
         rank = transaction_request.elevatable_to_rank
         promotion = Pawn()
         
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         if isinstance(rank, Bishop):
             promotion = Bishop()
         if isinstance(rank, Knight):

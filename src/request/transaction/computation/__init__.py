@@ -10,6 +10,7 @@ version: 0.0.2
 # =========== REQUEST.TRANSACTION.COMPUTATION PACKAGE ===========#
 
 # Packages
+from .offset import *
 from .sequence import *
 from .topology import *
 from .tree import *

@@ -157,6 +157,6 @@ class TeamBinderLoader(BinderValidationLoader[TeamBinder]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = TeamBinderTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

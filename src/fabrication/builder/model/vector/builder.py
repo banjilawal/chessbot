@@ -85,7 +85,7 @@ class VectorBuilder(ModelBuilder[Vector]):
         # --- Cast result payload for the product assembly. ---#
         blueprint = cast(VectorBlueprint, bootstrap.payload)
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         product = Vector(
             x=blueprint.x,
             y=blueprint.y,

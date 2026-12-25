@@ -139,6 +139,6 @@ class TokenValidationLoader(ModelValidationLoader[Token]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = TokenTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

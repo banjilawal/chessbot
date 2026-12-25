@@ -139,6 +139,6 @@ class BoardValidationLoader(ModelValidationLoader[Board]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = BoardTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

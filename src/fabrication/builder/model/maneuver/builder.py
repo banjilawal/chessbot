@@ -84,7 +84,7 @@ class ManeuverBuilder(ModelBuilder[Maneuver]):
         # --- Cast result payload for the product assembly. ---#
         blueprint = cast(ManeuverBlueprint, bootstrap.authorization_applicant)
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         product = Maneuver(
             path=blueprint.path,
             benefit=blueprint.benefit,

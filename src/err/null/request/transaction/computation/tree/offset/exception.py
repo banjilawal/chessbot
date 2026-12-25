@@ -16,11 +16,11 @@ from err import TreeRequestNullException
 
 __all__ = [
     # ======================# OFFSET_TREE_REQUEST_NULL_ERROR #======================#
-    "OffsetTreeRequestNullException",
+    "BatchOffsetRequestNullException",
 ]
 
 # ======================# OFFSET_TREE_REQUEST_NULL_ERROR #======================#
-class OffsetTreeRequestNullException(
+class BatchOffsetRequestNullException(
     TreeRequestNullException
 ):
     """
@@ -28,7 +28,7 @@ class OffsetTreeRequestNullException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that a OffsetTreeRequest is null.
+        1.  Indicating that a BatchOffsetRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -45,7 +45,7 @@ class OffsetTreeRequestNullException(
     Super Class:
         TreeRequestNullException
     """
-    MSG = "OffsetTreeRequest cannot be null."
+    MSG = "BatchOffsetRequest cannot be null."
     ERR_CODE = "OFFSET_TREE_REQUEST_NULL_ERROR"
     
     def __init__(

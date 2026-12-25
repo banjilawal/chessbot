@@ -86,7 +86,7 @@ class AccountSearchPermitter(
                     ex=bootstrap.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         permission_form = cast(AccountSearchPermissionRequest, bootstrap.permission_request)
         applicant = cast(AccountSearchRequest, bootstrap.transaction_request)
         # Get the ids

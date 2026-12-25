@@ -84,7 +84,7 @@ class AlertBuilder(ModelBuilder[Alert]):
         # --- Cast result payload for the product assembly. ---#
         blueprint = cast(AlertBlueprint, bootstrap.authorization_applicant)
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         product = Alert(
             threat=blueprint.threat,
             checkmate=blueprint.checkmate,

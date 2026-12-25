@@ -62,7 +62,7 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Get work authorization. ---#
+        # --- GET_WORK_AUTHORIZATION ---#
         decision = self.permitter.execute(
             candidate=EuclideanDistancePermissionRequest(
                 authorization_applicant=request,
@@ -95,11 +95,11 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
                     ex=EuclideanDistanceRequestNullException()
                 )
             )
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         u = transaction_request.u
         v = transaction_request.v
         
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         magnitude = cast(int, sqrt((u.y - v.y) ** 2 + (u.x - v.x) ** 2))
         # Safely build the new scalar.
         build = self.scalar_builder.execute(

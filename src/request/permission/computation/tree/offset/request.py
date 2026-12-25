@@ -29,7 +29,7 @@ class OffsetTreePermissionRequest(
 
      Attributes:
         id: int
-        authorization_applicant: OffsetTreeRequest
+        authorization_applicant: BatchOffsetRequest
 
      Provides:
 
@@ -45,7 +45,7 @@ class OffsetTreePermissionRequest(
         """
         Args:
             id: int
-            authorization_applicant: OffsetTreeRequest
+            authorization_applicant: BatchOffsetRequest
         """
         super().__init__(
             id=id, 

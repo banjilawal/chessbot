@@ -84,7 +84,7 @@ class FootstepBuilder(ModelBuilder[Footstep]):
         # --- Cast result payload for the product assembly. ---#
         blueprint = cast(FootstepBlueprint, bootstrap.authorization_applicant)
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         product = Footstep(
             position=blueprint.position,
             previous_position=blueprint.previous_position,

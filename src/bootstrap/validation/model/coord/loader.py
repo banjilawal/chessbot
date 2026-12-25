@@ -137,6 +137,6 @@ class CoordValidationLoader(ModelValidationLoader[Coord]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = CoordTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

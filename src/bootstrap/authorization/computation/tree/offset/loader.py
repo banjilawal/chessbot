@@ -18,7 +18,7 @@ from domain import Vector, VectorNode
 from err import (
     EmptyVectorBasisException, EmptyVectorNodeException, OffsetTreeAuthorizationLoaderException,
     OffsetTreePermissionRequestNullException,
-    OffsetTreeRequestNullException
+    BatchOffsetRequestNullException
 )
 from microservice import VectorValidationService
 from request import OffsetTreePermissionRequest, BatchOffsetRequest
@@ -110,7 +110,7 @@ class OffsetTreeAuthorizationLoader(
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant,
             target_model=BatchOffsetRequest,
-            null_exception=OffsetTreeRequestNullException()
+            null_exception=BatchOffsetRequestNullException()
         )
         # Handle the case that the applicant signature is wrong.
         if applicant_signature.is_failure:

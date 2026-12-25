@@ -84,7 +84,7 @@ class Sequencer(Computer[SequenceRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Get work authorization. ---#
+        # --- GET_WORK_AUTHORIZATION ---#
         decision = self.permitter.execute(
             candidate=SequencePermissionRequest(
                 authorization_applicant=request,
@@ -102,7 +102,7 @@ class Sequencer(Computer[SequenceRequest]):
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = decision.transaction_request
         
         # Handle the case that the transaction_request is null.
@@ -122,7 +122,7 @@ class Sequencer(Computer[SequenceRequest]):
                     )
                 )
             )
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         terminus = transaction_request.terminus
         step_function = transaction_request.step_function
         project_request = transaction_request.projection_request

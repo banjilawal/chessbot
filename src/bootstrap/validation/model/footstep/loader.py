@@ -139,6 +139,6 @@ class FootstepValidationLoader(ModelValidationLoader[Footstep]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = FootstepTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

@@ -31,7 +31,7 @@ class BatchOffsetter(Computer[BatchOffsetRequest]):
         -   Transaction Worker
 
     Responsibilities:
-        1.  Executes a ComputationRequest
+        1.  Build a VectorNodeTree whose branches are one-node-long.
 
     Attributes:
         compute: VectorController
@@ -39,7 +39,7 @@ class BatchOffsetter(Computer[BatchOffsetRequest]):
         permitter: OffsetTreePermissionDispatcher
         
     Provides:
-        -   def execute(request: OffsetTreeRequest) -> ComputationResult
+        -   def execute(request: BatchOffsetRequest) -> ComputationResult
 
     Super Class:
         Computer
@@ -81,25 +81,24 @@ class BatchOffsetter(Computer[BatchOffsetRequest]):
         Generate a VectorNodeTree.
 
         Action:
-            1.  Send an exception chain in the ComputationResult if either the request
+            1.  Send an exception chain in the ComputationResult if any of the
+                following occur.
+                -   The request is either null or not authorized.
+                -   The request.basis.is_empty.
+                -   A VectorAddition fails.
+                -   Appending a VectorNode to chain fails.
                 is not authorized.
-            2.  If any of the following occur while the iterating through the request.offsets,
-                send an exception chain in the ComputationResult.
-                    -   Adding the offset_vector to the root_node.vector fails.
-                    -   The node created from terminal_vector cannot be inserted into the current
-                        VectorNodeChain.
-            3.  Otherwise, append the current vector_node_chain into the branches.
-            4.  After the iteration, send the solution in the success result.
+            2.  Otherwise, send the solution in the success result.
         Args:
-             request: OffsetTreeRequest
+             request: BatchOffsetRequest
         Returns:
             ComputationResult[VectorNodeTree]
         Raises:
-            OffsetTreeException
+            BatchOffsetterException
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Get work authorization. ---#
+        # --- GET_WORK_AUTHORIZATION ---#
         decision = self.permitter.execute(
             candidate=OffsetTreePermissionRequest(
                 authorization_applicant=request,
@@ -110,15 +109,15 @@ class BatchOffsetter(Computer[BatchOffsetRequest]):
         if decision.request_is_denied:
             # Send an exception chain in the result.
             return ComputationResult.failure(
-                OffsetTreeException(
+                BatchOffsetterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=OffsetTreeException.MSG,
-                    err_code=OffsetTreeException.ERR_CODE,
+                    msg=BatchOffsetterException.MSG,
+                    err_code=BatchOffsetterException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = decision.transaction_request
         
         # Handle the case that the transaction_request is null.
@@ -130,20 +129,20 @@ class BatchOffsetter(Computer[BatchOffsetRequest]):
                     cls_name=self.__class__.__name__,
                     msg=TreeException.MSG,
                     err_code=TreeException.ERR_CODE,
-                    ex=OffsetTreeRequestNullException(
+                    ex=BatchOffsetRequestNullException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=OffsetTreeRequestNullException.MSG,
-                        err_code=OffsetTreeRequestNullException.ERR_CODE,
+                        msg=BatchOffsetRequestNullException.MSG,
+                        err_code=BatchOffsetRequestNullException.ERR_CODE,
                     )
                 )
             )
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         origin = transaction_request.origin
         basis = transaction_request.basis
         tree = VectorNodeTree(root=VectorNode(origin))
 
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         for delta in basis.items:
             # --- Compute the destination vector from the root. ---#
             computation = self._compute.addition.execute(
@@ -157,11 +156,11 @@ class BatchOffsetter(Computer[BatchOffsetRequest]):
             if computation.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(
-                    OffsetTreeException(
+                    BatchOffsetterException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=OffsetTreeException.MSG,
-                        err_code=OffsetTreeException.ERR_CODE,
+                        msg=BatchOffsetterException.MSG,
+                        err_code=BatchOffsetterException.ERR_CODE,
                         ex=computation.exception
                     ),
                 )
@@ -182,16 +181,16 @@ class BatchOffsetter(Computer[BatchOffsetRequest]):
             if insertion.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(
-                    OffsetTreeException(
+                    BatchOffsetterException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=OffsetTreeException.MSG,
-                        err_code=OffsetTreeException.ERR_CODE,
+                        msg=BatchOffsetterException.MSG,
+                        err_code=BatchOffsetterException.ERR_CODE,
                         ex=insertion.exception
                     ),
                 )
             # --- Add the chain to any exiting branches. ---#
             tree.branches.append(chain)
             
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         return ComputationResult.success(tree)

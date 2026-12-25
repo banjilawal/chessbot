@@ -107,7 +107,7 @@ class AccountValidationService(
                     ex=validation.exception,
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         concrete_item = cast(Account, validation.payload)
         return ValidationResult.success(concrete_item)
         
@@ -146,6 +146,6 @@ class AccountValidationService(
                     ex=validation.exception,
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         blueprint = cast(AccountBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

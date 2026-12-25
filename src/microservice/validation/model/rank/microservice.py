@@ -107,7 +107,7 @@ class RankValidationService(
                     ex=validation.exception,
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         concrete_item = cast(Rank, validation.payload)
         return ValidationResult.success(concrete_item)
         
@@ -146,6 +146,6 @@ class RankValidationService(
                     ex=validation.exception,
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         blueprint = cast(RankBlueprint, validation.payload)
         return ValidationResult.success(blueprint)

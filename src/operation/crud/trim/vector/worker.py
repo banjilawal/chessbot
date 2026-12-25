@@ -102,13 +102,13 @@ class VectorNodeChainTrimmer(ChainTrimmer[VectorNodeChainTrimRequest]):
                 )
             )
 
-        # --- Extract the requests for additional processing. ---#
+        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = cast(VectorNodeSearchRequest, decision.transaction_request)
-        # --- Extract the transaction participants. ---#
+        # --- EXTRACT_THE_TRANSACTION_PARTICIPANTS ---#
         context = transaction_request.context
         collection = transaction_request.collection
 
-        # --- Perform transaction and state management work. ---#
+        # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         search = self.searcher.execute(
             request=VectorNodeSearchRequest(
                 context=context,

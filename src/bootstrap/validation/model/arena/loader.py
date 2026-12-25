@@ -139,6 +139,6 @@ class ArenaValidationLoader(ModelValidationLoader[Arena]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = ArenaTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

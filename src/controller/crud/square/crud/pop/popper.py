@@ -70,7 +70,7 @@ class SquareStackPopper:
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         return DeletionResult.success(square_stack.items.pop(-1))
     
     @classmethod
@@ -148,5 +148,5 @@ class SquareStackPopper:
         if target is None:
             return DeletionResult.nothing_to_trim()
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         return DeletionResult.success(target)

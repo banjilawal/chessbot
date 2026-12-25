@@ -84,7 +84,7 @@ class PathBuilder(ModelBuilder[Path]):
         # --- Cast result payload for the product assembly. ---#
         blueprint = cast(PathBlueprint, bootstrap.authorization_applicant)
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         product = Path(
             label=blueprint.label,
             endpoints=blueprint.endpoints,

@@ -138,6 +138,6 @@ class SquareValidationLoader(ModelValidationLoader[Square]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = SquareTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

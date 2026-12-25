@@ -140,6 +140,6 @@ class VectorNodeLoader(NodeValidationLoader[VectorNode]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = VectorNodeTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

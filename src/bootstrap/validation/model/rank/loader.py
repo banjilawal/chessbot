@@ -139,6 +139,6 @@ class RankValidationLoader(ModelValidationLoader[Rank]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = RankTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)

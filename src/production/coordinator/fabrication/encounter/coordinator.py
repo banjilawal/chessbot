@@ -114,5 +114,5 @@ class EncounterBuildCoordinator(
                     ex=bootstrap.exception,
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         return BuildResult.success(cast(Encounter, result.payload))

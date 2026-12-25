@@ -84,7 +84,7 @@ class ScalarBuilder(ModelBuilder[Scalar]):
         # --- Cast result payload for the product assembly. ---#
         blueprint = cast(ScalarBlueprint, bootstrap.authorization_applicant)
         
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         product = Scalar(
             x=blueprint.x,
             y=blueprint.y,

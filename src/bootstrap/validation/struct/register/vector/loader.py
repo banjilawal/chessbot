@@ -119,5 +119,5 @@ class VectorRegisterLoader(RegisterValidationLoader[VectorRegister]):
             )
         # --- Cast model_validation payload to carrier then model blueprint. ---#
         model = cast(VectorRegister, model_validation.payload)
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         return ValidationResult.success(model)

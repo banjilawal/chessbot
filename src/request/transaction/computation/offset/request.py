@@ -1,7 +1,7 @@
-# src/request/transaction/computation/tree/offset/request.py
+# src/request/transaction/computation/offset/request.py
 
 """
-Module: request.transaction.computation.tree.offset.request
+Module: request.transaction.computation.offset.request
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from collection import VectorBasis
 from domain import Vector
-from request import TreeRequest
+from request import ComputationRequest
 
 
-class BatchOffsetRequest(TreeRequest[VectorBasis]):
+class BatchOffsetRequest(ComputationRequest[VectorBasis]):
     """
      Role:
          -  Messaging
@@ -28,7 +28,7 @@ class BatchOffsetRequest(TreeRequest[VectorBasis]):
      Provides:
 
      Super Class:
-        TreeRequest
+        ComputationRequest
      """
     _basis: VectorBasis
     
@@ -44,8 +44,13 @@ class BatchOffsetRequest(TreeRequest[VectorBasis]):
             origin: Vector
             basis: VectorBasis
         """
-        super().__init__(id=id, origin=origin)
+        super().__init__(id=id)
+        self._origin = origin
         self._basis = basis
+        
+    @property
+    def origin(self) -> Vector:
+        return self._origin
         
     @property
     def basis(self) -> VectorBasis:

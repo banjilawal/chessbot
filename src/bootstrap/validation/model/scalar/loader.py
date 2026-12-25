@@ -139,6 +139,6 @@ class ScalarValidationLoader(ModelValidationLoader[Scalar]):
                     )
                 )
             )
-        # --- Send the work product. ---#
+        # --- SEND_THE_WORK_PRODUCT ---#
         trace = ScalarTrace(reference=carrier, blueprint=blueprint)
         return ValidationResult.success(trace)
