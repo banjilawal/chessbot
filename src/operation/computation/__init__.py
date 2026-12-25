@@ -10,9 +10,10 @@ version: 0.0.2
 # =========== OPERATION.COMPUTATION PACKAGE ===========#
 
 # Packages
-from .generator import *
+from .topology import *
 from .offset import *
 from .sequence import *
+from .topology import *
 from .tree import *
 from .vector import *
 

@@ -5,11 +5,45 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db270e31-deab-481e-8586-71ce55eab4c2" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/king/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/knight/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/pawn/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/pawn/developed/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/pawn/opening/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/orange/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/bishop/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/queen/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/rook/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/knight/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/generator/offset/knight/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/pawn/developed/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/generator/offset/pawn/developed/worker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/developed/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/developed/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/opening/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/transit/dispatcher/authorization/computation/topology/pawn/opening/dispatcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/king/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/king/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/king/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/knight/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/knight/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/knight/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/pawn/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/pawn/developed/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/pawn/developed/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/pawn/developed/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/pawn/opening/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/pawn/opening/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/pawn/opening/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/pawn/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/pawn/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/offset/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/offset/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/orange/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/orange/category.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/orange/category.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/orange/generator.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/orange/generator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/bishop/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/bishop/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/bishop/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/queen/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/queen/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/queen/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/rook/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/rook/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/rook/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/traversal/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/traversal/worker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/operation/computation/generator/worker.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/operation/computation/topology/worker.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,61 +88,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000002413282258" />
-      <entry key="S5" value="1.0022544637065611" />
-      <entry key="S10" value="1.0474819261329078" />
-      <entry key="S30" value="1.3781062654855405" />
-      <entry key="S60" value="2.118992406689005" />
-      <entry key="M2" value="6.977431236284463" />
-      <entry key="M5" value="25.370234298904208" />
-      <entry key="M10" value="43.54065569816786" />
-      <entry key="M15" value="57.66855298826461" />
-      <entry key="M30" value="102.62031460977843" />
-      <entry key="H1" value="189.72667441417067" />
-      <entry key="H2" value="391.198988425634" />
-      <entry key="H4" value="854.6623039135227" />
-      <entry key="D1" value="2971.2185630432155" />
-      <entry key="W1" value="21236.932630080675" />
+      <entry key="MS100" value="9.760295119048527E-18" />
+      <entry key="MS500" value="5.739292009178815E-4" />
+      <entry key="S2" value="0.33466450732007413" />
+      <entry key="S5" value="1.2511411437584794" />
+      <entry key="S10" value="2.05991370987711" />
+      <entry key="S30" value="3.4246661288558533" />
+      <entry key="S60" value="5.406529545312641" />
+      <entry key="M2" value="13.485264633249155" />
+      <entry key="M5" value="35.38877880375498" />
+      <entry key="M10" value="59.73973910125252" />
+      <entry key="M15" value="78.33779845605648" />
+      <entry key="M30" value="127.84199784538782" />
+      <entry key="H1" value="218.02064111036884" />
+      <entry key="H2" value="418.670901613212" />
+      <entry key="H4" value="878.8455563265962" />
+      <entry key="D1" value="3012.4969815613385" />
+      <entry key="W1" value="21277.768577003037" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="6.497665915800181E-164" />
-      <entry key="S30" value="4.1615372731332735E-55" />
-      <entry key="S60" value="8.495900987906616E-28" />
-      <entry key="M2" value="5.369090823222081E-14" />
-      <entry key="M5" value="1.2474043016092036E-5" />
-      <entry key="M10" value="0.008229956971369717" />
-      <entry key="M15" value="0.07395802909201751" />
-      <entry key="M30" value="0.7031120422243459" />
-      <entry key="H1" value="2.593183186160209" />
-      <entry key="H2" value="8.74912144502108" />
-      <entry key="H4" value="26.656889134603134" />
-      <entry key="D1" value="120.81915309620851" />
-      <entry key="W1" value="783.9846909820058" />
+      <entry key="MS100" value="1.0000002502719603" />
+      <entry key="MS500" value="1.0478280240569584" />
+      <entry key="S2" value="1.4676496458102535" />
+      <entry key="S5" value="1.7378502757191656" />
+      <entry key="S10" value="1.8589821160648023" />
+      <entry key="S30" value="1.9505932088459315" />
+      <entry key="S60" value="1.9749836967077612" />
+      <entry key="M2" value="1.9874126273791326" />
+      <entry key="M5" value="1.9949471686277809" />
+      <entry key="M10" value="2.000084781829519" />
+      <entry key="M15" value="2.032750453609573" />
+      <entry key="M30" value="2.478945452251936" />
+      <entry key="H1" value="4.141710369647105" />
+      <entry key="H2" value="9.951690804652625" />
+      <entry key="H4" value="27.413293159686628" />
+      <entry key="D1" value="121.86101125372831" />
+      <entry key="W1" value="785.0934860191438" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4493688157383885E-8" />
-      <entry key="MS500" value="0.02705426767248932" />
-      <entry key="S2" value="0.40556364283291707" />
-      <entry key="S5" value="0.6983196289265415" />
-      <entry key="S10" value="0.871386346765763" />
-      <entry key="S30" value="1.288034439364" />
-      <entry key="S60" value="2.052844277686205" />
-      <entry key="M2" value="6.923477830973278" />
-      <entry key="M5" value="25.33450913752856" />
-      <entry key="M10" value="43.52282475457309" />
-      <entry key="M15" value="57.71828188552938" />
-      <entry key="M30" value="103.29709299572438" />
-      <entry key="H1" value="192.29006924177747" />
-      <entry key="H2" value="399.91429953042456" />
-      <entry key="H4" value="881.2837844888006" />
-      <entry key="D1" value="3092.0199149299506" />
-      <entry key="W1" value="22020.900138904304" />
+      <entry key="MS100" value="0.020193012978733115" />
+      <entry key="MS500" value="0.46025523423821185" />
+      <entry key="S2" value="1.297754159745388" />
+      <entry key="S5" value="2.604517783521145" />
+      <entry key="S10" value="3.6691370149915827" />
+      <entry key="S30" value="5.274690014368855" />
+      <entry key="S60" value="7.328054051001598" />
+      <entry key="M2" value="15.442760170450484" />
+      <entry key="M5" value="37.365300317961065" />
+      <entry key="M10" value="61.723089801073826" />
+      <entry key="M15" value="80.35332649153331" />
+      <entry key="M30" value="130.29982831108333" />
+      <entry key="H1" value="222.13612305379834" />
+      <entry key="H2" value="428.59103937064253" />
+      <entry key="H4" value="906.2246776228689" />
+      <entry key="D1" value="3134.3402631351864" />
+      <entry key="W1" value="22062.844890436023" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -144,7 +178,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "/home/griot/PycharmProjects/chessbot/src/operation/computation/generator/offset",
+    "last_opened_file_path": "/home/griot/PycharmProjects/chessbot/src/operation/computation/generator/offset/pawn",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -159,11 +193,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/operation/computation/generator/offset/pawn" />
       <recent name="$PROJECT_DIR$/src/operation/computation/generator/offset" />
       <recent name="$PROJECT_DIR$/src/operation/computation" />
       <recent name="$PROJECT_DIR$/src/operation/computation/generator" />
       <recent name="$PROJECT_DIR$/src/operation/computation/generator/traversal" />
-      <recent name="$PROJECT_DIR$/src/collection/organic/basis/request" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/operation/computation/generator/offset" />
@@ -994,7 +1028,7 @@
       <workItem from="1797015157772" duration="117341000" />
       <workItem from="1797276375672" duration="37055000" />
       <workItem from="1797683449605" duration="16028000" />
-      <workItem from="1798104695964" duration="45846000" />
+      <workItem from="1798104695964" duration="46577000" />
     </task>
     <task id="LOCAL-00001" summary="1) Wrote PlayerService.add_team.2) Created InsertionFailed, CalculationFailed and DeletionFailed exceptions in chess.system.data.exception.3) Updated responsibility section of BuildFailed and ValidationFailed excpetions.4) Created chess.team.service.data.exception.deletion package.5) TeamDeletionFailedException.6) Created chess.team.service.data.unique.exception.TeamInsertionException.7) Renamed exceptions and their modules.">
       <option name="closed" value="true" />
@@ -3301,12 +3335,12 @@
           <option name="timeStamp" value="779" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/operation/computation/generator/worker.py</url>
+          <url>file://$PROJECT_DIR$/src/operation/computation/topology/worker.py</url>
           <line>11</line>
           <option name="timeStamp" value="782" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/operation/computation/generator/traversal/rook/generator.py</url>
+          <url>file://$PROJECT_DIR$/src/operation/computation/topology/traversal/rook/generator.py</url>
           <line>11</line>
           <option name="timeStamp" value="783" />
         </line-breakpoint>
@@ -3586,7 +3620,7 @@
           <option name="timeStamp" value="867" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/operation/computation/generator/offset/worker.py</url>
+          <url>file://$PROJECT_DIR$/src/operation/computation/topology/offset/worker.py</url>
           <line>11</line>
           <option name="timeStamp" value="868" />
         </line-breakpoint>
