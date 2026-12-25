@@ -9,13 +9,12 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import List, Optional, cast
+from typing import Optional, cast
 
 from artifcat import ComputationResult
 from collection import VectorNodeChain, VectorNodeTree
 from controller import VectorController
 from domain import Vector, VectorNode
-from err import VectorNullException
 from microservice import VectorNodeInsertionMicroservice
 from operation import Computer
 from request import (

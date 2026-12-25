@@ -10,6 +10,7 @@ version: 0.0.2
 # =========== REQUEST.TRANSACTION.MOTION.MANEUVER PACKAGE ===========#
 
 # Packages
+from .pawn import *
 
 # Modules
 from .request import ManeuverRequest
