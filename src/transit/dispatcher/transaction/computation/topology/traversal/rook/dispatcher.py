@@ -19,9 +19,10 @@ from transit import TraversalTopologyDispatcher
 from util import LoggingLevelRouter
 
 
-
 class RookTopologyDispatcher(
-    TraversalTopologyDispatcher[RookTopologyRequest]
+    TraversalTopologyDispatcher[
+        RookTopologyRequest
+    ]
 ):
     """
     Role

@@ -1,18 +1,15 @@
-# src/microservice/computation/vector/__init__.py
+# src/microservice/computation/sequence/__init__.py
 
 """
-Module: microservice.computation.vector.__init__
+Module: microservice.computation.sequence.__init__
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-# =========== MICROSERVICE.COMPUTATION.VECTOR PACKAGE ===========#
+# =========== MICROSERVICE.COMPUTATION.SEQUENCE PACKAGE ===========#
 
 # Packages
-from .addition import *
-from .distance import *
-from .product import *
 
 # Modules
-from .microservice import VectorMicroservice
+from .microservice import SequenceMicroservice

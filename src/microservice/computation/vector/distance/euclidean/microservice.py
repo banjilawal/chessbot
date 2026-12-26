@@ -19,7 +19,11 @@ from transit import DistanceDispatcher
 from util import LoggingLevelRouter
 
 
-class EuclideanDistanceMicroservice(ComputationMicroservice[EuclideanDistanceRequest]):
+class EuclideanDistanceMicroservice(
+    ComputationMicroservice[
+        EuclideanDistanceRequest
+    ]
+):
     """
     Role:
         -   API
@@ -39,7 +43,10 @@ class EuclideanDistanceMicroservice(ComputationMicroservice[EuclideanDistanceReq
         ComputationMicroservice
     """
     
-    def __init__(self, dispatcher: Optional[DistanceDispatcher] | None = None):
+    def __init__(
+        self,
+        dispatcher: Optional[DistanceDispatcher] | None = None,
+    ):
         """
         Args:
             dispatcher: Optional[EuclideanDistanceDispatcher]
@@ -84,7 +91,7 @@ class EuclideanDistanceMicroservice(ComputationMicroservice[EuclideanDistanceReq
                 )
             )
         # --- Forward the work product to the client. ---#
-        scalar = cast(Scalar, result.payload)
-        return ComputationResult.success(scalar)
+        solution = cast(Scalar, result.payload)
+        return ComputationResult.success(solution)
     
     

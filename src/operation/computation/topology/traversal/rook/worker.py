@@ -16,13 +16,15 @@ from collection import DiagonalSequenceRequestBasis, VectorNodeChain, VectorNode
 from domain import VectorNode
 from operation import TraversalTopology
 from production import RookSequenceRequestBaser
-from request import RookTopologyPermissionRequest, RookTopologyRequest,
+from request import RookTopologyPermissionRequest, RookTopologyRequest
 from transit import RookTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
 class RookTopology(
-    TraversalTopology[RookTopologyRequest]
+    TraversalTopology[
+        RookTopologyRequest
+    ]
 ):
     """
      Role:

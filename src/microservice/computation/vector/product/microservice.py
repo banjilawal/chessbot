@@ -13,13 +13,17 @@ from typing import Optional, cast
 
 from artifcat import ComputationResult
 from domain import Vector
-from microservice import ComputationMicroservice
+from microservice import VectorMicroservice
 from request import ScalarProductRequest
-from transit import ScalarProductDispatcher
+
 from util import LoggingLevelRouter
 
 
-class ScalarProductMicroservice(VectorMicroservice[ScalarProductRequest]):
+class ScalarProductMicroservice(
+    VectorMicroservice[
+        ScalarProductRequest
+    ]
+):
     """
     Role:
         -   API
@@ -30,16 +34,19 @@ class ScalarProductMicroservice(VectorMicroservice[ScalarProductRequest]):
         2.  Maintain the computation-validation security lifecycle.
 
     Attributes:
-        dispatcher: Optional[ScalarProductDispatcher]
+        dispatcher: ScalarProductDispatcher
 
     Provides:
-        -   def execute(self, request: ScalarProductRequest) -> ComputationResult
+        -   def execute(request: ScalarProductRequest) -> ComputationResult
 
     Super Class:
         Microservice
     """
     
-    def __init__(self, dispatcher: Optional[ScalarProductDispatcher] | None = None):
+    def __init__(
+        self,
+        dispatcher: Optional[ScalarProductDispatcher] | None = None,
+    ):
         """
         Args:
             dispatcher: Optional[ScalarProductDispatcher]
@@ -85,8 +92,8 @@ class ScalarProductMicroservice(VectorMicroservice[ScalarProductRequest]):
                 )
             )
         # --- Forward the work product to the client. ---#
-        vector = cast(Vector, result.payload)
-        return ComputationResult.success(vector)
+        solution = cast(Vector, result.payload)
+        return ComputationResult.success(solution)
  
     
     

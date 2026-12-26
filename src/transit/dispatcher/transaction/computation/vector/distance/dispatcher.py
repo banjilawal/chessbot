@@ -20,7 +20,7 @@ from util import LoggingLevelRouter
 
 T =TypeVar("T", bound="DistanceRequest")
 
-class DistanceDispatcher(VectorDispatcher[T], ABC, Generic[T]):
+class DistanceDispatcher(VectorDispatcher[T],  Generic[T]):
     """
     Role
         -   Performance Management

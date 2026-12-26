@@ -6,16 +6,21 @@ Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
+
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from collection import VectorNodeChain
+from collection import SequenceNodeChain
 from microservice import ComputationMicroservice
 from request import SequenceRequest
+from transit import SequenceDispatcher
 from util import LoggingLevelRouter
 
-class VectorNodeSequenceMicroservice(
-    ComputationMicroservice[SequenceRequest]
+
+class SequenceMicroservice(
+    ComputationMicroservice[
+        SequenceRequest
+    ]
 ):
     """
     Role:
@@ -27,7 +32,7 @@ class VectorNodeSequenceMicroservice(
         2.  Maintain the computation-validation security lifecycle.
 
     Attributes:
-        dispatcher: VectorNodeSequenceDispatcher
+        dispatcher: SequenceDispatcher
 
     Provides:
         -   def execute(request: SequenceRequest) -> ComputationResult
@@ -36,16 +41,19 @@ class VectorNodeSequenceMicroservice(
         ComputationMicroservice
     """
     
-    def __init__(self, dispatcher: Optional[VectorNodeSequenceDispatcher] | None = None):
+    def __init__(
+        self,
+        dispatcher: Optional[SequenceDispatcher] | None = None,
+    ):
         """
         Args:
-            dispatcher: Optional[VectorNodeSequenceDispatcher]
+            dispatcher: Optional[SequenceDispatcher]
         """
-        super().__init__(dispatcher=dispatcher)
+        super().__init__(dispatcher=dispatcher or SequenceDispatcher())
     
     @property
-    def dispatcher(self) -> VectorNodeSequenceDispatcher:
-        return cast(VectorNodeSequenceDispatcher, super().dispatcher)
+    def dispatcher(self) -> SequenceDispatcher:
+        return cast(SequenceDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
     def execute(self, request: SequenceRequest) -> ComputationResult:
@@ -59,9 +67,9 @@ class VectorNodeSequenceMicroservice(
         Args:
             request: SequenceRequest
         Result:
-            ComputationResult[VectorNodeChain]
+            ComputationResult[Chain]
         Raises:
-            VectorNodeSequenceMicroserviceException
+            SequenceMicroserviceException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -72,14 +80,14 @@ class VectorNodeSequenceMicroservice(
         if result.is_failure:
             # Send an exception chain in the result.
             ComputationResult.failure(
-                VectorNodeSequenceMicroserviceException(
+                SequenceMicroserviceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeSequenceMicroserviceException.MSG,
-                    err_code=VectorNodeSequenceMicroserviceException.ERR_CODE,
+                    msg=SequenceMicroserviceException.MSG,
+                    err_code=SequenceMicroserviceException.ERR_CODE,
                     ex=result.exception,
                 )
             )
         # --- Forward the work product to the client. ---#
-        chain = cast(VectorNodeChain, result.payload)
-        return ComputationResult.success(chain)
+        solution = cast(SequenceNodeChain, result.payload)
+        return ComputationResult.success(solution)

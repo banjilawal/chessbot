@@ -17,7 +17,7 @@ from request import ComputationPermissionRequest, SequenceRequest
 T = TypeVar("T", bound="SequenceRequest")
 
 class SequencePermissionRequest(
-    ComputationPermissionRequest[T], ABC, Generic[T]
+    ComputationPermissionRequest[T], Generic[T]
 ):
     """
      Role:

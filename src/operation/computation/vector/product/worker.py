@@ -21,7 +21,11 @@ from transit import ScalarProductPermissionDispatcher, VectorCarrier
 from util import IdFactory, LoggingLevelRouter
 
 
-class ScalarProduct(VectorComputer[ScalarProductRequest]):
+class ScalarProduct(
+    VectorComputer[
+        ScalarProductRequest
+    ]
+):
     """
     Role:
         -   Computation

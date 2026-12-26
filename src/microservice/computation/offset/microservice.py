@@ -1,25 +1,26 @@
-# src/microservice/computation/vector/addition.microservice.py
+# src/microservice/computation/offset/microservice.py
 
 """
-Module: microservice.computation.vector.addition.microservice
+Module: microservice.computation.offset.microservice
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
 """
 
-from __future__ import annotations
-
 from typing import Optional, cast
 
 from artifcat import ComputationResult
-from domain import Scalar
+from collection import VectorNodeTree
 from microservice import ComputationMicroservice
-from request import EuclideanDistanceRequest
-from transit import DistanceDispatcher
+from request import BatchOffsetRequest
 from util import LoggingLevelRouter
 
 
-class EuclideanDistanceMicroservice(ComputationMicroservice[EuclideanDistanceRequest]):
+class BatchOffsetMicroservice(
+    ComputationMicroservice[
+        BatchOffsetRequest
+    ]
+):
     """
     Role:
         -   API
@@ -30,41 +31,44 @@ class EuclideanDistanceMicroservice(ComputationMicroservice[EuclideanDistanceReq
         2.  Maintain the computation-validation security lifecycle.
 
     Attributes:
-        dispatcher: Optional[EuclideanDistanceDispatcher]
+        dispatcher: BatchOffsetDispatcher
 
     Provides:
-        -   def execute(request: EuclideanDistanceRequest) -> ComputationResult[Scalar]
+        -   def execute(request: BatchOffsetRequest) -> ComputationResult
 
     Super Class:
         ComputationMicroservice
     """
     
-    def __init__(self, dispatcher: Optional[DistanceDispatcher] | None = None):
+    def __init__(
+        self,
+        dispatcher: Optional[BatchOffsetDispatcher] | None = None,
+    ):
         """
         Args:
-            dispatcher: Optional[EuclideanDistanceDispatcher]
+            dispatcher: Optional[BatchOffsetDispatcher]
         """
-        super().__init__(dispatcher=dispatcher or DistanceDispatcher())
+        super().__init__(dispatcher=dispatcher or BatchOffsetDispatcher())
     
     @property
-    def dispatcher(self) -> DistanceDispatcher:
-        return cast(DistanceDispatcher, super().dispatcher)
+    def dispatcher(self) -> BatchOffsetDispatcher:
+        return cast(BatchOffsetDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: EuclideanDistanceRequest) -> ComputationResult[Scalar]:
+    def execute(self, request: BatchOffsetRequest) -> ComputationResult:
         """
-        Handles EuclideanDistanceRequests.
+        Handles BatchOffsetRequests.
 
         Action:
             1.  Send an exception chain in the ComputationResult if the request is
                 not fulfilled.
             2.  Otherwise, send the Computation success result.
         Args:
-            request: EuclideanDistanceRequest
+            request: BatchOffsetRequest
         Result:
-            ComputationResult[Scalar]
+            ComputationResult[Chain]
         Raises:
-            EuclideanDistanceMicroserviceException
+            BatchOffsetMicroserviceException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -75,16 +79,14 @@ class EuclideanDistanceMicroservice(ComputationMicroservice[EuclideanDistanceReq
         if result.is_failure:
             # Send an exception chain in the result.
             ComputationResult.failure(
-                EuclideanDistanceMicroserviceException(
+                BatchOffsetMicroserviceException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=EuclideanDistanceMicroserviceException.MSG,
-                    err_code=EuclideanDistanceMicroserviceException.ERR_CODE,
+                    msg=BatchOffsetMicroserviceException.MSG,
+                    err_code=BatchOffsetMicroserviceException.ERR_CODE,
                     ex=result.exception,
                 )
             )
         # --- Forward the work product to the client. ---#
-        scalar = cast(Scalar, result.payload)
-        return ComputationResult.success(scalar)
-    
-    
+        solution = cast(VectorNodeTree, result.payload)
+        return ComputationResult.success(solution)

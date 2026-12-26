@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
-from operation import TopologyComputer
+from operation import Topology
 from request import PawnTopologyRequest
 from transit import TopologyDispatcher
 from util import LoggingLevelRouter
@@ -29,7 +29,7 @@ class PawnTopologyDispatcher(TopologyDispatcher[T], ABC, Generic[T]):
         1.  Distribute transaction jobs among workers
 
     Attributes:
-        worker: TopologyComputer[T]
+        worker: Topology[T]
 
     Provides:
         -   def execute(self, request: T) -> ComputationResult
@@ -38,10 +38,10 @@ class PawnTopologyDispatcher(TopologyDispatcher[T], ABC, Generic[T]):
         TopologyDispatcher
     """
     
-    def __init__(self, worker: TopologyComputer[T]):
+    def __init__(self, worker: Topology[T]):
         """
         Args:
-            worker: TopologyComputer[T]
+            worker: Topology[T]
         """
         super().__init__(worker=worker)
     

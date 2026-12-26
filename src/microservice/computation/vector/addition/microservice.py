@@ -19,7 +19,11 @@ from transit import VectorAdditionDispatcher
 from util import LoggingLevelRouter
 
 
-class VectorAdditionMicroservice(VectorMicroservice[VectorAdditionRequest]):
+class VectorAdditionMicroservice(
+    VectorMicroservice[
+        VectorAdditionRequest
+    ]
+):
     """
     Role:
         -   API
@@ -84,8 +88,8 @@ class VectorAdditionMicroservice(VectorMicroservice[VectorAdditionRequest]):
                 )
             )
         # --- Forward the work product to the client. ---#
-        vector = cast(Vector, result.payload)
-        return ComputationResult.success(vector)
+        solution = cast(Vector, result.payload)
+        return ComputationResult.success(solution)
     
     
     

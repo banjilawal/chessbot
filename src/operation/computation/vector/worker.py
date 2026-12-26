@@ -34,7 +34,6 @@ class VectorComputer(Computer[T], ABC, Generic[T]):
     Attributes:
         vector_builder: VectorBuilder
         permitter: VectorPermissionDispatcher
-        compute: VectorController
         
     Provides:
         -   def execute(request: T) -> ComputationResult
@@ -42,32 +41,24 @@ class VectorComputer(Computer[T], ABC, Generic[T]):
     Super Class:
         Computer
     """
-    _compute: VectorController
     _vector_builder: VectorBuilder
     
     def __init__(
             self,
             permitter: VectorPermissionDispatcher,
-            compute: Optional[VectorController] | None = None,
             vector_builder: Optional[VectorBuilder] | None = None,
     ):
         """
         Args:
             permitter: VectorPermissionDispatcher
             vector_builder: Optional[VectorBuilder]
-            compute: Optional[VectorController]
         """
         super().__init__(permitter=permitter)
-        self._compute = compute or VectorController()
         self._vector_builder = vector_builder or VectorBuilder()
     
     @property
     def vector_builder(self) -> VectorBuilder:
         return self._vector_builder
-    
-    @property
-    def compute(self) -> VectorController:
-        return self._compute
     
     @abstractmethod
     @LoggingLevelRouter.monitor
