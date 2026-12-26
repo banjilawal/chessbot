@@ -30,7 +30,7 @@ class TransactionDispatcher(Dispatcher[T], ABC, Generic[T]):
         worker: Worker
 
     Provides:
-        -   def execute(self, request: Q) -> R
+        -   def execute(request: Q) -> R
 
     Super Class:
         Dispatcher

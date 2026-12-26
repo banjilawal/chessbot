@@ -18,14 +18,14 @@ from request import BishopTopologyRequest
 from transit import TraversalTopologyDispatcher
 from util import LoggingLevelRouter
 
-
-
 class BishopTopologyDispatcher(
-    TraversalTopologyDispatcher[BishopTopologyRequest]
+    TraversalTopologyDispatcher[
+        BishopTopologyRequest
+    ]
 ):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -34,13 +34,16 @@ class BishopTopologyDispatcher(
         worker: BishopTopology
         
     Provides:
-        -   def execute(self, request: BishopTopologyRequest) -> ComputationResult
+        -   def execute(request: BishopTopologyRequest) -> ComputationResult
 
     Super Class:
         TraversalTopologyDispatcher
     """
     
-    def __init__(self, worker: Optional[BishopTopology] | None = None):
+    def __init__(
+        self,
+        worker: Optional[BishopTopology] | None = None,
+    ):
         """
         Args:
             worker: Optional[BishopTopology]
@@ -69,7 +72,7 @@ class BishopTopologyDispatcher(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
         # Handle the case where the request is not fulfilled.
@@ -84,6 +87,6 @@ class BishopTopologyDispatcher(
                     ex=result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
-        value = cast(VectorNodeTree, result.payload)
-        return ComputationResult.success(value)
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
+        solution = cast(VectorNodeTree, result.payload)
+        return ComputationResult.success(solution)

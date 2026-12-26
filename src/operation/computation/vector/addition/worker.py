@@ -33,7 +33,7 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
         permitter: VectorAdditionPermissionDispatcher
             
     Provides:
-        -   def execute(self, request: VectorAdditionRequest) -> ComputationResult[Vector]
+        -   def execute(request: VectorAdditionRequest) -> ComputationResult[Vector]
 
     Super Class:
         VectorComputer
@@ -133,7 +133,7 @@ class VectorAddition(VectorComputer[VectorAdditionRequest]):
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         value = cast(Vector, build.payload)
         return ComputationResult.success(value)
 

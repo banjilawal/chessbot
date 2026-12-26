@@ -175,5 +175,5 @@ class QueenTopology(
             branch = cast(VectorNodeChain, sequence.payload)
             tree.branches.append(branch)
         
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return ComputationResult(tree)

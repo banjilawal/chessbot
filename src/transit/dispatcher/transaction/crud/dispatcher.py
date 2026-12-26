@@ -20,7 +20,7 @@ T = TypeVar("T", bound="CrudResult")
 class CrudDispatcher(TransactionDispatcher[T], ABC, Generic[T]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -29,7 +29,7 @@ class CrudDispatcher(TransactionDispatcher[T], ABC, Generic[T]):
         worker: CrudWorker[Q, R]
 
     Provides:
-        -   def execute(self, request: T) -> R
+        -   def execute(request: T) -> R
 
     Super Class:
         TransactionDispatcher

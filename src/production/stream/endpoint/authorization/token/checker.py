@@ -32,7 +32,7 @@ class ReadyTokenChecker:
         validation_service: TokenValidationService
         
     Provides:
-        -   def execute(self, request: ReadyRequest) -> ReadyDecision
+        -   def execute(request: ReadyRequest) -> ReadyDecision
 
     Super Class:
     """

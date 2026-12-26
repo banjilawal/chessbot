@@ -16,8 +16,6 @@ from collection import TokenStackService
 from transit.carrier import TokenCarrier
 from util import LoggingLevelRouter
 
-
-
 class TokenCollision(Collision[TokenCarrier]):
     """
      Role:

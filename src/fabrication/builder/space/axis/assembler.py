@@ -32,7 +32,7 @@ class AxialBuilder(SpaceBuilder, Generic[T]):
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: AxialBlueprint,) -> BuildResult[Axial]
+        -   def execute(blueprint: AxialBlueprint,) -> BuildResult[Axial]
 
     Super Class:
         Builder

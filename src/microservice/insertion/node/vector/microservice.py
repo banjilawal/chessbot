@@ -74,7 +74,7 @@ class VectorNodeInsertionMicroservice(InsertionMicroservice[AppendVectorNodeRequ
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Dispatch the request to a worker. ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.dispatcher.execute(request)
         
         # Handle the case where the worker does not fulfil the request.

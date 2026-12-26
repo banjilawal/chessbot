@@ -13,8 +13,6 @@ from typing import Optional
 
 from sync import TurnReferee
 
-
-
 class TurnManagementService:
     _referee: TurnReferee
     

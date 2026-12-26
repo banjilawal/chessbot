@@ -13,16 +13,19 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
+from operation import VectorComputer
 from request import VectorRequest
 from transit import ComputationDispatcher
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="VectorRequest")
 
-class VectorDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
+class VectorDispatcher(
+    ComputationDispatcher[T], ABC, Generic[T]
+):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -31,7 +34,7 @@ class VectorDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         worker: VectorComputer[T]
 
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         ComputationDispatcher

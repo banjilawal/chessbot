@@ -14,8 +14,6 @@ from typing import Optional
 
 from domain import Account, Actor, Archetype, Archetyped, Game, Model
 
-
-
 class Player(Model, Archetyped, Actor):
     """
      Role:

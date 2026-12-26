@@ -35,7 +35,7 @@ class BoardAttack(ModelAttack[Board]):
             attack_toolkit: Optional[BoardAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: BoardBlueprint) -> AttackResult[Board]
+        -   def execute(blueprint: BoardBlueprint) -> AttackResult[Board]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class BoardAttack(ModelAttack[Board]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Board, assembly.authorization_applicant))

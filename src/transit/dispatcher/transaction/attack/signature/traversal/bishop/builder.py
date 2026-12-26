@@ -75,5 +75,5 @@ class BishopPattern(TraversalSignature[Bishop]):
                 )
             )
         pattern = cast(Tuple[VectorBasis], computation.authorization_applicant)
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return ComputationResult.success(pattern)

@@ -32,7 +32,7 @@ class PlayerBuildDispatcher(ModelBuildDispatcher[Player]):
         builder: PlayerBuilder
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[builderCarrier]
+        -   def execute(candidate: Any) -> BuildResult[builderCarrier]
 
     Super Class:
         ModelBuildDispatcher
@@ -81,6 +81,6 @@ class PlayerBuildDispatcher(ModelBuildDispatcher[Player]):
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(PlayerCarrier, build.authorization_applicant)
         return BuildResult.success(carrier)

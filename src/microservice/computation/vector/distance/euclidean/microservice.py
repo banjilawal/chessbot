@@ -15,7 +15,7 @@ from artifcat import ComputationResult
 from domain import Scalar
 from microservice import ComputationMicroservice
 from request import EuclideanDistanceRequest
-from transit import DistanceDispatcher
+from transit import DistanceDispatcher, EuclideanDistanceDispatcher
 from util import LoggingLevelRouter
 
 
@@ -45,20 +45,20 @@ class EuclideanDistanceMicroservice(
     
     def __init__(
         self,
-        dispatcher: Optional[DistanceDispatcher] | None = None,
+        dispatcher: Optional[EuclideanDistanceDispatcher] | None = None,
     ):
         """
         Args:
             dispatcher: Optional[EuclideanDistanceDispatcher]
         """
-        super().__init__(dispatcher=dispatcher or DistanceDispatcher())
+        super().__init__(dispatcher=dispatcher or EuclideanDistanceDispatcher())
     
     @property
     def dispatcher(self) -> DistanceDispatcher:
         return cast(DistanceDispatcher, super().dispatcher)
     
     @LoggingLevelRouter.monitor
-    def execute(self, request: EuclideanDistanceRequest) -> ComputationResult[Scalar]:
+    def execute(self, request: EuclideanDistanceRequest) -> ComputationResult:
         """
         Handles EuclideanDistanceRequests.
 
@@ -75,7 +75,7 @@ class EuclideanDistanceMicroservice(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Dispatch the request to a worker. ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.dispatcher.execute(request)
         
         # Handle the case where the worker does not fulfil the request.

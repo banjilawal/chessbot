@@ -30,7 +30,7 @@ class TokenContextBuilder(StackContextBuilder[TokenSearchContext]):
         builder: TokenContextChecker
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[TokenContext]
+        -   def execute(candidate: Any) -> BuildResult[TokenContext]
 
     Super Class:
         ContextBuilder

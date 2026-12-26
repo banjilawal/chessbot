@@ -34,7 +34,7 @@ class BuildDispatcher(Dispatcher[BuildResult], ABC, Generic[Q, W]):
         builder: W
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[T]
+        -   def execute(candidate: Any) -> BuildResult[T]
 
     Super Class:
         Dispatcher

@@ -18,12 +18,10 @@ from request import DiagonalProjectionRequest
 from transit import ProjectionDispatcher
 from util import LoggingLevelRouter
 
-
-
 class DiagonalProjectionDispatcher(ProjectionDispatcher[DiagonalProjectionRequest]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -31,7 +29,7 @@ class DiagonalProjectionDispatcher(ProjectionDispatcher[DiagonalProjectionReques
     Attributes:
         worker: DiagonalProjector
     Provides:
-        -   def execute(self, request: DiagonalProjectionRequest) -> ComputationResult
+        -   def execute(request: DiagonalProjectionRequest) -> ComputationResult
 
     Super Class:
         ProjectionDispatcher
@@ -67,7 +65,7 @@ class DiagonalProjectionDispatcher(ProjectionDispatcher[DiagonalProjectionReques
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
         # Handle the case where the request is not fulfilled.
@@ -82,6 +80,6 @@ class DiagonalProjectionDispatcher(ProjectionDispatcher[DiagonalProjectionReques
                     ex=result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
-        value = cast(VectorNode, result.payload)
-        return ComputationResult.success(value)
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
+        solution = cast(VectorNode, result.payload)
+        return ComputationResult.success(solution)

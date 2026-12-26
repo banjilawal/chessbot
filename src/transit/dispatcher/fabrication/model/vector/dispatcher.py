@@ -33,7 +33,7 @@ class VectorBuildDispatcher(ModelBuildDispatcher[Vector]):
         builder: VectorBuilder
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[builderCarrier]
+        -   def execute(candidate: Any) -> BuildResult[builderCarrier]
 
     Super Class:
         ModelBuildDispatcher
@@ -82,6 +82,6 @@ class VectorBuildDispatcher(ModelBuildDispatcher[Vector]):
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(VectorCarrier, build.payload)
         return BuildResult.success(carrier)

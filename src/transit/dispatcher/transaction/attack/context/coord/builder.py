@@ -196,6 +196,6 @@ class CoordContextAttack(Attack[CoordContext]):
                         ex=validation_result.exception
                     )
                 )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(CoordContext())
         

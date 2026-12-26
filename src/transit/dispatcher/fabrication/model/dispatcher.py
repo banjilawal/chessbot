@@ -35,7 +35,7 @@ class ModelBuildDispatcher(BuildDispatcher[Q, W], ABC, Generic[Q, W]):
         builder: W
         
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[ModelCarrier]
+        -   def execute(candidate: Any) -> BuildResult[ModelCarrier]
 
     Super Class:
         BuildDispatcher

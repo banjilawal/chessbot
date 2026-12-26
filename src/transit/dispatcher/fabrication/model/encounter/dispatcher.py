@@ -32,7 +32,7 @@ class EncounterBuildDispatcher(ModelBuildDispatcher[Encounter]):
         builder: EncounterBuilder
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[builderCarrier]
+        -   def execute(candidate: Any) -> BuildResult[builderCarrier]
 
     Super Class:
         ModelBuildDispatcher
@@ -81,6 +81,6 @@ class EncounterBuildDispatcher(ModelBuildDispatcher[Encounter]):
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(EncounterCarrier, build.payload)
         return BuildResult.success(carrier)

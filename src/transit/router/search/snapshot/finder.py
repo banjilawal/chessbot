@@ -15,8 +15,6 @@ from system import Finder, LoggingLevelRouter, SearchException, SearchResult
 from logic.snapshot import GameTimeline, NullGameTimelineException, Snapshot, SnapshotContext, SnapshotContextValidator
 
 
-
-
 class SnapshotFinder(Finder[Snapshot]):
     """
     Role:SearchRouter

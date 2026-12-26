@@ -31,7 +31,7 @@ class DiagonalBuilder(SpaceBuilder, Generic[T]):
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: DiagonalBlueprint,) -> BuildResult[Diagonal]
+        -   def execute(blueprint: DiagonalBlueprint,) -> BuildResult[Diagonal]
 
     Super Class:
         Builder

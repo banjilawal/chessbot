@@ -23,7 +23,7 @@ from util import LoggingLevelRouter
 class AccountSearchDispatcher(SearchDispatcher[AccountSearchRequest]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute AccountSearchRequests among workers then send the result to
@@ -68,7 +68,7 @@ class AccountSearchDispatcher(SearchDispatcher[AccountSearchRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         # Handle the case where the request is not fulfilled.
         if result.is_failure:
@@ -85,6 +85,6 @@ class AccountSearchDispatcher(SearchDispatcher[AccountSearchRequest]):
         # Handle the case where nothing was found.
         if result.is_empty:
             return SearchResult.empty()
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         matches = cast(List[Account], result.payload)
         return SearchResult.success(matches)

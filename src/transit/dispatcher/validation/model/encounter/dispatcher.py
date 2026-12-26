@@ -23,7 +23,7 @@ from util import LoggingLevelRouter
 class EncounterValidationDispatcher(ValidationDispatcher[Encounter]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute Encounter validation jobs among workers, then forward their results.
@@ -87,6 +87,6 @@ class EncounterValidationDispatcher(ValidationDispatcher[Encounter]):
                     ex=validation.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(EncounterCarrier, validation.payload)
         return ValidationResult.success(carrier)

@@ -35,7 +35,7 @@ class NodeAttack(ModelAttack[Node]):
             attack_toolkit: Optional[NodeAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: NodeBlueprint) -> AttackResult[Node]
+        -   def execute(blueprint: NodeBlueprint) -> AttackResult[Node]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class NodeAttack(ModelAttack[Node]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Node, assembly.authorization_applicant))

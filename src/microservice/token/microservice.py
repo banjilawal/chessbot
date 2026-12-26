@@ -126,7 +126,7 @@ class TokenService(Microservice[Token]):
                     ex=popping_coord_result.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return popping_coord_result
     
     @LoggingLevelRouter.monitor
@@ -174,7 +174,7 @@ class TokenService(Microservice[Token]):
                     ex=insertion_result.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return insertion_result
     
     @LoggingLevelRouter.monitor
@@ -227,7 +227,7 @@ class TokenService(Microservice[Token]):
                     )
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return promotion_result
     
     @LoggingLevelRouter.monitor
@@ -268,7 +268,7 @@ class TokenService(Microservice[Token]):
                     )
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return deployment_result
         
         

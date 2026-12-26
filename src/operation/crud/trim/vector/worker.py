@@ -139,7 +139,7 @@ class VectorNodeChainTrimmer(ChainTrimmer[VectorNodeChainTrimRequest]):
             counter = counter + 1
             cursor = cursor.next
         collection.size = counter
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return TrimResult.success(collection)
 
 

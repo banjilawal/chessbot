@@ -18,12 +18,14 @@ from request import VectorAdditionRequest
 from transit import VectorDispatcher
 from util import LoggingLevelRouter
 
-
-
-class VectorAdditionDispatcher(VectorDispatcher[VectorAdditionRequest]):
+class VectorAdditionDispatcher(
+    VectorDispatcher[
+        VectorAdditionRequest
+    ]
+):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -31,13 +33,16 @@ class VectorAdditionDispatcher(VectorDispatcher[VectorAdditionRequest]):
     Attributes:
         worker: VectorAdder
     Provides:
-        -   def execute(self, request: VectorAdditionRequest) -> ComputationResult
+        -   def execute(request: VectorAdditionRequest) -> ComputationResult
 
     Super Class:
         ComputationDispatcher
     """
     
-    def __init__(self, worker: Optional[VectorAddition] | None = None):
+    def __init__(
+        self,
+        worker: Optional[VectorAddition] | None = None,
+    ):
         """
         Args:
             worker: Optional[VectorAdder]
@@ -67,7 +72,7 @@ class VectorAdditionDispatcher(VectorDispatcher[VectorAdditionRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
         # Handle the case where the request is not fulfilled.
@@ -82,6 +87,6 @@ class VectorAdditionDispatcher(VectorDispatcher[VectorAdditionRequest]):
                     ex=result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
-        value = cast(Vector, result.payload)
-        return ComputationResult.success(value)
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
+        solution = cast(Vector, result.payload)
+        return ComputationResult.success(solution)

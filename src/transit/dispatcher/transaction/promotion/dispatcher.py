@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 class PromotionDispatcher(TransactionDispatcher[PromotionResult]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute PromotionRequests among workers then send the result to the correct client
@@ -30,7 +30,7 @@ class PromotionDispatcher(TransactionDispatcher[PromotionResult]):
         worker: Promoter
 
     Provides:
-        -   def execute(self, request: PromotionRequest) -> PromotionResult
+        -   def execute(request: PromotionRequest) -> PromotionResult
 
     Super Class:
         TransactionDispatcher
@@ -65,7 +65,7 @@ class PromotionDispatcher(TransactionDispatcher[PromotionResult]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
         # Handle the case where the request is not fulfilled.

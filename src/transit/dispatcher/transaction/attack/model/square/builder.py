@@ -35,7 +35,7 @@ class SquareAttack(ModelAttack[Square]):
             attack_toolkit: Optional[SquareAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: SquareBlueprint) -> AttackResult[Square]
+        -   def execute(blueprint: SquareBlueprint) -> AttackResult[Square]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class SquareAttack(ModelAttack[Square]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Square, assembly.authorization_applicant))

@@ -17,8 +17,6 @@ from domain import Vector
 from space import NorthwestDiagonal
 from util import LoggingLevelRouter
 
-
-
 class NorthwestDiagonalValidator(
     DiagonalSpaceValidator[
         NorthwestDiagonal

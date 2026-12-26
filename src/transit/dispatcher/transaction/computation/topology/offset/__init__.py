@@ -11,8 +11,7 @@ version: 0.0.2
 
 # Packages
 from .king import *
-from .queen import *
-from .rook import *
+from .knight import *
 
 # Modules
 from .dispatcher import OffsetTopologyDispatcher

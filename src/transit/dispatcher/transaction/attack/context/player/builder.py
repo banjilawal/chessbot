@@ -18,8 +18,6 @@ from logic.agent import (
     ArenaPlayerContextAttackFlagsException
 )
 
-
-
 class PlayerContextAttack(Attack[PlayerContextAttack]):
     """
     Role

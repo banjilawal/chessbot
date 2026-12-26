@@ -35,7 +35,7 @@ class TeamAttack(ModelAttack[Team]):
             attack_toolkit: Optional[TeamAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: TeamBlueprint) -> AttackResult[Team]
+        -   def execute(blueprint: TeamBlueprint) -> AttackResult[Team]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class TeamAttack(ModelAttack[Team]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Team, assembly.authorization_applicant))

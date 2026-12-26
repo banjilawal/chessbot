@@ -32,7 +32,7 @@ class VectorMicroservice(ComputationMicroservice[T], ABC, Generic[T]):
         dispatcher: ComputationDispatcher[T]
 
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         Microservice

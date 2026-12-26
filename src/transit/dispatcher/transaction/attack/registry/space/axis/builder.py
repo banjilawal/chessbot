@@ -35,7 +35,7 @@ class AxialReservoirAttack(SpaceReservoirAttackDispatcher[AxialReservoir]):
             attack_toolkit: Optional[AxialReservoirAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: AxialReservoirBlueprint) -> AttackResult[Axial]
+        -   def execute(blueprint: AxialReservoirBlueprint) -> AttackResult[Axial]
 
      Super Class:
          ModelAttack
@@ -109,5 +109,5 @@ class AxialReservoirAttack(SpaceReservoirAttackDispatcher[AxialReservoir]):
                     ex=assembly.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(AxialReservoir, assembly.authorization_applicant))

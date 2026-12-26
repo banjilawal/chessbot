@@ -135,7 +135,7 @@ class RegistryEntryNameValidator(Validator):
                         val=f"{name}"
                     )
                 )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return ValidationResult.success(names)
 
 # --- FINALLY: REGISTER THE OPERATION ---#

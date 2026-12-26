@@ -9,52 +9,85 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-from typing import Generic, TypeVar
+from typing import Optional, cast
 
 from artifcat import ComputationResult
+from collection import VectorNodeTree
+from operation import OpeningTopology
 from request import OpeningTopologyRequest
 from transit import PawnTopologyDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="OpeningTopologyRequest")
 
-class OpeningTopologyDispatcher(PawnTopologyDispatcher[T], ABC, Generic[T]):
+class OpeningTopologyDispatcher(
+    PawnTopologyDispatcher[
+        OpeningTopologyRequest
+    ]
+):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
 
     Attributes:
-        worker: OpeningTopology[T]
+        worker: OpeningTopology
 
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: OpeningTopologyRequest) -> ComputationResult
 
     Super Class:
-        PawnTopologyDispatcher
+        OffsetTopologyDispatcher
     """
     
-    def __init__(self, worker: OpeningTopology[T]):
+    def __init__(
+        self,
+        worker: Optional[OpeningTopology] | None = None,
+    ):
         """
         Args:
-            worker: OpeningTopology[T]
+            worker: Optional[OpeningTopology]
         """
-        super().__init__(worker=worker)
+        super().__init__(worker=worker or OpeningTopology())
     
-    @abstractmethod
+    @property
+    def worker(self) -> OpeningTopology:
+        return cast(OpeningTopology, super().worker)
+    
     @LoggingLevelRouter.monitor
-    def execute(self, request: T) -> ComputationResult:
+    def execute(self, request: OpeningTopologyRequest) -> ComputationResult:
         """
-        Distribute ComputationRequests among workers then forward the results.
+        Send OpeningTopologyRequest to an available worker.
 
+        Action:
+            1.  Send an exception chain in the ComputationResult if the worker fails.
+            2.  Otherwise, send the success result.
         Args:
-            request: T
-        Returns:
+            request: OpeningTopologyRequest
+        Result:
             ComputationResult[VectorNodeTree]
         Raises:
             OpeningTopologyDispatcherException
         """
-        pass
+        method = f"{self.__class__.__name__}.execute"
+        
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
+        result = self.worker.execute(request)
+        
+        # Handle the case where the request is not fulfilled.
+        if result.is_failure:
+            # Send an exception chain in the result.
+            return ComputationResult.failure(
+                OpeningTopologyDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=OpeningTopologyDispatcherException.MSG,
+                    err_code=OpeningTopologyDispatcherException.ERR_CODE,
+                    ex=result.exception
+                )
+            )
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
+        solution = cast(VectorNodeTree, result.payload)
+        return ComputationResult.success(solution)
+

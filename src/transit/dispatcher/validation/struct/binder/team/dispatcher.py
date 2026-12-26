@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class TeamBinderValidationDispatcher(ValidationDispatcher[TeamBinder]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute TeamBinder validation jobs among workers, then forward their results.
@@ -85,6 +85,6 @@ class TeamBinderValidationDispatcher(ValidationDispatcher[TeamBinder]):
                     ex=validation.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(TeamBinderCarrier, validation.payload)
         return ValidationResult.success(carrier)

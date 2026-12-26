@@ -10,9 +10,6 @@ version: 0.0.2
 from __future__ import annotations
 
 from typing import Optional, cast
-
-
-
 class KillEncounterDispatcher(EncounterDispatcher[KillRequest]):
     """
     Role

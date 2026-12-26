@@ -35,7 +35,7 @@ class RankAttack(ModelAttack[Rank]):
             attack_toolkit: Optional[RankAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: RankBlueprint) -> AttackResult[Rank]
+        -   def execute(blueprint: RankBlueprint) -> AttackResult[Rank]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class RankAttack(ModelAttack[Rank]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Rank, assembly.authorization_applicant))

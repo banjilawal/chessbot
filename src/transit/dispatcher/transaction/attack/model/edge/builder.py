@@ -35,7 +35,7 @@ class EdgeAttack(ModelAttack[Edge]):
             attack_toolkit: Optional[EdgeAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: EdgeBlueprint) -> AttackResult[Edge]
+        -   def execute(blueprint: EdgeBlueprint) -> AttackResult[Edge]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class EdgeAttack(ModelAttack[Edge]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Edge, assembly.authorization_applicant))

@@ -21,10 +21,12 @@ from util import LoggingLevelRouter
 T = TypeVar("T", bound="ComputationRequest")
 
 
-class ComputationDispatcher(TransactionDispatcher[ComputationResult], ABC, Generic[T]):
+class ComputationDispatcher(
+    TransactionDispatcher[ComputationResult], ABC, Generic[T]
+):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -33,7 +35,7 @@ class ComputationDispatcher(TransactionDispatcher[ComputationResult], ABC, Gener
         worker: Computer[T]
 
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         TransactionDispatcher

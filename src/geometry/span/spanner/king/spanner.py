@@ -16,8 +16,6 @@ from domain.model import Coord, CoordService
 from domain.model import Vector, VectorService
 from math.span import KingSpannerException, CoordRay, CoordSpan, Spanner
 
-
-
 class KingSpanner(Spanner):
     """
     Role:Worker, Computation

@@ -15,8 +15,6 @@ from typing import Optional, Type, cast
 from domain import Maneuver, ManeuverContextBlueprint, ContextLayer
 from transit import ManeuverContextCarrier
 
-
-
 class ManeuverContextLayer(ContextLayer[ManeuverContext]):
     """
     Role:

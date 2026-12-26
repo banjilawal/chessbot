@@ -28,7 +28,7 @@ class SouthwestDiagonalBuilder(DiagonalBuilder[SouthwestDiagonal]):
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: SouthwestDiagonalBlueprint,) -> BuildResult[SouthwestDiagonal]
+        -   def execute(blueprint: SouthwestDiagonalBlueprint,) -> BuildResult[SouthwestDiagonal]
 
     Super Class:
         DiagonalBuilder

@@ -20,8 +20,6 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="InsertionRequest")
 
-
-
 class Inserter(CrudWorker[InsertionResult], ABC, Generic[T]):
     """
     Role:

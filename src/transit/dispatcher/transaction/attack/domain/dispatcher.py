@@ -36,7 +36,7 @@ class DomainObjectAttackDispatcher(AttackDispatcher[T], ABC, Generic[T]):
         attack_toolkit: AttackToolkit[T]
     
     Provides:
-        -   def execute(self, blueprint: Blueprint[T]) -> AttackResult[T]
+        -   def execute(blueprint: Blueprint[T]) -> AttackResult[T]
     
     Super Class:
     """

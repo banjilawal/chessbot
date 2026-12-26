@@ -19,8 +19,6 @@ from domain.struct.node import (
 from logic.square import Square, SquareService
 from system import Attack, AttackResult, NumberValidator
 
-
-
 class ContextAttack(Attack[Context]):
     """
     Role

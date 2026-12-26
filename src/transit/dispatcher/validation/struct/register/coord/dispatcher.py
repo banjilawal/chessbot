@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class CoordRegisterValidationDispatcher(ValidationDispatcher[CoordRegister]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute CoordRegister validation jobs among workers, then forward
@@ -86,6 +86,6 @@ class CoordRegisterValidationDispatcher(ValidationDispatcher[CoordRegister]):
                     ex=validation.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(CoordRegisterCarrier, validation.payload)
         return ValidationResult.success(carrier)

@@ -34,7 +34,7 @@ class VectorRegisterAttack(RegisterAttackDispatcher[VectorRegister]):
             attack_toolkit: Optional[VectorRegisterAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: RegisterVectorRegisteBlueprint) -> AttackResult[Register]
+        -   def execute(blueprint: RegisterVectorRegisteBlueprint) -> AttackResult[Register]
 
      Super Class:
          Attack
@@ -105,5 +105,5 @@ class VectorRegisterAttack(RegisterAttackDispatcher[VectorRegister]):
                 )
             )
         
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(VectorRegister, assembly.authorization_applicant))

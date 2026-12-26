@@ -33,7 +33,7 @@ class StructBuildDispatcher(BuildDispatcher[T], ABC, Generic[T]):
         builder: StructBuilder[T]
         
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[StructCarrier]
+        -   def execute(candidate: Any) -> BuildResult[StructCarrier]
 
     Super Class:
         BuildDispatcher

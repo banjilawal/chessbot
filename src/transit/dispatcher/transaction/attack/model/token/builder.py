@@ -35,7 +35,7 @@ class TokenAttack(ModelAttack[Token]):
             attack_toolkit: Optional[TokenAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: TokenBlueprint) -> AttackResult[Token]
+        -   def execute(blueprint: TokenBlueprint) -> AttackResult[Token]
 
      Super Class:
          ModelAttack
@@ -109,5 +109,5 @@ class TokenAttack(ModelAttack[Token]):
                     ex=assembly.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Token, assembly.authorization_applicant))

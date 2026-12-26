@@ -24,7 +24,7 @@ T = TypeVar("T")
 class ValidationDispatcher(Dispatcher[ValidationResult], ABC, Generic[T]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute job among validators.

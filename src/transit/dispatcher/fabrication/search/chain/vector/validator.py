@@ -33,7 +33,7 @@ class VectorContextBuilder(
         builder: VectorContextChecker
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[VectorContext]
+        -   def execute(candidate: Any) -> BuildResult[VectorContext]
 
     Super Class:
         ContextBuilder

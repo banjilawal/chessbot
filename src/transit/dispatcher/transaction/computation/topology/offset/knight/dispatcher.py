@@ -18,14 +18,14 @@ from request import KnightTopologyRequest
 from transit import OffsetTopologyDispatcher
 from util import LoggingLevelRouter
 
-
-
 class KnightTopologyDispatcher(
-    OffsetTopologyDispatcher[KnightTopologyRequest]
+    OffsetTopologyDispatcher[
+        KnightTopologyRequest
+    ]
 ):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -34,13 +34,16 @@ class KnightTopologyDispatcher(
         worker: KnightTopology
         
     Provides:
-        -   def execute(self, request: KnightTopologyRequest) -> ComputationResult
+        -   def execute(request: KnightTopologyRequest) -> ComputationResult
 
     Super Class:
         OffsetTopologyDispatcher
     """
     
-    def __init__(self, worker: Optional[KnightTopology] | None = None):
+    def __init__(
+        self,
+        worker: Optional[KnightTopology] | None = None,
+    ):
         """
         Args:
             worker: Optional[KnightTopology]
@@ -69,7 +72,7 @@ class KnightTopologyDispatcher(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
         # Handle the case where the request is not fulfilled.
@@ -84,6 +87,6 @@ class KnightTopologyDispatcher(
                     ex=result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
-        value = cast(VectorNodeTree, result.payload)
-        return ComputationResult.success(value)
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
+        solution = cast(VectorNodeTree, result.payload)
+        return ComputationResult.success(solution)

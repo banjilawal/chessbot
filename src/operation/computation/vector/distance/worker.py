@@ -36,7 +36,7 @@ class DistanceComputer(VectorComputer[T], ABC, Generic[T]):
         permitter: DistancePermissionDispatcher
             
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         VectorComputer

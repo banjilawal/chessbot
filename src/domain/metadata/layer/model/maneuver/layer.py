@@ -15,8 +15,6 @@ from typing import Optional, Type, cast
 from domain import Maneuver, ManeuverBlueprint, ModelLayer
 from transit import ManeuverCarrier
 
-
-
 class ManeuverLayer(ModelLayer[Maneuver]):
     """
     Role:

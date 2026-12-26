@@ -15,8 +15,6 @@ from typing import Optional, Type, cast
 from domain import Coord, CoordBlueprint, ModelLayer
 from transit import CoordCarrier
 
-
-
 class CoordLayer(ModelLayer[Coord]):
     """
     Role:

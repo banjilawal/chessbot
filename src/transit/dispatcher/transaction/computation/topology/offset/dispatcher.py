@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
-from operation import Topology
+from operation import OffsetTopology
 from request import OffsetTopologyRequest
 from transit import TopologyDispatcher
 from util import LoggingLevelRouter
@@ -23,25 +23,25 @@ T = TypeVar("T", bound="OffsetTopologyRequest")
 class OffsetTopologyDispatcher(TopologyDispatcher[T], ABC, Generic[T]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
 
     Attributes:
-        worker: Topology[T]
+        worker: OffsetTopology
 
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         TopologyDispatcher
     """
     
-    def __init__(self, worker: Topology[T]):
+    def __init__(self, worker: OffsetTopology):
         """
         Args:
-            worker: Topology[T]
+            worker: OffsetTopology
         """
         super().__init__(worker=worker)
     

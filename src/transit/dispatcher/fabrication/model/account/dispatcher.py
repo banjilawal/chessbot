@@ -31,7 +31,7 @@ class AccountBuildDispatcher(ModelBuildDispatcher[AccountBuildRequest, AccountBu
         builder: AccountBuilder
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[builderCarrier]
+        -   def execute(candidate: Any) -> BuildResult[builderCarrier]
 
     Super Class:
         ModelBuildDispatcher
@@ -80,6 +80,6 @@ class AccountBuildDispatcher(ModelBuildDispatcher[AccountBuildRequest, AccountBu
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         product = cast(Account, build.payload)
         return BuildResult.success(product)

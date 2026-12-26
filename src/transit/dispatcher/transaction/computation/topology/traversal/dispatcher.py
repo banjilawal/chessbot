@@ -10,40 +10,45 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar
-
+from typing import Generic, TypeVar, cast
 from artifcat import ComputationResult
-from operation import Topology, TraversalTopology
+from operation import TraversalTopology
 from request import TraversalTopologyRequest
 from transit import TopologyDispatcher
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="TraversalTopologyRequest")
 
-class TraversalTopologyDispatcher(TopologyDispatcher[T], ABC, Generic[T]):
+class TraversalTopologyDispatcher(
+    TopologyDispatcher[T], ABC, Generic[T]
+):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
 
     Attributes:
-        worker: Topology[T]
+        worker: TraversalTopology
 
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         TopologyDispatcher
     """
     
-    def __init__(self, worker: TraversalTopology[T]):
+    def __init__(self, worker: TraversalTopology):
         """
         Args:
-            worker: Topology[T]
+            worker: TraversalTopology
         """
         super().__init__(worker=worker)
+        
+    @property
+    def worker(self) -> TraversalTopology:
+        return cast(TraversalTopology, super().worker)
     
     @abstractmethod
     @LoggingLevelRouter.monitor

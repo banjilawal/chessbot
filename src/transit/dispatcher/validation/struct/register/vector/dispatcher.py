@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class VectorRegisterValidationDispatcher(ValidationDispatcher[VectorRegister]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute VectorRegister validation jobs among workers, then forward
@@ -86,6 +86,6 @@ class VectorRegisterValidationDispatcher(ValidationDispatcher[VectorRegister]):
                     ex=validation.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(VectorRegisterCarrier, validation.payload)
         return ValidationResult.success(carrier)

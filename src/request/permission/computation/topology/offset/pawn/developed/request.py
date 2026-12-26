@@ -44,7 +44,7 @@ class DevelopedTopologyPermissionRequest(
         """
         Args:
             id: int
-            authorization_applicant: DevelopedPawnTopologyRequest
+            authorization_applicant: DevelopedTopologyRequest
         """
         super().__init__(
             id=id,

@@ -28,7 +28,7 @@ class WestAxialBuilder(AxialBuilder[WestAxial]):
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: WestAxialBlueprint,) -> BuildResult[WestAxial]
+        -   def execute(blueprint: WestAxialBlueprint,) -> BuildResult[WestAxial]
 
     Super Class:
         AxialBuilder

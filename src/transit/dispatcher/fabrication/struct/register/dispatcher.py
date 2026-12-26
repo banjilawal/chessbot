@@ -35,7 +35,7 @@ class RegisterBuildDispatcher(StructBuildDispatcher[T], ABC, Generic[T]):
         builder: RegisterBuilder[T]
         
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult
+        -   def execute(candidate: Any) -> BuildResult
 
     Super Class:
         Builder

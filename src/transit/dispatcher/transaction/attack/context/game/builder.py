@@ -16,8 +16,6 @@ from domain.model import (
     GameContext, GameContextAttackException, ZeroGameContextFlagsException, ArenaGameContextFlagsException
 )
 
-
-
 class GameContextAttack(Attack[GameContext]):
     """
     Role

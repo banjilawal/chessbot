@@ -9,8 +9,6 @@ version: 0.0.2
 
 from __future__ import annotations
 
-
-
 class SnapshotContextAttack(Attack[SnapshotContext]):
     """
     Role

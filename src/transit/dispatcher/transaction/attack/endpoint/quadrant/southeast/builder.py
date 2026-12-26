@@ -99,5 +99,5 @@ class SoutheastDiagonalEndpointAttack:
             u=cast(Vector, validation.payload),
             v=self._destination,
         )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(vector_register)

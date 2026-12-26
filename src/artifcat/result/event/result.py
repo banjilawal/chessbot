@@ -14,8 +14,6 @@ from typing import Optional
 from event import Event
 from artifcat import EventState, Result
 
-
-
 class EventResult(Result[Event]):
     """
     Role:

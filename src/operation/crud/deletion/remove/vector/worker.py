@@ -136,7 +136,7 @@ class VectorNodeRemover(NodeRemover[VectorNodeRemovalRequest]):
         
         node.previous = None
         node.next = None
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return DeletionResult.success(node)
 
 

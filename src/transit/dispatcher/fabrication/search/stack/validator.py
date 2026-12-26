@@ -33,7 +33,7 @@ class StackContextBuilder(ContextBuilder[T], ABC, Generic[T]):
         builder: ContextChecker[T]
         
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[T]
+        -   def execute(candidate: Any) -> BuildResult[T]
 
     Super Class:
         ContextBuilder

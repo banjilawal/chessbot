@@ -16,8 +16,6 @@ from artifcat import BuildResult
 
 from util import LoggingLevelRouter
 
-
-
 class DiagonalReservoirBuilder(SpaceReservoirBuilder[DiagonalReservoir]):
     """
     Role

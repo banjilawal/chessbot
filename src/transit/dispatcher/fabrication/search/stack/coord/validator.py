@@ -30,7 +30,7 @@ class CoordContextBuilder(StackContextBuilder[CoordSearchContext]):
         builder: CoordContextChecker
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[CoordContext]
+        -   def execute(candidate: Any) -> BuildResult[CoordContext]
 
     Super Class:
         ContextBuilder

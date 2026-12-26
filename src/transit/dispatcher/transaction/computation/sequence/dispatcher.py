@@ -19,11 +19,14 @@ from transit import ComputationDispatcher
 from util import LoggingLevelRouter
 
 
-
-class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
+class SequenceDispatcher(
+    ComputationDispatcher[
+        SequenceRequest
+    ]
+):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -31,13 +34,16 @@ class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
     Attributes:
         worker: Sequencer
     Provides:
-        -   def execute(self, request: SequenceRequest) -> ComputationResult
+        -   def execute(request: SequenceRequest) -> ComputationResult
 
     Super Class:
         ComputationDispatcher
     """
     
-    def __init__(self, worker: Optional[Sequencer] | None = None):
+    def __init__(
+        self,
+        worker: Optional[Sequencer] | None = None,
+    ):
         """
         Args:
             worker: Optional[Sequencer]
@@ -47,7 +53,6 @@ class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
     @property
     def worker(self) -> Sequencer:
         return cast(Sequencer, super().worker)
-    
     
     @LoggingLevelRouter.monitor
     def execute(self, request: SequenceRequest) -> ComputationResult:
@@ -67,7 +72,7 @@ class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
         # Handle the case where the request is not fulfilled.
@@ -82,6 +87,6 @@ class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
                     ex=result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
-        value = cast(VectorNodeChain, result.payload)
-        return ComputationResult.success(value)
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
+        solution = cast(VectorNodeChain, result.payload)
+        return ComputationResult.success(solution)

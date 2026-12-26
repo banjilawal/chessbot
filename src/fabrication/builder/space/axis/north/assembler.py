@@ -28,7 +28,7 @@ class NorthAxialBuilder(AxialBuilder[NorthAxial]):
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: NorthAxialBlueprint,) -> BuildResult[NorthAxial]
+        -   def execute(blueprint: NorthAxialBlueprint,) -> BuildResult[NorthAxial]
 
     Super Class:
         AxialBuilder

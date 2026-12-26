@@ -119,7 +119,7 @@ class WorkerRegistryController(Controller[WorkerRegistry]):
                     ex=insertion_result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return InsertionResult.success()
     
     @LoggingLevelRouter.monitor
@@ -158,7 +158,7 @@ class WorkerRegistryController(Controller[WorkerRegistry]):
                     ex=search_result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return search_result
     
     @LoggingLevelRouter.monitor
@@ -195,6 +195,6 @@ class WorkerRegistryController(Controller[WorkerRegistry]):
                     ex=search_result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return search_result
         

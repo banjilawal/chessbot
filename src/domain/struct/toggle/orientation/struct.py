@@ -14,8 +14,6 @@ from typing import Any, Dict, Optional, cast
 from domain import Toggle
 from domain.schema import AxialOrientation, DiagonalOrientation
 
-
-
 class OrientationToggle(Toggle):
     """
     Role:

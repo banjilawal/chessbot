@@ -23,7 +23,7 @@ T = TypeVar("T", bound="ProjectionRequest")
 class ProjectionDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -32,7 +32,7 @@ class ProjectionDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         worker: SpaceProjector[T]
 
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         ComputationDispatcher

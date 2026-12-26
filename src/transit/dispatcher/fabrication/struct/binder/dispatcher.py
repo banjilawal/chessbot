@@ -35,7 +35,7 @@ class BinderBuildDispatcher(StructBuildDispatcher[T], ABC, Generic[T]):
         builder: BinderBuilder[T]
         
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult
+        -   def execute(candidate: Any) -> BuildResult
 
     Super Class:
         Builder

@@ -37,7 +37,7 @@ class ToggleAttackDispatcher(AttackDispatcher, Generic[T]):
             attack_toolkit: [ToggleAttackToolkit[T]]
 
     Provides:
-        -   def execute(self, blueprint: ToggleBlueprint[T]) -> AttackResult[T]
+        -   def execute(blueprint: ToggleBlueprint[T]) -> AttackResult[T]
 
      Super Class:
          Attack

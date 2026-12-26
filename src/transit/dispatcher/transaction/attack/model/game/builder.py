@@ -35,7 +35,7 @@ class GameAttack(ModelAttack[Game]):
             attack_toolkit: Optional[GameAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: GameBlueprint) -> AttackResult[Game]
+        -   def execute(blueprint: GameBlueprint) -> AttackResult[Game]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class GameAttack(ModelAttack[Game]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Game, assembly.authorization_applicant))

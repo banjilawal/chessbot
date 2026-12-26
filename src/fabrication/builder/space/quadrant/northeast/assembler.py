@@ -28,7 +28,7 @@ class NortheastDiagonalBuilder(DiagonalBuilder[NortheastDiagonal]):
     Attributes:
 
     Provides:
-        -   def execute(self, blueprint: NortheastDiagonalBlueprint,) -> BuildResult[NortheastDiagonal]
+        -   def execute(blueprint: NortheastDiagonalBlueprint,) -> BuildResult[NortheastDiagonal]
 
     Super Class:
         DiagonalBuilder

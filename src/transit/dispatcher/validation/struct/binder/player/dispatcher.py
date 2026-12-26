@@ -22,7 +22,7 @@ from util import LoggingLevelRouter
 class PlayerBinderValidationDispatcher(ValidationDispatcher[PlayerBinder]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute PlayerBinder validation jobs among workers, then forward their results.
@@ -85,6 +85,6 @@ class PlayerBinderValidationDispatcher(ValidationDispatcher[PlayerBinder]):
                     ex=validation.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(PlayerBinderCarrier, validation.payload)
         return ValidationResult.success(carrier)

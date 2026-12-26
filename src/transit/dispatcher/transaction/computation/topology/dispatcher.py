@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar
+from typing import Generic, TypeVar, cast
 
 from artifcat import ComputationResult
 from operation import Topology
@@ -23,27 +23,31 @@ T = TypeVar("T", bound="TopologyRequest")
 class TopologyDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
 
     Attributes:
-        worker: Topology[T]
+        worker: Topology
 
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         ComputationDispatcher
     """
     
-    def __init__(self, worker: Topology[T]):
+    def __init__(self, worker: Topology):
         """
         Args:
-            worker: Topology[T]
+            worker: Topology
         """
         super().__init__(worker=worker)
+        
+    @property
+    def worker(self) -> Topology:
+        return cast(Topology, super().worker)
     
     @abstractmethod
     @LoggingLevelRouter.monitor

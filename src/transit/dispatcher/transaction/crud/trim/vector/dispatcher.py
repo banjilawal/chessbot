@@ -72,7 +72,7 @@ class VectorNodeChainTrimDispatcher(ChainTrimDispatcher[VectorNodeChainTrimReque
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
         # Handle the case where the request is not fulfilled.
@@ -87,6 +87,6 @@ class VectorNodeChainTrimDispatcher(ChainTrimDispatcher[VectorNodeChainTrimReque
                     ex=result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         chain = cast(VectorNodeChain, result.payload)
         return TrimResult.success(chain)

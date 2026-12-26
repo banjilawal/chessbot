@@ -23,25 +23,25 @@ T = TypeVar("T", bound="PawnTopologyRequest")
 class PawnTopologyDispatcher(TopologyDispatcher[T], ABC, Generic[T]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
 
     Attributes:
-        worker: Topology[T]
+        worker: Topology
 
     Provides:
-        -   def execute(self, request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         TopologyDispatcher
     """
     
-    def __init__(self, worker: Topology[T]):
+    def __init__(self, worker: Topology):
         """
         Args:
-            worker: Topology[T]
+            worker: Topology
         """
         super().__init__(worker=worker)
     

@@ -80,7 +80,7 @@ class FootstepBuildDispatcher(ModelBuildDispatcher[Footstep]):
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return BuildResult.success(
             cast(FootstepCarrier, build.payload)
         )

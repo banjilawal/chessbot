@@ -30,7 +30,7 @@ class SquareContextBuilder(StackContextBuilder[SquareSearchContext]):
         builder: SquareContextChecker
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[SquareContext]
+        -   def execute(candidate: Any) -> BuildResult[SquareContext]
 
     Super Class:
         ContextBuilder

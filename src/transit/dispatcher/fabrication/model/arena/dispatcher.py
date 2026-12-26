@@ -32,7 +32,7 @@ class ArenaBuildDispatcher(ModelBuildDispatcher[Arena]):
         builder: ArenaBuilder
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[builderCarrier]
+        -   def execute(candidate: Any) -> BuildResult[builderCarrier]
 
     Super Class:
         ModelBuildDispatcher
@@ -81,6 +81,6 @@ class ArenaBuildDispatcher(ModelBuildDispatcher[Arena]):
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(ArenaCarrier, build.payload)
         return BuildResult.success(carrier)

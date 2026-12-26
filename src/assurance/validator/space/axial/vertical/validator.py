@@ -17,8 +17,6 @@ from domain import Vector
 from space import VerticalAxis
 from util import LoggingLevelRouter
 
-
-
 class VerticalAxisValidator(
     AxialSpaceValidator[
         VerticalAxis

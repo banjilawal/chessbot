@@ -24,7 +24,7 @@ Q = TypeVar("Q",  bound="ManeuverRequest")
 class ManeuverDispatcher(TransactionDispatcher[ManeuverResult], ABC, Generic[Q]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute ManeuverRequests among workers then send the result to the correct client
@@ -33,7 +33,7 @@ class ManeuverDispatcher(TransactionDispatcher[ManeuverResult], ABC, Generic[Q])
         worker: Mover
 
     Provides:
-        -   def execute(self, request: ManeuverRequest) -> ManeuverResult
+        -   def execute(request: ManeuverRequest) -> ManeuverResult
 
     Super Class:
         TransactionDispatcher
@@ -68,7 +68,7 @@ class ManeuverDispatcher(TransactionDispatcher[ManeuverResult], ABC, Generic[Q])
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
         # Handle the case where the request is not fulfilled.

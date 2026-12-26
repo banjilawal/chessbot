@@ -30,7 +30,7 @@ class TeamContextBuilder(StackContextBuilder[TeamSearchContext]):
         builder: TeamContextChecker
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[TeamContext]
+        -   def execute(candidate: Any) -> BuildResult[TeamContext]
 
     Super Class:
         ContextBuilder

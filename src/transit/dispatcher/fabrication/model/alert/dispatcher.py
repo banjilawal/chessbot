@@ -34,7 +34,7 @@ class AlertBuildDispatcher(
         builder: AlertBuilder
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult[builderCarrier]
+        -   def execute(candidate: Any) -> BuildResult[builderCarrier]
 
     Super Class:
         ModelBuildDispatcher
@@ -83,6 +83,6 @@ class AlertBuildDispatcher(
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(AlertCarrier, build.authorization_applicant)
         return BuildResult.success(carrier)

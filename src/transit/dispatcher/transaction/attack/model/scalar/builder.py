@@ -35,7 +35,7 @@ class ScalarAttack(ModelAttack[Scalar]):
             attack_toolkit: Optional[ScalarAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: ScalarBlueprint) -> AttackResult[Scalar]
+        -   def execute(blueprint: ScalarBlueprint) -> AttackResult[Scalar]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class ScalarAttack(ModelAttack[Scalar]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Scalar, assembly.authorization_applicant))

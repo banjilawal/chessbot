@@ -37,7 +37,7 @@ class ScalarProduct(
         permitter: ScalarProductPermissionDispatcher
             
     Provides:
-        -   def execute(self, request: ScalarProductRequest) -> ComputationResult
+        -   def execute(request: ScalarProductRequest) -> ComputationResult
 
     Super Class:
         VectorComputer
@@ -137,7 +137,7 @@ class ScalarProduct(
                     ex=build.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         value = cast(Vector, build.payload)
         return ComputationResult.success(value)
 

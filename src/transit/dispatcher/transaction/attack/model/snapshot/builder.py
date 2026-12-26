@@ -35,7 +35,7 @@ class SnapshotAttack(ModelAttack[Snapshot]):
             attack_toolkit: Optional[SnapshotAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: SnapshotBlueprint) -> AttackResult[Snapshot]
+        -   def execute(blueprint: SnapshotBlueprint) -> AttackResult[Snapshot]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class SnapshotAttack(ModelAttack[Snapshot]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Snapshot, assembly.authorization_applicant))

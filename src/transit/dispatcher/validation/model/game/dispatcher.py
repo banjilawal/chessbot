@@ -23,7 +23,7 @@ from util import LoggingLevelRouter
 class GameValidationDispatcher(ValidationDispatcher[Game]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute Game validation jobs among workers, then forward their results.
@@ -87,6 +87,6 @@ class GameValidationDispatcher(ValidationDispatcher[Game]):
                     ex=validation.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         carrier = cast(GameCarrier, validation.payload)
         return ValidationResult.success(carrier)

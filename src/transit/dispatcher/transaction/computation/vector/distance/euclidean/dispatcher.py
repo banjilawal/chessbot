@@ -19,10 +19,14 @@ from transit import DistanceDispatcher
 from util import LoggingLevelRouter
 
 
-class EuclideanDistanceDispatcher(DistanceDispatcher[EuclideanDistanceRequest]):
+class EuclideanDistanceDispatcher(
+    DistanceDispatcher[
+        EuclideanDistanceRequest
+    ]
+):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -37,7 +41,10 @@ class EuclideanDistanceDispatcher(DistanceDispatcher[EuclideanDistanceRequest]):
         DistanceDispatcher
     """
     
-    def __init__(self, worker: Optional[EuclideanDistance] | None = None):
+    def __init__(
+        self,
+        worker: Optional[EuclideanDistance] | None = None,
+    ):
         """
         Args:
             worker: EuclideanDistance
@@ -66,7 +73,7 @@ class EuclideanDistanceDispatcher(DistanceDispatcher[EuclideanDistanceRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
+        # --- HANDOFF_THE_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
         # Handle the case where the request is not fulfilled.
@@ -81,6 +88,6 @@ class EuclideanDistanceDispatcher(DistanceDispatcher[EuclideanDistanceRequest]):
                     ex=result.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
-        value = cast(Scalar, result.payload)
-        return ComputationResult.success(value)
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
+        solution = cast(Scalar, result.payload)
+        return ComputationResult.success(solution)

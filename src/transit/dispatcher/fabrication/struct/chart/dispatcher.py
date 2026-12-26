@@ -35,7 +35,7 @@ class ChartBuildDispatcher(StructBuildDispatcher[T], ABC, Generic[T]):
         builder: ChartBuilder[T]
         
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult
+        -   def execute(candidate: Any) -> BuildResult
 
     Super Class:
         Builder

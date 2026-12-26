@@ -33,7 +33,7 @@ class ModelAttackDispatcher(Attack[T], ABC, Generic[T]):
             attack_toolkit: ModelAttackToolkit[T]
 
     Provides:
-        -   def execute(self, blueprint: ModelBlueprint[T]) -> AttackResult[T]
+        -   def execute(blueprint: ModelBlueprint[T]) -> AttackResult[T]
 
      Super Class:
          Attack

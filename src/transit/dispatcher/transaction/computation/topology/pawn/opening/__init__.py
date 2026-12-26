@@ -10,8 +10,6 @@ version: 0.0.2
 # =========== TRANSIT.DISPATCHER.COMPUTATION.TOPOLOGY.PAWN.OPENING PACKAGE ===========#
 
 # Packages
-from .attack import *
-from .maneuver import *
 
 # Modules
 from .dispatcher import OpeningTopologyDispatcher

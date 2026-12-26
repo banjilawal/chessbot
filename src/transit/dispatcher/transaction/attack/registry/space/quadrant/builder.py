@@ -35,7 +35,7 @@ class DiagonalReservoirAttack(SpaceReservoirAttackDispatcher[DiagonalReservoir])
             attack_toolkit: Optional[DiagonalReservoirAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: DiagonalReservoirBlueprint) -> AttackResult[Diagonal]
+        -   def execute(blueprint: DiagonalReservoirBlueprint) -> AttackResult[Diagonal]
 
      Super Class:
          ModelAttack
@@ -109,5 +109,5 @@ class DiagonalReservoirAttack(SpaceReservoirAttackDispatcher[DiagonalReservoir])
                     ex=assembly.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(DiagonalReservoir, assembly.authorization_applicant))

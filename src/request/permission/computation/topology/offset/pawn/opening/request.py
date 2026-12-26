@@ -44,7 +44,7 @@ class OpeningTopologyPermissionRequest(
         """
         Args:
             id: int
-            authorization_applicant: OpeningPawnTopologyRequest
+            authorization_applicant: OpeningTopologyRequest
         """
         super().__init__(
             id=id,

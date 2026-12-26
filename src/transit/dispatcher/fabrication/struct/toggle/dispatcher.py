@@ -21,8 +21,6 @@ from transit import BuildDispatcher
 
 T = TypeVar("T", bound="Toggle")
 
-
-
 class ToggleBuildDispatcher(BuildDispatcher, Generic[T]):
     """
     Role
@@ -38,7 +36,7 @@ class ToggleBuildDispatcher(BuildDispatcher, Generic[T]):
         builder: OperandToolkit
 
     Provides:
-        -   def execute(self, candidate: Any) -> BuildResult
+        -   def execute(candidate: Any) -> BuildResult
 
     Super Class:
         OperandBuilder

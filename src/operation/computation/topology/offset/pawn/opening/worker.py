@@ -23,7 +23,7 @@ from transit import OpeningTopologyPermissionDispatcher
 from util import IdFactory, LoggingLevelRouter
 
 
-class OpeningPawnTopology(
+class OpeningTopology(
     PawnTopology[OpeningTopologyRequest]
 ):
     """

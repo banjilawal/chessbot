@@ -11,8 +11,6 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-
-
 class HomeSquareExtractor:
     """
     Role
@@ -84,7 +82,7 @@ class HomeSquareExtractor:
                         ex=detection.exception,
                     )
                 )
-            # --- Forward the work product to the caller. ---#
+            # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
             return ValidationResult.success(cast(HomeSquare, detection.authorization_applicant))
         
         # --- For the default case, validate the home_square which already exists in the TokenBlueprint. ---#
@@ -100,7 +98,7 @@ class HomeSquareExtractor:
                     ex=validation.exception,
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return ValidationResult.success(cast(HomeSquare, validation.payload))
         
     @LoggingLevelRouter.monitor
@@ -191,6 +189,6 @@ class HomeSquareExtractor:
                     ex=TypeError(f"Expected HomeSquare got Square instead."),
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         home_square = cast(HomeSquare, validation.payload)
         return ValidationResult.success(home_square)

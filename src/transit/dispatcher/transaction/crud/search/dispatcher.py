@@ -24,7 +24,7 @@ T = TypeVar("T", bound="SearchRequest")
 class SearchDispatcher(CrudDispatcher[SearchResult], ABC, Generic[T]):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers
@@ -33,7 +33,7 @@ class SearchDispatcher(CrudDispatcher[SearchResult], ABC, Generic[T]):
         worker: Searcher[T]
 
     Provides:
-        -   def execute(self, request: T) -> R
+        -   def execute(request: T) -> R
 
     Super Class:
         CrudDispatcher

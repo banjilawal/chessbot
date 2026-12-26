@@ -35,7 +35,7 @@ class ArenaAttack(ModelAttack[Arena]):
             attack_toolkit: Optional[ArenaAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: ArenaBlueprint) -> AttackResult[Arena]
+        -   def execute(blueprint: ArenaBlueprint) -> AttackResult[Arena]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class ArenaAttack(ModelAttack[Arena]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Arena, assembly.authorization_applicant))

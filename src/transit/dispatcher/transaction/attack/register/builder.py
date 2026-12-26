@@ -36,7 +36,7 @@ class RegisterAttackDispatcher(AttackDispatcher, Generic[T]):
             attack_toolkit: [RegisterAttackToolkit[T]]
 
     Provides:
-        -   def execute(self, blueprint: RegisterBlueprint[T]) -> AttackResult[Register]
+        -   def execute(blueprint: RegisterBlueprint[T]) -> AttackResult[Register]
 
      Super Class:
          Attack

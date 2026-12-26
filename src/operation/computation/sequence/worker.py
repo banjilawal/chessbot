@@ -170,5 +170,5 @@ class Sequencer(Computer[SequenceRequest]):
                         ex=insertion.exception
                     ),
                 )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return ComputationResult.success(chain)

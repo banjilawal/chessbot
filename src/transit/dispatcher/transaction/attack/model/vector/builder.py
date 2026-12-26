@@ -35,7 +35,7 @@ class VectorAttack(ModelAttack[Vector]):
             attack_toolkit: Optional[VectorAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: VectorBlueprint) -> AttackResult[Vector]
+        -   def execute(blueprint: VectorBlueprint) -> AttackResult[Vector]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class VectorAttack(ModelAttack[Vector]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Vector, assembly.authorization_applicant))

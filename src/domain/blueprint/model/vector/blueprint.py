@@ -15,8 +15,6 @@ from typing import Optional, Type, cast
 from domain import ModelBlueprint, Vector
 from err import VectorNullException
 
-
-
 class VectorBlueprint(ModelBlueprint[Vector]):
     """
      Role:

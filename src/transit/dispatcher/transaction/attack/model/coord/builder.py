@@ -35,7 +35,7 @@ class CoordAttack(ModelAttack[Coord]):
             attack_toolkit: Optional[CoordAttackToolkit]
 
     Provides:
-        -   def execute(self, blueprint: CoordBlueprint) -> AttackResult[Coord]
+        -   def execute(blueprint: CoordBlueprint) -> AttackResult[Coord]
 
      Super Class:
          ModelAttack
@@ -111,5 +111,5 @@ class CoordAttack(ModelAttack[Coord]):
                     ex=blueprint_validation.exception
                 )
             )
-        # --- Forward the work product to the caller. ---#
+        # --- FORWARD_THE_WORK_PRODUCT_TO_THE_CALLER ---#
         return AttackResult.success(cast(Coord, assembly.authorization_applicant))

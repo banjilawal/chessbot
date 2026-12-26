@@ -39,7 +39,7 @@ class ChainTrimMicroservice(Microservice[TrimResult], ABC, Generic[T]):
         dispatcher: ChainTrimDispatcher[T]
 
     Provides:
-        -   def execute(self, request: T) -> TrimResult
+        -   def execute(request: T) -> TrimResult
 
     Super Class:
         Microservice

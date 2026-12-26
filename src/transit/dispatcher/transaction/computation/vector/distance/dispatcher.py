@@ -9,7 +9,6 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from abc import ABC
 from typing import Generic, TypeVar
 
 from artifcat import ComputationResult
@@ -20,10 +19,12 @@ from util import LoggingLevelRouter
 
 T =TypeVar("T", bound="DistanceRequest")
 
-class DistanceDispatcher(VectorDispatcher[T],  Generic[T]):
+class DistanceDispatcher(
+    VectorDispatcher[T],  Generic[T]
+):
     """
     Role
-        -   Performance Management
+        -   Work Distribution
 
     Responsibilities:
         1.  Distribute transaction jobs among workers

@@ -31,7 +31,7 @@ class PawnTopologyPermissionDispatcher(
         1.  Distribute authorization jobs among PawnTopologyPermitter instances.
 
     Attributes:
-        permitter: DevelopedPawnTopologyPermitter
+        permitter: DevelopedTopologyPermitter
 
     Provides:
         -   def execute(candidate: Any) -> PawnTopologyDecision

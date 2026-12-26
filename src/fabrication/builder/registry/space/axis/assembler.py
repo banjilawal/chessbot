@@ -15,8 +15,6 @@ from surface.topology import AxialReservoir
 from artifcat import BuildResult
 from util import LoggingLevelRouter
 
-
-
 class AxialReservoirBuilder(SpaceReservoirBuilder[AxialReservoir]):
     """
     Role

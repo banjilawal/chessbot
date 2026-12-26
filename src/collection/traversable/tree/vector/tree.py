@@ -14,8 +14,6 @@ from typing import List, Optional, cast
 from collection import NodeTree, VectorNodeChain
 from domain import Vector, VectorNode
 
-
-
 class VectorNodeTree(NodeTree[VectorNode]):
     """
     Role:

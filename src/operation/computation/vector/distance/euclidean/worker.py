@@ -31,7 +31,7 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
     Attributes:
             
     Provides:
-        -   def execute(self, request: EuclideanDistanceRequest) -> ComputationResult
+        -   def execute(request: EuclideanDistanceRequest) -> ComputationResult
 
     Super Class:
         DistanceComputer
