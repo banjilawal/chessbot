@@ -55,7 +55,7 @@ class InsertionPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> InsertionDecision:
         """
-        Make a decision about an InsertionRequest.
+        Issue a decision about an InsertionRequest.
 
         Args:
             candidate: Any

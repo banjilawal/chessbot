@@ -95,7 +95,7 @@ class VectorContextValidationService(
         # --- Handoff the request to the ContextExtractor. ---#
         validation = self.concrete_extractor.execute(request)
         
-        # Handle the case that the request is not fulfilled.
+        # Handle the case where the request is not fulfilled.
         if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -134,7 +134,7 @@ class VectorContextValidationService(
         # --- Handoff the request to the ContextExtractor. ---#
         validation = self.blueprint_extractor.execute(request)
         
-        # Handle the case that the request is not fulfilled.
+        # Handle the case where the request is not fulfilled.
         if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

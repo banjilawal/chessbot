@@ -1,7 +1,7 @@
-# src/authorization/computation/vector/distance.py
+# src/authorization/computation/vector/distance/permitter.py
 
 """
-Module: authorization.computation.vector.distance
+Module: authorization.computation.vector.distance.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -11,13 +11,18 @@ from __future__ import annotations
 
 from typing import Any, cast
 
-
+from artifcat import DistanceDecision
 from authorization import VectorPermitter
 from bootstrap import DistanceAuthorizationLoader
+from request import DistancePermissionRequest, DistanceRequest
 from util import LoggingLevelRouter
 
 
-class DistancePermitter(VectorPermitter[DistancePermissionRequest]):
+class DistancePermitter(
+    VectorPermitter[
+        DistancePermissionRequest
+    ]
+):
     """
     Role:
         -   Permission Authorization
@@ -27,7 +32,7 @@ class DistancePermitter(VectorPermitter[DistancePermissionRequest]):
             applicant.
 
     Attributes:
-        loader: ComputationAuthorizationLoader[T]
+        loader: DistanceAuthorizationLoader
 
     Provides:
         -   def execute(candidate: Any) -> ScalarDecision
@@ -61,27 +66,32 @@ class DistancePermitter(VectorPermitter[DistancePermissionRequest]):
         Returns:
            DistanceDecision
         Raises:
-            VectorDistancePermitterException
+            DistancePermitterException
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
             return DistanceDecision.denial(
-                exception=VectorDistancePermitterException(
+                exception=DistancePermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorDistancePermitterException.MSG,
-                    err_code=VectorDistancePermitterException.ERR_CODE,
+                    msg=DistancePermitterException.MSG,
+                    err_code=DistancePermitterException.ERR_CODE,
                     ex=bootstrap.exception,
                 )
             )
         # --- Extract the transaction_request for processing. ---#
-        permission_request = cast(DistancePermissionRequest, bootstrap.permission_request)
-        transaction_request = cast(VectorDistanceRequest, bootstrap.transaction_request)
-
+        permission_request = cast(
+            DistancePermissionRequest,
+            bootstrap.permission_request,
+        )
+        transaction_request = cast(
+            DistanceRequest,
+            bootstrap.transaction_request,
+        )
         # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return DistanceDecision.grant(
             transaction_request=transaction_request,

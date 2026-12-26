@@ -111,7 +111,7 @@ class EncounterWarningTraceConsumer(
                     )
                 )
             )
-        # Handle the case that the victim is not a CombatantToken   
+        # Handle the case where the victim is not a CombatantToken   
         if safe.victim_is_combatant:
             # Send the exception chain on failure.
             return ValidationResult.failure(

@@ -27,7 +27,7 @@ class PawnTopologyAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a PawnTopology applicant and its fields.
         
     Attributes:
         
@@ -53,7 +53,7 @@ class PawnTopologyAuthorizationLoader(
         Args:
             candidate: Any
         Returns:
-           PawnTopologyDecision
+            PawnTopologyDecision
         Raises:
             PawnTopologyAuthorizationLoaderException
         """

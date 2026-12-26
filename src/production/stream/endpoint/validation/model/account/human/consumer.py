@@ -88,7 +88,7 @@ class HumanAccountTraceConsumer(
         # --- Cast the priming for additional analysis. ---#
         analysis = cast(HumanAccountTraceAnalysis, priming.payload)
         
-        # Handle the case that the analysis is for the wrong class.
+        # Handle the case where the analysis is for the wrong class.
         if not analysis.for_human_account_consumer:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -107,7 +107,7 @@ class HumanAccountTraceConsumer(
             )
         trace = analysis.validation_trace
         
-        # Handle the case that the reference is faulty
+        # Handle the case where the reference is faulty
         reference_validation = priming = self._toolkit.priming_validator.execute(
             candidate=trace.reference,
             target_model=HumanAccountCarrier,
@@ -127,7 +127,7 @@ class HumanAccountTraceConsumer(
         reference = cast(HumanAccountCarrier, reference_validation.payload)
         fingerprint = reference.extract_blueprint()
 
-        # Handle the case that the fingerprint is null.
+        # Handle the case where the fingerprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(

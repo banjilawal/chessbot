@@ -69,7 +69,7 @@ class TokenHomeContextBuilder(StackContextBuilder[TokenHomeContext]):
         if toolkit is None:
             toolkit = TokenHomeContextToolkit
         
-        # Handle the case that the builder is not primed.
+        # Handle the case where the builder is not primed.
         priming_result = toolkit.priming_builder.execute(
             request=candidate,
             target_model=candidate,
@@ -246,7 +246,7 @@ class TokenHomeContextBuilder(StackContextBuilder[TokenHomeContext]):
                 # On build success forward the work product to the caller.
             return BuildResult.success(context)
         
-        # Handle the case that there is no build logic for the attribute.
+        # Handle the case where there is no build logic for the attribute.
         return BuildResult.failure(
             HomeContextBuilderException(
                 cls_mthd=method,

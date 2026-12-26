@@ -82,7 +82,7 @@ class ManeuverAuthorizationLoader(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         priming = self.priming_validator.execute(
             candidate=candidate,
             target_model=ManeuverPermissionRequest,
@@ -104,7 +104,7 @@ class ManeuverAuthorizationLoader(
             ManeuverPermissionRequest, 
             priming.payload,
         )
-        # Handle the case that the permission_form does not have an id.
+        # Handle the case where the permission_form does not have an id.
         form_id_validation = self.identity_service.validate_id(
             candidate=permission_form.id
         )
@@ -119,7 +119,7 @@ class ManeuverAuthorizationLoader(
                     ex=form_id_validation.exception,
                 )
             )        
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant,
             target_model=ManeuverRequest,
@@ -141,7 +141,7 @@ class ManeuverAuthorizationLoader(
         
         # --- PROCESS_THE_APPLICANT_ID_ATTRIBUTE. ---#
         applicant_id_validation = self.identity_service.validate_id(applicant.id)
-        # Handle the case that the id is not a number.
+        # Handle the case where the id is not a number.
         if applicant_id_validation.is_failure:
             # Send an exception chain in the denial.
             return ManeuverDecision.denial(
@@ -160,7 +160,7 @@ class ManeuverAuthorizationLoader(
                 id=IdFactory.next_id("ValidationRequest")
             )
         )
-        # Handle the case that the applicant is not good Token.
+        # Handle the case where the applicant is not good Token.
         if token_validation.is_failure:
             # Send an exception chain in the denial.
             return ManeuverDecision.denial(
@@ -179,7 +179,7 @@ class ManeuverAuthorizationLoader(
                 id=IdFactory.next_id("ValidationRequest")
             )
         )
-        # Handle the case that the applicant is not safe Path.
+        # Handle the case where the applicant is not safe Path.
         if path_validation.is_failure:
             # Send an exception chain in the denial.
             return ManeuverDecision.denial(

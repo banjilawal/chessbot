@@ -32,10 +32,10 @@ class TraversalTopologyPermissionDispatcher(
         1.  Distribute authorization jobs among TraversalTopologyPermitter instances.
 
     Attributes:
-        permitter: TraversalTopologyPermitter
+        permitter: TraversalTopologyPermitter[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> TraversalTopologyDecision
+        -   def execute(candidate: Any) -> TraversalTopologyDecision
 
     Super Class:
        TopologyPermissionDispatcher
@@ -44,16 +44,15 @@ class TraversalTopologyPermissionDispatcher(
     def __init__(self, permitter: TraversalTopologyPermitter[T]):
         """
         Args:
-             permitter: Optional[TraversalTopologyPermitter]
+             permitter: TopologyPermitter[T]
         """
         super().__init__(permitter=permitter)
-
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> TraversalTopologyDecision:
         """
-        Make a decision about a TopologyTraversalTopologyRequest.
-        
+        Issue a decision about a TraversalTopologyRequest.
+
         Args:
             candidate: Any
         Returns:

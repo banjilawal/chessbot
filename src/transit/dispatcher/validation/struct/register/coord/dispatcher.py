@@ -74,7 +74,7 @@ class CoordRegisterValidationDispatcher(ValidationDispatcher[CoordRegister]):
         # --- Handoff to the validator ---#
         validation = self.validator.execute(candidate)
         
-        # Handle the case that the candidate is not safe.
+        # Handle the case where the candidate is not safe.
         if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

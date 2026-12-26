@@ -72,7 +72,7 @@ class ScalarProductMicroservice(VectorMicroservice[ScalarProductRequest]):
         # --- Dispatch the request to a worker. ---#
         result = self.dispatcher.execute(request)
         
-        # Handle the case that the worker does not fulfil the request.
+        # Handle the case where the worker does not fulfil the request.
         if result.is_failure:
             # Send an exception chain in the result.
             ComputationResult.failure(

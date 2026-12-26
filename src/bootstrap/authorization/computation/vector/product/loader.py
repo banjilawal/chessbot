@@ -33,7 +33,7 @@ class ScalarProductAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a scalar-product applicant and its fields.
         
     Attributes:
         scalar_validator: ScalarValidationService
@@ -89,7 +89,7 @@ class ScalarProductAuthorizationLoader(
             target_model=ScalarProductPermissionRequest,
             null_exception=ScalarProductPermissionRequestNullException(),
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return ScalarProductDecision.denial(
@@ -112,7 +112,7 @@ class ScalarProductAuthorizationLoader(
             target_model=ScalarProductRequest,
             null_exception=ScalarProductRequestNullException(),
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return ScalarProductDecision.denial(
@@ -130,7 +130,7 @@ class ScalarProductAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -154,7 +154,7 @@ class ScalarProductAuthorizationLoader(
         vector_validation = super().vector_validator.concrete_extractor.execute(
             candidate=applicant.vector
         )
-        # Handle the case that applicant.vector is unsafe.
+        # Handle the case where applicant.vector is unsafe.
         if vector_validation.is_failure:
             # Send an exception chain in the denial.
             return ScalarProductDecision.denial(
@@ -170,7 +170,7 @@ class ScalarProductAuthorizationLoader(
         scalar_validation = self._scalar_validator.concrete_extractor.execute(
             candidate=applicant.scalar
         )
-        # Handle the case that applicant.scalar is unsafe.
+        # Handle the case where applicant.scalar is unsafe.
         if scalar_validation.is_failure:
             # Send an exception chain in the denial.
             return ScalarProductDecision.denial(

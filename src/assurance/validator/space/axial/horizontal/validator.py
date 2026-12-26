@@ -14,14 +14,14 @@ from typing import Any, cast
 from artifcat import ValidationResult
 from assurance import AxialSpaceValidator
 from domain import Vector
-from space import HorizontalAxial
+from space import HorizontalAxis
 from util import LoggingLevelRouter
 
 
 
-class HorizontalAxialValidator(
+class HorizontalAxisValidator(
     AxialSpaceValidator[
-        HorizontalAxial
+        HorizontalAxis
     ]
 ):
     """
@@ -37,7 +37,7 @@ class HorizontalAxialValidator(
     Attributes:
 
     Provides:
-        -   def execute(item: Any) -> ValidationResult[HorizontalAxial]
+        -   def execute(item: Any) -> ValidationResult[HorizontalAxis]
 
     Super Class:
         AxialSpaceValidator
@@ -49,52 +49,52 @@ class HorizontalAxialValidator(
         super().__init__()
     
     @LoggingLevelRouter.monitor
-    def execute(self, bootstrap: Any) -> ValidationResult[HorizontalAxial]:
+    def execute(self, bootstrap: Any) -> ValidationResult[HorizontalAxis]:
         """
         Extract a safe SpaceBlueprint from the candidate.
         Args:
             bootstrap: Any
         Returns:
-            ValidationResult[HorizontalAxial]
+            ValidationResult[HorizontalAxis]
         Raises:
-            HorizontalAxialValidatorException
+            HorizontalAxisValidatorException
         """
         method = f"{self.__class__.__name__}.execution"
         
         # --- RUN_THE_EXECUTION_PRIMING ---#
         priming = super().priming_validator.execute(
             candidate=bootstrap,
-            target_model=HorizontalAxial,
-            null_exception=HorizontalAxialNullException()
+            target_model=HorizontalAxis,
+            null_exception=HorizontalAxisNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return ValidationResult.failure(
-                exception=HorizontalAxialException(
+                exception=HorizontalAxisValidatorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=HorizontalAxialException.MSG,
-                    err_code=HorizontalAxialException.ERR_CODE,
+                    msg=HorizontalAxisValidatorException.MSG,
+                    err_code=HorizontalAxisValidatorException.ERR_CODE,
                     ex=priming.exception
                 )
             )
         # --- Cast the candidate to a permission_form for additional processing. ---#
-        space = cast(HorizontalAxial, priming.payload)
+        space = cast(HorizontalAxis, priming.payload)
         
         # --- PROCESS_ORIGIN_ATTRIBUTE. ---#
         origin_validator = super().vector_validator.concrete_extractor.execute(
             candidate=space.origin
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if origin_validator.is_failure:
             # Send the exception chain in the denial.
             return ValidationResult.failure(
-                exception=HorizontalAxialException(
+                exception=HorizontalAxisValidatorException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=HorizontalAxialException.MSG,
-                    err_code=HorizontalAxialException.ERR_CODE,
+                    msg=HorizontalAxisValidatorException.MSG,
+                    err_code=HorizontalAxisValidatorException.ERR_CODE,
                     ex=origin_validator.exception
                 )
             )
@@ -105,5 +105,5 @@ class HorizontalAxialValidator(
         
         # --- FORWARD_THE_APPROVAL. ---#
         return ValidationResult.success(
-            HorizontalAxial(origin=origin)
+            HorizontalAxis(origin=origin)
         )

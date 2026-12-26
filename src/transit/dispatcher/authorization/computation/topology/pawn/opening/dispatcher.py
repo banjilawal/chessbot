@@ -9,19 +9,19 @@ version: 0.0.2
 
 from __future__ import annotations
 
+from typing import Any, Optional, cast
 
-from typing import Any, Generic, Optional, TypeVar, cast
-
-from artifcat import OpeningTopologyDecision, PawnTopologyDecision
-from authorization import PawnTopologyPermitter
+from artifcat import OpeningTopologyDecision
+from authorization import OpeningTopologyPermitter
 from request import OpeningTopologyPermissionRequest
 from transit import PawnTopologyPermissionDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="OpeningTopologyPermissionRequest")
 
 class OpeningTopologyPermissionDispatcher(
-    PawnTopologyPermissionDispatcher[T], Generic[T]
+    PawnTopologyPermissionDispatcher[
+        OpeningTopologyPermissionRequest
+    ]
 ):
     """
     Role
@@ -29,23 +29,27 @@ class OpeningTopologyPermissionDispatcher(
 
     Responsibilities:
         1.  Distribute authorization jobs among OpeningTopologyPermitter instances.
+
     Attributes:
         permitter: OpeningTopologyPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> PawnTopologyDecision
+        -   def execute(candidate: Any) -> OpeningTopologyDecision
 
     Super Class:
        PawnTopologyPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[OpeningTopologyPermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[OpeningTopologyPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[OpeningTopologyPermitter]
         """
         super().__init__(permitter=permitter or OpeningTopologyPermitter())
-        
+    
     @property
     def permitter(self) -> OpeningTopologyPermitter:
         return cast(OpeningTopologyPermitter, super().permitter)
@@ -53,13 +57,79 @@ class OpeningTopologyPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> OpeningTopologyDecision:
         """
-        Make a decision about a TopologyPawnTopologyRequest.
-        
+        Issue a decision about a OpeningTopologyRequest.
+
+        Action:
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
+            2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
         Returns:
-            PawnTopologyDecision
+            OpeningTopologyDecision
         Raises:
             OpeningTopologyPermissionDispatcherException
         """
-        pass
+        method = f"{self.__class__.__name__}.execution"
+        
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
+        decision = self.permitter.execute(candidate)
+        
+        # Handle the case where the permitter does not grant permission.
+        if decision.request_is_denied:
+            # Send the exception chain in the denial.
+            return OpeningTopologyDecision.denial(
+                exception=OpeningTopologyPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=OpeningTopologyPermissionDispatcherException.MSG,
+                    err_code=OpeningTopologyPermissionDispatcherException.ERR_CODE,
+                    ex=decision.exception,
+                )
+            )
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
+        permission_request = decision.permission_request
+        transaction_request = decision.transaction_request
+        
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            # Send the exception chain in the denial.
+            return OpeningTopologyDecision.denial(
+                exception=OpeningTopologyPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=OpeningTopologyPermissionDispatcherException.MSG,
+                    err_code=OpeningTopologyPermissionDispatcherException.ERR_CODE,
+                    ex=OpeningTopologyPermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=OpeningTopologyPermissionRequestNullException.MSG,
+                        err_code=OpeningTopologyPermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return OpeningTopologyDecision.denial(
+                exception=OpeningTopologyPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=OpeningTopologyPermissionDispatcherException.MSG,
+                    err_code=OpeningTopologyPermissionDispatcherException.ERR_CODE,
+                    ex=OpeningTopologyRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=OpeningTopologyRequestNullException.MSG,
+                        err_code=OpeningTopologyRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
+        return OpeningTopologyDecision.grant(
+            transaction_request=transaction_request,
+            permission_request=permission_request,
+        )

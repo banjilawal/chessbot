@@ -85,7 +85,7 @@ class PerpendicularRayComputer:
             # --- Convert the cursor vector into a coord. ---#
             conversion_result = coord_service.convert_vector_to_coord(cursor)
             
-            # Handle the case that the conversion is unsuccessful.
+            # Handle the case where the conversion is unsuccessful.
             if conversion_result.is_failure:
                 # Send the exception chain on failure.
                 return ComputationResult.failure(
@@ -103,7 +103,7 @@ class PerpendicularRayComputer:
                 members.append(conversion_result.authorization_applicant)
             cursor_update_result = vector_service.add_vectors([cursor, factors.origin])
             
-            # Handle the case that the cursor is not updated.
+            # Handle the case where the cursor is not updated.
             if cursor_update_result.is_failure:
                 # Send the exception chain on failure.
                 return ComputationResult.failure(
@@ -120,7 +120,7 @@ class PerpendicularRayComputer:
             cursor = cursor_update_result.authorization_applicant
         # --- Do the clean steps when the loop finishes. ---#
             
-        # Handle the case that there were no members in the ray.
+        # Handle the case where there were no members in the ray.
         if len(members) == 0:
             # Send the exception chain on failure.
             return ComputationResult.failure(

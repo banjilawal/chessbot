@@ -71,7 +71,7 @@ class ScalarValidator(ModelValidator[Scalar]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -105,7 +105,7 @@ class ScalarValidator(ModelValidator[Scalar]):
                     )
                 )
             )
-        # Handle the case that the magnitude is out of bounds.
+        # Handle the case where the magnitude is out of bounds.
         ceiling = BoardSetting.diagonal_length() - 1
         magnitude_validation = self.loader.number_validator.execute(
             candidate=blueprint.magnitude,

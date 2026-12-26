@@ -85,7 +85,7 @@ class AccountSearchAuthorizationLoader(
             target_model=AccountSearchPermissionRequest,
             null_exception=PermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception stack in the denial.
             return AccountSearchDecision.denial(
@@ -106,7 +106,7 @@ class AccountSearchAuthorizationLoader(
             target_model=AccountSearchRequest,
             null_exception=AccountSearchRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send the exception stack in the denial.
             return AccountSearchDecision.denial(
@@ -124,7 +124,7 @@ class AccountSearchAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.number_validator.execute(value)
             if id_validation.is_failure:
                 # Send the exception stack in the denial.
@@ -149,7 +149,7 @@ class AccountSearchAuthorizationLoader(
             target_model=AccountStack,
             null_exception=AccountStackNullException()
         )
-        # Handle the case that the collection is broken.
+        # Handle the case where the collection is broken.
         if collection_validation.is_failure:
             # Send the exception stack in the denial.
             return AccountSearchDecision.denial(
@@ -165,7 +165,7 @@ class AccountSearchAuthorizationLoader(
         context_validation = self.validation_service.concrete_extractor.execute(
             candidate=applicant.context
         )
-        # Handle the case that the transaction_request.item is not a valid AccountContext
+        # Handle the case where the transaction_request.item is not a valid AccountContext
         if context_validation.is_failure:
             # Send the exception stack in the denial.
             return AccountSearchDecision.denial(

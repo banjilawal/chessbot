@@ -94,7 +94,7 @@ class PromotionAuthorizationLoader(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader cannot get primed
+        # Handle the case where loader cannot get primed
         priming = self.priming_validator.execute(
             candidate=candidate,
             target_model=PromotionPermissionRequest,
@@ -114,7 +114,7 @@ class PromotionAuthorizationLoader(
         # --- Cast the candidate to a permission_form for additional processing. ---#
         permission_form = cast(PromotionPermissionRequest, priming.payload)
 
-        # Handle the case that the permissio_form does not have an id.
+        # Handle the case where the permissio_form does not have an id.
         form_id_validation = self.identity_service.validate_id(
             candidate=permission_form.id
         )
@@ -129,7 +129,7 @@ class PromotionAuthorizationLoader(
                     ex=form_id_validation.exception,
                 )
             )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         applicant_signature = self.priming_validator.execute(
             candidate=permission_form.authorization_applicant,
             target_model=PromotionRequest,
@@ -151,7 +151,7 @@ class PromotionAuthorizationLoader(
         
         # --- PROCESS_THE_APPLICANT_ID_ATTRIBUTE. ---#
         applicant_id_validation = self.identity_service.validate_id(applicant.id)
-        # Handle the case that the id is not a number.
+        # Handle the case where the id is not a number.
         if applicant_id_validation.is_failure:
             # Send an exception chain in the denial.
             return PromotionDecision.denial(
@@ -170,7 +170,7 @@ class PromotionAuthorizationLoader(
                 id=IdFactory.next_id("TokenValidationRequest")
             )
         )
-        # Handle the case that the applicant is not Token.
+        # Handle the case where the applicant is not Token.
         if token_validation.is_failure:
             # Send an exception chain in the denial.
             return PromotionDecision.denial(
@@ -182,7 +182,7 @@ class PromotionAuthorizationLoader(
                     ex=token_validation.exception,
                 )
             )
-        # Handle the case that the promotion_candidate token is not a PawnToken
+        # Handle the case where the promotion_candidate token is not a PawnToken
         if not isinstance(token_validation.payload, PawnToken):
             # Send an exception chain in the denial.
             return PromotionDecision.denial(
@@ -204,7 +204,7 @@ class PromotionAuthorizationLoader(
                 id=IdFactory.next_id(class_name="RankValidationRequest")
             )
         )
-        # Handle the case that the promotion rank is not safe.
+        # Handle the case where the promotion rank is not safe.
         if rank_validation.is_failure:
             # Send an exception chain in the denial.
             return PromotionDecision.denial(
@@ -216,7 +216,7 @@ class PromotionAuthorizationLoader(
                     ex=rank_validation.exception
                 )
             )
-        # Handle the case that the rank is not an Elevatable
+        # Handle the case where the rank is not an Elevatable
         if not isinstance(rank_validation.payload, Rank):
             # Send an exception chain in the denial.
             return PromotionDecision.denial(

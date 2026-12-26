@@ -25,7 +25,7 @@ class KillEncounterDispatcher(EncounterDispatcher[KillRequest]):
         authorizer: KillAuthorizer
 
     Provides:
-        -   def  execute(request: KillRequest) -> KillDecision
+        -   def execute(request: KillRequest) -> KillDecision
 
     Super Class:
         Dispatcher
@@ -58,7 +58,7 @@ class KillEncounterDispatcher(EncounterDispatcher[KillRequest]):
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the authorizer does not grant permission.
+        # Handle the case where the authorizer does not grant permission.
         decision = self.authorizer.execute(request)
         if decision.request_is_denied:
             # Send the exception chain in the denial.

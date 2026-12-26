@@ -85,7 +85,7 @@ class TokenBuildCoordinator(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(request=request)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -102,7 +102,7 @@ class TokenBuildCoordinator(
         blueprint = cast(TokenBlueprint, bootstrap.payload)
         result = self.router.execute(blueprint)
         
-        # Handle the case that a product is not routed back.
+        # Handle the case where a product is not routed back.
         if result.is_failure:
             # Send the exception chain on failure.
             return BuildResult.failure(

@@ -30,7 +30,7 @@ class PromotionDispatcher(TransactionDispatcher[PromotionResult]):
         worker: Promoter
 
     Provides:
-        -   def  execute(self, request: PromotionRequest) -> PromotionResult
+        -   def execute(self, request: PromotionRequest) -> PromotionResult
 
     Super Class:
         TransactionDispatcher
@@ -65,10 +65,10 @@ class PromotionDispatcher(TransactionDispatcher[PromotionResult]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Handoff the request to a worker. ---#
+        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
-        # Handle the case that the request is not fulfilled.
+        # Handle the case where the request is not fulfilled.
         if result.is_failure:
             # Send an exception chain in the result.
             return PromotionResult.failure(

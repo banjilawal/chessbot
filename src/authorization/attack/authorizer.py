@@ -89,7 +89,7 @@ class AttackPermitter(Permitter[AttackPermissionRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the loader does not grant permission.
+        # Handle the case where the loader does not grant permission.
         decision = self.loader.execute(request)
         if decision.request_is_denied:
             # Send the exception chain in the denial.
@@ -103,7 +103,7 @@ class AttackPermitter(Permitter[AttackPermissionRequest]):
                     ex=decision.exception,
                 ),
             )
-        # Handle the case that the role_permitter does not grant activity permission.
+        # Handle the case where the role_permitter does not grant activity permission.
         approved_request = decision.request
         decision = self.role_permitter.execute(approved_request)
         if decision.request_is_denied:
@@ -118,7 +118,7 @@ class AttackPermitter(Permitter[AttackPermissionRequest]):
                     ex=decision.exception,
                 ),
             )
-        # Handle the case that the applicant reviewe does not grant actor permission.
+        # Handle the case where the applicant reviewe does not grant actor permission.
         approved_request = decision.request
         decision = self.applicant_reviewer.execute(approved_request)
         if decision.request_is_denied:

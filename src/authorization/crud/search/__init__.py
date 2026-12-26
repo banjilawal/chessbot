@@ -14,4 +14,4 @@ from .model import *
 from .node import *
 
 # Modules
-from  import SearchPermitter
+from .permitter import SearchPermitter

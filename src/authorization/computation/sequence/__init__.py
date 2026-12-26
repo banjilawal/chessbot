@@ -15,4 +15,4 @@ from .diagonal import *
 
 
 # Modules
-from  import SequencePermitter
+from .permitter import SequencePermitter

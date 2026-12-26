@@ -33,16 +33,15 @@ class DistanceAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a vector distance applicant and its fields.
         
     Attributes:
-        validation_service: VectorValidationService
 
     Provides:
         -   def execute(candidate: Any) -> DistanceDecision
 
     Super Class:
-        DistanceAuthorizationLoader
+        VectorAuthorizationLoader
     """
     _validator: VectorValidationService
     
@@ -85,7 +84,7 @@ class DistanceAuthorizationLoader(
             target_model=DistancePermissionRequest,
             null_exception=DistancePermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return DistanceDecision.denial(
@@ -106,7 +105,7 @@ class DistanceAuthorizationLoader(
             target_model=DistanceRequest,
             null_exception=DistanceRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return DistanceDecision.denial(
@@ -124,7 +123,7 @@ class DistanceAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         items = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -147,7 +146,7 @@ class DistanceAuthorizationLoader(
         # --- PROCESS_THE_VECTOR_ATTRIBUTES. ---#
         values = []
         for quantity in [applicant.u, applicant.v]:
-            # Handle the case that either quantity is unsafe.
+            # Handle the case where either quantity is unsafe.
             quantity_validation = super().vector_validator.concrete_extractor.execute(
                 candidate=quantity
             )

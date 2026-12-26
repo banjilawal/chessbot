@@ -12,14 +12,14 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import HorizontalSequenceDecision
-from assurance import HorizontalAxialValidator
+from assurance import HorizontalAxisValidator
 from bootstrap import AxialSequenceAuthorizationLoader
 from request import HorizontalSequencePermissionRequest, HorizontalSequenceRequest
-from space import HorizontalAxial
+from space import HorizontalAxis
 from util import LoggingLevelRouter
 
 
-class HorizontalSequenceAuthorizationLoader(
+class HorizontalAuthorizationLoader(
     AxialSequenceAuthorizationLoader[
         HorizontalSequencePermissionRequest
     ]
@@ -29,7 +29,8 @@ class HorizontalSequenceAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a HorizontalSequence computation applicant
+            and its fields
         
     Attributes:
         
@@ -42,17 +43,17 @@ class HorizontalSequenceAuthorizationLoader(
     
     def __init__(
         self,
-        space_validator: Optional[HorizontalAxialValidator] | None = None,
+        space_validator: Optional[HorizontalAxisValidator] | None = None,
     ):
         """
         Args:
-            space_validator: Optional[HorizontalAxialValidator]
+            space_validator: Optional[HorizontalAxisValidator]
         """
-        super().__init__(space_validator=space_validator or HorizontalAxialValidator())
+        super().__init__(space_validator=space_validator or HorizontalAxisValidator())
         
     @property
-    def space_validator(self) -> HorizontalAxialValidator:
-        return cast(HorizontalAxialValidator, super().space_validator)
+    def space_validator(self) -> HorizontalAxisValidator:
+        return cast(HorizontalAxisValidator, super().space_validator)
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> HorizontalSequenceDecision:
@@ -86,15 +87,15 @@ class HorizontalSequenceAuthorizationLoader(
             target_model=HorizontalSequencePermissionRequest,
             null_exception=HorizontalSequencePermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return HorizontalSequenceDecision.denial(
-                exception=HorizontalSequenceAuthorizationLoaderException(
+                exception=HorizontalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=HorizontalSequenceAuthorizationLoaderException.MSG,
-                    err_code=HorizontalSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=HorizontalAuthorizationLoaderException.MSG,
+                    err_code=HorizontalAuthorizationLoaderException.ERR_CODE,
                     ex=priming.exception
                 )
             )
@@ -107,15 +108,15 @@ class HorizontalSequenceAuthorizationLoader(
             target_model=HorizontalSequenceRequest,
             null_exception=HorizontalSequenceRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return HorizontalSequenceDecision.denial(
-                exception=HorizontalSequenceAuthorizationLoaderException(
+                exception=HorizontalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=HorizontalSequenceAuthorizationLoaderException.MSG,
-                    err_code=HorizontalSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=HorizontalAuthorizationLoaderException.MSG,
+                    err_code=HorizontalAuthorizationLoaderException.ERR_CODE,
                     ex=applicant_signature.exception,
                 )
             )
@@ -125,16 +126,16 @@ class HorizontalSequenceAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
                 return HorizontalSequenceDecision.denial(
-                    exception=HorizontalSequenceAuthorizationLoaderException(
+                    exception=HorizontalAuthorizationLoaderException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=HorizontalSequenceAuthorizationLoaderException.MSG,
-                        err_code=HorizontalSequenceAuthorizationLoaderException.ERR_CODE,
+                        msg=HorizontalAuthorizationLoaderException.MSG,
+                        err_code=HorizontalAuthorizationLoaderException.ERR_CODE,
                         ex=id_validation.exception
                     )
                 )
@@ -147,21 +148,21 @@ class HorizontalSequenceAuthorizationLoader(
         
         # --- PROCESS_SPACE_ATTRIBUTE. ---#
         space_validation = self.space_validator.execute(candidate)
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if space_validation.is_failure:
             # Send the exception chain in the denial.
             return HorizontalSequenceDecision.denial(
-                exception=HorizontalSequenceAuthorizationLoaderException(
+                exception=HorizontalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=HorizontalSequenceAuthorizationLoaderException.MSG,
-                    err_code=HorizontalSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=HorizontalAuthorizationLoaderException.MSG,
+                    err_code=HorizontalAuthorizationLoaderException.ERR_CODE,
                     ex=space_validation.exception
                 )
             )
 
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        space = cast(HorizontalAxial, space_validation.payload)
+        space = cast(HorizontalAxis, space_validation.payload)
         
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = HorizontalSequenceRequest(

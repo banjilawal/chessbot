@@ -68,7 +68,7 @@ class PathBuildDispatcher(ModelBuildDispatcher[Path]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the candidate is not safe.
+        # Handle the case where the candidate is not safe.
         build = self.builder.execute(request)
         if build.is_failure:
             # Send the exception chain on failure.

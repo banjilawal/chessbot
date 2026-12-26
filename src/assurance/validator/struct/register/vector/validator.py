@@ -83,7 +83,7 @@ class VectorRegisterValidator(RegisterValidator[VectorRegister]):
         """
         method = f"{self.__class__.__name__}.execute"
                 
-        # Handle the case that loader fails.
+        # Handle the case where loader fails.
         load = self.loader.execute(candidate)
         if load.is_failure:
             # Send the exception chain on failure.

@@ -70,7 +70,7 @@ class FootstepValidator(ModelValidator[Footstep]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -87,7 +87,7 @@ class FootstepValidator(ModelValidator[Footstep]):
         extract = cast(FootstepConsumable, bootstrap.payload)
         fingerprint = cast(FootstepBlueprint, extract.blueprint)
         
-        # Handle the case that the footstep has an inconsistency.
+        # Handle the case where the footstep has an inconsistency.
         if fingerprint.is_not_consistent:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -108,7 +108,7 @@ class FootstepValidator(ModelValidator[Footstep]):
         safe_coords: Dict[str, Coord] = {}
         candidate_points = fingerprint.to_dict
         for key in candidate_points.keys():
-            # Handle the case that a position is not a safe Coord.
+            # Handle the case where a position is not a safe Coord.
             coord_validation = self.loader.toolkit.dependency.coord.concrete_extractor(
                 request=CoordValidationRequest(
                     item=CoordCarrier(model=candidate_points[key]),

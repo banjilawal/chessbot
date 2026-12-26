@@ -1,7 +1,7 @@
-# src/authorization/computation/topology/pawn.py
+# src/authorization/computation/topology/pawn/permitter.py
 
 """
-Module: authorization.computation.topology.pawn
+Module: authorization.computation.topology.pawn.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

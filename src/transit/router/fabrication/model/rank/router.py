@@ -103,7 +103,7 @@ class RankBuildRouter(ModelBuildRouter[Rank]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the router cannot be primed.
+        # Handle the case where the router cannot be primed.
         priming = self.priming_validator.execute(
             candidate=blueprint,
             target_model=RankBlueprint,
@@ -151,7 +151,7 @@ class RankBuildRouter(ModelBuildRouter[Rank]):
             result = self._rook_subcontractor.execute(fingerprint)
 
             
-        # Handle the case that the blueprint is not consumed.
+        # Handle the case where the blueprint is not consumed.
         if result.is_failure:
             # Send the exception chain on failure.
             return BuildResult.failure(

@@ -12,4 +12,4 @@ version: 0.0.2
 # Packages
 
 # Module
-from .validator import NortheastAxialValidator
+from .validator import NortheastDiagonalValidator

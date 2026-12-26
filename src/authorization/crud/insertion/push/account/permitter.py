@@ -81,7 +81,7 @@ class AccountPushPermitter(PushPermitter[AccountPushPermissionRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
@@ -108,7 +108,7 @@ class AccountPushPermitter(PushPermitter[AccountPushPermissionRequest]):
         # The simplest case that
         if item in collection.list:
             return AccountPushDecision.already_inserted()
-        # Handle the case that the item will not be unique.
+        # Handle the case where the item will not be unique.
         report = self.collision_manager.execute(
             item=item,
             particle_stream=collection,

@@ -91,7 +91,7 @@ class Sequencer(Computer[SequenceRequest]):
                 id=IdFactory.next_id(class_name="Request")
             )
         )
-        # Handle the case that the request is not authorized.
+        # Handle the case where the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
                 SequencerException(
@@ -105,7 +105,7 @@ class Sequencer(Computer[SequenceRequest]):
         # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = decision.transaction_request
         
-        # Handle the case that the transaction_request is null.
+        # Handle the case where the transaction_request is null.
         if transaction_request is None:
             # Send the exception chain in the denial.
             return ComputationResult.failure(
@@ -158,7 +158,7 @@ class Sequencer(Computer[SequenceRequest]):
                     id=IdFactory.next_id(class_name="Request")
                 )
             )
-            # Handle the case that the insertion request is not granted.
+            # Handle the case where the insertion request is not granted.
             if insertion.is_failure:
                 # Send an exception chain in the result.
                 return ComputationResult.failure(

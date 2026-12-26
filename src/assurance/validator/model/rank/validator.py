@@ -75,7 +75,7 @@ class RankValidator(ModelValidator[Rank]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader fails.
+        # Handle the case where loader fails.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -93,7 +93,7 @@ class RankValidator(ModelValidator[Rank]):
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -110,7 +110,7 @@ class RankValidator(ModelValidator[Rank]):
                     )
                 )
             )
-        # --- Handle the case that the persona is missing. ---#
+        # --- Handle the case where the persona is missing. ---#
         persona_validation = self.loader.priming_validator.execute(
             candidate=fingerprint.persona,
             target_model=self.loader.toolkit.types.model,

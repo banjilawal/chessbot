@@ -45,7 +45,7 @@ class SquareRayBuilder(Builder[SquareRay]):
             coord=coord_ray.origin,
             square_stack=square_stack
         )
-        # Handle the case that the search does not succeed.
+        # Handle the case where the search does not succeed.
         if origin_member_square_search_result.is_failure:
             # Send the exception chain on failure.
             SearchResult.failure(
@@ -65,7 +65,7 @@ class SquareRayBuilder(Builder[SquareRay]):
         for coord in coord_ray.items:
             member_square_search_result = square_stack.execute(context=SquareContext(coord))
             
-            # Handle the case that the search does not succeed.
+            # Handle the case where the search does not succeed.
             if member_square_search_result.is_failure:
                 # Send the exception chain on failure.
                 SearchResult.failure(
@@ -109,7 +109,7 @@ class SquareRayBuilder(Builder[SquareRay]):
         method = f"{cls.__class__.__name__}._search_square_by_coord"
         
         search_result = square_stack.execute(context=SquareContext(coord=coord))
-        # Handle the case that the context is not completed.
+        # Handle the case where the context is not completed.
         if search_result.is_failure:
             # Send the exception chain on failure.
             SearchResult.failure(
@@ -122,7 +122,7 @@ class SquareRayBuilder(Builder[SquareRay]):
                     ex=search_result.exception,
                 )
             )
-        # Handle the case that a square is not found.
+        # Handle the case where a square is not found.
         if search_result.no_recurrences_exist:
             # Send the exception chain on failure.
             SearchResult.failure(

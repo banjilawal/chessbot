@@ -75,24 +75,24 @@ class RankSearchResponse(ModelSearchResponse[Rank]):
     
     @property
     def valid_model(self) -> Optional[Rank]:
-        # Handle the case that the search failed.
+        # Handle the case where the search failed.
         if self.result.is_failure:
             return None
         # --- Otherwise extract the carrier for additional processing. ---#
         carrier = cast(RankCarrier, self.result.payload)
         
-        # Handle the case that the carrier is null or the wrong type.
+        # Handle the case where the carrier is null or the wrong type.
         if (
                 carrier is None or
                 not isinstance(carrier, RankCarrier)
         ):
             return None
-        # Handle the case that there is no model in the carrier.
+        # Handle the case where there is no model in the carrier.
         if not carrier.has_concrete_item:
             return None
         # --- Extract the model. ---#
         model = cast(Rank, carrier.entity)
-        # Handle the case that the model is null or the wrong type.
+        # Handle the case where the model is null or the wrong type.
         if (
             model is None or
             not isinstance(model, Rank)
@@ -103,24 +103,24 @@ class RankSearchResponse(ModelSearchResponse[Rank]):
     
     @property
     def valid_blueprint(self) -> Optional[RankBlueprint]:
-        # Handle the case that the search failed.
+        # Handle the case where the search failed.
         if self.result.is_failure:
             return None
         # --- Otherwise extract the carrier for additional processing. ---#
         carrier = cast(RankCarrier, self.result.payload)
         
-        # Handle the case that the carrier is null or the wrong type.
+        # Handle the case where the carrier is null or the wrong type.
         if (
                 carrier is None or
                 not isinstance(carrier, RankCarrier)
         ):
             return None
-        # Handle the case that there is no blueprint in the carrier.
+        # Handle the case where there is no blueprint in the carrier.
         if not carrier.has_blueprint:
             return None
         # --- Extract the blueprint. ---#
         blueprint = carrier.extract_blueprint()
-        # Handle the case that the blueprint is null or the wrong type.
+        # Handle the case where the blueprint is null or the wrong type.
         if (
                 blueprint is None or
                 not isinstance(blueprint, RankBlueprint)

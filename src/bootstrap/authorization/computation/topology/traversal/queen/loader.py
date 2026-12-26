@@ -28,7 +28,7 @@ class QueenTopologyAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a QueenTopology applicant and its fields.
         
     Attributes:
         
@@ -39,19 +39,11 @@ class QueenTopologyAuthorizationLoader(
         TraversalTopologyAuthorizationLoader
     """
     
-    def __init__(
-        self,
-        origin_validator: Optional[QueenOffsetValidator] | None = None,
-    ):
+    def __init__(self):
         """
         Args:
-            origin_validator: Optional[QueenOffsetValidator]
         """
-        super().__init__(origin_validator=origin_validator or QueenOffsetValidator())
-        
-    @property
-    def origin_validator(self) -> QueenOffsetValidator:
-        return cast(QueenOffsetValidator, super().origin_validator)
+        super().__init__()
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> QueenTopologyDecision:
@@ -73,9 +65,9 @@ class QueenTopologyAuthorizationLoader(
         Args:
             candidate: Any
         Returns:
-           TopologyDecision
+           QueenTopologyDecision
         Raises:
-            TopologyAuthorizationLoaderException
+            QueenTopologyAuthorizationLoaderException
         """
         method = f"{self.__class__.__name__}.execution"
         
@@ -85,7 +77,7 @@ class QueenTopologyAuthorizationLoader(
             target_model=QueenTopologyPermissionRequest,
             null_exception=QueenTopologyPermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return QueenTopologyDecision.denial(
@@ -106,7 +98,7 @@ class QueenTopologyAuthorizationLoader(
             target_model=QueenTopologyRequest,
             null_exception=QueenTopologyRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return QueenTopologyDecision.denial(
@@ -124,7 +116,7 @@ class QueenTopologyAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -148,7 +140,7 @@ class QueenTopologyAuthorizationLoader(
         origin_validation = self.vector_validator.concrete_extractor.execute(
             candidate=applicant.origin
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if origin_validation.is_failure:
             # Send the exception chain in the denial.
             return QueenTopologyDecision.denial(

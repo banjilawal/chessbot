@@ -59,7 +59,7 @@ class AccountEmailSensor(AccountSensor[str]):
                     item.email.upper() == attribute.upper()
             )
         ]
-        # Handle the case that no particle hits the attribute.
+        # Handle the case where no particle hits the attribute.
         if len(matches) == 0:
             return CollisionReport.empty()
         # Otherwise report a collision.

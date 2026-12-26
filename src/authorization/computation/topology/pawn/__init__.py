@@ -13,4 +13,4 @@ version: 0.0.2
 from .developed import *
 
 # Modules
-from  import PawnTopologyPermitter
+from .permitter import PawnTopologyPermitter

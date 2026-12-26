@@ -70,7 +70,7 @@ class TeamValidator(ModelValidator[Team]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader fails.
+        # Handle the case where loader fails.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -88,7 +88,7 @@ class TeamValidator(ModelValidator[Team]):
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -105,7 +105,7 @@ class TeamValidator(ModelValidator[Team]):
                     )
                 )
             )
-        # Handle the case that any id in the blueprint is flagged.
+        # Handle the case where any id in the blueprint is flagged.
         id_validation = self.loader.blueprint_id_extractor.execute(
             candidate=blueprint,
             blueprint_owner_name=blueprint.domain_class_name,
@@ -123,7 +123,7 @@ class TeamValidator(ModelValidator[Team]):
                     ex=id_validation.exception,
                 )
             )
-        # Handle the case that the archetype does not pass a validation check.
+        # Handle the case where the archetype does not pass a validation check.
         archetype_validation = self.loader.priming_validator.execute(
             candidate=blueprint.archetype,
             target_model=Archetype,
@@ -140,7 +140,7 @@ class TeamValidator(ModelValidator[Team]):
                     ex=archetype_validation.exception,
                 )
             )
-        # --- Handle the case that the board is not safe. ---#
+        # --- Handle the case where the board is not safe. ---#
         board_validation = self.loader.dependency.board.concrete_extractor(
             request=BoardValidationRequest(
                 item=BoardCarrier(model=blueprint.board),
@@ -158,14 +158,14 @@ class TeamValidator(ModelValidator[Team]):
                     ex=board_validation.exception,
                 )
             )
-        # --- Handle the case that the owner is not safe. ---#
+        # --- Handle the case where the owner is not safe. ---#
         owner_validation = self.loader.dependency.owner.concrete_extractor(
             request=PlayerValidationRequest(
                 item=PlayerCarrier(model=blueprint.owner),
                 id=IdFactory.next_id(class_name="PlayerValidationRequest"),
             )
         )
-        # Handle the case that the owner is flagged.
+        # Handle the case where the owner is flagged.
         if owner_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

@@ -33,7 +33,7 @@ class AccountSearchPermissionDispatcher(
         permitter: AccountSearchPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> SearchDecision
+        -   def execute(candidate: Any) -> SearchDecision
 
     Super Class:
         SearchPermissionDispatcher
@@ -53,7 +53,7 @@ class AccountSearchPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> AccountSearchDecision:
         """
-        Make a decision about an AccountSearchRequest.
+        Issue a decision about an AccountSearchRequest.
         
         Action:
             1.  Send an exception chain in the denial if any of the
@@ -71,7 +71,7 @@ class AccountSearchPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the permitter does not grant permission.
+        # Handle the case where the permitter does not grant permission.
         decision = self.permitter.execute(candidate)
         if decision.request_is_denied:
             # Send the exception chain in the denial.
@@ -88,7 +88,7 @@ class AccountSearchPermissionDispatcher(
         permission_request = cast(AccountSearchPermissionRequest, decision.permission_request)
         transaction_request = cast(AccountSearchRequest, decision.transaction_request)
 
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return AccountSearchDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

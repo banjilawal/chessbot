@@ -77,7 +77,7 @@ class Mover(Worker[ManeuverResult]):
         # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
         transaction_request = decision.transaction_request
         
-        # Handle the case that the transaction_request is null.
+        # Handle the case where the transaction_request is null.
         if transaction_request is None:
             # Send the exception chain in the denial.
             return ManeuverResult.failure(

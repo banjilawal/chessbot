@@ -14,4 +14,4 @@ from .king import *
 from .knight import *
 
 # Modules
-from  import OffsetTopologyPermitter
+from .permitter import OffsetTopologyPermitter

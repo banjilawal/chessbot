@@ -34,8 +34,8 @@ class BatchOffsetAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Run type and validation checks on a PermissionRequest applicant
-            and its fields.
+        1.  Run validation checks on a BatchOffset computation applicant and
+            its fields
         
     Attributes:
         vector_validator: VectorValidationService
@@ -64,7 +64,6 @@ class BatchOffsetAuthorizationLoader(
     def vector_validator(self):
         return self._vector_validator
 
-    
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> BatchOffsetDecision:
         """
@@ -93,7 +92,7 @@ class BatchOffsetAuthorizationLoader(
             target_model=BatchOffsetPermissionRequest,
             null_exception=BatchOffsetPermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return BatchOffsetDecision.denial(
@@ -114,7 +113,7 @@ class BatchOffsetAuthorizationLoader(
             target_model=BatchOffsetRequest,
             null_exception=BatchOffsetRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return BatchOffsetDecision.denial(
@@ -132,7 +131,7 @@ class BatchOffsetAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -156,7 +155,7 @@ class BatchOffsetAuthorizationLoader(
         origin_validation = self._vector_validator.concrete_extractor.execute(
             candidate=applicant.origin,
         )
-        # Handle the case that applicant.origin is unsafe.
+        # Handle the case where applicant.origin is unsafe.
         if origin_validation.is_failure:
             # Send an exception chain in the denial.
             return BatchOffsetDecision.denial(
@@ -174,7 +173,7 @@ class BatchOffsetAuthorizationLoader(
             target_model=VectorBasis,
             null_exception=VectorBasisNullException()
         )
-        # Handle the case that the basis is broken.
+        # Handle the case where the basis is broken.
         if basis_validation.is_failure:
             # Send the exception stack in the denial.
             return BatchOffsetDecision.denial(

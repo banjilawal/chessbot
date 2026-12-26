@@ -19,7 +19,7 @@ from space import NortheastAxial
 from util import LoggingLevelRouter
 
 
-class NortheastSequenceAuthorizationLoader(
+class NortheastAuthorizationLoader(
     DiagonalSequenceAuthorizationLoader[
         NortheastSequencePermissionRequest
     ]
@@ -29,7 +29,8 @@ class NortheastSequenceAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a NortheastDiagonalSequence computation
+            applicant and its fields.
         
     Attributes:
         
@@ -86,15 +87,15 @@ class NortheastSequenceAuthorizationLoader(
             target_model=NortheastSequencePermissionRequest,
             null_exception=NortheastSequencePermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return NortheastSequenceDecision.denial(
-                exception=NortheastSequenceAuthorizationLoaderException(
+                exception=NortheastAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NortheastSequenceAuthorizationLoaderException.MSG,
-                    err_code=NortheastSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=NortheastAuthorizationLoaderException.MSG,
+                    err_code=NortheastAuthorizationLoaderException.ERR_CODE,
                     ex=priming.exception
                 )
             )
@@ -107,15 +108,15 @@ class NortheastSequenceAuthorizationLoader(
             target_model=NortheastSequenceRequest,
             null_exception=NortheastSequenceRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return NortheastSequenceDecision.denial(
-                exception=NortheastSequenceAuthorizationLoaderException(
+                exception=NortheastAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NortheastSequenceAuthorizationLoaderException.MSG,
-                    err_code=NortheastSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=NortheastAuthorizationLoaderException.MSG,
+                    err_code=NortheastAuthorizationLoaderException.ERR_CODE,
                     ex=applicant_signature.exception,
                 )
             )
@@ -125,16 +126,16 @@ class NortheastSequenceAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
                 return NortheastSequenceDecision.denial(
-                    exception=NortheastSequenceAuthorizationLoaderException(
+                    exception=NortheastAuthorizationLoaderException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=NortheastSequenceAuthorizationLoaderException.MSG,
-                        err_code=NortheastSequenceAuthorizationLoaderException.ERR_CODE,
+                        msg=NortheastAuthorizationLoaderException.MSG,
+                        err_code=NortheastAuthorizationLoaderException.ERR_CODE,
                         ex=id_validation.exception
                     )
                 )
@@ -147,15 +148,15 @@ class NortheastSequenceAuthorizationLoader(
         
         # --- PROCESS_SPACE_ATTRIBUTE. ---#
         space_validation = self.space_validator.execute(candidate)
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if space_validation.is_failure:
             # Send the exception chain in the denial.
             return NortheastSequenceDecision.denial(
-                exception=NortheastSequenceAuthorizationLoaderException(
+                exception=NortheastAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NortheastSequenceAuthorizationLoaderException.MSG,
-                    err_code=NortheastSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=NortheastAuthorizationLoaderException.MSG,
+                    err_code=NortheastAuthorizationLoaderException.ERR_CODE,
                     ex=space_validation.exception
                 )
             )

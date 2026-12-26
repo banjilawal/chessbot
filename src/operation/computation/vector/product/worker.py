@@ -81,7 +81,7 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
                 id=IdFactory.next_id(class_name="PermissionRequest")
             )
         )
-        # Handle the case that the request is not authorized.
+        # Handle the case where the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
                 ScalarProductException(
@@ -95,7 +95,7 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
         # --- Extract the approved request for processing. ---#
         transaction_request = decision.transaction_request
         
-        # Handle the case that the transaction_request is null.
+        # Handle the case where the transaction_request is null.
         if transaction_request is None:
             # Send the exception chain in the denial.
             return ComputationResult.failure(
@@ -121,7 +121,7 @@ class ScalarProduct(VectorComputer[ScalarProductRequest]):
                 item=VectorCarrier(blueprint=VectorBlueprint(x=x, y=y))
             )
         )
-        # Handle the case that the build did not produce a result.
+        # Handle the case where the build did not produce a result.
         if build.is_failure:
             # Send the exception chain in the denial.
             return ComputationResult.failure(

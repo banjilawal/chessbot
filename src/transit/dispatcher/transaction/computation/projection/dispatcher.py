@@ -32,7 +32,7 @@ class ProjectionDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         worker: SpaceProjector[T]
 
     Provides:
-        -   def  execute(self, request: T) -> ComputationResult
+        -   def execute(self, request: T) -> ComputationResult
 
     Super Class:
         ComputationDispatcher

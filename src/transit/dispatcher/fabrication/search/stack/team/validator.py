@@ -65,7 +65,7 @@ class TeamContextBuilder(StackContextBuilder[TeamSearchContext]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that builder flags the candidate.
+        # Handle the case where builder flags the candidate.
         build = self.builder.execute(candidate=candidate)
         if build.is_failure:
             # Send the exception chain on failure.

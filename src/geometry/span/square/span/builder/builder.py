@@ -41,7 +41,7 @@ class SquareSpanBuilder(Builder[SquareSpan]):
             coord=coord_span.origin,
             square_stack=square_stack
         )
-        # Handle the case that the search does not succeed.
+        # Handle the case where the search does not succeed.
         if square_span_origin_result.is_failure:
             # Send the exception chain on failure.
             SearchResult.failure(
@@ -92,7 +92,7 @@ class SquareSpanBuilder(Builder[SquareSpan]):
                 coord_ray=coord_ray,
                 square_stack=square_stack,
             )
-            # Handle the case that the derivation does not produce a result.
+            # Handle the case where the derivation does not produce a result.
             if derivation_result.is_failure:
                 # Send the exception chain on failure.
                 BuildResult.failure(
@@ -138,7 +138,7 @@ class SquareSpanBuilder(Builder[SquareSpan]):
             coord=coord_ray.origin,
             square_stack=square_stack
         )
-        # Handle the case that the search does not succeed.
+        # Handle the case where the search does not succeed.
         if square_ray_origin_result.is_failure:
             # Send the exception chain on failure.
             SearchResult.failure(
@@ -160,7 +160,7 @@ class SquareSpanBuilder(Builder[SquareSpan]):
                 coord=coord,
                 square_stack=square_stack
             )
-            # Handle the case that the search does not succeed.
+            # Handle the case where the search does not succeed.
             if square_search_result.is_failure:
                 # Send the exception chain on failure.
                 SearchResult.failure(
@@ -204,7 +204,7 @@ class SquareSpanBuilder(Builder[SquareSpan]):
         method = f"{cls.__class__.__name__}.square_from_coord"
         
         search_result = square_stack.execute(context=SquareContext(coord=coord))
-        # Handle the case that the context is not completed.
+        # Handle the case where the context is not completed.
         if search_result.is_failure:
             # Send the exception chain on failure.
             SearchResult.failure(

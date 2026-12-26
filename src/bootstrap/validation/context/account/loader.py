@@ -80,7 +80,7 @@ class AccountContextValidationLoader(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the candidate is null or the rong type.
+        # Handle the case where the candidate is null or the rong type.
         priming = self.toolkit.priming_validator.execute(
             candidate=candidate,
             target_model=AccountContextValidationRequest,
@@ -100,7 +100,7 @@ class AccountContextValidationLoader(
         # --- Cast priming to request for additional tests. ---#
         request = cast(AccountContextValidationRequest, priming.payload)
         
-        # Handle the case that request.item is the wrong carrier type.
+        # Handle the case where request.item is the wrong carrier type.
         carrier_validation = self.toolkit.priming_validator.execute(
             candidate=request.item,
             target_model=self.toolkit.types.carrier,
@@ -121,7 +121,7 @@ class AccountContextValidationLoader(
         carrier = cast(AccountContextCarrier, carrier_validation.payload)
         fingerprint = carrier.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -138,7 +138,7 @@ class AccountContextValidationLoader(
                     )
                 )
             )
-        # Handle the case that the too many flags are enabled.
+        # Handle the case where the too many flags are enabled.
         if fingerprint.size > fingerprint.capacity:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -155,7 +155,7 @@ class AccountContextValidationLoader(
                     )
                 )
             )
-        # Handle the case that no flags are enabled.
+        # Handle the case where no flags are enabled.
         if fingerprint.is_empty:
             # Send the exception chain on failure.
             return ValidationResult.failure(

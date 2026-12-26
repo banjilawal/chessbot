@@ -1,7 +1,7 @@
-# src/authorization/computation/topology/traversal/bishop.py
+# src/authorization/computation/topology/traversal/bishop/permitter.py
 
 """
-Module: authorization.computation.topology.traversal.bishop
+Module: authorization.computation.topology.traversal.bishop.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -77,7 +77,7 @@ class BishopTopologyPermitter(
         # --- RUN_THE_BOOTSTRAPPER ---#
         bootstrap = self.loader.execute(candidate=candidate)
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
             return BishopTopologyDecision.denial(

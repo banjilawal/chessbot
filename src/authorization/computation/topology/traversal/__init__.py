@@ -15,4 +15,4 @@ from .queen import *
 from .rook import *
 
 # Modules
-from  import TraversalTopologyPermitter
+from .permitter import TraversalTopologyPermitter

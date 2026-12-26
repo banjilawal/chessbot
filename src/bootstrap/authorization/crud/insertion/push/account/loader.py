@@ -86,7 +86,7 @@ class AccountPushAuthorizationLoader(
             target_model=AccountPushPermissionRequest,
             null_exception=AccountPushPermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return AccountPushDecision.denial(
@@ -107,7 +107,7 @@ class AccountPushAuthorizationLoader(
             target_model=AccountPushRequest,
             null_exception=AccountPushRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return AccountPushDecision.denial(
@@ -125,7 +125,7 @@ class AccountPushAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -150,7 +150,7 @@ class AccountPushAuthorizationLoader(
             target_model=AccountStack,
             null_exception=AccountStackNullException()
         )
-        # Handle the case that the collection is broken.
+        # Handle the case where the collection is broken.
         if collection_validation.is_failure:
             # Send an exception chain in the denial.
             return AccountPushDecision.denial(
@@ -166,7 +166,7 @@ class AccountPushAuthorizationLoader(
         item_validation = self._validator.concrete_extractor.execute(
             candidate=applicant.item
         )
-        # Handle the case that applicant.item is unsafe.
+        # Handle the case where applicant.item is unsafe.
         if item_validation.is_failure:
             # Send an exception chain in the denial.
             return AccountPusherDecision.denial(

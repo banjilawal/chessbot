@@ -33,7 +33,7 @@ class AttackDispatcher(Dispatcher[AttackResult], ABC, Generic[T]):
         attacker: Attacker[T]
 
     Provides:
-        -   def  execute(self, request: AttackRequest) -> AttackResponse
+        -   def execute(self, request: AttackRequest) -> AttackResponse
 
     Super Class:
         Dispatcher

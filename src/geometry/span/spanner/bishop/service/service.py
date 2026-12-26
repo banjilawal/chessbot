@@ -115,7 +115,7 @@ class BishopSpanService(SpanMicroservice):
                 for point in ray.items:
                     
                     tail_square_search_result = square_database.execute(context=SquareContext(coord=previous_point))
-                    # Handle the case that the search is not completed
+                    # Handle the case where the search is not completed
                     if tail_square_search_result.is_failure:
                         # Send the exception chain on failure.
                         return ComputationResult.failure(
@@ -129,7 +129,7 @@ class BishopSpanService(SpanMicroservice):
                         )
                     
                     head_square_search_result = square_database.execute(context=SquareContext(coord=point))
-                    # Handle the case that the search is not completed
+                    # Handle the case where the search is not completed
                     if head_square_search_result.is_failure:
                         # Send the exception chain on failure.
                         return ComputationResult.failure(
@@ -210,7 +210,7 @@ class BishopSpanService(SpanMicroservice):
                     tail_square_search_result = square_database.execute(
                         context=SquareContext(coord=previous_point)
                     )
-                    # Handle the case that the search is not completed
+                    # Handle the case where the search is not completed
                     if tail_square_search_result.is_failure:
                         # Send the exception chain on failure.
                         return ComputationResult.failure(
@@ -224,7 +224,7 @@ class BishopSpanService(SpanMicroservice):
                         )
                     
                     head_square_search_result = square_database.execute(context=SquareContext(coord=point))
-                    # Handle the case that the search is not completed
+                    # Handle the case where the search is not completed
                     if head_square_search_result.is_failure:
                         # Send the exception chain on failure.
                         return ComputationResult.failure(
@@ -307,7 +307,7 @@ class BishopSpanService(SpanMicroservice):
             method = f"{self.__class__.__name__}._build_pair"
             
             head_build_result = node_builder.execute(square=head_square)
-            # Handle the case that the head node is not built successfully.
+            # Handle the case where the head node is not built successfully.
             if head_build_result.is_failure:
                 # Send the exception chain on failure.
                 return BuildResult.failure(
@@ -321,7 +321,7 @@ class BishopSpanService(SpanMicroservice):
                 )
             
             tail_build_result = node_builder.execute(square=tail_square)
-            # Handle the case that the tail node is not built successfully.
+            # Handle the case where the tail node is not built successfully.
             if tail_build_result.is_failure:
                 # Send the exception chain on failure.
                 return BuildResult.failure(
@@ -352,7 +352,7 @@ class BishopSpanService(SpanMicroservice):
             method = f"{self.__class__.__name__}._build_edge_pair"
             
             forward_edge_result = edge_builder.execute(head=head, tail=tail, )
-            # Handle the case that the e is not built successfully.
+            # Handle the case where the e is not built successfully.
             if forward_edge_result.is_failure:
                 # Send the exception chain on failure.
                 return BuildResult.failure(
@@ -366,7 +366,7 @@ class BishopSpanService(SpanMicroservice):
                 )
             
             reverse_edge_result = edge_builder.execute(head=tail, tail=head)
-            # Handle the case that the tail node is not built successfully.
+            # Handle the case where the tail node is not built successfully.
             if reverse_edge_result.is_failure:
                 # Send the exception chain on failure.
                 return BuildResult.failure(

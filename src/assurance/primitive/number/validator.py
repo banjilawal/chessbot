@@ -85,7 +85,7 @@ class NumberValidator:
         if ceiling is None:
             ceiling = NumericSetting.ceiling
          
-        # Handle the case that the validator is not primed.
+        # Handle the case where the validator is not primed.
         validator_priming_result = self._priming_validator.execute(
             candidate=candidate,
             target_model=int,

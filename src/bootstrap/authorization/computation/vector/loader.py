@@ -29,7 +29,7 @@ class VectorAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ComputationAuthorization module.
+        1.  Run validation checks on a vector computation applicant and its fields.
 
     Attributes:
         vector_validator: VectorValidationService

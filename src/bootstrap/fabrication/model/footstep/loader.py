@@ -78,7 +78,7 @@ class FootstepBuildLoader(ModelBuildLoader[Footstep]):
             target_model=FootstepBuildRequest,
             null_exception=FootstepBuildRequestNullException(),
         )
-        # Handle the case that the request is flagged.
+        # Handle the case where the request is flagged.
         if priming.is_failure:
             # Send the exception chain on failure.
             return BuildResult.failure(
@@ -93,7 +93,7 @@ class FootstepBuildLoader(ModelBuildLoader[Footstep]):
         # --- Cast the priming result for additional processing. ---#
         build_request = cast(FootstepBuildRequest, priming.authorization_applicant)
         
-        # Handle the case that the blueprint is faulty.
+        # Handle the case where the blueprint is faulty.
         blueprint_validation = self.validator.extract_blueprint(
             request=FootstepValidationRequest(
                 item=build_request.item,

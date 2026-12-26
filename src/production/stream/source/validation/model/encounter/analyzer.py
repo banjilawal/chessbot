@@ -80,7 +80,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the loader cannot be extracted.
+        # Handle the case where the loader cannot be extracted.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -98,7 +98,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
         reference = validation_trace.reference
         blueprint = reference.extract_blueprint()
         
-        # Handle the case that the blueprint is null
+        # Handle the case where the blueprint is null
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -122,7 +122,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
             blueprint_type=self.toolkit.types.blueprint,
             blueprint_null_exception=self.toolkit.nulls.blueprint,
         )
-        # Handle the case that any id in the blueprint is flagged.
+        # Handle the case where any id in the blueprint is flagged.
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -141,7 +141,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
                 id=IdFactory.next_id(class_name="Request"),
             )
         )
-        # Handle the case that the location is flagged.
+        # Handle the case where the location is flagged.
         if location_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -160,7 +160,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
                 id=IdFactory.next_id(class_name="Request"),
             )
         )
-        # Handle the case that the victim is unsafe.
+        # Handle the case where the victim is unsafe.
         if victim_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -179,7 +179,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
                 id=IdFactory.next_id(class_name="Request"),
             )
         )
-        # Handle the case that the maneuver is flagged.
+        # Handle the case where the maneuver is flagged.
         if attacker_maneuver_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -197,7 +197,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
             floor=NumericSetting.floor(),
             ceiling=NumericSetting.ceiling(),
         )
-        # Handle the case that attacker_reward is unsafe.
+        # Handle the case where attacker_reward is unsafe.
         if attacker_reward.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -217,7 +217,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
         attacker_maneuver = cast(Maneuver, attacker_maneuver_validation.payload)
         attacker = attacker_maneuver.traveler
         
-        # Handle the case that the victim and attacker are the same.
+        # Handle the case where the victim and attacker are the same.
         if victim == attacker:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -234,7 +234,7 @@ class EncounterModelModelValidationTracer(ModelModelValidationTracer[Encounter])
                     )
                 )
             )
-        # Handle the case that the attacker and victim belong to the same team.
+        # Handle the case where the attacker and victim belong to the same team.
         if victim.is_friend(attacker):
             # Send the exception chain on failure.
             return ValidationResult.failure(

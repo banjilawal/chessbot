@@ -84,7 +84,7 @@ class VectorNodeValidator(NodeValidator[VectorNode]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader fails.
+        # Handle the case where loader fails.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -102,7 +102,7 @@ class VectorNodeValidator(NodeValidator[VectorNode]):
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(

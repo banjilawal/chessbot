@@ -33,7 +33,7 @@ class ComputationDispatcher(TransactionDispatcher[ComputationResult], ABC, Gener
         worker: Computer[T]
 
     Provides:
-        -   def  execute(self, request: T) -> ComputationResult
+        -   def execute(self, request: T) -> ComputationResult
 
     Super Class:
         TransactionDispatcher

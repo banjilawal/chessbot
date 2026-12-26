@@ -85,7 +85,7 @@ class VectorSearchAuthorizationLoader(
             target_model=VectorSearchPermissionRequest,
             null_exception=VectorSearchPermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return VectorSearchDecision.denial(
@@ -106,7 +106,7 @@ class VectorSearchAuthorizationLoader(
             target_model=VectorSearchRequest,
             null_exception=VectorSearchRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send the exception chain in the denial.
             return VectorSearchDecision.denial(
@@ -124,7 +124,7 @@ class VectorSearchAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.number_validator.execute(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -149,7 +149,7 @@ class VectorSearchAuthorizationLoader(
             target_model=VectorNodeChain,
             null_exception=VectorNodeChainNullException()
         )
-        # Handle the case that the collection is broken.
+        # Handle the case where the collection is broken.
         if collection_validation.is_failure:
             # Send the exception chain in the denial.
             return VectorSearchDecision.denial(
@@ -165,7 +165,7 @@ class VectorSearchAuthorizationLoader(
         context_validation = self.validation_service.concrete_extractor.execute(
             candidate=applicant.context
         )
-        # Handle the case that the transaction_request.item is not a valid VectorContext
+        # Handle the case where the transaction_request.item is not a valid VectorContext
         if context_validation.is_failure:
             # Send the exception chain in the denial.
             return VectorSearchDecision.denial(

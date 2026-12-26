@@ -79,7 +79,7 @@ class VectorNodeSearchMicroservice(SearchMicroservice[VectorNodeSearchRequest]):
         # --- Dispatch the request to a worker. ---#
         result = self.dispatcher.execute(request)
         
-        # Handle the case that the worker does not fulfil the request.
+        # Handle the case where the worker does not fulfil the request.
         if result.is_failure:
             # Send an exception chain in the result.
             SearchResult.failure(
@@ -91,7 +91,7 @@ class VectorNodeSearchMicroservice(SearchMicroservice[VectorNodeSearchRequest]):
                     ex=result.exception,
                 )
             )
-        # Handle the case that no matches were found.
+        # Handle the case where no matches were found.
         if result.is_empty:
             return SearchResult.empty()
         # --- Forward the work product to the client. ---#

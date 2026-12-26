@@ -64,7 +64,7 @@ class KnightSpanner(Spanner):
         """
         method = f"{cls.__name__}.compute"
         
-        # Handle the case that the origin is not certified as a safe Coord.
+        # Handle the case where the origin is not certified as a safe Coord.
         validation_result = coord_service.execute.execute(request=origin)
         if validation_result.is_failure:
             return ComputationResult.failure(
@@ -85,7 +85,7 @@ class KnightSpanner(Spanner):
                 coord_service=coord_service,
                 vector_service=vector_service,
             )
-            # Handle the case that the ray arithmetic is not completed.
+            # Handle the case where the ray arithmetic is not completed.
             if ray_result.is_failure:
                 # Send the exception chain on failure.
                 return ComputationResult.failure(
@@ -129,7 +129,7 @@ class KnightSpanner(Spanner):
             vector=vector,
             vector_service=vector_service
         )
-        # Handle the case that the vector addition is not computed.
+        # Handle the case where the vector addition is not computed.
         if addition_result.is_failure:
             # Send the exception chain on failure.
             return ComputationResult.failure(

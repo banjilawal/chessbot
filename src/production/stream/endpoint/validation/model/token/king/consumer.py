@@ -95,7 +95,7 @@ class KingTokenTraceConsumer(
                 )
             )
         safe = cast(TokenTraceAnalysis, priming.authorization_applicant)
-        # Handle the case that the traceAnalysis wrong traceAnalysis was delivered.
+        # Handle the case where the traceAnalysis wrong traceAnalysis was delivered.
         if not safe.for_king_token_consumer:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -116,7 +116,7 @@ class KingTokenTraceConsumer(
         reference = cast(KingTokenCarrier, safe.validation_trace.reference)
         blueprint = reference.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -139,7 +139,7 @@ class KingTokenTraceConsumer(
             target_model=ThreatLevel,
             null_exception=ThreatLevelNullException(),
         )
-        # Handle the case that the threat_level is flagged.
+        # Handle the case where the threat_level is flagged.
         if threat_level_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -157,7 +157,7 @@ class KingTokenTraceConsumer(
             target_model=KingReadiness,
             null_exception=KingReadinessNullException(),
         )
-        # Handle the case that the readiness is flagged.
+        # Handle the case where the readiness is flagged.
         if readiness_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -176,7 +176,7 @@ class KingTokenTraceConsumer(
                 id=IdFactory.next_id(class_name="AlertValidationRequest")
             )
         )
-        # Handle the case that the readiness is flagged.
+        # Handle the case where the readiness is flagged.
         if alert_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -197,7 +197,7 @@ class KingTokenTraceConsumer(
                     id=IdFactory.next_id(class_name="SquareValidationRequest")
                 )
             )
-            # Handle the case that the readiness is flagged.
+            # Handle the case where the readiness is flagged.
             if potential_destination_validation.is_failure:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(

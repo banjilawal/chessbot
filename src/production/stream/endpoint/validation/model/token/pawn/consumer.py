@@ -102,7 +102,7 @@ class PawnTokenTraceConsumer(
         original = cast(TokenTraceAnalysis, priming.payload)
         consumption_result = self._combatant_consumer.execute(trace_analysis=original)
         
-        # Handle the case that traceAnalysis cannot be consumed.
+        # Handle the case where traceAnalysis cannot be consumed.
         if consumption_result.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -131,7 +131,7 @@ class PawnTokenTraceConsumer(
             )
         carrier = cast(PawnTokenCarrier, reference)
         blueprint = carrier.extract_blueprint()
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -200,7 +200,7 @@ class PawnTokenTraceConsumer(
                 id=IdFactory.next_id(class_name="RankValidationRequest")
             )
         )
-        # Handle the case that the rank is not safe.
+        # Handle the case where the rank is not safe.
         if rank_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -213,7 +213,7 @@ class PawnTokenTraceConsumer(
                 )
             )
         # --- RUN_THE_PROMOTION_INCONSISTENCY_CHECK. ---#
-        # Handle the case that a promotion inconsistency occurs.
+        # Handle the case where a promotion inconsistency occurs.
         if blueprint.promotion_is_not_consistent:
             # Send the exception chain on failure.
             return ValidationResult.failure(

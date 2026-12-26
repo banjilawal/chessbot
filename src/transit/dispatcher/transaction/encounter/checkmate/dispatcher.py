@@ -31,7 +31,7 @@ class CheckmateEncounterDispatcher(EncounterDispatcher[CheckmateRequest]):
         authorizer: CheckmateAuthorizer
 
     Provides:
-        -   def  execute(request: CheckmateRequest) -> CheckmateDecision
+        -   def execute(request: CheckmateRequest) -> CheckmateDecision
 
     Super Class:
         Dispatcher
@@ -64,7 +64,7 @@ class CheckmateEncounterDispatcher(EncounterDispatcher[CheckmateRequest]):
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the authorizer does not grant permission.
+        # Handle the case where the authorizer does not grant permission.
         decision = self.authorizer.execute(request)
         if decision.request_is_denied:
             # Send the exception chain in the denial.

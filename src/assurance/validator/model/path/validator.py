@@ -76,7 +76,7 @@ class PathValidator(ModelValidator[Path]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -93,7 +93,7 @@ class PathValidator(ModelValidator[Path]):
         extract = cast(PathConsumable, bootstrap.payload)
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -114,7 +114,7 @@ class PathValidator(ModelValidator[Path]):
         label = fingerprint.label
         if label is not None:
             label_validation = self.loader.toolkit.number_validator.execute(label)
-            # Handle the case that the endpoints are flagged.
+            # Handle the case where the endpoints are flagged.
             if label_validation.is_failure:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(
@@ -134,7 +134,7 @@ class PathValidator(ModelValidator[Path]):
                 id=IdFactory.next_id(class_name="SquareRegisterValidationRequest"),
             )
         )
-        # Handle the case that the endpoints are flagged.
+        # Handle the case where the endpoints are flagged.
         if endpoints_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

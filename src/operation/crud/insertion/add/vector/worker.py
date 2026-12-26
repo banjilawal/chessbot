@@ -71,7 +71,7 @@ class VectorNodeAdder(NodeAdder[AppendVectorNodeRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the permission_permitter sends a denial.
+        # Handle the case where the permission_permitter sends a denial.
         decision = self.permitter.execute(
             candidate=AppendVectorNodePermissionRequest(
                 authorization_applicant=request,

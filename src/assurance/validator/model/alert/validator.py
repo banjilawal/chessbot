@@ -81,7 +81,7 @@ class AlertValidator(ModelValidator[Alert]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the loader fails.
+        # Handle the case where the loader fails.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -98,7 +98,7 @@ class AlertValidator(ModelValidator[Alert]):
         extract = cast(AlertConsumable, bootstrap.authorization_applicant)
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -124,7 +124,7 @@ class AlertValidator(ModelValidator[Alert]):
                     id=IdFactory.next_id(class_name="EncounterValidationRequest"),
                 )
             )
-            # Handle the case that the threat is flagged.
+            # Handle the case where the threat is flagged.
             if threat_validation.is_failure:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(
@@ -146,7 +146,7 @@ class AlertValidator(ModelValidator[Alert]):
                     id=IdFactory.next_id(class_name="EncounterValidationRequest"),
                 )
             )
-            # Handle the case that the threat is flagged.
+            # Handle the case where the threat is flagged.
             if checkmate_validation.is_failure:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(

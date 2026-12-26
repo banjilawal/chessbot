@@ -13,4 +13,4 @@ version: 0.0.2
 from .remove import *
 
 # Modules
-from  import DeletionPermitter
+from .permitter import DeletionPermitter

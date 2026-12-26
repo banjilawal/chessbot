@@ -34,19 +34,22 @@ class KingTopologyPermissionDispatcher(
         permitter: KingTopologyPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> KingTopologyDecision
+        -   def execute(candidate: Any) -> KingTopologyDecision
 
     Super Class:
        OffsetTopologyPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[KingTopologyPermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[KingTopologyPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[KingTopologyPermitter]
         """
         super().__init__(permitter=permitter or KingTopologyPermitter())
-        
+    
     @property
     def permitter(self) -> KingTopologyPermitter:
         return cast(KingTopologyPermitter, super().permitter)
@@ -54,14 +57,14 @@ class KingTopologyPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> KingTopologyDecision:
         """
-        Make a decision about a TopologyKingTopologyRequest.
-        
+        Issue a decision about a KingTopologyRequest.
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the TopologyKingTopologyRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
@@ -72,8 +75,10 @@ class KingTopologyPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
-        # Handle the case that the permitter does not grant permission.
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return KingTopologyDecision.denial(
@@ -85,7 +90,7 @@ class KingTopologyPermissionDispatcher(
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for offset processing. ---#
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
         permission_request = decision.permission_request
         transaction_request = decision.transaction_request
         
@@ -123,8 +128,7 @@ class KingTopologyPermissionDispatcher(
                     )
                 )
             )
-
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return KingTopologyDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

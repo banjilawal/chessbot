@@ -35,10 +35,10 @@ class VectorPermissionDispatcher(
         permitter: VectorPermitter[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> ComputationDecision
+        -   def execute(candidate: Any) -> VectorDecision
 
     Super Class:
-        ComputationPermissionDispatcher
+       ComputationPermissionDispatcher
     """
     
     def __init__(self, permitter: VectorPermitter[T]):
@@ -51,8 +51,8 @@ class VectorPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> VectorDecision:
         """
-        Make a decision about a VectorRequest.
-        
+        Issue a decision about a VectorRequest.
+
         Args:
             candidate: Any
         Returns:

@@ -18,7 +18,7 @@ from request import (
     RookTopologyRequest, AxialSequenceRequest,
     HorizontalSequenceRequest, VerticalSequenceRequest,
 )
-from space import HorizontalAxial, VerticalAxial
+from space import HorizontalAxis, VerticalAxis
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -45,8 +45,8 @@ class RookSequenceRequestBaser(
         origin = request.origin
         
         # --- Create the spaces. ---#
-        horizontal_space = HorizontalAxial(origin)
-        vertical_space = VerticalAxial(origin)
+        horizontal_space = HorizontalAxis(origin)
+        vertical_space = VerticalAxis(origin)
         
         # --- Build the requests. ---#
         horizontal_sequence_request = HorizontalSequenceRequest(

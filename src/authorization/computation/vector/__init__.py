@@ -15,4 +15,4 @@ from .distance import *
 from .product import *
 
 # Modules
-from  import VectorPermitter
+from .permitter import VectorPermitter

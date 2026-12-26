@@ -75,7 +75,7 @@ class VectorNodeChainTrimMicroservice(ChainTrimMicroservice[VectorNodeChainTrimR
         
         # --- Dispatch the request to a worker. ---#
         result = self.dispatcher.execute(request)
-        # Handle the case that the worker does not fulfil the request.
+        # Handle the case where the worker does not fulfil the request.
         if result.is_failure:
             # Send an exception chain in the result.
             TrimResult.failure(
@@ -87,7 +87,7 @@ class VectorNodeChainTrimMicroservice(ChainTrimMicroservice[VectorNodeChainTrimR
                     ex=result.exception,
                 )
             )
-        # Handle the case that the trim_context was not found.
+        # Handle the case where the trim_context was not found.
         if result.is_nothing_to_trim:
             return TrimResult.nothing_to_trim()
         # --- Forward the work product to the client. ---#

@@ -80,7 +80,7 @@ class SquareValidationLoader(ModelValidationLoader[Square]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the candidate is null or the rong type.
+        # Handle the case where the candidate is null or the rong type.
         priming = self.toolkit.priming_validator.execute(
             candidate=candidate,
             target_model=SquareValidationRequest,
@@ -100,7 +100,7 @@ class SquareValidationLoader(ModelValidationLoader[Square]):
         # --- Cast priming to request for additional tests. ---#
         request = cast(Type[SquareValidationRequest], priming.payload)
         
-        # Handle the case that request.item is the wrong carrier type.
+        # Handle the case where request.item is the wrong carrier type.
         carrier_validation = self.toolkit.priming_validator.execute(
             candidate=request.item,
             target_model=self.toolkit.types.carrier,
@@ -121,7 +121,7 @@ class SquareValidationLoader(ModelValidationLoader[Square]):
         carrier = cast(SquareCarrier, carrier_validation.payload)
         blueprint = carrier.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(

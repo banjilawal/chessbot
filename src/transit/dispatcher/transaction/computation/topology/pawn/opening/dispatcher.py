@@ -31,7 +31,7 @@ class OpeningTopologyDispatcher(PawnTopologyDispatcher[T], ABC, Generic[T]):
         worker: OpeningTopology[T]
 
     Provides:
-        -   def  execute(self, request: T) -> ComputationResult
+        -   def execute(self, request: T) -> ComputationResult
 
     Super Class:
         PawnTopologyDispatcher

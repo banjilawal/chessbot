@@ -67,7 +67,7 @@ class ManeuverTokenOriginChecker(ManeuverPathChecker):
         method = f"{self.__class__.__name__}.execute"
         origin = role.origin
         
-        # Handle the case that the token is not at the origin.
+        # Handle the case where the token is not at the origin.
         if (
                 origin.occupant != principal and
                 origin.coord != principal.footstep.position and

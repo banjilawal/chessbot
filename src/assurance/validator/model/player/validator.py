@@ -73,7 +73,7 @@ class PlayerValidator(ModelValidator[Player]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader fails.
+        # Handle the case where loader fails.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -90,7 +90,7 @@ class PlayerValidator(ModelValidator[Player]):
         extract = cast(PlayerConsumable, bootstrap.payload)
         fingerprint = extract.reference.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -107,7 +107,7 @@ class PlayerValidator(ModelValidator[Player]):
                     )
                 )
             )
-        # Handle the case that the archetype does not pass a validation check.
+        # Handle the case where the archetype does not pass a validation check.
         archetype_validation = self.loader.priming_validator.execute(
             candidate=fingerprint.archetype,
             target_model=Archetype,
@@ -124,7 +124,7 @@ class PlayerValidator(ModelValidator[Player]):
                     ex=archetype_validation.exception,
                 )
             )
-        # Handle the case that the game does not pass a validation check.
+        # Handle the case where the game does not pass a validation check.
         game_validation = self.loader.priming_validator.execute(
             candidate=fingerprint.game,
             target_model=Game,
@@ -141,7 +141,7 @@ class PlayerValidator(ModelValidator[Player]):
                     ex=game_validation.exception,
                 )
             )
-        # --- Handle the case that the account is not safe. ---#
+        # --- Handle the case where the account is not safe. ---#
         account_validation = self.loader.dependency.account.concrete_extractor(
             request=AccountValidationRequest(
                 item=AccountCarrier(concrete=fingerprint.account),

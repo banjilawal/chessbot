@@ -102,7 +102,7 @@ class TokenQueryBuildDispatcher(BuildDispatcher[TokenQuery]):
         # --- Cast the candidate into TokenQuery for additional tests. ---#
         query = cast(TokenQuery, request)
         
-        # Handle the case that the context is not safe to use.
+        # Handle the case where the context is not safe to use.
         context_build_result = context_builder.execute(query.context)
         if context_build_result.is_failure:
             # Send the exception chain on failure.
@@ -133,7 +133,7 @@ class TokenQueryBuildDispatcher(BuildDispatcher[TokenQuery]):
                     ex=stack_build_result.exception,
                 )
             )
-        # Handle the case that list is empty.
+        # Handle the case where list is empty.
         if query.stack.is_empty:
             # Send the exception chain on failure.
             return BuildResult.failure(

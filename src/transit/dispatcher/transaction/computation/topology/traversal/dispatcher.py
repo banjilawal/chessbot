@@ -32,7 +32,7 @@ class TraversalTopologyDispatcher(TopologyDispatcher[T], ABC, Generic[T]):
         worker: TopologyComputer[T]
 
     Provides:
-        -   def  execute(self, request: T) -> ComputationResult
+        -   def execute(self, request: T) -> ComputationResult
 
     Super Class:
         TopologyDispatcher

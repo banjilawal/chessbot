@@ -19,7 +19,9 @@ from util import LoggingLevelRouter
 
 
 class KnightTopologyPermissionDispatcher(
-    OffsetTopologyPermissionDispatcher[KnightTopologyPermissionRequest]
+    OffsetTopologyPermissionDispatcher[
+        KnightTopologyPermissionRequest
+    ]
 ):
     """
     Role
@@ -32,19 +34,22 @@ class KnightTopologyPermissionDispatcher(
         permitter: KnightTopologyPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> KnightTopologyDecision
+        -   def execute(candidate: Any) -> KnightTopologyDecision
 
     Super Class:
        OffsetTopologyPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[KnightTopologyPermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[KnightTopologyPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[KnightTopologyPermitter]
         """
         super().__init__(permitter=permitter or KnightTopologyPermitter())
-        
+    
     @property
     def permitter(self) -> KnightTopologyPermitter:
         return cast(KnightTopologyPermitter, super().permitter)
@@ -52,14 +57,14 @@ class KnightTopologyPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> KnightTopologyDecision:
         """
-        Make a decision about a TopologyKnightTopologyRequest.
-        
+        Issue a decision about a KnightTopologyRequest.
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the TopologyKnightTopologyRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
@@ -70,8 +75,10 @@ class KnightTopologyPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
-        # Handle the case that the permitter does not grant permission.
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return KnightTopologyDecision.denial(
@@ -83,7 +90,7 @@ class KnightTopologyPermissionDispatcher(
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for offset processing. ---#
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
         permission_request = decision.permission_request
         transaction_request = decision.transaction_request
         
@@ -121,8 +128,7 @@ class KnightTopologyPermissionDispatcher(
                     )
                 )
             )
-
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return KnightTopologyDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

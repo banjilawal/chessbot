@@ -72,7 +72,7 @@ class VectorValidator(ModelValidator[Vector]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -106,7 +106,7 @@ class VectorValidator(ModelValidator[Vector]):
                     )
                 )
             )
-        # Handle the case that any vector component in the blueprint is flagged.
+        # Handle the case where any vector component in the blueprint is flagged.
         components = []
         for value in [blueprint.x, blueprint.y]:
             validation = self.loader.toolkit.number_validator.execute(value)

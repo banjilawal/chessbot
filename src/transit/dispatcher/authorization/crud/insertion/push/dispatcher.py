@@ -54,7 +54,7 @@ class PushPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> PushDecision:
         """
-        Make a decision about a PushRequest.
+        Issue a decision about a PushRequest.
 
         Args:
             candidate: Any

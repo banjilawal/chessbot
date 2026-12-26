@@ -12,14 +12,14 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import VerticalSequenceDecision
-from assurance import VerticalAxialValidator
+from assurance import VerticalAxisValidator
 from bootstrap import AxialSequenceAuthorizationLoader
 from request import VerticalSequencePermissionRequest, VerticalSequenceRequest
-from space import VerticalAxial
+from space import VerticalAxis
 from util import LoggingLevelRouter
 
 
-class VerticalSequenceAuthorizationLoader(
+class VerticalAuthorizationLoader(
     AxialSequenceAuthorizationLoader[
         VerticalSequencePermissionRequest
     ]
@@ -29,12 +29,13 @@ class VerticalSequenceAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a VerticalSequence computation applicant
+            and its fields.
         
     Attributes:
         
     Provides:
-        -   def execute(candidate: Any) -> SequenceDecision
+        -   def execute(candidate: Any) -> VerticalSequenceDecision
 
     Super Class:
         AxialSequenceAuthorizationLoader
@@ -42,17 +43,17 @@ class VerticalSequenceAuthorizationLoader(
     
     def __init__(
         self,
-        space_validator: Optional[VerticalAxialValidator] | None = None,
+        space_validator: Optional[VerticalAxisValidator] | None = None,
     ):
         """
         Args:
-            space_validator: Optional[VerticalAxialValidator]
+            space_validator: Optional[VerticalAxisValidator]
         """
-        super().__init__(space_validator=space_validator or VerticalAxialValidator())
+        super().__init__(space_validator=space_validator or VerticalAxisValidator())
         
     @property
-    def space_validator(self) -> VerticalAxialValidator:
-        return cast(VerticalAxialValidator, super().space_validator)
+    def space_validator(self) -> VerticalAxisValidator:
+        return cast(VerticalAxisValidator, super().space_validator)
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> VerticalSequenceDecision:
@@ -86,15 +87,15 @@ class VerticalSequenceAuthorizationLoader(
             target_model=VerticalSequencePermissionRequest,
             null_exception=VerticalSequencePermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return VerticalSequenceDecision.denial(
-                exception=VerticalSequenceAuthorizationLoaderException(
+                exception=VerticalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VerticalSequenceAuthorizationLoaderException.MSG,
-                    err_code=VerticalSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=VerticalAuthorizationLoaderException.MSG,
+                    err_code=VerticalAuthorizationLoaderException.ERR_CODE,
                     ex=priming.exception
                 )
             )
@@ -107,15 +108,15 @@ class VerticalSequenceAuthorizationLoader(
             target_model=VerticalSequenceRequest,
             null_exception=VerticalSequenceRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return VerticalSequenceDecision.denial(
-                exception=VerticalSequenceAuthorizationLoaderException(
+                exception=VerticalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VerticalSequenceAuthorizationLoaderException.MSG,
-                    err_code=VerticalSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=VerticalAuthorizationLoaderException.MSG,
+                    err_code=VerticalAuthorizationLoaderException.ERR_CODE,
                     ex=applicant_signature.exception,
                 )
             )
@@ -125,16 +126,16 @@ class VerticalSequenceAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
                 return VerticalSequenceDecision.denial(
-                    exception=VerticalSequenceAuthorizationLoaderException(
+                    exception=VerticalAuthorizationLoaderException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=VerticalSequenceAuthorizationLoaderException.MSG,
-                        err_code=VerticalSequenceAuthorizationLoaderException.ERR_CODE,
+                        msg=VerticalAuthorizationLoaderException.MSG,
+                        err_code=VerticalAuthorizationLoaderException.ERR_CODE,
                         ex=id_validation.exception
                     )
                 )
@@ -147,21 +148,21 @@ class VerticalSequenceAuthorizationLoader(
         
         # --- PROCESS_SPACE_ATTRIBUTE. ---#
         space_validation = self.space_validator.execute(candidate)
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if space_validation.is_failure:
             # Send the exception chain in the denial.
             return VerticalSequenceDecision.denial(
-                exception=VerticalSequenceAuthorizationLoaderException(
+                exception=VerticalAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VerticalSequenceAuthorizationLoaderException.MSG,
-                    err_code=VerticalSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=VerticalAuthorizationLoaderException.MSG,
+                    err_code=VerticalAuthorizationLoaderException.ERR_CODE,
                     ex=space_validation.exception
                 )
             )
 
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        space = cast(VerticalAxial, space_validation.payload)
+        space = cast(VerticalAxis, space_validation.payload)
         
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = VerticalSequenceRequest(

@@ -72,7 +72,7 @@ class SouthwestDiagonalAttack(DiagonalAttack[SouthwestDiagonal]):
         """
         method = f"{self.__class__.__name__}.attack"
         
-        # Handle the case that the blueprint is not certified safe.
+        # Handle the case where the blueprint is not certified safe.
         validation = self.attack_toolkit.root_certifier.execute(
             request=blueprint
         )
@@ -92,7 +92,7 @@ class SouthwestDiagonalAttack(DiagonalAttack[SouthwestDiagonal]):
         assembly = self.attack_toolkit.assembler.execute(
             candidate=cast(SouthwestDiagonalBlueprint, validation.payload)
         )
-        # Handle the case that assembler cannot satisfy the product request.
+        # Handle the case where assembler cannot satisfy the product request.
         if assembly.is_failure:
             # Send the exception chain on failure.
             return AttackResult.failure(

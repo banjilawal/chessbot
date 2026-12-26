@@ -69,7 +69,7 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
                 id=IdFactory.next_id(class_name="Request")
             )
         )
-        # Handle the case that the request is not authorized.
+        # Handle the case where the request is not authorized.
         if decision.request_is_denied:
             return ComputationResult.failure(
                 EuclideanDistanceException(
@@ -83,7 +83,7 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
         # --- Extract the approved request for processing. ---#
         transaction_request = decision.transaction_request
         
-        # Handle the case that the transaction_request is null.
+        # Handle the case where the transaction_request is null.
         if transaction_request is None:
             # Send the exception chain in the denial.
             return ComputationResult.failure(
@@ -108,7 +108,7 @@ class EuclideanDistance(DistanceComputer[EuclideanDistanceRequest]):
                 item=ScalarCarrier(blueprint=ScalarBlueprint(magnitude=magnitude))
             )
         )
-        # Handle the case that the build did not produce a result.
+        # Handle the case where the build did not produce a result.
         if build.is_failure:
             # Send the exception chain in the denial.
             return ComputationResult.failure(

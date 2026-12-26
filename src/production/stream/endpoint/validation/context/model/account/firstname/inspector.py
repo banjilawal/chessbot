@@ -71,7 +71,7 @@ class AccountFirstnameContextInspector(AccountContextInspector[str]):
         # --- Get the Consumable and Blueprint for additional processing. ---#
         fingerprint = validation_trace.reference.extract_blueprint()
         
-        # Handle the case that a blueprint cannot be created.
+        # Handle the case where a blueprint cannot be created.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -88,7 +88,7 @@ class AccountFirstnameContextInspector(AccountContextInspector[str]):
                     )
                 )
             )
-        # Handle the case that the firstname attribute is not set.
+        # Handle the case where the firstname attribute is not set.
         if fingerprint.firstname is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -108,7 +108,7 @@ class AccountFirstnameContextInspector(AccountContextInspector[str]):
         # --- Process corresponding blueprint and candidate attributes. --#
         safe_values: List[str] = []
         for item in [candidate, fingerprint.firstname]:
-            # Handle the case that an item is not a string
+            # Handle the case where an item is not a string
             validation = self.toolkit.identity_service.validate_name(item)
             if validation.is_failure:
                 # Send the exception chain on failure.
@@ -122,7 +122,7 @@ class AccountFirstnameContextInspector(AccountContextInspector[str]):
                     )
                 )
             safe_values.append = cast(str, validation.payload)
-        # Handle the case that candidate does not match the blueprint attribute
+        # Handle the case where candidate does not match the blueprint attribute
         if safe_values[0] == safe_values[1]:
             # Send the exception chain on failure.
             return ValidationResult.failure(

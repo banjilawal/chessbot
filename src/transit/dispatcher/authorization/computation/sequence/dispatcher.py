@@ -13,6 +13,7 @@ from abc import ABC
 from typing import Any, Generic, TypeVar
 
 from artifcat import SequenceDecision
+from authorization import SequencePermitter
 from request import SequencePermissionRequest
 from transit import ComputationPermissionDispatcher
 from util import LoggingLevelRouter
@@ -34,7 +35,7 @@ class SequencePermissionDispatcher(
         permitter: SequencePermitter[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> SequenceDecision
+        -   def execute(candidate: Any) -> SequenceDecision
 
     Super Class:
        ComputationPermissionDispatcher
@@ -50,7 +51,7 @@ class SequencePermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> SequenceDecision:
         """
-        Make a decision about a SequenceRequest.
+        Issue a decision about a SequenceRequest.
         
         Args:
             candidate: Any

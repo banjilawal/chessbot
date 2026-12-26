@@ -81,7 +81,7 @@ class VectorContextExtractor(
         # --- Handoff the request for assignment to a worker. ---#
         validation = self.dispatcher.execute(candidate)
         
-        # Handle the case that safety is not certified.
+        # Handle the case where safety is not certified.
         if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -96,7 +96,7 @@ class VectorContextExtractor(
         # --- Cast the validation payload for additional processing. ---#
         carrier = cast(VectorContextCarrier, validation.payload)
         
-        # handle the case that The carrier does not have a concrete product.
+        # handle the case where The carrier does not have a concrete product.
         if not carrier.has_concrete_item:
             # Send the exception chain on failure.
             return ValidationResult.failure(

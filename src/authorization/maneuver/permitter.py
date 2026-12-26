@@ -92,7 +92,7 @@ class ManeuverPermitter(Permitter[ManeuverPermissionRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
@@ -115,7 +115,7 @@ class ManeuverPermitter(Permitter[ManeuverPermissionRequest]):
         token = applicant.traveler
         path = applicant.path
         
-        # Handle the case that the token is disabled.
+        # Handle the case where the token is disabled.
         readiness = self._ready_token_checker.execute(
             candidate=token,
             permission_request=permission_form,
@@ -132,7 +132,7 @@ class ManeuverPermitter(Permitter[ManeuverPermissionRequest]):
                     ex=readiness.exception,
                 ),
             )
-        # Handle the case that the token<->origin does not satisfy transaction requirements.
+        # Handle the case where the token<->origin does not satisfy transaction requirements.
         decision = self._origin_checker.execute(
             role=path,
             principal=token,
@@ -150,7 +150,7 @@ class ManeuverPermitter(Permitter[ManeuverPermissionRequest]):
                     ex=decision.exception,
                 ),
             )
-        # Handle the case that the token<->destination does not satisfy transaction requirements.
+        # Handle the case where the token<->destination does not satisfy transaction requirements.
         decision = self._destination_checker.execute(
             role=path,
             principal=token,

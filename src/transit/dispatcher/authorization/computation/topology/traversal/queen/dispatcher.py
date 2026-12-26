@@ -19,7 +19,9 @@ from util import LoggingLevelRouter
 
 
 class QueenTopologyPermissionDispatcher(
-    TraversalTopologyPermissionDispatcher[QueenTopologyPermissionRequest]
+    TraversalTopologyPermissionDispatcher[
+        QueenTopologyPermissionRequest
+    ]
 ):
     """
     Role
@@ -32,19 +34,22 @@ class QueenTopologyPermissionDispatcher(
         permitter: QueenTopologyPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> QueenTopologyDecision
+        -   def execute(candidate: Any) -> QueenTopologyDecision
 
     Super Class:
        TraversalTopologyPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[QueenTopologyPermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[QueenTopologyPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[QueenTopologyPermitter]
         """
         super().__init__(permitter=permitter or QueenTopologyPermitter())
-        
+    
     @property
     def permitter(self) -> QueenTopologyPermitter:
         return cast(QueenTopologyPermitter, super().permitter)
@@ -52,14 +57,14 @@ class QueenTopologyPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> QueenTopologyDecision:
         """
-        Make a decision about a TopologyQueenTopologyRequest.
-        
+        Issue a decision about a QueenTopologyRequest.
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the TopologyQueenTopologyRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
@@ -70,8 +75,10 @@ class QueenTopologyPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
-        # Handle the case that the permitter does not grant permission.
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return QueenTopologyDecision.denial(
@@ -83,7 +90,7 @@ class QueenTopologyPermissionDispatcher(
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for traversal processing. ---#
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
         permission_request = decision.permission_request
         transaction_request = decision.transaction_request
         
@@ -121,8 +128,7 @@ class QueenTopologyPermissionDispatcher(
                     )
                 )
             )
-
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return QueenTopologyDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

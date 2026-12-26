@@ -75,7 +75,7 @@ class AccountSearcher(ModelSearcher[AccountSearchRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the request is denied.
+        # Handle the case where the request is denied.
         decision = self.permitter.execute(
             candidate=AccountSearchPermissionRequest(
                 authorization_applicant=request,
@@ -136,7 +136,7 @@ class AccountSearcher(ModelSearcher[AccountSearchRequest]):
         # Entry point into finding by account_type.
         if account_type is not None:
            result = self._find_by_account_type(account_type=account_type, collection=collection)
-        # Handle the case that attribute is not covered.
+        # Handle the case where attribute is not covered.
         if result.is_failure:
             return SearchResult.failure(
                 AccountSearcherException(
@@ -149,7 +149,7 @@ class AccountSearcher(ModelSearcher[AccountSearchRequest]):
             )
         # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         
-        # Handle the case that no matches were found.
+        # Handle the case where no matches were found.
         if result.is_empty:
             return SearchResult.empty()
         # Otherwise send the

@@ -74,7 +74,7 @@ class VectorNodeSearcher(NodeSearcher[VectorNodeSearchRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the request is denied.
+        # Handle the case where the request is denied.
         decision = self.permitter.execute(
             candidate=VectorNodeSearchPermissionRequest(
                 authorization_applicant=request,
@@ -128,7 +128,7 @@ class VectorNodeSearcher(NodeSearcher[VectorNodeSearchRequest]):
         # Entry point int finding by offset.
         if vector is not None:
             result = self._find_by_vector(vector=vector, collection=collection)
-        # Handle the case that attribute is not covered.
+        # Handle the case where attribute is not covered.
         if result.is_failure:
             return SearchResult.failure(
                 VectorSearcherException(
@@ -141,7 +141,7 @@ class VectorNodeSearcher(NodeSearcher[VectorNodeSearchRequest]):
             )
         # --- PERFORM_TRANSACTION_AND_STATE_MANAGEMENT_WORK ---#
         
-        # Handle the case that no matches were found.
+        # Handle the case where no matches were found.
         if result.is_empty:
             return SearchResult.empty()
         # Otherwise send the

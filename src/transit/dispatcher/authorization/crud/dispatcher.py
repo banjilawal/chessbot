@@ -31,7 +31,7 @@ class CrudPermissionDispatcher(PermissionDispatcher[T]):
         permitter: CrudPermitter[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> CrudDecision
+        -   def execute(candidate: Any) -> CrudDecision
 
     Super Class:
         PermissionDispatcher
@@ -51,7 +51,7 @@ class CrudPermissionDispatcher(PermissionDispatcher[T]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> CrudDecision:
         """
-        Make a decision about a CrudRequest.
+        Issue a decision about a CrudRequest.
 
         Args:
             candidate: Any

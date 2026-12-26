@@ -82,7 +82,7 @@ class BoardValidator(ModelValidator[Board]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -99,7 +99,7 @@ class BoardValidator(ModelValidator[Board]):
         extract = cast(BoardConsumable, bootstrap.payload)
         reference = extract.reference
         fingerprint = reference.extract_blueprint()
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -116,7 +116,7 @@ class BoardValidator(ModelValidator[Board]):
                     )
                 )
             )
-        # Handle the case that any id in the blueprint is flagged.
+        # Handle the case where any id in the blueprint is flagged.
         id_validation = self.loader.toolkit.blueprint_id_extractor.execute(
             item=fingerprint,
             blueprint_owner_name=fingerprint.domain_class_name,
@@ -135,7 +135,7 @@ class BoardValidator(ModelValidator[Board]):
                 )
             )
         # --- PROCESS_THE_BOARD_STATE_ATTRIBUTE. ---#
-        # Handle the case that the archetype does not pass a validation check.
+        # Handle the case where the archetype does not pass a validation check.
         state_validation = self.loader.toolkit.priming_validator.execute(
             candidate=fingerprint.validation_state,
             target_model=BoardState,
@@ -191,7 +191,7 @@ class BoardValidator(ModelValidator[Board]):
         arena = cast(Arena, arena_validation.payload)
         binder = cast(TeamBinder, binder_validation.payload)
         
-        # Handle the case that there are no teams.
+        # Handle the case where there are no teams.
         if binder.is_empty:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -203,7 +203,7 @@ class BoardValidator(ModelValidator[Board]):
                     ex=EmptyItemException(),
                 )
             )
-        # Handle the case that the are team inconsistencies.
+        # Handle the case where the are team inconsistencies.
         if binder.is_not_consistent:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -220,7 +220,7 @@ class BoardValidator(ModelValidator[Board]):
                     )
                 )
             )
-        # Handle the case that there is a board-arena inconsistency.
+        # Handle the case where there is a board-arena inconsistency.
         model = Board(id=id, arena=arena, binder=binder)
         if model != arena.board:
             # Send the exception chain on failure.

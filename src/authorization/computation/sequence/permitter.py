@@ -1,7 +1,7 @@
-# src/authorization/computation/sequence.py
+# src/authorization/computation/sequence/sequence.py
 
 """
-Module: authorization.computation.sequence
+Module: authorization.computation.sequeunce.sequence
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

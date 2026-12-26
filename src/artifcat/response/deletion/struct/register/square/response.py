@@ -79,24 +79,24 @@ class SquareRegisterDeletionResponse(
     
     @property
     def valid_model(self) -> Optional[SquareRegister]:
-        # Handle the case that the deletion failed.
+        # Handle the case where the deletion failed.
         if self.result.is_failure:
             return None
         # --- Otherwise extract the carrier for additional processing. ---#
         carrier = cast(SquareRegisterCarrier, self.result.payload)
         
-        # Handle the case that the carrier is null or the wrong type.
+        # Handle the case where the carrier is null or the wrong type.
         if (
                 carrier is None or
                 not isinstance(carrier, SquareRegisterCarrier)
         ):
             return None
-        # Handle the case that there is no register in the carrier.
+        # Handle the case where there is no register in the carrier.
         if not carrier.has_concrete_item:
             return None
         # --- Extract the register. ---#
         register = cast(SquareRegister, carrier.entity)
-        # Handle the case that the register is null or the wrong type.
+        # Handle the case where the register is null or the wrong type.
         if (
                 register is None or
                 not isinstance(register, SquareRegister)
@@ -107,24 +107,24 @@ class SquareRegisterDeletionResponse(
     
     @property
     def valid_blueprint(self) -> Optional[SquareRegisterBlueprint]:
-        # Handle the case that the deletion failed.
+        # Handle the case where the deletion failed.
         if self.result.is_failure:
             return None
         # --- Otherwise extract the carrier for additional processing. ---#
         carrier = cast(SquareRegisterCarrier, self.result.payload)
         
-        # Handle the case that the carrier is null or the wrong type.
+        # Handle the case where the carrier is null or the wrong type.
         if (
                 carrier is None or
                 not isinstance(carrier, SquareRegisterCarrier)
         ):
             return None
-        # Handle the case that there is no blueprint in the carrier.
+        # Handle the case where there is no blueprint in the carrier.
         if not carrier.has_blueprint:
             return None
         # --- Extract the blueprint. ---#
         blueprint = carrier.extract_blueprint()
-        # Handle the case that the blueprint is null or the wrong type.
+        # Handle the case where the blueprint is null or the wrong type.
         if (
                 blueprint is None or
                 not isinstance(blueprint, SquareRegisterBlueprint)

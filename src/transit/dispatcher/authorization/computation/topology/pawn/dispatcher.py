@@ -34,7 +34,7 @@ class PawnTopologyPermissionDispatcher(
         permitter: DevelopedPawnTopologyPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> PawnTopologyDecision
+        -   def execute(candidate: Any) -> PawnTopologyDecision
 
     Super Class:
        OffsetTopologyPermissionDispatche
@@ -50,7 +50,7 @@ class PawnTopologyPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> PawnTopologyDecision:
         """
-        Make a decision about a TopologyPawnTopologyRequest.
+        Issue a decision about a TopologyPawnTopologyRequest.
         
         Args:
             candidate: Any

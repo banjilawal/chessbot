@@ -88,7 +88,7 @@ class DiagonalRayComputer:
             x=factors.start_x,
             y=cls._f_of_x(x=factors.start_x, slope=factors.slope),
         )
-        # Handle the case that the cursor is not built.
+        # Handle the case where the cursor is not built.
         if cursor_initialization_result.is_failure:
             # Send the exception chain on failure.
             return ComputationResult.failure(
@@ -108,7 +108,7 @@ class DiagonalRayComputer:
             # --- Convert the cursor vector into a coord. ---#
             conversion_result = coord_service.convert_vector_to_coord(cursor)
             
-            # Handle the case that the conversion is unsuccessful.
+            # Handle the case where the conversion is unsuccessful.
             if conversion_result.is_failure:
                 # Send the exception chain on failure.
                 return ComputationResult.failure(
@@ -130,7 +130,7 @@ class DiagonalRayComputer:
                 x=cursor.x,
                 y=cls._f_of_x(x=cursor.x, slope=factors.slope),
             )
-            # Handle the case that the cursor is not updated.
+            # Handle the case where the cursor is not updated.
             if cursor_update_result.is_failure:
                 # Send the exception chain on failure.
                 return ComputationResult.failure(
@@ -147,7 +147,7 @@ class DiagonalRayComputer:
             cursor = cursor_update_result.authorization_applicant
         # --- Do the clean steps when the loop finishes. ---#
         
-        # Handle the case that there were no members in the ray.
+        # Handle the case where there were no members in the ray.
         if len(members) == 0:
             # Send the exception chain on failure.
             return ComputationResult.failure(

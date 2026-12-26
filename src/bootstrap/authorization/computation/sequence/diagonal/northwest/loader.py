@@ -12,14 +12,15 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import NorthwestSequenceDecision
-from assurance import NorthwestAxialValidator
+from assurance import NorthwestDiagonalValidator
 from bootstrap import DiagonalSequenceAuthorizationLoader
 from request import NorthwestSequencePermissionRequest, NorthwestSequenceRequest
-from space import NorthwestAxial
+from space import NorthwestDiagonal
+
 from util import LoggingLevelRouter
 
 
-class NorthwestSequenceAuthorizationLoader(
+class NorthwestAuthorizationLoader(
     DiagonalSequenceAuthorizationLoader[
         NorthwestSequencePermissionRequest
     ]
@@ -29,12 +30,13 @@ class NorthwestSequenceAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a NorthwestDiagonalSequence computation
+            applicant and its fields.
         
     Attributes:
         
     Provides:
-        -   def execute(candidate: Any) -> SequenceDecision
+        -   def execute(candidate: Any) -> NorthwestSequenceDecision
 
     Super Class:
         DiagonalSequenceAuthorizationLoader
@@ -42,17 +44,19 @@ class NorthwestSequenceAuthorizationLoader(
     
     def __init__(
         self,
-        space_validator: Optional[NorthwestAxialValidator] | None = None,
+        space_validator: Optional[NorthwestDiagonalValidator] | None = None,
     ):
         """
         Args:
-            space_validator: Optional[NorthwestAxialValidator]
+            space_validator: Optional[NorthwestDiagonalValidator]
         """
-        super().__init__(space_validator=space_validator or NorthwestAxialValidator())
+        super().__init__(
+            space_validator=space_validator or NorthwestDiagonalValidator()
+        )
         
     @property
-    def space_validator(self) -> NorthwestAxialValidator:
-        return cast(NorthwestAxialValidator, super().space_validator)
+    def space_validator(self) -> NorthwestDiagonalValidator:
+        return cast(NorthwestDiagonalValidator, super().space_validator)
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> NorthwestSequenceDecision:
@@ -86,15 +90,15 @@ class NorthwestSequenceAuthorizationLoader(
             target_model=NorthwestSequencePermissionRequest,
             null_exception=NorthwestSequencePermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return NorthwestSequenceDecision.denial(
-                exception=NorthwestSequenceAuthorizationLoaderException(
+                exception=NorthwestAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NorthwestSequenceAuthorizationLoaderException.MSG,
-                    err_code=NorthwestSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=NorthwestAuthorizationLoaderException.MSG,
+                    err_code=NorthwestAuthorizationLoaderException.ERR_CODE,
                     ex=priming.exception
                 )
             )
@@ -107,15 +111,15 @@ class NorthwestSequenceAuthorizationLoader(
             target_model=NorthwestSequenceRequest,
             null_exception=NorthwestSequenceRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return NorthwestSequenceDecision.denial(
-                exception=NorthwestSequenceAuthorizationLoaderException(
+                exception=NorthwestAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NorthwestSequenceAuthorizationLoaderException.MSG,
-                    err_code=NorthwestSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=NorthwestAuthorizationLoaderException.MSG,
+                    err_code=NorthwestAuthorizationLoaderException.ERR_CODE,
                     ex=applicant_signature.exception,
                 )
             )
@@ -125,16 +129,16 @@ class NorthwestSequenceAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
                 return NorthwestSequenceDecision.denial(
-                    exception=NorthwestSequenceAuthorizationLoaderException(
+                    exception=NorthwestAuthorizationLoaderException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
-                        msg=NorthwestSequenceAuthorizationLoaderException.MSG,
-                        err_code=NorthwestSequenceAuthorizationLoaderException.ERR_CODE,
+                        msg=NorthwestAuthorizationLoaderException.MSG,
+                        err_code=NorthwestAuthorizationLoaderException.ERR_CODE,
                         ex=id_validation.exception
                     )
                 )
@@ -147,21 +151,21 @@ class NorthwestSequenceAuthorizationLoader(
         
         # --- PROCESS_SPACE_ATTRIBUTE. ---#
         space_validation = self.space_validator.execute(candidate)
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if space_validation.is_failure:
             # Send the exception chain in the denial.
             return NorthwestSequenceDecision.denial(
-                exception=NorthwestSequenceAuthorizationLoaderException(
+                exception=NorthwestAuthorizationLoaderException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=NorthwestSequenceAuthorizationLoaderException.MSG,
-                    err_code=NorthwestSequenceAuthorizationLoaderException.ERR_CODE,
+                    msg=NorthwestAuthorizationLoaderException.MSG,
+                    err_code=NorthwestAuthorizationLoaderException.ERR_CODE,
                     ex=space_validation.exception
                 )
             )
 
         # --- EXTRACT_THE_VALIDATION_PAYLOADS. ---#
-        space = cast(NorthwestAxial, space_validation.payload)
+        space = cast(NorthwestDiagonal, space_validation.payload)
         
         # --- PREPARE_THE_TRANSACTION_FORWARDING. ---#
         approved_applicant = NorthwestSequenceRequest(

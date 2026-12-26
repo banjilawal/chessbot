@@ -83,7 +83,7 @@ class AccountBuildLoader(
             target_model=AccountBuildRequest,
             null_exception=AccountBuildRequestNullException(),
         )
-        # Handle the case that the request is flagged.
+        # Handle the case where the request is flagged.
         if priming.is_failure:
             # Send the exception chain on failure.
             return BuildResult.failure(
@@ -98,7 +98,7 @@ class AccountBuildLoader(
         # --- Cast the priming result for additional processing. ---#
         build_request = cast(AccountBuildRequest, priming.authorization_applicant)
         
-        # Handle the case that the blueprint is faulty.
+        # Handle the case where the blueprint is faulty.
         blueprint_validation = self.validator.extract_blueprint(
             request=AccountValidationRequest(
                 item=build_request.item,

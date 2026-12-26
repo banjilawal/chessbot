@@ -76,7 +76,7 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the consumer cannot be primed.
+        # Handle the case where the consumer cannot be primed.
         priming = self.toolkit.priming_validator.execute(
             candidate=trace_analysis,
             target_model=SquareTraceAnalysis,
@@ -109,7 +109,7 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
         reference = cast(HomeSquareCarrier, original_extract.reference)
         blueprint = reference.extract_blueprint()
         
-        # Handle the case that there is no blueprint in the carrier.
+        # Handle the case where there is no blueprint in the carrier.
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -132,7 +132,7 @@ class HomeSquareTraceConsumer(TraceConsumer[HomeSquare]):
             target_model=Formation,
             null_exception=FormationNullException(),
         )
-        # Handle the case that the formation does not pass a validation check.
+        # Handle the case where the formation does not pass a validation check.
         if formation_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

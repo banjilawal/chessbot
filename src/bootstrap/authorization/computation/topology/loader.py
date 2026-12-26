@@ -10,11 +10,10 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Any, Generic, Optional, TypeVar
+from typing import Any, Generic, TypeVar
 
 from artifcat import TopologyDecision
 from bootstrap import ComputationAuthorizationLoader
-from microservice import VectorValidationService
 
 from request import TopologyPermissionRequest
 from util import LoggingLevelRouter
@@ -29,10 +28,9 @@ class TopologyAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a topology applicant and its fields.
         
     Attributes:
-        vector_validator: VectorValidationService
         
     Provides:
         -   def execute(candidate: Any) -> TopologyDecision
@@ -40,23 +38,12 @@ class TopologyAuthorizationLoader(
     Super Class:
         ComputationAuthorizationLoader
     """
-    _vector_validator: VectorValidationService
-
     
-    def __init__(
-            self,
-            vector_validator: Optional[VectorValidationService] | None = None,
-    ):
+    def __init__(self):
         """
         Args:
-            vector_validator: Optional[VectorValidationService]
         """
         super().__init__()
-        self._vector_validator = vector_validator or VectorValidationService()
-    
-    @property
-    def vector_validator(self) -> VectorValidationService:
-        return self._vector_validator
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> TopologyDecision:

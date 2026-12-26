@@ -33,7 +33,7 @@ class SearchDispatcher(CrudDispatcher[SearchResult], ABC, Generic[T]):
         worker: Searcher[T]
 
     Provides:
-        -   def  execute(self, request: T) -> R
+        -   def execute(self, request: T) -> R
 
     Super Class:
         CrudDispatcher

@@ -80,7 +80,7 @@ class VectorNodeBlueprintExtractor(
         # --- Handoff the request for assignment to a worker. ---#
         validation = self.dispatcher.execute(candidate)
         
-        # Handle the case that safety is not certified.
+        # Handle the case where safety is not certified.
         if validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -96,7 +96,7 @@ class VectorNodeBlueprintExtractor(
         carrier = cast(VectorNodeCarrier, validation.payload)
         fingerprint = carrier.extract_blueprint()
         
-        # Handle the case that the carrier did not produce a blueprint.
+        # Handle the case where the carrier did not produce a blueprint.
         if not fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(

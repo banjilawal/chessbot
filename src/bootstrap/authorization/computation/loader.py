@@ -10,11 +10,12 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Generic, TypeVar
+from typing import Any, Generic, Optional, TypeVar
 
 from artifcat import ComputationDecision
 from assurance import NumberValidator
 from bootstrap import AuthorizationLoader
+from microservice import VectorValidationService
 from request import ComputationPermissionRequest
 from util import LoggingLevelRouter
 
@@ -28,9 +29,10 @@ class ComputationAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ComputationAuthorization module.
+        1.  Run validation checks on a computation applicant and its fields.
 
     Attributes:
+        vector_validator: VectorValidationService
 
     Provides:
         -   def execute(candidate: Any) -> ComputationDecision
@@ -38,20 +40,28 @@ class ComputationAuthorizationLoader(
     Super Class:
         ComputationAuthorizationLoader
     """
-    _number_validator: NumberValidator
+    _vector_validator: VectorValidationService
     
-    def __init__(self):
+    def __init__(
+        self,
+        vector_validator: Optional[VectorValidationService] | None = None,
+    ):
         # , number_validator: Optional[NumberValidator] | None = None):
         """
         Args:
             # number_validator: Optional[NumberValidator]
         """
         super().__init__()
+        self._vector_validator = vector_validator or VectorValidationService()
         # self._number_validator = number_validator or NumberValidator()
     #
     # @property
     # def number_validator(self) -> NumberValidator:
     #     return self._number_validator
+    
+    @property
+    def vector_validator(self) -> VectorValidationService:
+        return self._vector_validator
     
     @abstractmethod
     @LoggingLevelRouter.monitor
@@ -59,11 +69,6 @@ class ComputationAuthorizationLoader(
         """
         1.  Run validation checks on a computation applicant and its fields.
         
-        Action:
-            1.  Send an exception chain in the Decision denial if either;
-                    -   the request is null.
-                    -   the wrong type.
-            2.  Otherwise, send an approval.
         Args:
             candidate: Any
         Returns:

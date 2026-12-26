@@ -1,7 +1,7 @@
-# src/transit/dispatcher/authorization/computation/sequence/horizontal/horizontal/dispatcher.py
+# src/transit/dispatcher/authorization/computation/sequence/horizontal/dispatcher.py
 
 """
-Module: transit.dispatcher.authorization.computation.sequence.horizontal.horizontal.dispatcher
+Module: transit.dispatcher.authorization.computation.sequence.horizontal.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -35,7 +35,7 @@ class HorizontalSequencePermissionDispatcher(
         permitter: HorizontalSequencePermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> HorizontalSequenceDecision
+        -   def execute(candidate: Any) -> HorizontalSequenceDecision
 
     Super Class:
        AxialSequencePermissionDispatcher
@@ -58,49 +58,52 @@ class HorizontalSequencePermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> HorizontalSequenceDecision:
         """
-        Make a decision about a HorizontalSequenceRequest.
-        
+        Issue a decision about a HorizontalSequenceRequest.
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the HorizontalSequenceRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
         Returns:
-            HorizontalSequenceDecision
+            HorizontalSequencePermitter
         Raises:
-            HorizontalSequencePermissionDispatcherException
+            HorizontalPermissionDispatcherException
         """
         method = f"{self.__class__.__name__}.execution"
         
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
-        # Handle the case that the permitter does not grant permission.
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return HorizontalSequenceDecision.denial(
-                exception=HorizontalSequencePermissionDispatcherException(
+                exception=HorizontalPermissionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=HorizontalSequencePermissionDispatcherException.MSG,
-                    err_code=HorizontalSequencePermissionDispatcherException.ERR_CODE,
+                    msg=HorizontalPermissionDispatcherException.MSG,
+                    err_code=HorizontalPermissionDispatcherException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for horizontal processing. ---#
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
         permission_request = decision.permission_request
         transaction_request = decision.transaction_request
         
         # Handle the case where permission_request is null.
         if permission_request is None:
+            # Send the exception chain in the denial.
             return HorizontalSequenceDecision.denial(
-                exception=HorizontalSequencePermissionDispatcherException(
+                exception=HorizontalPermissionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=HorizontalSequencePermissionDispatcherException.MSG,
-                    err_code=HorizontalSequencePermissionDispatcherException.ERR_CODE,
+                    msg=HorizontalPermissionDispatcherException.MSG,
+                    err_code=HorizontalPermissionDispatcherException.ERR_CODE,
                     ex=HorizontalSequencePermissionRequestNullException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -111,12 +114,13 @@ class HorizontalSequencePermissionDispatcher(
             )
         # Handle the case where transaction_request is null.
         if transaction_request is None:
+            # Send the exception chain in the denial.
             return HorizontalSequenceDecision.denial(
-                exception=HorizontalSequencePermissionDispatcherException(
+                exception=HorizontalPermissionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=HorizontalSequencePermissionDispatcherException.MSG,
-                    err_code=HorizontalSequencePermissionDispatcherException.ERR_CODE,
+                    msg=HorizontalPermissionDispatcherException.MSG,
+                    err_code=HorizontalPermissionDispatcherException.ERR_CODE,
                     ex=HorizontalSequenceRequestNullException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -125,8 +129,7 @@ class HorizontalSequencePermissionDispatcher(
                     )
                 )
             )
-
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return HorizontalSequenceDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

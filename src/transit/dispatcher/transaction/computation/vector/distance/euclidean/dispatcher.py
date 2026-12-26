@@ -66,10 +66,10 @@ class EuclideanDistanceDispatcher(DistanceDispatcher[EuclideanDistanceRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Handoff the request to a worker. ---#
+        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
-        # Handle the case that the request is not fulfilled.
+        # Handle the case where the request is not fulfilled.
         if result.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(

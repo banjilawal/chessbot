@@ -90,7 +90,7 @@ class PublicSquareTraceConsumer(TraceConsumer[Square]):
         # --- Cast the priming for additional analysis. ---#
         analysis = cast(SquareTraceAnalysis, priming.payload)
         
-        # Handle the case that the analysis is for the wrong class.
+        # Handle the case where the analysis is for the wrong class.
         if not analysis.for_public_square_consumer:
             # Send the exception chain on failure.
             return ValidationResult.failure(

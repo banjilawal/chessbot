@@ -86,7 +86,7 @@ class VectorNodeAppendAuthorizationLoader(
             target_model=VectorNodeAppendPermissionRequest,
             null_exception=VectorNodeAppendPermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return VectorNodeAppendDecision.denial(
@@ -109,7 +109,7 @@ class VectorNodeAppendAuthorizationLoader(
             target_model=AppendVectorNodeRequest,
             null_exception=AppendVectorNodeRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send the exception chain in the denial.
             return VectorNodeAppendDecision.denial(
@@ -127,7 +127,7 @@ class VectorNodeAppendAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.number_validator.execute(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -152,7 +152,7 @@ class VectorNodeAppendAuthorizationLoader(
             target_model=VectorNodeChain,
             null_exception=VectorNodeChainNullException()
         )
-        # Handle the case that the collection is broken.
+        # Handle the case where the collection is broken.
         if collection_validation.is_failure:
             # Send an exception chain in the denial.
             return VectorNodeAppendDecision.denial(
@@ -168,7 +168,7 @@ class VectorNodeAppendAuthorizationLoader(
         item_validation = self._validator.concrete_extractor.execute(
             candidate=applicant.item
         )
-        # Handle the case that the applicant is not Vector.
+        # Handle the case where the applicant is not Vector.
         if item_validation.is_failure:
             # Send an exception chain in the denial.
             return VectorNodeAppendDecision.denial(
@@ -184,7 +184,7 @@ class VectorNodeAppendAuthorizationLoader(
         offset_validation = self.number_validator.execute(
             applicant.offset
         )
-        # Handle the case that the offset gets flagged.
+        # Handle the case where the offset gets flagged.
         if offset_validation.is_failure:
             # Send an exception chain in the denial.
             return VectorNodeAppendDecision.denial(

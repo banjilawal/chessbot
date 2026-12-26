@@ -14,4 +14,4 @@ from .horizontal import *
 from .vertical import *
 
 # Modules
-from  import AxialSequencePermitter
+from .permitter import AxialSequencePermitter

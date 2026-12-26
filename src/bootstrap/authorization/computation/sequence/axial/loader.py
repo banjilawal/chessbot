@@ -28,12 +28,10 @@ class AxialSequenceAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a AxialSequence computation applicant
+            and its fields.
         
     Attributes:
-        vector_validator: VectorValidationService
-        axial_projection_authorizer: AxialProjectionAuthorizationLoader
-        diagonal_projection_authorizer: DiagonalProjectionAuthorizationLoader
         
     Provides:
         -   def execute(candidate: Any) -> SequenceDecision

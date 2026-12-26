@@ -73,7 +73,7 @@ class AddVectorNodePermitter(AddNodePermitter[AppendVectorNodePermissionRequest]
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.

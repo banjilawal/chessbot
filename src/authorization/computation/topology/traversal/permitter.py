@@ -1,7 +1,7 @@
-# src/authorization/computation/topology/traversal.py
+# src/authorization/computation/topology/traversal/permitter.py
 
 """
-Module: authorization.computation.topology.traversal
+Module: authorization.computation.topology.traversal.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

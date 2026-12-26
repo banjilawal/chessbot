@@ -1,7 +1,7 @@
-# src/authorization/computation/topology/offset.py
+# src/authorization/computation/topology/offset/permitter.py
 
 """
-Module: authorization.computation.topology.offset
+Module: authorization.computation.topology.offset.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

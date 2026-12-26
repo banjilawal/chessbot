@@ -39,7 +39,7 @@ class BishopPattern(TraversalSignature[Bishop]):
     ) -> ComputationResult[Tuple[VectorBasis]]:
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the recurrence_set is not safe to use.
+        # Handle the case where the recurrence_set is not safe to use.
         validation = self.priming_validator.execute(
             request=recurrence_set,
             target_model=Type[BishopRecurrenceRegistries],
@@ -62,7 +62,7 @@ class BishopPattern(TraversalSignature[Bishop]):
         Computation = self.signature_generator.execute(
             particle_stream=recurrence_tables
         )
-        # Handle the case that the Computation does not produce a result.
+        # Handle the case where the Computation does not produce a result.
         if computation.is_failure:
             # Send the exception chain in the result.
             return ComputationResult.failure(

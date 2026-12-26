@@ -33,7 +33,7 @@ class VectorNodeSearchPermissionDispatcher(
         permitter: VectorNodeSearchPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> SearchDecision
+        -   def execute(candidate: Any) -> SearchDecision
 
     Super Class:
         SearchPermissionDispatcher
@@ -53,7 +53,7 @@ class VectorNodeSearchPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> VectorNodeSearchDecision:
         """
-        Make a decision about an VectorNodeSearchRequest.
+        Issue a decision about an VectorNodeSearchRequest.
         
         Action:
             1.  Send an exception chain in the denial if any of the
@@ -71,7 +71,7 @@ class VectorNodeSearchPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the permitter does not grant permission.
+        # Handle the case where the permitter does not grant permission.
         decision = self.permitter.execute(candidate)
         if decision.request_is_denied:
             # Send the exception chain in the denial.
@@ -88,7 +88,7 @@ class VectorNodeSearchPermissionDispatcher(
         permission_request = cast(VectorNodeSearchPermissionRequest, decision.permission_request)
         transaction_request = cast(VectorNodeSearchRequest, decision.transaction_request)
 
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return VectorNodeSearchDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

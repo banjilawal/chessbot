@@ -33,7 +33,7 @@ class ManeuverDispatcher(TransactionDispatcher[ManeuverResult], ABC, Generic[Q])
         worker: Mover
 
     Provides:
-        -   def  execute(self, request: ManeuverRequest) -> ManeuverResult
+        -   def execute(self, request: ManeuverRequest) -> ManeuverResult
 
     Super Class:
         TransactionDispatcher
@@ -68,10 +68,10 @@ class ManeuverDispatcher(TransactionDispatcher[ManeuverResult], ABC, Generic[Q])
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Handoff the request to a worker. ---#
+        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
-        # Handle the case that the request is not fulfilled.
+        # Handle the case where the request is not fulfilled.
         if result.is_failure:
             # Send an exception chain in the result.
             return ManeuverResult.failure(

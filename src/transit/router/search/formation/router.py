@@ -64,7 +64,7 @@ class FormationLookupProcess(HashLookupProcess[Formation]):
         """
         method = "FormationLookupProcess.find"
 
-        # Handle the case that the Key fails validation.
+        # Handle the case where the Key fails validation.
         validation = super_key_validator.execute(request=super_key)
         if validation.is_failure:
             # Send the exception chain on failure.

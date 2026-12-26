@@ -13,7 +13,6 @@ from abc import ABC
 from typing import Any, Generic, TypeVar
 
 from artifcat import TraversalTopologyDecision
-from assurance import TraversalSpaceValidator, SpaceValidator
 from bootstrap import TopologyAuthorizationLoader
 from request import TraversalTopologyPermissionRequest
 from util import LoggingLevelRouter
@@ -28,12 +27,9 @@ class TraversalTopologyAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a TraversalTopology applicant and its fields.
         
     Attributes:
-        vector_validator: VectorValidationService
-        offset_projection_authorizer: OffsetProjectionAuthorizationLoader
-        traversal_projection_authorizer: TraversalProjectionAuthorizationLoader
         
     Provides:
         -   def execute(candidate: Any) -> TopologyDecision
@@ -42,15 +38,11 @@ class TraversalTopologyAuthorizationLoader(
         TopologyAuthorizationLoader
     """
     
-    def __init__(
-        self,
-        space_validator: TraversalSpaceValidator
-    ):
+    def __init__(self):
         """
         Args:
-            space_validator: TraversalSpaceValidator
         """
-        super().__init__(space_validator=space_validator)
+        super().__init__()
     
 
     @LoggingLevelRouter.monitor

@@ -90,7 +90,7 @@ class CombatantTokenTraceConsumer(
         # --- Cast the priming for additional analysis. ---#
         analysis = cast(TokenTraceAnalysis, priming.payload)
         
-        # Handle the case that the analysis is for the wrong class.
+        # Handle the case where the analysis is for the wrong class.
         if not analysis.for_combatant_token_consumer:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -112,7 +112,7 @@ class CombatantTokenTraceConsumer(
         reference = cast(CombatantTokenCarrier, extract.reference)
         fingerprint = reference.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -131,7 +131,7 @@ class CombatantTokenTraceConsumer(
             )
         # --- START_COMBATANT_TOKEN_READINESS_VALIDATION_PROCESS ---#
         
-        # Handle the case that the readiness is flagged.
+        # Handle the case where the readiness is flagged.
         readiness_validation = self._toolkit.priming_validator.execute(
             candidate=fingerprint.readiness,
             target_model=CombatantReadiness,
@@ -152,7 +152,7 @@ class CombatantTokenTraceConsumer(
         
         captor = fingerprint.captor
         if captor is not None:
-            # Handle the case that the not-null captor is flagged
+            # Handle the case where the not-null captor is flagged
             captor_validation = self.toolkit.priming_validator.execute(
                 candidate=captor,
                 target_model=Token,

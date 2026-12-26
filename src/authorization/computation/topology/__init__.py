@@ -15,4 +15,4 @@ from .pawn import *
 from .traversal import *
 
 # Modules
-from  import TopologyPermitter
+from .permitter import TopologyPermitter

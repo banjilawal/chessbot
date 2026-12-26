@@ -31,7 +31,7 @@ class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
     Attributes:
         worker: Sequencer
     Provides:
-        -   def  execute(self, request: SequenceRequest) -> ComputationResult
+        -   def execute(self, request: SequenceRequest) -> ComputationResult
 
     Super Class:
         ComputationDispatcher
@@ -67,10 +67,10 @@ class SequenceDispatcher(ComputationDispatcher[SequenceRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Handoff the request to a worker. ---#
+        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
         
-        # Handle the case that the request is not fulfilled.
+        # Handle the case where the request is not fulfilled.
         if result.is_failure:
             # Send an exception chain in the result.
             return ComputationResult.failure(

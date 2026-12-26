@@ -12,10 +12,10 @@ from __future__ import annotations
 from typing import Optional, cast
 
 from domain import AxialTerminus, Vector
-from space import Axial, VerticalAxialStepFunction
+from space import Axial, VerticalAxisStepFunction
 
 
-class VerticalAxial(Axial):
+class VerticalAxis(Axial):
     """
     Role:
         - Data Holder
@@ -27,7 +27,7 @@ class VerticalAxial(Axial):
         origin: Vector
         endpoint_a: Vector(x=0, y=AxialTerminus.SOUTH.vector.y)
         endpoint_b: Vector(x=origin.x, y=0)
-        step_function: VerticalAxialStepFunction
+        step_function: VerticalAxisStepFunction
         
     Provides:
 
@@ -38,20 +38,20 @@ class VerticalAxial(Axial):
     def __init__(
             self,
             origin: Vector,
-            step_function: Optional[VerticalAxialStepFunction] | None = None,
+            step_function: Optional[VerticalAxisStepFunction] | None = None,
     ):
         """
         Args:
             origin: Vector,
-            step_function: Optional[VerticalAxialStepFunction]
+            step_function: Optional[VerticalAxisStepFunction]
         """
         super().__init__(
             origin=origin,
             endpoint_a=Vector(x=0, y=AxialTerminus.SOUTH.vector.y),
             endpoint_b=Vector(x=origin.x, y=0),
-            step_function=step_function or VerticalAxialStepFunction(),
+            step_function=step_function or VerticalAxisStepFunction(),
         )
     
     @property
-    def step_function(self) -> VerticalAxialStepFunction:
-        return cast(VerticalAxialStepFunction, super().step_function)
+    def step_function(self) -> VerticalAxisStepFunction:
+        return cast(VerticalAxisStepFunction, super().step_function)

@@ -13,7 +13,11 @@ from typing import Any, Optional, cast
 
 from artifcat import ScalarProductDecision
 from authorization import ScalarProductPermitter
-from request import ScalarProductPermissionRequest, ScalarProductRequest
+from err import (
+    ScalarProductPermissionRequestNullException,
+    ScalarProductRequestNullException,
+)
+from request import ScalarProductPermissionRequest
 from transit import VectorPermissionDispatcher
 from util import LoggingLevelRouter
 
@@ -34,19 +38,22 @@ class ScalarProductPermissionDispatcher(
         permitter: ScalarProductPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> PushDecision
+        -   def execute(candidate: Any) -> ScalarProductDecision
 
     Super Class:
-        PushPermissionDispatcher
+       VectorPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[ScalarProductPermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[ScalarProductPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[ScalarProductPermitter]
         """
         super().__init__(permitter=permitter or ScalarProductPermitter())
-        
+    
     @property
     def permitter(self) -> ScalarProductPermitter:
         return cast(ScalarProductPermitter, super().permitter)
@@ -54,14 +61,14 @@ class ScalarProductPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ScalarProductDecision:
         """
-        Make a decision about a VectorProductRequest.
-        
+        Issue a decision about a ScalarProductRequest.
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the VectorProductRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
@@ -72,8 +79,10 @@ class ScalarProductPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
-        # Handle the case that the permitter does not grant permission.
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return ScalarProductDecision.denial(
@@ -85,11 +94,45 @@ class ScalarProductPermissionDispatcher(
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for product processing. ---#
-        permission_request = cast(ScalarProductPermissionRequest, decision.permission_request)
-        transaction_request = cast(ScalarProductRequest, decision.transaction_request)
-
-        # --- Prepare and forward the transaction approval. ---#
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
+        permission_request = decision.permission_request
+        transaction_request = decision.transaction_request
+        
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            # Send the exception chain in the denial.
+            return ScalarProductDecision.denial(
+                exception=ScalarProductPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=ScalarProductPermissionDispatcherException.MSG,
+                    err_code=ScalarProductPermissionDispatcherException.ERR_CODE,
+                    ex=ScalarProductPermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=ScalarProductPermissionRequestNullException.MSG,
+                        err_code=ScalarProductPermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return ScalarProductDecision.denial(
+                exception=ScalarProductPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=ScalarProductPermissionDispatcherException.MSG,
+                    err_code=ScalarProductPermissionDispatcherException.ERR_CODE,
+                    ex=ScalarProductRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=ScalarProductRequestNullException.MSG,
+                        err_code=ScalarProductRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return ScalarProductDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

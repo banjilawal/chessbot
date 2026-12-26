@@ -85,7 +85,7 @@ class AccountValidationRouter(ModelValidationRouter[Account]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the router cannot be primed.
+        # Handle the case where the router cannot be primed.
         priming = self.toolkit.priming_validator.execute(
             candidate=trace_analysis,
             target_model=AccountTrace,
@@ -118,7 +118,7 @@ class AccountValidationRouter(ModelValidationRouter[Account]):
         if analysis.for_machine_account_consumer:
             result = self._machine_consumer.execute(analysis)
             
-        # Handle the case that the model is not consumed.
+        # Handle the case where the model is not consumed.
         if result.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

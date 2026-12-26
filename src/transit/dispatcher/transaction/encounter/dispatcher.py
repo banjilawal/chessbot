@@ -31,7 +31,7 @@ class EncounterDispatcher(ABC, Generic[T]):
         authorizer: Authorizer[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> Decision
+        -   def execute(candidate: Any) -> Decision
 
     Super Class:
         Dispatcher

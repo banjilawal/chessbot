@@ -80,7 +80,7 @@ class PromotionPermitter(Permitter[PromotionPermissionRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
@@ -103,7 +103,7 @@ class PromotionPermitter(Permitter[PromotionPermissionRequest]):
         token = applicant.token
         rank = applicant.promotion_level
         
-        # Handle the case that the token is disabled.
+        # Handle the case where the token is disabled.
         readiness = self._ready_token_checker.execute(
             candidate=token,
             permission_request=permission_form,
@@ -120,7 +120,7 @@ class PromotionPermitter(Permitter[PromotionPermissionRequest]):
                     ex=readiness.exception,
                 ),
             )
-        # Handle the case that the pawn is not on its promotion row.
+        # Handle the case where the pawn is not on its promotion row.
         promotion_row = token.team.enemy_rank_row
         row = token.footstep.position.row
         
@@ -140,7 +140,7 @@ class PromotionPermitter(Permitter[PromotionPermissionRequest]):
                     )
                 )
             )
-        # Handle the case that the pawn has already been promoted.
+        # Handle the case where the pawn has already been promoted.
         if token.is_promoted:
             # Send the exception chain in the denial.
             return PromotionDecision.denial(
@@ -157,7 +157,7 @@ class PromotionPermitter(Permitter[PromotionPermissionRequest]):
                     )
                 )
             )
-        # Handle the case that the rank is not an Elevatable.
+        # Handle the case where the rank is not an Elevatable.
         if not isinstance(rank, Elevatable):
             # Send the exception chain in the denial.
             return PromotionDecision.denial(

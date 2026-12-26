@@ -33,7 +33,7 @@ class AccountPushPermissionDispatcher(
         permitter: AccountPushPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> PushDecision
+        -   def execute(candidate: Any) -> PushDecision
 
     Super Class:
         PushPermissionDispatcher
@@ -53,7 +53,7 @@ class AccountPushPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> AccountPushDecision:
         """
-        Make a decision about an AccountPushRequest.
+        Issue a decision about an AccountPushRequest.
         
         Action:
             1.  Send an exception chain in the denial if any of the
@@ -71,7 +71,7 @@ class AccountPushPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the permitter does not grant permission.
+        # Handle the case where the permitter does not grant permission.
         decision = self.permitter.execute(candidate)
         if decision.request_is_denied:
             # Send the exception chain in the denial.
@@ -88,7 +88,7 @@ class AccountPushPermissionDispatcher(
         permission_request = cast(AccountPushPermissionRequest, decision.permission_request)
         transaction_request = cast(AccountPushRequest, decision.transaction_request)
 
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return AccountPushDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

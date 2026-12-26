@@ -73,7 +73,7 @@ class HomeSquareExtractor:
                 board=blueprint.team.board,
                 formation=blueprint.formation,
             )
-            # Handle the case that the _find_on_board raised an error.
+            # Handle the case where the _find_on_board raised an error.
             if detection.is_failure:
                 return ValidationResult.failure(
                     BlueprintHomeSquareExtractorException(
@@ -90,7 +90,7 @@ class HomeSquareExtractor:
         # --- For the default case, validate the home_square which already exists in the TokenBlueprint. ---#
         validation = self._validate_home_square(square=home_square)
         if validation.is_failure:
-            # Handle the case that the _validate_home_square raised an error.
+            # Handle the case where the _validate_home_square raised an error.
             return ValidationResult.failure(
                 BlueprintHomeSquareExtractorException(
                     cls_mthd=method,
@@ -124,7 +124,7 @@ class HomeSquareExtractor:
         # --- Run the home_square_detector. ---#
         search = board.squares.search.execute(context=SquareContext(formation=formation))
         
-        # Handle the case that HomeSquare search aborts
+        # Handle the case where HomeSquare search aborts
         if search.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -134,7 +134,7 @@ class HomeSquareExtractor:
                     ex=search.exception,
                 )
             )
-        # Handle the case that the HomeSquare is not found.
+        # Handle the case where the HomeSquare is not found.
         if search.is_empty:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -170,7 +170,7 @@ class HomeSquareExtractor:
         """
         method = f"{self.__class__.__name__}._validate_home_square"
         
-        # Handle the case that the square is flagged.
+        # Handle the case where the square is flagged.
         validation = self._square_validator.execute(square)
         if validation.is_failure:
             # Send the exception chain on failure.
@@ -181,7 +181,7 @@ class HomeSquareExtractor:
                     ex=validation.exception,
                 )
             )
-        # Handle the case that the square is the wrong type.
+        # Handle the case where the square is the wrong type.
         if not isinstance(square, HomeSquare):
             # Send the exception chain on failure.
             return ValidationResult.failure(

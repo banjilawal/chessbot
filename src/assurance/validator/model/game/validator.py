@@ -72,7 +72,7 @@ class GameValidator(ModelValidator[Game]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader fails.
+        # Handle the case where loader fails.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -90,7 +90,7 @@ class GameValidator(ModelValidator[Game]):
         carrier = extract.reference
         fingerprint = carrier.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -107,7 +107,7 @@ class GameValidator(ModelValidator[Game]):
                     )
                 )
             )
-        # Handle the case that any id in the blueprint is flagged.
+        # Handle the case where any id in the blueprint is flagged.
         id_validation = self.loader.toolkit.blueprint_id_extractor.execute(
             candidate=fingerprint,
             blueprint_owner_name=fingerprint.domain_class_name,
@@ -125,7 +125,7 @@ class GameValidator(ModelValidator[Game]):
                     ex=id_validation.exception,
                 )
             )
-        # --- Handle the case that the binder is null or the wrong type. ---#
+        # --- Handle the case where the binder is null or the wrong type. ---#
         binder_validation = self.loader.toolkit.priming_validator.execute(
             candidate=fingerprint.binder,
             target_model=PlayerBinder,
@@ -142,7 +142,7 @@ class GameValidator(ModelValidator[Game]):
                     ex=binder_validation.exception,
                 )
             )
-        # --- Handle the case that the arena is null or the wrong type. ---#
+        # --- Handle the case where the arena is null or the wrong type. ---#
         arena_validation = self.loader.toolkit.priming_validator.execute(
             candidate=fingerprint.arena,
             target_model=Arena,
@@ -164,7 +164,7 @@ class GameValidator(ModelValidator[Game]):
         arena = cast(Arena, arena_validation.payload)
         binder = cast(PlayerBinder, binder_validation.payload)
         
-        # Handle the case that there are no players.
+        # Handle the case where there are no players.
         if binder.is_empty:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -176,7 +176,7 @@ class GameValidator(ModelValidator[Game]):
                     ex=EmptyItemException(),
                 )
             )
-        # Handle the case that the are player inconsistencies.
+        # Handle the case where the are player inconsistencies.
         if binder.is_not_consistent:
             # Send the exception chain on failure.
             return ValidationResult.failure(

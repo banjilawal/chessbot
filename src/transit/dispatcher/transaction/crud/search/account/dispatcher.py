@@ -33,7 +33,7 @@ class AccountSearchDispatcher(SearchDispatcher[AccountSearchRequest]):
         worker: AccountSearcher
 
     Provides:
-        -   def  execute(request: AccountSearchRequest) -> SearchResult[List[Account]]
+        -   def execute(request: AccountSearchRequest) -> SearchResult[List[Account]]
 
     Super Class:
         SearchDispatcher
@@ -68,9 +68,9 @@ class AccountSearchDispatcher(SearchDispatcher[AccountSearchRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # --- Handoff the request to a worker. ---#
+        # --- HANDOFF_REQUEST_TO_A_WORKER ---#
         result = self.worker.execute(request)
-        # Handle the case that the request is not fulfilled.
+        # Handle the case where the request is not fulfilled.
         if result.is_failure:
             # Send an exception chain in the result.
             return SearchResult.failure(
@@ -82,7 +82,7 @@ class AccountSearchDispatcher(SearchDispatcher[AccountSearchRequest]):
                     ex=result.exception
                 )
             )
-        # Handle the case that nothing was found.
+        # Handle the case where nothing was found.
         if result.is_empty:
             return SearchResult.empty()
         # --- Forward the work product to the caller. ---#

@@ -80,7 +80,7 @@ class KingTokenBuildEndpoint(
         # Ensure an id exists.
         id = fingerprint.id or IdFactory.next_id(class_name="KingToken")
         
-        # Handle the case that the fingerprint does not contain a home_square.
+        # Handle the case where the fingerprint does not contain a home_square.
         home_square = fingerprint.home_square
         if home_square is None:
             # Send the exception chain on failure.

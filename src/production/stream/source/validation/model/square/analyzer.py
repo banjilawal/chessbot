@@ -76,7 +76,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -94,7 +94,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
         carrier = validation_trace.reference
         blueprint = carrier.extract_blueprint()
         
-        # Handle the case that the blueprint is null
+        # Handle the case where the blueprint is null
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -111,7 +111,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
                     )
                 )
             )
-        # Handle the case that the Square has an occupation inconsistency.
+        # Handle the case where the Square has an occupation inconsistency.
         if blueprint.is_not_consistent:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -135,7 +135,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
             blueprint_type=self.toolkit.types.blueprint,
             blueprint_null_exception=self.toolkit.nulls.blueprint,
         )
-        # Handle the case that any id in the blueprint is flagged.
+        # Handle the case where any id in the blueprint is flagged.
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -151,7 +151,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
         name_validation = self.toolkit.identity_service.validate_name(
             candidate=blueprint.name
         )
-        # Handle the case that the name is flagged.
+        # Handle the case where the name is flagged.
         if name_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -169,7 +169,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
             target_model=SquareState,
             null_exception=SquareStateNullException(),
         )
-        # Handle the case that the state is flagged.
+        # Handle the case where the state is flagged.
         if state_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -188,7 +188,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
                 id=IdFactory.next_id(class_name="CoordValidationRequest"),
             )
         )
-        # Handle the case that the coord is flagged.
+        # Handle the case where the coord is flagged.
         if coord_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -209,7 +209,7 @@ class SquareModelValidationTracer(ModelModelValidationTracer[Square]):
                     id=IdFactory.next_id(class_name="TokenValidationRequest")
                 )
             )
-            # Handle the case that the existing occupant is not safe.
+            # Handle the case where the existing occupant is not safe.
             if occupant_validation.is_failure:
                 # Send the exception chain on failure.
                 return ValidationResult.failure(

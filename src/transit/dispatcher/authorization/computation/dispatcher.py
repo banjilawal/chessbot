@@ -34,7 +34,7 @@ class ComputationPermissionDispatcher(
         permitter: ComputationPermitter[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> ComputationDecision
+        -   def execute(candidate: Any) -> ComputationDecision
 
     Super Class:
         PermissionDispatcher
@@ -54,7 +54,7 @@ class ComputationPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ComputationDecision:
         """
-        Make a decision about a ComputationRequest.
+        Issue a decision about a ComputationRequest.
 
         Args:
             candidate: Any

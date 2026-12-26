@@ -32,7 +32,7 @@ class VectorAdditionAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a vector addution applicant and its fields.
         
     Attributes:
 
@@ -77,7 +77,7 @@ class VectorAdditionAuthorizationLoader(
             target_model=VectorAdditionPermissionRequest,
             null_exception=VectorAdditionPermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return VectorAdditionDecision.denial(
@@ -98,7 +98,7 @@ class VectorAdditionAuthorizationLoader(
             target_model=VectorAdditionRequest,
             null_exception=VectorAdditionRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return VectorAdditionDecision.denial(
@@ -116,7 +116,7 @@ class VectorAdditionAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -139,7 +139,7 @@ class VectorAdditionAuthorizationLoader(
         # --- PROCESS_THE_VECTOR_ATTRIBUTES. ---#
         numbers = []
         for quantity in [applicant.u, applicant.v]:
-            # Handle the case that either quantity is unsafe.
+            # Handle the case where either quantity is unsafe.
             quantity_validation = super().vector_validator.concrete_extractor.execute(
                 candidate=quantity
             )

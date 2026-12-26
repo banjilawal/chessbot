@@ -31,7 +31,7 @@ class DevelopedTopologyDispatcher(PawnTopologyDispatcher[T], ABC, Generic[T]):
         worker: DevelopedTopology[T]
 
     Provides:
-        -   def  execute(self, request: T) -> ComputationResult
+        -   def execute(self, request: T) -> ComputationResult
 
     Super Class:
         PawnTopologyDispatcher

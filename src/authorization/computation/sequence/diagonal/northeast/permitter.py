@@ -1,7 +1,7 @@
-# src/authorization/computation/sequence/diagonal/northeast.py
+# src/authorization/computation/sequence/diagonal/northeast/permitter.py
 
 """
-Module: authorization.computation.sequence.diagonal.northeast
+Module: authorization.computation.sequence.diagonal.northeast.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import NortheastSequenceDecision
 from authorization import DiagonalSequencePermitter
-from bootstrap import NortheastSequenceAuthorizationLoader
+from bootstrap import NortheastAuthorizationLoader
 from request import NortheastSequencePermissionRequest, NortheastSequenceRequest
 
 from util import LoggingLevelRouter
@@ -33,28 +33,28 @@ class NortheastSequencePermitter(
             VectorNodeChain computation applicant.
 
     Attributes:
-         loader: NortheastSequenceAuthorizationLoader
+         loader: NortheastAuthorizationLoader
 
     Provides:
         -   def execute(candidate: Any) -> NortheastSequenceDecision
 
     Super Class:
-        HxialSequencePermitter[
+        AxialSequencePermitter[
     """
     
     def __init__(
         self,
-        loader: Optional[NortheastSequenceAuthorizationLoader] | None = None,
+        loader: Optional[NortheastAuthorizationLoader] | None = None,
     ):
         """
         Args:
-            loader: Optional[NortheastSequenceAuthorizationLoader]
+            loader: Optional[NortheastAuthorizationLoader]
         """
-        super().__init__(loader=loader or NortheastSequenceAuthorizationLoader())
+        super().__init__(loader=loader or NortheastAuthorizationLoader())
     
     @property
-    def loader(self) -> NortheastSequenceAuthorizationLoader:
-        return cast(NortheastSequenceAuthorizationLoader, super().loader)
+    def loader(self) -> NortheastAuthorizationLoader:
+        return cast(NortheastAuthorizationLoader, super().loader)
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> NortheastSequenceDecision:
@@ -77,7 +77,7 @@ class NortheastSequencePermitter(
         # --- RUN_THE_BOOTSTRAPPER ---#
         bootstrap = self.loader.execute(candidate=candidate)
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
             return NortheastSequenceDecision.denial(

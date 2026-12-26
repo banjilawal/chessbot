@@ -31,7 +31,7 @@ class PermissionDispatcher(ABC, Generic[T]):
         permitter: Permitter[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> Decision
+        -   def execute(candidate: Any) -> Decision
 
     Super Class:
         Dispatcher
@@ -54,7 +54,7 @@ class PermissionDispatcher(ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> Decision:
         """
-        Make a decision about a TransactionRequest
+        Issue a decision about a TransactionRequest
         Args:
             candidate: Any
         Returns:

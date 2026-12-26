@@ -9,7 +9,7 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, Optional, cast
+from typing import Any, cast
 
 from artifcat import RookTopologyDecision
 from bootstrap import TraversalTopologyAuthorizationLoader
@@ -28,7 +28,7 @@ class RookTopologyAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a RookTopology applicant and its fields.
         
     Attributes:
         
@@ -39,19 +39,11 @@ class RookTopologyAuthorizationLoader(
         TraversalTopologyAuthorizationLoader
     """
     
-    def __init__(
-        self,
-        origin_validator: Optional[RookOffsetValidator] | None = None,
-    ):
+    def __init__(self):
         """
         Args:
-            origin_validator: Optional[RookOffsetValidator]
         """
-        super().__init__(origin_validator=origin_validator or RookOffsetValidator())
-        
-    @property
-    def origin_validator(self) -> RookOffsetValidator:
-        return cast(RookOffsetValidator, super().origin_validator)
+        super().__init__()
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> RookTopologyDecision:
@@ -73,9 +65,9 @@ class RookTopologyAuthorizationLoader(
         Args:
             candidate: Any
         Returns:
-           TopologyDecision
+           RookTopologyDecision
         Raises:
-            TopologyAuthorizationLoaderException
+            RookTopologyAuthorizationLoaderException
         """
         method = f"{self.__class__.__name__}.execution"
         
@@ -85,7 +77,7 @@ class RookTopologyAuthorizationLoader(
             target_model=RookTopologyPermissionRequest,
             null_exception=RookTopologyPermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return RookTopologyDecision.denial(
@@ -106,7 +98,7 @@ class RookTopologyAuthorizationLoader(
             target_model=RookTopologyRequest,
             null_exception=RookTopologyRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return RookTopologyDecision.denial(
@@ -124,7 +116,7 @@ class RookTopologyAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -148,7 +140,7 @@ class RookTopologyAuthorizationLoader(
         origin_validation = self.vector_validator.concrete_extractor.execute(
             candidate=applicant.origin
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if origin_validation.is_failure:
             # Send the exception chain in the denial.
             return RookTopologyDecision.denial(

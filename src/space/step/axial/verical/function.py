@@ -10,12 +10,12 @@ version: 0.0.2
 from __future__ import annotations
 
 from domain import Vector
-from space import AxialStepFunction, VerticalAxial
+from space import AxialStepFunction, VerticalAxis
 
 
-class VerticalAxialStepFunction(
+class VerticalAxisStepFunction(
     AxialStepFunction[
-        VerticalAxial
+        VerticalAxis
     ]
 ):
     """

@@ -35,7 +35,7 @@ class TopologyPermissionDispatcher(
         permitter: TopologyPermitter[T]
 
     Provides:
-        -   def  execute(candidate: Any) -> TopologyDecision
+        -   def execute(candidate: Any) -> TopologyDecision
 
     Super Class:
        ComputationPermissionDispatcher
@@ -51,8 +51,8 @@ class TopologyPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> TopologyDecision:
         """
-        Make a decision about a TopologyRequest.
-        
+        Issue a decision about a TopologyRequest.
+
         Args:
             candidate: Any
         Returns:

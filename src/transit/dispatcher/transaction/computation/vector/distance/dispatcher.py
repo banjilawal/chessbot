@@ -32,7 +32,7 @@ class DistanceDispatcher(VectorDispatcher[T], ABC, Generic[T]):
         worker: DistanceComputer[T]
 
     Provides:
-        -   def  execute(request: T) -> ComputationResult
+        -   def execute(request: T) -> ComputationResult
 
     Super Class:
         VectorDispatcher

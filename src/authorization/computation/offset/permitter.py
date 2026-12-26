@@ -79,7 +79,7 @@ class BatchOffsetPermitter(
         # --- RUN_THE_BOOTSTRAPPER ---#
         bootstrap = self.loader.execute(candidate=candidate)
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
             return BatchOffsetDecision.denial(
@@ -103,7 +103,7 @@ class BatchOffsetPermitter(
         # --- RUN_TRANSACTION.BASIS_STATE_CHECKS ---#
         basis = transaction_request.basis
         
-        # Handle the case that applicant.basis is empty.
+        # Handle the case where applicant.basis is empty.
         if basis.is_empty:
             # Send the exception chain in the denial.
             return BatchOffsetDecision.denial(
@@ -122,7 +122,7 @@ class BatchOffsetPermitter(
             )
         # --- Verify items in the basis. ---#
         for item in basis.items:
-            # Handle the case that any item is not a save vector.
+            # Handle the case where any item is not a save vector.
             item_validation = self.loader.vector_validator.concrete_extractor.execute(
                 candidate=item
             )

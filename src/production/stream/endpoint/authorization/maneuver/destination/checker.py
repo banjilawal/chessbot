@@ -69,7 +69,7 @@ class ManeuverTokenDestinationChecker(ManeuverPathChecker):
         method = f"{self.__class__.__name__}.execute"
         destination = role.destination
         
-        # Handle the case that the token is already at the destination
+        # Handle the case where the token is already at the destination
         if (
                 destination.occupant == principal or
                 destination.coord == principal.footstep.position
@@ -92,14 +92,14 @@ class ManeuverTokenDestinationChecker(ManeuverPathChecker):
         # --- Extract the destination occupant for additional processing. ---#
         destination_occupant = destination.occupant
         
-        # Handle the case that the destination is empty.
+        # Handle the case where the destination is empty.
         if destination_occupant is None:
             # Send an approval.
             return ManeuverDecision.grant(
                 transaction_request=transaction_request,
                 permission_request=permission_request,
             )
-        # Handle the case that the destination is occupied by an enemy.
+        # Handle the case where the destination is occupied by an enemy.
         if principal.is_enemy(destination_occupant):
             # Send an attack approval.
             attack_request =  cast(AttackRequest, transaction_request)

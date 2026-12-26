@@ -54,7 +54,7 @@ class SquareStackPopper:
         """
         method = f"{cls.__class__.__name__}.pop"
         
-        # Handle the case that the schema is empty.
+        # Handle the case where the schema is empty.
         if square_stack.no_recurrences_exist:
             # Send the exception chain on failure.
             return DeletionResult.failure(
@@ -105,7 +105,7 @@ class SquareStackPopper:
         """
         method = f"{cls.__name__}.delete_by_id"
         
-        # Handle the case that the schema is empty.
+        # Handle the case where the schema is empty.
         if square_stack.no_recurrences_exist:
             # Send the exception chain on failure.
             return DeletionResult.failure(
@@ -121,7 +121,7 @@ class SquareStackPopper:
                     )
                 )
             )
-        # Handle the case that the idis not safe.
+        # Handle the case where the idis not safe.
         id_validation_result = identity_service.validate_id(candidate=id)
         if id_validation_result.is_failure:
             # Send the exception chain on failure.

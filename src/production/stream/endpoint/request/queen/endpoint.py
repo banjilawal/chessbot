@@ -18,7 +18,7 @@ from request import (
     HorizontalSequenceRequest, QueenTopologyRequest, NortheastSequenceRequest,
     NorthwestSequenceRequest, SequenceRequest, VerticalSequenceRequest,
 )
-from space import HorizontalAxial, NortheastDiagonal, NorthwestDiagonal, VerticalAxial
+from space import HorizontalAxis, NortheastDiagonal, NorthwestDiagonal, VerticalAxis
 from util import IdFactory, LoggingLevelRouter
 
 
@@ -47,8 +47,8 @@ class QueenSequenceRequestBaser(
         # --- Create the spaces. ---#
         northeast_space = NortheastDiagonal(origin)
         northwest_space = NorthwestDiagonal(origin)
-        horizontal_space = HorizontalAxial(origin)
-        vertical_space = VerticalAxial(origin)
+        horizontal_space = HorizontalAxis(origin)
+        vertical_space = VerticalAxis(origin)
         
         # --- Build the requests. ---#
         # Northeast sequence

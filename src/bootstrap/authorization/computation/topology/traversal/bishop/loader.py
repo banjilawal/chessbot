@@ -28,7 +28,7 @@ class BishopTopologyAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a BishopTopology applicant and its fields.
         
     Attributes:
         
@@ -39,19 +39,11 @@ class BishopTopologyAuthorizationLoader(
         TraversalTopologyAuthorizationLoader
     """
     
-    def __init__(
-        self,
-        origin_validator: Optional[BishopOffsetValidator] | None = None,
-    ):
+    def __init__(self):
         """
         Args:
-            origin_validator: Optional[BishopOffsetValidator]
         """
-        super().__init__(origin_validator=origin_validator or BishopOffsetValidator())
-        
-    @property
-    def origin_validator(self) -> BishopOffsetValidator:
-        return cast(BishopOffsetValidator, super().origin_validator)
+        super().__init__()
 
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> BishopTopologyDecision:
@@ -73,9 +65,9 @@ class BishopTopologyAuthorizationLoader(
         Args:
             candidate: Any
         Returns:
-           TopologyDecision
+           BishopTopologyDecision
         Raises:
-            TopologyAuthorizationLoaderException
+            BishopTopologyAuthorizationLoaderException
         """
         method = f"{self.__class__.__name__}.execution"
         
@@ -85,7 +77,7 @@ class BishopTopologyAuthorizationLoader(
             target_model=BishopTopologyPermissionRequest,
             null_exception=BishopTopologyPermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return BishopTopologyDecision.denial(
@@ -106,7 +98,7 @@ class BishopTopologyAuthorizationLoader(
             target_model=BishopTopologyRequest,
             null_exception=BishopTopologyRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return BishopTopologyDecision.denial(
@@ -124,7 +116,7 @@ class BishopTopologyAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -148,7 +140,7 @@ class BishopTopologyAuthorizationLoader(
         origin_validation = self.vector_validator.concrete_extractor.execute(
             candidate=applicant.origin
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if origin_validation.is_failure:
             # Send the exception chain in the denial.
             return BishopTopologyDecision.denial(

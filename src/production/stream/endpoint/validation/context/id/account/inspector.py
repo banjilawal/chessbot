@@ -73,7 +73,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
         # --- Build a blueprint from the validation_trace ---#
         fingerprint = validation_trace.reference.extract_blueprint()
         
-        # Handle the case that a blueprint cannot be created.
+        # Handle the case where a blueprint cannot be created.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -90,7 +90,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
                     )
                 )
             )
-        # Handle the case that a blueprint id field is not set.
+        # Handle the case where a blueprint id field is not set.
         if fingerprint.id is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -110,7 +110,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
         # --- Validate the corresponding blueprint and candidate attributes. ---#
         safe_values: List[int] = []
         for item in [candidate, fingerprint.id]:
-            # Handle the case that an item is not a number.
+            # Handle the case where an item is not a number.
             validation = self.identity_service.validate_id(item)
             if validation.is_failure:
                 # Send the exception chain on failure.
@@ -125,7 +125,7 @@ class AccountIdContextInspector(IdContextInspector[AccountContext]):
                 )
             # Append the success
             safe_values.append(cast(int, validation.payload))
-        # Handle the case that candidate does not match the fingerprint attribute.
+        # Handle the case where candidate does not match the fingerprint attribute.
         if safe_values[0] == safe_values[1]:
             # Send the exception chain on failure.
             return ValidationResult.failure(

@@ -86,7 +86,7 @@ class IdentityService:
         """
         method = f"{self.__class__.__name__}.execute_id"
         
-        # Handle the case that the id is not safe to use.
+        # Handle the case where the id is not safe to use.
         validation = self._number_validator.execute(candidate)
         if validation.is_failure:
             # Send the exception chain in the result.
@@ -118,7 +118,7 @@ class IdentityService:
         """
         method = f"{self.__class__.__name__}.execute_name"
         
-        # Handle the case that the id is not safe to use.
+        # Handle the case where the id is not safe to use.
         validation = self._name_validator.execute(candidate)
         if validation.is_failure:
             # Send the exception chain in the result.
@@ -154,7 +154,7 @@ class IdentityService:
         """
         method = f"{self.__name__}.validate_blueprint_id"
         
-        # Handle the case that the class_name is flagged unsafe.
+        # Handle the case where the class_name is flagged unsafe.
         name_validation = self._name_validator.execute(
             candidate=owner_blueprint.domain_class_name,
         )
@@ -191,7 +191,7 @@ class IdentityService:
         """
         method = f"{self.__class__.__name__}.validate_identity_register"
         
-        # Handle the case that the id gets flagged.
+        # Handle the case where the id gets flagged.
         id_validation = self.validate_id(candidate=id_candidate)
         if id_validation.is_failure:
             # Send the exception chain on failure.

@@ -71,7 +71,7 @@ class AccountCategoryContextInspector(AccountContextInspector[str]):
         # --- Get the Consumable and Blueprint for additional processing. ---#
         fingerprint = validation_trace.reference.extract_blueprint()
         
-        # Handle the case that a blueprint cannot be created.
+        # Handle the case where a blueprint cannot be created.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -88,7 +88,7 @@ class AccountCategoryContextInspector(AccountContextInspector[str]):
                     )
                 )
             )
-        # Handle the case that the category attribute is not set.
+        # Handle the case where the category attribute is not set.
         if fingerprint.account_type is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -108,14 +108,14 @@ class AccountCategoryContextInspector(AccountContextInspector[str]):
         # --- Process corresponding blueprint and candidate attributes. --#
         safe_values: List[AccountType] = []
         for item in [candidate, fingerprint.account_type]:
-            # Handle the case that an item is not a string
+            # Handle the case where an item is not a string
             validation = self.toolkit.priming_validator.execute(
                 candidate=item,
                 target_model=AccountType,
                 null_exception=NullException()
             )
             safe_values.append = cast(AccountType, validation.payload)
-        # Handle the case that candidate does not match the blueprint attribute
+        # Handle the case where candidate does not match the blueprint attribute
         if safe_values[0] == safe_values[1]:
             # Send the exception chain on failure.
             return ValidationResult.failure(

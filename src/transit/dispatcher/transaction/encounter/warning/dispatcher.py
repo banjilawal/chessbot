@@ -31,7 +31,7 @@ class EncounterWarningDispatcher(EncounterDispatcher[WarningRequest]):
         authorizer: WarningAuthorizer
 
     Provides:
-        -   def  execute(request: WarningRequest) -> WarningDecision
+        -   def execute(request: WarningRequest) -> WarningDecision
 
     Super Class:
         Dispatcher
@@ -64,7 +64,7 @@ class EncounterWarningDispatcher(EncounterDispatcher[WarningRequest]):
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the authorizer does not grant permission.
+        # Handle the case where the authorizer does not grant permission.
         decision = self.authorizer.execute(request)
         if decision.request_is_denied:
             # Send the exception chain in the denial.

@@ -69,7 +69,7 @@ class SquareCollision(Collision[SquareCarrier]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the attribute does not pass a validation check.
+        # Handle the case where the attribute does not pass a validation check.
         validation_result = stream.microservice.execute.execute(attractor)
         if validation_result.is_failure:
             return AnalysisResult.failure(
@@ -84,7 +84,7 @@ class SquareCollision(Collision[SquareCarrier]):
         # --- Loop through the collision_candidates to find matches. ---#
         
         for square in stream.items:
-            # Handle the case that a candidate already has the attribute's id.
+            # Handle the case where a candidate already has the attribute's id.
             if square.id == attractor.entity.id:
                 # Return the collision details in the report.
                 return CollisionReport.summary(
@@ -99,7 +99,7 @@ class SquareCollision(Collision[SquareCarrier]):
                         err_code=SquareIdCollisionException.ERR_CODE,
                     )
                 )
-            # Handle the case that a candidate already has the attribute's name.
+            # Handle the case where a candidate already has the attribute's name.
             if square.name.upper() == attractor.entity.name.upper():
                 # Return the collision details in the report.
                 return CollisionReport.summary(
@@ -114,7 +114,7 @@ class SquareCollision(Collision[SquareCarrier]):
                         err_code=SquareNameCollisionException.ERR_CODE,
                     )
                 )
-            # Handle the case that a candidate already has the attribute's coord.
+            # Handle the case where a candidate already has the attribute's coord.
             if square.coord == attractor.entity.coord:
                 # Return the collision details in the report.
                 return CollisionReport.summary(

@@ -105,7 +105,7 @@ class EncounterValidationRouter(ModelValidationRouter[Encounter]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the router cannot be primed.
+        # Handle the case where the router cannot be primed.
         priming = self.toolkit.priming_validator.execute(
             candidate=model,
             target_model=RootEncounterModel,
@@ -142,7 +142,7 @@ class EncounterValidationRouter(ModelValidationRouter[Encounter]):
         if safe.for_encounter_warning_consumer:
             result = self._encounter_warning_consumer.execute(model=safe)
             
-        # Handle the case that the model is not consumed.
+        # Handle the case where the model is not consumed.
         if result.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

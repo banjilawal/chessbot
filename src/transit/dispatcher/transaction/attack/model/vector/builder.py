@@ -75,7 +75,7 @@ class VectorAttack(ModelAttack[Vector]):
         """
         method = f"{self.__class__.__name__}.attack"
         
-        # Handle the case that the blueprint is not certified safe.
+        # Handle the case where the blueprint is not certified safe.
         blueprint_validation = self.attack_toolkit.root_certifier.execute(
             candidate=blueprint
         )
@@ -98,7 +98,7 @@ class VectorAttack(ModelAttack[Vector]):
                 blueprint_validation.payload
             )
         )
-        # Handle the case that assembler cannot satisfy the product request.
+        # Handle the case where assembler cannot satisfy the product request.
         if blueprint_validation.is_failure:
         # Send the exception chain on failure.
             return AttackResult.failure(

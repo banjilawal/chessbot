@@ -1,7 +1,7 @@
-# src/authorization/computation/sequence/axial/horizontal.py
+# src/authorization/computation/sequence/axial/horizontal/permitter.py
 
 """
-Module: authorization.computation.sequence.axial.horizontal
+Module: authorization.computation.sequence.axial.horizontal.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import HorizontalSequenceDecision
 from authorization import AxialSequencePermitter
-from bootstrap import HorizontalSequenceAuthorizationLoader
+from bootstrap import HorizontalAuthorizationLoader
 from request import HorizontalSequencePermissionRequest, HorizontalSequenceRequest
 
 from util import LoggingLevelRouter
@@ -33,28 +33,28 @@ class HorizontalSequencePermitter(
             VectorNodeChain computation applicant.
 
     Attributes:
-         loader: HorizontalSequenceAuthorizationLoader
+         loader: HorizontalAuthorizationLoader
 
     Provides:
         -   def execute(candidate: Any) -> HorizontalSequenceDecision
 
     Super Class:
-        HxialSequencePermitter[
+        AxialSequencePermitter[
     """
     
     def __init__(
         self,
-        loader: Optional[HorizontalSequenceAuthorizationLoader] | None = None,
+        loader: Optional[HorizontalAuthorizationLoader] | None = None,
     ):
         """
         Args:
-            loader: Optional[HorizontalSequenceAuthorizationLoader]
+            loader: Optional[HorizontalAuthorizationLoader]
         """
-        super().__init__(loader=loader or HorizontalSequenceAuthorizationLoader())
+        super().__init__(loader=loader or HorizontalAuthorizationLoader())
     
     @property
-    def loader(self) -> HorizontalSequenceAuthorizationLoader:
-        return cast(HorizontalSequenceAuthorizationLoader, super().loader)
+    def loader(self) -> HorizontalAuthorizationLoader:
+        return cast(HorizontalAuthorizationLoader, super().loader)
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> HorizontalSequenceDecision:
@@ -77,7 +77,7 @@ class HorizontalSequencePermitter(
         # --- RUN_THE_BOOTSTRAPPER ---#
         bootstrap = self.loader.execute(candidate=candidate)
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
             return HorizontalSequenceDecision.denial(

@@ -94,7 +94,7 @@ class AccountCollisionCoordinator(CollisionCoordinator[Account]):
                 target=cast(MachineAccount, item),
                 particle_stream=particle_stream,
             )
-        # Handle the case that a detector component breaks.
+        # Handle the case where a detector component breaks.
         if report.detector_failure_exists:
             # Send an exception chain in the validation result.
             return CollisionReport.detector_failure(
@@ -106,7 +106,7 @@ class AccountCollisionCoordinator(CollisionCoordinator[Account]):
                     ex=report.exception,
                 )
             )
-        # Handle the case that a collision occurred.
+        # Handle the case where a collision occurred.
         if report.collision_exists:
             context=cast(AccountContext, report.context)
             particle=cast(Account, report.particle)

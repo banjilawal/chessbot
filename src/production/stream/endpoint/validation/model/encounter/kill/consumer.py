@@ -107,7 +107,7 @@ class KillEncounterTraceConsumer(
                     )
                 )
             )
-        # Handle the case that the victim is not a CombatantToken   
+        # Handle the case where the victim is not a CombatantToken   
         if safe.victim_is_king:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -124,7 +124,7 @@ class KillEncounterTraceConsumer(
                     )
                 )
             )
-        # Handle the case that the kill_location and maneuver.destination are mismatched.
+        # Handle the case where the kill_location and maneuver.destination are mismatched.
         if safe.location != safe.attacker_maneuver.destination:
             # Send the exception chain on failure.
             return ValidationResult.failure(

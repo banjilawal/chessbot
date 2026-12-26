@@ -1,7 +1,7 @@
-# src/authorization/computation.py
+# src/authorization/computation/permitter.py
 
 """
-Module: authorization.computation
+Module: authorization.computation.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

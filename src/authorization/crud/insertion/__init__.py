@@ -14,4 +14,4 @@ from .add import *
 from .push import *
 
 # Modules
-from  import InsertionPermitter
+from .permitter import InsertionPermitter

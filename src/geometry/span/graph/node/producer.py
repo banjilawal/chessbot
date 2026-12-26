@@ -65,7 +65,7 @@ class NodeTreeProducer:
             
         # --- build the tree's root node. ---#
         root_node_build_result = node_service.worker.execute(square=square_span.origin)
-        # Handle the case that the root_node is not built successfully.
+        # Handle the case where the root_node is not built successfully.
         if root_node_build_result.is_failure:
             # Send the exception chain on failure.
             return BuildResult.failure(
@@ -121,7 +121,7 @@ class NodeTreeProducer:
                 origin_node=tree_origin,
                 node_service=node_service,
             )
-            # Handle the case that the node_link_pair is not built.
+            # Handle the case where the node_link_pair is not built.
             if pair_list_build_result.is_failure:
                 # Send the exception chain on failure.
                 BuildResult.failure(
@@ -147,7 +147,7 @@ class NodeTreeProducer:
         # --- Send the success result to the caller. ---#
         # return BuildResult.success(pair)
         
-        # Handle the case that a square is not found.
+        # Handle the case where a square is not found.
         if search_result.no_recurrences_exist:
             # Send the exception chain on failure.
             SearchResult.failure(
@@ -184,7 +184,7 @@ class NodeTreeProducer:
         
         for key in node_dict:
             push_result = graph.vertices.push(item=node_dict[key])
-            # Handle the case that the node is not in the graph.
+            # Handle the case where the node is not in the graph.
             if push_result.is_failure:
                 # Send the exception chain on failure.
                 return InsertionResult.failure(

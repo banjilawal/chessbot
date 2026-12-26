@@ -14,4 +14,4 @@ from .northeast import *
 from .northwest import *
 
 # Modules
-from  import DiagonalSequencePermitter
+from .permitter import DiagonalSequencePermitter

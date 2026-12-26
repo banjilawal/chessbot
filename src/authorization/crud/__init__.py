@@ -15,4 +15,4 @@ from .insertion import *
 from .search import *
 
 # Modules
-from  import CrudPermitter
+from .permitter import CrudPermitter

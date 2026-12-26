@@ -55,7 +55,7 @@ class DeletionPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> DeletionDecision:
         """
-        Make a decision about an DeletionRequest.
+        Issue a decision about an DeletionRequest.
 
         Args:
             candidate: Any

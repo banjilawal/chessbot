@@ -76,7 +76,7 @@ class AccountContextValidator(
         
         # Hand the request off to the manager.
         result = self.manager.execute(candidate)
-        # Handle the case that the manager does not fulfil the request
+        # Handle the case where the manager does not fulfil the request
         if result.is_failure:
             return ValidationResult.failure(
                 AccountContextValidatorException(

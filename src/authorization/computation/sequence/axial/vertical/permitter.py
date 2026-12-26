@@ -1,7 +1,7 @@
-# src/authorization/computation/sequence/vertical.py
+# src/authorization/computation/sequence/axial/vertical/permitter.py
 
 """
-Module: authorization.computation.sequence.vertical
+Module: authorization.computation.sequence.axial.vertical.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,11 +13,10 @@ from typing import Any, Optional, cast
 
 from artifcat import VerticalSequenceDecision
 from authorization import AxialSequencePermitter
-from bootstrap import VerticalSequenceAuthorizationLoader
+from bootstrap import VerticalAuthorizationLoader
 from request import VerticalSequencePermissionRequest, VerticalSequenceRequest
 
 from util import LoggingLevelRouter
-
 
 class VerticalSequencePermitter(
     AxialSequencePermitter[
@@ -29,32 +28,32 @@ class VerticalSequencePermitter(
         -   Permission Authorization
 
     Responsibilities:
-        1.  Perform state and consistency checks on an vertical axis spanning
+        1.  Perform state and consistency checks on a vertical axis spanning
             VectorNodeChain computation applicant.
-            
+
     Attributes:
-         loader: VerticalSequenceAuthorizationLoader
+         loader: VerticalAuthorizationLoader
 
     Provides:
         -   def execute(candidate: Any) -> VerticalSequenceDecision
 
     Super Class:
-        HxialSequencePermitter[
+        AxialSequencePermitter[
     """
     
     def __init__(
         self,
-        loader: Optional[VerticalSequenceAuthorizationLoader] | None = None,
+        loader: Optional[VerticalAuthorizationLoader] | None = None,
     ):
         """
         Args:
-            loader: Optional[VerticalSequenceAuthorizationLoader]
+            loader: Optional[VerticalAuthorizationLoader]
         """
-        super().__init__(loader=loader or VerticalSequenceAuthorizationLoader())
+        super().__init__(loader=loader or VerticalAuthorizationLoader())
     
     @property
-    def loader(self) -> VerticalSequenceAuthorizationLoader:
-        return cast(VerticalSequenceAuthorizationLoader, super().loader)
+    def loader(self) -> VerticalAuthorizationLoader:
+        return cast(VerticalAuthorizationLoader, super().loader)
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> VerticalSequenceDecision:
@@ -77,7 +76,7 @@ class VerticalSequencePermitter(
         # --- RUN_THE_BOOTSTRAPPER ---#
         bootstrap = self.loader.execute(candidate=candidate)
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
             return VerticalSequenceDecision.denial(

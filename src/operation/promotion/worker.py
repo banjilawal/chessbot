@@ -67,7 +67,7 @@ class Promoter(Worker[PromotionResult]):
                 id=IdFactory.next_id(class_name="PromotionPermissionRequest")
             )
         )
-        # Handle the case that the request is not authorized.
+        # Handle the case where the request is not authorized.
         if decision.request_is_denied:
             return PromotionResult.failure(
                 PromoterException(
@@ -81,7 +81,7 @@ class Promoter(Worker[PromotionResult]):
         # --- Extract the approved request for processing. ---#
         transaction_request = decision.transaction_request
         
-        # Handle the case that the transaction_request is null.
+        # Handle the case where the transaction_request is null.
         if transaction_request is None:
             # Send the exception chain in the denial.
             return PromotionResult.failure(
@@ -107,7 +107,7 @@ class Promoter(Worker[PromotionResult]):
             promotion = Queen()
         if isinstance(rank, Rook):
             promotion = Rook()
-        # Handle the case that the rank is not covered by the process.
+        # Handle the case where the rank is not covered by the process.
         if promotion is None or isinstance(promotion, (Pawn, King)):
             return PromotionResult.failure(
                 PromoterException(

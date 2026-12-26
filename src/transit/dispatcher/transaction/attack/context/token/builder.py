@@ -95,7 +95,7 @@ class TokenContextAttack(Attack[TokenContext]):
         ]
         param_count = sum(bool(p) for p in params)
         
-        # Handle the case that all the optional params are null.
+        # Handle the case where all the optional params are null.
         if param_count == 0:
             # Send the exception chain on failure.
             return AttackResult.failure(
@@ -112,7 +112,7 @@ class TokenContextAttack(Attack[TokenContext]):
                     )
                 )
             )
-        # Handle the case that more than one optional param is not-null.
+        # Handle the case where more than one optional param is not-null.
         if param_count > 1:
             # Send the exception chain on failure.
             return AttackResult.failure(
@@ -287,7 +287,7 @@ class TokenContextAttack(Attack[TokenContext]):
             # On validation success forward the work product to the caller.
             return AttackResult.success(TokenContext(ransom=ransom))
         
-        # Handle the case that there was no attack route for the attribute
+        # Handle the case where there was no attack route for the attribute
         return AttackResult.failure(
             TokenContextAttackException(
                 cls_mthd=method,

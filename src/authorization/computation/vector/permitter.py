@@ -1,7 +1,7 @@
-# src/authorization/computation/vector.py
+# src/authorization/computation/vector/permitter.py
 
 """
-Module: authorization.computation.vector
+Module: authorization.computation.vector.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2

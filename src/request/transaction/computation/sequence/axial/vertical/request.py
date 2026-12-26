@@ -12,12 +12,12 @@ from __future__ import annotations
 from typing import cast
 
 from request import AxialSequenceRequest
-from space import VerticalAxial
+from space import VerticalAxis
 
 
 class VerticalSequenceRequest(
     AxialSequenceRequest[
-        VerticalAxial
+        VerticalAxis
     ]
 ):
     """
@@ -29,7 +29,7 @@ class VerticalSequenceRequest(
 
      Attributes:
         id: int
-        space: VerticalAxial
+        space: VerticalAxis
 
      Provides:
 
@@ -40,18 +40,18 @@ class VerticalSequenceRequest(
     def __init__(
             self,
             id: int,
-            space: VerticalAxial,
+            space: VerticalAxis,
     ):
         """
         Args:
             id: int
-            space: VerticalAxial
+            space: VerticalAxis
         """
         super().__init__(id, space=space)
 
     @property
-    def space(self) -> VerticalAxial:
-        return cast(VerticalAxial, super().space)
+    def space(self) -> VerticalAxis:
+        return cast(VerticalAxis, super().space)
     
     def __eq__(self, other):
         if other is self: return True

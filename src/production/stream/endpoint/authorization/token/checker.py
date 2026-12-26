@@ -75,7 +75,7 @@ class ReadyTokenChecker:
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the candidate gets flagged.
+        # Handle the case where the candidate gets flagged.
         validation = self._validation_service.extract_concrete_item(
             request=TokenValidationRequest(
                 item=TokenCarrier(model=candidate),
@@ -103,7 +103,7 @@ class ReadyTokenChecker:
         # Access readiness method if the item is a CombatantToken.
         if isinstance(item, CombatantToken):
             token = cast(CombatantToken, item)
-        # Handle the case that the token is disabled
+        # Handle the case where the token is disabled
         if token.is_not_ready:
             # Send the exception chain in the denial.
             return Decision.denial(

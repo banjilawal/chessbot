@@ -84,7 +84,7 @@ class AccountTracer(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -100,7 +100,7 @@ class AccountTracer(
         # --- Get the Trace and Blueprint for additional processing. ---#
         validation_trace = cast(AccountTrace, bootstrap.payload)
         
-        # Handle the case that trace has a malformed reference.
+        # Handle the case where trace has a malformed reference.
         carrier_validation = self.toolkit.priming_validator.execute(
             candidate=validation_trace.reference,
             target_model=AccountCarrier,
@@ -120,7 +120,7 @@ class AccountTracer(
         reference = cast(AccountCarrier, carrier_validation.payload)
         fingerprint = reference.extract_blueprint()
         
-        # Handle the case that the blueprint is null
+        # Handle the case where the blueprint is null
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -144,7 +144,7 @@ class AccountTracer(
             blueprint_type=self.toolkit.types.blueprint,
             blueprint_null_exception=self.toolkit.nulls.blueprint,
         )
-        # Handle the case that any id in the blueprint is flagged.
+        # Handle the case where any id in the blueprint is flagged.
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

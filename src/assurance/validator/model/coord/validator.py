@@ -79,7 +79,7 @@ class CoordValidator(ModelValidator[Coord]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -96,7 +96,7 @@ class CoordValidator(ModelValidator[Coord]):
         extract = cast(CoordConsumable, bootstrap.payload)
         reference = extract.reference
         fingerprint = reference.extract_blueprint()
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -120,7 +120,7 @@ class CoordValidator(ModelValidator[Coord]):
                 id=IdFactory.next_id(class_name="BoardValidationRequest"),
             )
         )
-        # Handle the case that the board is flagged.
+        # Handle the case where the board is flagged.
         if board_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -135,7 +135,7 @@ class CoordValidator(ModelValidator[Coord]):
         # --- PROCESS_THE_ROW_AND_COLUMN_ATTRIBUTES. ---#
         components: List[int] = []
         for number in [fingerprint.row, fingerprint.column]:
-            # Handle the case that any coord component in the blueprint is flagged.
+            # Handle the case where any coord component in the blueprint is flagged.
             validation = self.loader.toolkit.number_validator.execute(number)
             if validation.is_failure:
                 # Send the exception chain on failure.

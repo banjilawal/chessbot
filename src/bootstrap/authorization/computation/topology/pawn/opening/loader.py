@@ -28,7 +28,7 @@ class OpeningTopologyAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on a OpeningTopology applicant and its fields.
         
     Attributes:
         
@@ -36,7 +36,7 @@ class OpeningTopologyAuthorizationLoader(
         -   def execute(candidate: Any) -> OpeningTopologyDecision
 
     Super Class:
-        OpeningTopologyAuthorizationLoader
+        PawnTopologyAuthorizationLoader
     """
     
     def __init__(self):
@@ -73,7 +73,7 @@ class OpeningTopologyAuthorizationLoader(
             target_model=OpeningTopologyPermissionRequest,
             null_exception=OpeningTopologyPermissionRequestNullException()
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if priming.is_failure:
             # Send the exception chain in the denial.
             return OpeningTopologyDecision.denial(
@@ -94,7 +94,7 @@ class OpeningTopologyAuthorizationLoader(
             target_model=OpeningTopologyRequest,
             null_exception=OpeningTopologyRequestNullException()
         )
-        # Handle the case that the applicant signature is wrong.
+        # Handle the case where the applicant signature is wrong.
         if applicant_signature.is_failure:
             # Send an exception chain in the denial.
             return OpeningTopologyDecision.denial(
@@ -112,7 +112,7 @@ class OpeningTopologyAuthorizationLoader(
         # --- PROCESS_THE_REQUEST_ID_ATTRIBUTES. ---#
         values = []
         for value in [permission_form.id, applicant.id]:
-            # Handle the case that either id is unsafe.
+            # Handle the case where either id is unsafe.
             id_validation = self.identity_service.validate_id(value)
             if id_validation.is_failure:
                 # Send the exception chain in the denial.
@@ -136,7 +136,7 @@ class OpeningTopologyAuthorizationLoader(
         origin_validation = self.vector_validator.concrete_extractor.execute(
             candidate=applicant.origin
         )
-        # Handle the case that priming is not completed.
+        # Handle the case where priming is not completed.
         if origin_validation.is_failure:
             # Send the exception chain in the denial.
             return OpeningTopologyDecision.denial(

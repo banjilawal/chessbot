@@ -11,6 +11,7 @@ version: 0.0.2
 
 # Packages
 from .axial import *
+from .diagonal import *
 
 # Module
 from .validator import SpaceValidator

@@ -29,7 +29,7 @@ class CrudDispatcher(TransactionDispatcher[T], ABC, Generic[T]):
         worker: CrudWorker[Q, R]
 
     Provides:
-        -   def  execute(self, request: T) -> R
+        -   def execute(self, request: T) -> R
 
     Super Class:
         TransactionDispatcher

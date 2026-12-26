@@ -73,7 +73,7 @@ class OrientationSelectorBuildDispatcher(ModelBuildDispatcher[OrientationToggle]
         method = f"{self.__class__.__name__}.execute"
         
         
-        # Handle the case that the builder is not primed.
+        # Handle the case where the builder is not primed.
         builder_priming_result = self.builder.bundle.priming_builder.execute(
             request=request,
             target_model=self.builder.bundle.model,

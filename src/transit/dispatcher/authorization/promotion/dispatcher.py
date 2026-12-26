@@ -32,7 +32,7 @@ class PromotionPermissionDispatcher(
         permitter: PromotionPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> PromotionDecision
+        -   def execute(candidate: Any) -> PromotionDecision
 
     Super Class:
         PermissionDispatcher
@@ -52,7 +52,7 @@ class PromotionPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> PromotionDecision:
         """
-        Make a decision about a PromotionRequest.
+        Issue a decision about a PromotionRequest.
         
         Action:
             1.  Send an exception chain in decision if the permitter issues a denial.
@@ -66,7 +66,7 @@ class PromotionPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the permitter does not grant permission.
+        # Handle the case where the permitter does not grant permission.
         decision = self.permitter.execute(candidate)
         if decision.request_is_denied:
             # Send the exception chain in the denial.

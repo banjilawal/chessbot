@@ -90,7 +90,7 @@ class QueryBuildDispatcher(BuildDispatcher[Query]):
         # --- Cast the candidate into Query for additional tests. ---#
         query = cast(blueprint.query_model_type, request)
         
-        # Handle the case that the
+        # Handle the case where the
         datasource_build_result = cls._datasource_builder(
             query=query,
             blueprint=blueprint
@@ -106,7 +106,7 @@ class QueryBuildDispatcher(BuildDispatcher[Query]):
                     ex=datasource_build_result.exception,
                 )
             )
-        # Handle the case that the context is flagged.
+        # Handle the case where the context is flagged.
         context_build_result = blueprint.context_builder.execute(query.context)
         if context_build_result.is_failure:
             # Send the exception chain on failure.
@@ -147,7 +147,7 @@ class QueryBuildDispatcher(BuildDispatcher[Query]):
     ) -> BuildResult[StackQuery]:
         method = f"{self.__class__.__name__}._stack_query_builder"
         
-        # Handle the case that the stack is flagged.
+        # Handle the case where the stack is flagged.
         stack_build_result = blueprint.priming_builder.execute(
             request=query.stack,
             target_model=blueprint.stack_model_type,
@@ -164,7 +164,7 @@ class QueryBuildDispatcher(BuildDispatcher[Query]):
                     ex=stack_build_result.exception
                 )
             )
-        # Handle the case that stack is empty.
+        # Handle the case where stack is empty.
         if query.stack.is_empty:
             # Send the exception chain on failure.
             return BuildResult.failure(

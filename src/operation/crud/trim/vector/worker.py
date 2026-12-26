@@ -83,7 +83,7 @@ class VectorNodeChainTrimmer(ChainTrimmer[VectorNodeChainTrimRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the request is denied.
+        # Handle the case where the request is denied.
         decision = self.permitter.execute(
             candidate=VectorNodeSearchPermissionRequest(
                 authorization_applicant=request,

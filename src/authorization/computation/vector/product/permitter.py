@@ -1,7 +1,7 @@
-# src/authorization/computation/vector/product.py
+# src/authorization/computation/vector/product/permitter.py
 
 """
-Module: authorization.computation.vector.product
+Module: authorization.computation.vector.product.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -9,14 +9,20 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import Any, Optional, cast
 
 from artifcat import ScalarProductDecision
+from authorization import VectorPermitter
 from bootstrap import ScalarProductAuthorizationLoader
+from request import ScalarProductPermissionRequest, ScalarProductRequest
 from util import LoggingLevelRouter
 
 
-class ScalarProductPermitter(VectorPermitter[ScalarProductPermissionRequest]):
+class ScalarProductPermitter(
+    VectorPermitter[
+        ScalarProductPermissionRequest
+    ]
+):
     """
     Role:
         -   Permission Authorization
@@ -35,12 +41,15 @@ class ScalarProductPermitter(VectorPermitter[ScalarProductPermissionRequest]):
         VectorPermitter
     """
     
-    def __init__(self, loader: ScalarProductAuthorizationLoader):
+    def __init__(
+        self,
+        loader: Optional[ScalarProductAuthorizationLoader] | None = None,
+    ):
         """
         Args:
             loader: ScalarProductAuthorizationLoader
         """
-        super().__init__(loader=loader)
+        super().__init__(loader=loader or ScalarProductAuthorizationLoader())
     
     @property
     def loader(self) -> ScalarProductAuthorizationLoader:
@@ -64,7 +73,7 @@ class ScalarProductPermitter(VectorPermitter[ScalarProductPermissionRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
@@ -78,8 +87,14 @@ class ScalarProductPermitter(VectorPermitter[ScalarProductPermissionRequest]):
                 )
             )
         # --- Extract the transaction_request for processing. ---#
-        permission_request = cast(ScalarProductPermissionRequest, bootstrap.permission_request)
-        transaction_request = cast(ScalarProductRequest, bootstrap.transaction_request)
+        permission_request = cast(
+            ScalarProductPermissionRequest,
+            bootstrap.permission_request,
+        )
+        transaction_request = cast(
+            ScalarProductRequest,
+            bootstrap.transaction_request,
+        )
 
         # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
         return ScalarProductDecision.grant(

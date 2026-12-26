@@ -1,7 +1,7 @@
-# src/authorization/computation/sequence/northwest.py
+# src/authorization/computation/sequence/northwest/permitter.py
 
 """
-Module: authorization.computation.sequence.northwest
+Module: authorization.computation.sequence.northwest.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -13,7 +13,7 @@ from typing import Any, Optional, cast
 
 from artifcat import NorthwestSequenceDecision
 from authorization import DiagonalSequencePermitter
-from bootstrap import NorthwestSequenceAuthorizationLoader
+from bootstrap import NorthwestAuthorizationLoader
 from request import NorthwestSequencePermissionRequest, NorthwestSequenceRequest
 
 from util import LoggingLevelRouter
@@ -33,28 +33,28 @@ class NorthwestSequencePermitter(
             VectorNodeChain computation applicant.
 
     Attributes:
-         loader: NorthwestSequenceAuthorizationLoader
+         loader: NorthwestAuthorizationLoader
 
     Provides:
         -   def execute(candidate: Any) -> NorthwestSequenceDecision
 
     Super Class:
-        HxialSequencePermitter[
+        AxialSequencePermitter[
     """
     
     def __init__(
         self,
-        loader: Optional[NorthwestSequenceAuthorizationLoader] | None = None,
+        loader: Optional[NorthwestAuthorizationLoader] | None = None,
     ):
         """
         Args:
-            loader: Optional[NorthwestSequenceAuthorizationLoader]
+            loader: Optional[NorthwestAuthorizationLoader]
         """
-        super().__init__(loader=loader or NorthwestSequenceAuthorizationLoader())
+        super().__init__(loader=loader or NorthwestAuthorizationLoader())
     
     @property
-    def loader(self) -> NorthwestSequenceAuthorizationLoader:
-        return cast(NorthwestSequenceAuthorizationLoader, super().loader)
+    def loader(self) -> NorthwestAuthorizationLoader:
+        return cast(NorthwestAuthorizationLoader, super().loader)
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> NorthwestSequenceDecision:
@@ -77,7 +77,7 @@ class NorthwestSequencePermitter(
         # --- RUN_THE_BOOTSTRAPPER ---#
         bootstrap = self.loader.execute(candidate=candidate)
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
             return NorthwestSequenceDecision.denial(

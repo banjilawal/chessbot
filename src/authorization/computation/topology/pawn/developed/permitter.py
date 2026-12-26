@@ -1,7 +1,7 @@
-# src/authorization/computation/topology/pawn/developed.py
+# src/authorization/computation/topology/pawn/developed/permitter.py
 
 """
-Module: authorization.computation.topology.pawn.developed
+Module: authorization.computation.topology.pawn.developed.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -76,7 +76,7 @@ class DevelopedTopologyPermitter(
         # --- RUN_THE_BOOTSTRAPPER ---#
         bootstrap = self.loader.execute(candidate=candidate)
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
             return DevelopedTopologyDecision.denial(

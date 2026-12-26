@@ -27,7 +27,7 @@ class OffsetTopologyAuthorizationLoader(
         -   Process Bootstrapper
 
     Responsibilities:
-        1.  Ensure the correct Request type is loaded into a ModelAuthorizer
+        1.  Run validation checks on an OffsetTopology applicant and its fields.
         
     Attributes:
         

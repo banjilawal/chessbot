@@ -56,7 +56,7 @@ class AccountIdSensor(IdSensor[Account]):
         # --- Run the stream ---#
         matches = [item for item in stream.items if item.id == attribute]
         
-        # Handle the case that no particle hits the attribute.
+        # Handle the case where no particle hits the attribute.
         if len(matches) == 0:
             return CollisionReport.empty()
         # Otherwise report a collision.

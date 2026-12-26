@@ -13,7 +13,11 @@ from typing import Any, Optional, cast
 
 from artifcat import VectorAdditionDecision
 from authorization import VectorAdditionPermitter
-from request import VectorAdditionPermissionRequest, VectorAdditionRequest
+from err import (
+    VectorAdditionPermissionRequestNullException,
+    VectorAdditionRequestNullException,
+)
+from request import VectorAdditionPermissionRequest
 from transit import VectorPermissionDispatcher
 from util import LoggingLevelRouter
 
@@ -34,19 +38,22 @@ class VectorAdditionPermissionDispatcher(
         permitter: VectorAdditionPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> PushDecision
+        -   def execute(candidate: Any) -> VectorAdditionDecision
 
     Super Class:
-        PushPermissionDispatcher
+       VectorPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[VectorAdditionPermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[VectorAdditionPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[VectorAdditionPermitter]
         """
         super().__init__(permitter=permitter or VectorAdditionPermitter())
-        
+    
     @property
     def permitter(self) -> VectorAdditionPermitter:
         return cast(VectorAdditionPermitter, super().permitter)
@@ -54,14 +61,14 @@ class VectorAdditionPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> VectorAdditionDecision:
         """
-        Make a decision about a VectorAdditionRequest.
-        
+        Issue a decision about a VectorAdditionRequest.
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the VectorAdditionRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
@@ -72,8 +79,10 @@ class VectorAdditionPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the permitter does not grant permission.
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return VectorAdditionDecision.denial(
@@ -85,12 +94,13 @@ class VectorAdditionPermissionDispatcher(
                     ex=decision.exception,
                 )
             )
-        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
-        permission_request = cast(VectorAdditionPermissionRequest, decision.permission_request)
-        transaction_request = cast(VectorAdditionRequest, decision.transaction_request)
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
+        permission_request = decision.permission_request
+        transaction_request = decision.transaction_request
         
         # Handle the case where permission_request is null.
         if permission_request is None:
+            # Send the exception chain in the denial.
             return VectorAdditionDecision.denial(
                 exception=VectorAdditionPermissionDispatcherException(
                     cls_mthd=method,
@@ -107,6 +117,7 @@ class VectorAdditionPermissionDispatcher(
             )
         # Handle the case where transaction_request is null.
         if transaction_request is None:
+            # Send the exception chain in the denial.
             return VectorAdditionDecision.denial(
                 exception=VectorAdditionPermissionDispatcherException(
                     cls_mthd=method,
@@ -121,8 +132,7 @@ class VectorAdditionPermissionDispatcher(
                     )
                 )
             )
-
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return VectorAdditionDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

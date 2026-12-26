@@ -31,7 +31,7 @@ class VectorDispatcher(ComputationDispatcher[T], ABC, Generic[T]):
         worker: VectorComputer[T]
 
     Provides:
-        -   def  execute(self, request: T) -> ComputationResult
+        -   def execute(self, request: T) -> ComputationResult
 
     Super Class:
         ComputationDispatcher

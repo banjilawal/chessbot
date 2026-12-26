@@ -84,7 +84,7 @@ class AccountBuildRouter(ModelBuildRouter[Account]):
         """
         method = f"{self.__class__.__name__}"
         
-        # Handle the case that the router cannot be primed.
+        # Handle the case where the router cannot be primed.
         validation = self.priming_validator.execute(
             candidate=blueprint,
             target_model=AccountBlueprint,
@@ -119,9 +119,9 @@ class AccountBuildRouter(ModelBuildRouter[Account]):
         if isinstance(fingerprint, HumanAccountBlueprint):
             result = self._human_subcontractor.execute( fingerprint)
         
-        # Handle the case that the subcontractor does make a product.
+        # Handle the case where the subcontractor does make a product.
         if result.is_failure:
-            # Handle the case that no route exists for the fingerprint.
+            # Handle the case where no route exists for the fingerprint.
             return BuildResult.failure(
                 AccountBuildRouterException(
                     cls_mthd=method,

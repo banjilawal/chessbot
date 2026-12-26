@@ -10,7 +10,7 @@ version: 0.0.2
 from __future__ import annotations
 
 from abc import ABC
-from typing import Any, Generic, TypeVar
+from typing import Any, Generic, TypeVar, cast
 
 from artifcat import AxialSequenceDecision
 from authorization import AxialSequencePermitter
@@ -34,7 +34,7 @@ class AxialSequencePermissionDispatcher(
         permitter: AxialSequencePermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> AxialSequenceDecision
+        -   def execute(candidate: Any) -> AxialSequenceDecision
 
     Super Class:
        SequencePermissionDispatcher
@@ -54,15 +54,8 @@ class AxialSequencePermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> AxialSequenceDecision:
         """
-        Make a decision about a SequenceAxialSequenceRequest.
+        Issue a decision about a SequenceAxialSequenceRequest.
         
-        Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the SequenceAxialSequenceRequest or its PermissionRequest
-                        are null
-            2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
         Returns:

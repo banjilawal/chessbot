@@ -72,7 +72,7 @@ class AccountSource(ContextSource[AccountContext]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -90,7 +90,7 @@ class AccountSource(ContextSource[AccountContext]):
         reference = trace.reference
         fingerprint = reference.extract_blueprint()
         
-        # Handle the case that the blueprint is null
+        # Handle the case where the blueprint is null
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -114,7 +114,7 @@ class AccountSource(ContextSource[AccountContext]):
             blueprint_type=self.loader.toolkit.types.blueprint,
             blueprint_null_exception=self.loader.toolkit.nulls.blueprint,
         )
-        # Handle the case that any id in the blueprint is flagged.
+        # Handle the case where any id in the blueprint is flagged.
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

@@ -55,7 +55,7 @@ class SearchPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> SearchDecision:
         """
-        Make a decision about a SearchRequest.
+        Issue a decision about a SearchRequest.
 
         Args:
             candidate: Any

@@ -9,16 +9,16 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Optional, cast
 
 from artifcat import BatchOffsetDecision
 from authorization import BatchOffsetPermitter
 from request import BatchOffsetPermissionRequest
-from transit import TreePermissionDispatcher
+from transit import ComputationPermissionDispatcher
 from util import LoggingLevelRouter
 
 class BatchOffsetPermissionDispatcher(
-    TreePermissionDispatcher[
+    ComputationPermissionDispatcher[
         BatchOffsetPermissionRequest
     ]
 ):
@@ -33,10 +33,10 @@ class BatchOffsetPermissionDispatcher(
         permitter: BatchOffsetPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> BatchOffsetDecision
+        -   def execute(candidate: Any) -> BatchOffsetDecision
 
     Super Class:
-       TreePermissionDispatcher
+       ComputationPermissionDispatcher
     """
     
     def __init__(
@@ -48,13 +48,23 @@ class BatchOffsetPermissionDispatcher(
              permitter: Optional[BatchOffsetPermitter]
         """
         super().__init__(permitter=permitter or BatchOffsetPermitter())
+        
+    @property
+    def permitter(self) -> BatchOffsetPermitter:
+        return cast(BatchOffsetPermitter, super().permitter)
 
-    
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> BatchOffsetDecision:
         """
-        Make a decision about a TreeBatchOffsetRequest.
+        Issue a decision about a BatchOffsetRequest.
         
+        Action:
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
+            2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
         Returns:
@@ -62,4 +72,63 @@ class BatchOffsetPermissionDispatcher(
         Raises:
             BatchOffsetPermissionDispatcherException
         """
-        pass
+        method = f"{self.__class__.__name__}.execution"
+        
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
+        decision = self.permitter.execute(candidate)
+        
+        # Handle the case where the permitter does not grant permission.
+        if decision.request_is_denied:
+            # Send the exception chain in the denial.
+            return BatchOffsetDecision.denial(
+                exception=BatchOffsetPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=BatchOffsetPermissionDispatcherException.MSG,
+                    err_code=BatchOffsetPermissionDispatcherException.ERR_CODE,
+                    ex=decision.exception,
+                )
+            )
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
+        permission_request = decision.permission_request
+        transaction_request = decision.transaction_request
+
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            # Send the exception chain in the denial.
+            return BatchOffsetDecision.denial(
+                exception=BatchOffsetPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=BatchOffsetPermissionDispatcherException.MSG,
+                    err_code=BatchOffsetPermissionDispatcherException.ERR_CODE,
+                    ex=BatchOffsetPermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=BatchOffsetPermissionRequestNullException.MSG,
+                        err_code=BatchOffsetPermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return BatchOffsetDecision.denial(
+                exception=BatchOffsetPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=BatchOffsetPermissionDispatcherException.MSG,
+                    err_code=BatchOffsetPermissionDispatcherException.ERR_CODE,
+                    ex=BatchOffsetRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=BatchOffsetRequestNullException.MSG,
+                        err_code=BatchOffsetRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
+        return BatchOffsetDecision.grant(
+            transaction_request=transaction_request,
+            permission_request=permission_request,
+        )

@@ -79,7 +79,7 @@ class CoordRegisterLoader(RegisterValidationLoader[CoordRegister]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that the candidate is null or the rong type.
+        # Handle the case where the candidate is null or the rong type.
         priming = self.toolkit.priming_validator.execute(
             candidate=bootstrap,
             target_model=CoordRegisterValidationRequest,
@@ -99,7 +99,7 @@ class CoordRegisterLoader(RegisterValidationLoader[CoordRegister]):
         # --- Cast priming to request for additional tests. ---#
         request = cast(Type[CoordRegisterValidationRequest], priming.payload)
         
-        # Handle the case that request.item is the wrong carrier type.
+        # Handle the case where request.item is the wrong carrier type.
         model_validation = self.toolkit.priming_validator.execute(
             candidate=request.item,
             target_model=self.toolkit.types.model,

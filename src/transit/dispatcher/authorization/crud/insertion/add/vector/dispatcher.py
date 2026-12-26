@@ -35,7 +35,7 @@ class AddVectorNodePermissionDispatcher(
         permitter: AddVectorNodePermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> AddDecision
+        -   def execute(candidate: Any) -> AddDecision
 
     Super Class:
         AddNodePermissionDispatcher
@@ -55,7 +55,7 @@ class AddVectorNodePermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> AppendVectorNodeDecision:
         """
-        Make a decision about an AddVectorNodeRequest.
+        Issue a decision about an AddVectorNodeRequest.
         
         Action:
             1.  Send an exception chain in the denial if any of the
@@ -73,7 +73,7 @@ class AddVectorNodePermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the permitter does not grant permission.
+        # Handle the case where the permitter does not grant permission.
         decision = self.permitter.execute(candidate)
         if decision.request_is_denied:
             # Send the exception chain in the denial.
@@ -90,7 +90,7 @@ class AddVectorNodePermissionDispatcher(
         permission_request = cast(AppendVectorNodePermissionRequest, decision.permission_request)
         transaction_request = cast(AppendVectorNodeRequest, decision.transaction_request)
 
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return AppendVectorNodeDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

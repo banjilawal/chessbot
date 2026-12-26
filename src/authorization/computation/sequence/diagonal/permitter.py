@@ -1,7 +1,7 @@
-# src/authorization/computation/sequence/diagonal.py
+# src/authorization/computation/sequence/diagonal/permitter.py
 
 """
-Module: authorization.computation.sequence.diagonal
+Module: authorization.computation.sequence.diagonal.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -71,7 +71,7 @@ class DiagonalSequencePermitter(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.

@@ -1,7 +1,7 @@
-# src/authorization/computation/vector/addition.py
+# src/authorization/computation/vector/addition/permitter.py
 
 """
-Module: authorization.computation.vector.addition
+Module: authorization.computation.vector.addition.permitter
 Author: Banji Lawal
 Created: 2026-04-03
 version: 0.0.2
@@ -14,11 +14,16 @@ from typing import Any, Optional, cast
 from artifcat import VectorAdditionDecision
 from authorization import VectorPermitter
 from bootstrap import VectorAdditionAuthorizationLoader
+
 from request import VectorAdditionPermissionRequest, VectorAdditionRequest
 from util import LoggingLevelRouter
 
 
-class VectorAdditionPermitter(VectorPermitter[VectorAdditionPermissionRequest]):
+class VectorAdditionPermitter(
+    VectorPermitter[
+        VectorAdditionPermissionRequest
+    ]
+):
     """
     Role:
         -   Permission Authorization
@@ -27,7 +32,7 @@ class VectorAdditionPermitter(VectorPermitter[VectorAdditionPermissionRequest]):
         1.  Perform state and consistency checks on a vector addition applicant.
 
     Attributes:
-        loader: ComputationAuthorizationLoader[T]
+        loader: VectorAdditionAuthorizationLoader
 
     Provides:
         -   def execute(candidate: Any) -> ScalarDecision
@@ -36,7 +41,10 @@ class VectorAdditionPermitter(VectorPermitter[VectorAdditionPermissionRequest]):
         VectorPermitter
     """
     
-    def __init__(self, loader: Optional[VectorAdditionAuthorizationLoader] | None = None):
+    def __init__(
+        self,
+        loader: Optional[VectorAdditionAuthorizationLoader] | None = None,
+    ):
         """
         Args:
             loader: Optional[VectorAdditionAuthorizationLoader]
@@ -65,7 +73,7 @@ class VectorAdditionPermitter(VectorPermitter[VectorAdditionPermissionRequest]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.

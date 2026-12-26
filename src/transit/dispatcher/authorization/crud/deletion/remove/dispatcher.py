@@ -54,7 +54,7 @@ class RemoveNodePermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> NodeRemovalDecision:
         """
-        Make a decision about a RemoveRequest.
+        Issue a decision about a RemoveRequest.
 
         Args:
             candidate: Any

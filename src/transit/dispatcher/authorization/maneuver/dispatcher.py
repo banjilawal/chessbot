@@ -33,7 +33,7 @@ class ManeuverPermissionDispatcher(
         permitter: ManeuverPermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> ManeuverDecision
+        -   def execute(candidate: Any) -> ManeuverDecision
 
     Super Class:
         PermissionDispatcher
@@ -53,7 +53,7 @@ class ManeuverPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> ManeuverDecision:
         """
-        Make a decision about a ManeuverRequest.
+        Issue a decision about a ManeuverRequest.
         
         Action:
             1.  Send an exception chain in the denial if any of the
@@ -71,7 +71,7 @@ class ManeuverPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case that the permitter does not grant permission.
+        # Handle the case where the permitter does not grant permission.
         decision = self.permitter.execute(candidate)
         if decision.request_is_denied:
             # Send the exception chain in the denial.

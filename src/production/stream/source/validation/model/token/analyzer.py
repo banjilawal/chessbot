@@ -76,7 +76,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that loader does not bootstrap the process.
+        # Handle the case where loader does not bootstrap the process.
         bootstrap = self.loader.execute(candidate)
         if bootstrap.is_failure:
             # Send the exception chain on failure.
@@ -94,7 +94,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
         reference = extract.reference
         fingerprint = reference.extract_blueprint()
         
-        # Handle the case that the fingerprint is null
+        # Handle the case where the fingerprint is null
         if fingerprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -118,7 +118,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
             blueprint_type=self.loader.toolkit.types.blueprint,
             blueprint_null_exception=self.loader.toolkit.nulls.blueprint,
         )
-        # Handle the case that any id in the blueprint is flagged.
+        # Handle the case where any id in the blueprint is flagged.
         if id_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -137,7 +137,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
                 id=IdFactory.next_id(class_name="TeamValidationRequest"),
             )
         )
-        # Handle the case that the team is flagged.
+        # Handle the case where the team is flagged.
         if team_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -156,7 +156,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
                 id=IdFactory.next_id(class_name="FootstepValidationRequest"),
             )
         )
-        # Handle the case that the footstep is unsafe.
+        # Handle the case where the footstep is unsafe.
         if footstep_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -174,7 +174,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
             target_model=TokenDeployment,
             null_exception=TokenDeploymentNullException(),
         )
-        # Handle the case that the deployment is flagged.
+        # Handle the case where the deployment is flagged.
         if deployment_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -186,7 +186,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
                     ex=deployment_validation.exception,
                 )
             )
-        # Handle the case that there is a deployment inconsistency.
+        # Handle the case where there is a deployment inconsistency.
         if fingerprint.has_deployment_inconsistency:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -209,7 +209,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
             target_model=Formation,
             null_exception=FormationNullException(),
         )
-        # Handle the case that the deployment is flagged.
+        # Handle the case where the deployment is flagged.
         if formation_validation.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(
@@ -225,7 +225,7 @@ class TokenModelValidationTracer(ModelModelValidationTracer[Token]):
         home_detection = self.loader.toolkit.home_square_extractor.execute(
             blueprint=fingerprint,
         )
-        # Handle the case that the home_square gets flagged.
+        # Handle the case where the home_square gets flagged.
         if home_detection.is_failure:
             # Send the exception chain on failure.
             return ValidationResult.failure(

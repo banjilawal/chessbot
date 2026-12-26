@@ -61,7 +61,7 @@ class AttackAuthorizationLoader(
         """
         method = f"{self.__class__.__name__}.execute"
         
-        # Handle the case that request gets flagged.
+        # Handle the case where request gets flagged.
         priming = self.priming_validator.execute(
             candidate=target,
             target_model=AttackPermissionRequest,

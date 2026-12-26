@@ -86,7 +86,7 @@ class TeamBinderValidator(BinderValidator[TeamBinder]):
         """
         method = f"{self.__class__.__name__}.execute"
                 
-        # Handle the case that loader fails.
+        # Handle the case where loader fails.
         loader = self.loader.execute(candidate)
         if loader.is_failure:
             # Send the exception chain on failure.
@@ -104,7 +104,7 @@ class TeamBinderValidator(BinderValidator[TeamBinder]):
         carrier = extract.reference
         blueprint = carrier.extract_blueprint()
         
-        # Handle the case that the blueprint is null.
+        # Handle the case where the blueprint is null.
         if blueprint is None:
             # Send the exception chain on failure.
             return ValidationResult.failure(

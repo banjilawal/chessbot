@@ -54,7 +54,7 @@ class AddNodePermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> AddNodeDecision:
         """
-        Make a decision about a AddRequest.
+        Issue a decision about a AddRequest.
 
         Args:
             candidate: Any

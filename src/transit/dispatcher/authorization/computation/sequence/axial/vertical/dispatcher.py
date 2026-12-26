@@ -1,7 +1,7 @@
-# src/transit/dispatcher/authorization/computation/sequence/vertical/vertical/dispatcher.py
+# src/transit/dispatcher/authorization/computation/sequence/vertical/dispatcher.py
 
 """
-Module: transit.dispatcher.authorization.computation.sequence.vertical.vertical.dispatcher
+Module: transit.dispatcher.authorization.computation.sequence.vertical.dispatcher
 Author: Banji Lawal
 Created: 2026-03-30
 version: 0.0.2
@@ -35,7 +35,7 @@ class VerticalSequencePermissionDispatcher(
         permitter: VerticalSequencePermitter
 
     Provides:
-        -   def  execute(candidate: Any) -> VerticalSequenceDecision
+        -   def execute(candidate: Any) -> VerticalSequenceDecision
 
     Super Class:
        AxialSequencePermissionDispatcher
@@ -58,49 +58,52 @@ class VerticalSequencePermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> VerticalSequenceDecision:
         """
-        Make a decision about a VerticalSequenceRequest.
-        
+        Issue a decision about a VerticalSequenceRequest.
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the VerticalSequenceRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
         Returns:
-            VerticalSequenceDecision
+            VerticalSequencePermitter
         Raises:
-            VerticalSequencePermissionDispatcherException
+            VerticalPermissionDispatcherException
         """
         method = f"{self.__class__.__name__}.execution"
         
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
-        # Handle the case that the permitter does not grant permission.
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return VerticalSequenceDecision.denial(
-                exception=VerticalSequencePermissionDispatcherException(
+                exception=VerticalPermissionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VerticalSequencePermissionDispatcherException.MSG,
-                    err_code=VerticalSequencePermissionDispatcherException.ERR_CODE,
+                    msg=VerticalPermissionDispatcherException.MSG,
+                    err_code=VerticalPermissionDispatcherException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for vertical processing. ---#
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
         permission_request = decision.permission_request
         transaction_request = decision.transaction_request
         
         # Handle the case where permission_request is null.
         if permission_request is None:
+            # Send the exception chain in the denial.
             return VerticalSequenceDecision.denial(
-                exception=VerticalSequencePermissionDispatcherException(
+                exception=VerticalPermissionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VerticalSequencePermissionDispatcherException.MSG,
-                    err_code=VerticalSequencePermissionDispatcherException.ERR_CODE,
+                    msg=VerticalPermissionDispatcherException.MSG,
+                    err_code=VerticalPermissionDispatcherException.ERR_CODE,
                     ex=VerticalSequencePermissionRequestNullException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -111,12 +114,13 @@ class VerticalSequencePermissionDispatcher(
             )
         # Handle the case where transaction_request is null.
         if transaction_request is None:
+            # Send the exception chain in the denial.
             return VerticalSequenceDecision.denial(
-                exception=VerticalSequencePermissionDispatcherException(
+                exception=VerticalPermissionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VerticalSequencePermissionDispatcherException.MSG,
-                    err_code=VerticalSequencePermissionDispatcherException.ERR_CODE,
+                    msg=VerticalPermissionDispatcherException.MSG,
+                    err_code=VerticalPermissionDispatcherException.ERR_CODE,
                     ex=VerticalSequenceRequestNullException(
                         cls_mthd=method,
                         cls_name=self.__class__.__name__,
@@ -125,8 +129,7 @@ class VerticalSequencePermissionDispatcher(
                     )
                 )
             )
-
-        # --- Prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return VerticalSequenceDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
