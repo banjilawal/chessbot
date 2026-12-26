@@ -43,7 +43,7 @@ class VectorNodeAppendAuthorizationLoaderException(
     Provides:
 
     Super Class:
-        AppendNodeAuthorizationLoaderException
+        NodeAppendAuthorizationLoaderException
     """
     MSG = "VectorNodeAppendAuthorizationLoader failed."
     ERR_CODE = "VECTOR_NODE_APPEND_AUTHORIZATION_LOADER_FAILURE"

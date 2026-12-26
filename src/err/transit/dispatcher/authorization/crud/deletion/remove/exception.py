@@ -17,17 +17,17 @@ from err import DeletionPermissionDispatcherException
 
 __all__ = [
     # ======================# REMOVE_PERMISSION_DISPATCHER_FAILURE #======================#
-    "RemoveNodePermissionDispatcherException",
+    "NodeRemovalPermissionDispatcherException",
 ]
 
 # ======================# REMOVE_PERMISSION_DISPATCHER_FAILURE #======================#
-class RemoveNodePermissionDispatcherException(DeletionPermissionDispatcherException):
+class NodeRemovalPermissionDispatcherException(DeletionPermissionDispatcherException):
     """
     Role:
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an RemoveNodePermissionDispatcher encountered an error.
+        1.  Indicating that an NodeRemovalPermissionDispatcher encountered an error.
 
     Attributes:
             msg: Optional[str]
@@ -44,7 +44,7 @@ class RemoveNodePermissionDispatcherException(DeletionPermissionDispatcherExcept
     Super Class:
         DeletionPermissionDispatcherException
     """
-    MSG = "RemoveNodePermissionDispatcher encountered an error."
+    MSG = "NodeRemovalPermissionDispatcher encountered an error."
     ERR_CODE = "REMOVE_PERMISSION_DISPATCHER_FAILURE"
     
     def __init__(

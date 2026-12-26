@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import Optional, cast
 
-from artifcat import AppendNodeDecision, Permission
+from artifcat import NodeAppendDecision, Permission
 from request import AppendVectorNodePermissionRequest, AppendVectorNodeRequest
 
 
-class AppendVectorNodeDecision(
-    AppendNodeDecision[
+class VectorNodeAppendDecision(
+    NodeAppendDecision[
         AppendVectorNodePermissionRequest, 
         AppendVectorNodeRequest
     ]
@@ -35,7 +35,7 @@ class AppendVectorNodeDecision(
     Provides:
 
     Super Class:
-        AppendNodeDecision
+        NodeAppendDecision
     """
     
     def __init__(

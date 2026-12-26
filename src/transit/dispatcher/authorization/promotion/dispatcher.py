@@ -12,14 +12,20 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import PromotionDecision
-from err import PromotionPermissionDispatcherException
+from authorization import PromotionPermitter
+from err import (
+    PromotionPermissionDispatcherException,
+    PromotionPermissionRequestNullException, PromotionRequestNullException,
+)
 from request import PromotionPermissionRequest
 from transit import PermissionDispatcher
 from util import LoggingLevelRouter
 
 
 class PromotionPermissionDispatcher(
-    PermissionDispatcher[PromotionPermissionRequest]
+    PermissionDispatcher[
+        PromotionPermissionRequest
+    ]
 ):
     """
     Role
@@ -35,16 +41,19 @@ class PromotionPermissionDispatcher(
         -   def execute(candidate: Any) -> PromotionDecision
 
     Super Class:
-        PermissionDispatcher
+       SearchPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[PromotionPermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[PromotionPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[PromotionPermitter]
         """
         super().__init__(permitter=permitter or PromotionPermitter())
-        
+    
     @property
     def permitter(self) -> PromotionPermitter:
         return cast(PromotionPermitter, super().permitter)
@@ -53,9 +62,13 @@ class PromotionPermissionDispatcher(
     def execute(self, candidate: Any) -> PromotionDecision:
         """
         Issue a decision about a PromotionRequest.
-        
+
         Action:
-            1.  Send an exception chain in decision if the permitter issues a denial.
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
@@ -66,8 +79,10 @@ class PromotionPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case where the permitter does not grant permission.
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return PromotionDecision.denial(
@@ -79,13 +94,13 @@ class PromotionPermissionDispatcher(
                     ex=decision.exception,
                 )
             )
-        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
         permission_request = decision.permission_request
         transaction_request = decision.transaction_request
         
         # Handle the case where permission_request is null.
         if permission_request is None:
-            # Send an exception chain in the denial.
+            # Send the exception chain in the denial.
             return PromotionDecision.denial(
                 exception=PromotionPermissionDispatcherException(
                     cls_mthd=method,
@@ -102,7 +117,7 @@ class PromotionPermissionDispatcher(
             )
         # Handle the case where transaction_request is null.
         if transaction_request is None:
-            # Send an exception chain in the denial.
+            # Send the exception chain in the denial.
             return PromotionDecision.denial(
                 exception=PromotionPermissionDispatcherException(
                     cls_mthd=method,
@@ -117,7 +132,7 @@ class PromotionPermissionDispatcher(
                     )
                 )
             )
-        # --- Otherwise, prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return PromotionDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

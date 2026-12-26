@@ -20,7 +20,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="NodeRemovalRequest")
 
-class RemoveNodeDispatcher(DeletionDispatcher[T], ABC, Generic[T]):
+class NodeRemovalDispatcher(DeletionDispatcher[T], ABC, Generic[T]):
     """
     Role
         -   Work Distribution
@@ -47,13 +47,13 @@ class RemoveNodeDispatcher(DeletionDispatcher[T], ABC, Generic[T]):
     @LoggingLevelRouter.monitor
     def execute(self, request: T) -> DeletionResult:
         """
-        Send RemoveNodeRequests to a worker.
+        Send NodeRemovalRequests to a worker.
         
         Args:
             request: T
         Result:
             DeletionResult
         Raises:
-            RemoveNodeDispatcherException
+            NodeRemovalDispatcherException
         """
         pass

@@ -12,13 +12,13 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import VectorNodeRemovalDecision
-from authorization import RemoveNodePermitter
+from authorization import NodeRemovalPermitter
 from bootstrap import VectorNodeRemovalPermissionRequest
 from request import VectorNodeRemovalPermissionRequest, VectorNodeRemovalRequest
 from util import LoggingLevelRouter
 
 
-class RemoveVectorNodePermitter(RemoveNodePermitter[VectorNodeRemovalPermissionRequest]):
+class VectorNodeRemovalPermitter(NodeRemovalPermitter[VectorNodeRemovalPermissionRequest]):
     """
     Role:
         -   Permission Authorization

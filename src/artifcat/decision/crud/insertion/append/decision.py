@@ -12,19 +12,19 @@ from __future__ import annotations
 from typing import Generic, Optional, TypeVar
 
 from artifcat import InsertionDecision, Permission
-from request import AppendNodePermissionRequest, AppendNodeRequest
+from request import NodeAppendPermissionRequest, NodeAppendRequest
 
-P = TypeVar("P", bound="AppendNodePermissionRequest")
-T = TypeVar("T", bound="AppendNodeRequest")
+P = TypeVar("P", bound="NodeAppendPermissionRequest")
+T = TypeVar("T", bound="NodeAppendRequest")
 
 
-class AppendNodeDecision(InsertionDecision[P, T], Generic[P, T]):
+class NodeAppendDecision(InsertionDecision[P, T], Generic[P, T]):
     """
     Role:
         - Permission Reporting
 
     Responsibilities:
-        1.  Report if an AppendNode transaction is permitted.
+        1.  Report if an NodeAppend transaction is permitted.
 
     Attributes:
 

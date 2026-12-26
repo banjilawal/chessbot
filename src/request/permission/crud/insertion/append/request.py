@@ -12,12 +12,12 @@ from __future__ import annotations
 from abc import ABC
 from typing import Generic, TypeVar
 
-from request import AppendNodeRequest, InsertionPermissionRequest
+from request import NodeAppendRequest, InsertionPermissionRequest
 
-T = TypeVar("T", bound="AppendNodeRequest")
+T = TypeVar("T", bound="NodeAppendRequest")
 
 
-class AppendNodePermissionRequest(
+class NodeAppendPermissionRequest(
     InsertionPermissionRequest[T], ABC, Generic[T]
 ):
     """
@@ -25,7 +25,7 @@ class AppendNodePermissionRequest(
          -  Messaging
 
      Responsibilities:
-        1.  Provides an AppendNodePermitter with job details.
+        1.  Provides an NodeAppendPermitter with job details.
 
      Attributes:
 
@@ -53,6 +53,6 @@ class AppendNodePermissionRequest(
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, AppendNodePermissionRequest):
+        if isinstance(other, NodeAppendPermissionRequest):
             return self.id == other.id
         return False

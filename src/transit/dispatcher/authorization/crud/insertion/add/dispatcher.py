@@ -12,15 +12,15 @@ from __future__ import annotations
 from abc import ABC
 from typing import Any, Generic, TypeVar, cast
 
-from artifcat import AddNodeDecision
-from authorization import AddNodePermitter
-from request import AppendNodePermissionRequest
+from artifcat import NodeAppendDecision
+from authorization import NodeAppendPermitter
+from request import NodeAppendPermissionRequest
 from transit import InsertionPermissionDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="AppendNodePermissionRequest")
+T = TypeVar("T", bound="NodeAppendPermissionRequest")
 
-class AddNodePermissionDispatcher(
+class NodeAppendPermissionDispatcher(
     InsertionPermissionDispatcher[T], ABC, Generic[T]
 ):
     """
@@ -31,35 +31,35 @@ class AddNodePermissionDispatcher(
         1.  Distribute authorization jobs among NodeAppendPermitter instances.
 
     Attributes:
-        permitter: AddNodePermitter[T]
+        permitter: NodeAppendPermitter[T]
         
     Provides:
-        -   def execute(candidate: Any) -> AddNodeDecision
+        -   def execute(candidate: Any) -> NodeAppendDecision
 
     Super Class:
         InsertionPermissionDispatcher
     """
     
-    def __init__(self, permitter:AddNodePermitter[T]):
+    def __init__(self, permitter: NodeAppendPermitter[T]):
         """
         Args:
-            permitter: AddNodePermitter[T]
+            permitter: NodeAppendPermitter[T]
         """
         super().__init__(permitter=permitter)
 
     @property
-    def permitter(self) -> AddNodePermitter[T]:
-        return cast(AddNodePermitter[T], super().permitter)
+    def permitter(self) -> NodeAppendPermitter[T]:
+        return cast(NodeAppendPermitter[T], super().permitter)
     
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> AddNodeDecision:
+    def execute(self, candidate: Any) -> NodeAppendDecision:
         """
         Issue a decision about a AddRequest.
 
         Args:
             candidate: Any
         Returns:
-            AddNodeDecision
+            NodeAppendDecision
         Raises:
             AddNodePermissionDispatcherException
         """

@@ -32,7 +32,7 @@ class SearchPermissionDispatcher(
 
     Attributes:
         permitter: SearchPermitter[T]
-        
+
     Provides:
         -   def execute(candidate: Any) -> SearchDecision
 
@@ -46,8 +46,7 @@ class SearchPermissionDispatcher(
             permitter: SearchPermitter[T]
         """
         super().__init__(permitter=permitter)
-
-
+    
     @property
     def permitter(self) -> SearchPermitter[T]:
         return cast(SearchPermitter[T], super().permitter)
@@ -55,7 +54,7 @@ class SearchPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> SearchDecision:
         """
-        Issue a decision about a SearchRequest.
+        Issue a decision about an SearchRequest.
 
         Args:
             candidate: Any
@@ -65,7 +64,3 @@ class SearchPermissionDispatcher(
             SearchPermissionDispatcherException
         """
         pass
-    
-    
-        
-        

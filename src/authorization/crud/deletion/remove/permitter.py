@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="RemovePermissionRequest")
 
-class RemoveNodePermitter(DeletionPermitter[T], ABC, Generic[T]):
+class NodeRemovalPermitter(DeletionPermitter[T], ABC, Generic[T]):
     """
     Role:
         -   Permission Authorization

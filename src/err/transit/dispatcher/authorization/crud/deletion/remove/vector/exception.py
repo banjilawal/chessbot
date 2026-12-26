@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from artifcat import MethodResultType
-from err import RemoveNodePermissionDispatcherException
+from err import NodeRemovalPermissionDispatcherException
 
 __all__ = [
     # ======================# REMOVE_VECTOR_NODE_PERMISSION_DISPATCHER_FAILURE #======================#
@@ -20,7 +20,7 @@ __all__ = [
 ]
 
 # ======================# REMOVE_VECTOR_NODE_PERMISSION_DISPATCHER_FAILURE #======================#
-class RemoveVectorNodePermissionDispatcherException(RemoveNodePermissionDispatcherException):
+class RemoveVectorNodePermissionDispatcherException(NodeRemovalPermissionDispatcherException):
     """
     Role:
         - Error Tracing
@@ -41,7 +41,7 @@ class RemoveVectorNodePermissionDispatcherException(RemoveNodePermissionDispatch
     Provides:
 
     Super Class:
-        RemoveNodePermissionDispatcherException
+        NodeRemovalPermissionDispatcherException
     """
     MSG = "RemoveVectorNodePermissionDispatcher encountered an error."
     ERR_CODE = "REMOVE_VECTOR_NODE_PERMISSION_DISPATCHER_FAILURE"

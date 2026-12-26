@@ -13,11 +13,11 @@ from typing import Optional, cast
 
 from collection import VectorNodeChain
 from domain import VectorNode
-from request import AppendNodeRequest
+from request import NodeAppendRequest
 
 
 class AppendVectorNodeRequest(
-    AppendNodeRequest[VectorNode]
+    NodeAppendRequest[VectorNode]
 ):
     """
      Role:
@@ -35,7 +35,7 @@ class AppendVectorNodeRequest(
      Provides:
 
      Super Class:
-        AppendNodeRequest
+        NodeAppendRequest
      """
     
     def __init__(

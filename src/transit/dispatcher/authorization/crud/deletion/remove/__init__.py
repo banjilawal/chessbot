@@ -13,4 +13,4 @@ version: 0.0.2
 from .vector import *
 
 # Modules
-from .dispatcher import RemoveNodePermissionDispatcher
+from .dispatcher import NodeRemovalPermissionDispatcher

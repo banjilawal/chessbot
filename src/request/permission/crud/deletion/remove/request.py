@@ -25,7 +25,7 @@ class NodeRemovalPermissionRequest(
          -  Messaging
 
      Responsibilities:
-        1.  Provides an RemoveNodePermitter with job details.
+        1.  Provides an NodeRemovalPermitter with job details.
 
      Attributes:
          id: int

@@ -9,7 +9,8 @@ version: 0.0.2
 
 from __future__ import annotations
 
-from typing import Any, TypeVar, cast
+from abc import ABC
+from typing import Any, Generic, TypeVar, cast
 
 from artifcat import CrudDecision
 from authorization import CrudPermitter
@@ -19,7 +20,10 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="CrudPermissionRequest")
 
-class CrudPermissionDispatcher(PermissionDispatcher[T]):
+
+class CrudPermissionDispatcher(
+    PermissionDispatcher[T], ABC, Generic[T]
+):
     """
     Role
         -   Work Distribution
@@ -43,7 +47,7 @@ class CrudPermissionDispatcher(PermissionDispatcher[T]):
              permitter: CrudPermitter[T]
         """
         super().__init__(permitter=permitter)
-        
+    
     @property
     def permitter(self) -> CrudPermitter:
         return cast(CrudPermitter, super().permitter)

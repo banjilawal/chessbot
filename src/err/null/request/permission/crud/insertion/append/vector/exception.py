@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from artifcat import MethodResultType
-from err import AppendNodePermissionRequestNullException
+from err import NodeAppendPermissionRequestNullException
 
 __all__ = [
     # ======================# APPEND_VECTOR_NODE_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
@@ -21,7 +21,7 @@ __all__ = [
 
 # ======================# APPEND_VECTOR_NODE_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
 class AppendVectorNodePermissionRequestNullException(
-    AppendNodePermissionRequestNullException
+    NodeAppendPermissionRequestNullException
 ):
     """
     Role:
@@ -43,7 +43,7 @@ class AppendVectorNodePermissionRequestNullException(
     Provides:
 
     Super Class:
-        AppendNodePermissionRequestNullException
+        NodeAppendPermissionRequestNullException
     """
     MSG = "AppendVectorNodePermissionRequest cannot be null."
     ERR_CODE = "APPEND_VECTOR_NODE_NODE_AUTHORIZATION_LOADER_FAILURE"

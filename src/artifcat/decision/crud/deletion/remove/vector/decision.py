@@ -35,7 +35,7 @@ class VectorNodeRemovalDecision(
     Provides:
 
     Super Class:
-        RemoveNodeDecision
+        NodeRemovalDecision
     """
     
     def __init__(

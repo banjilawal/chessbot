@@ -21,7 +21,7 @@ from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="AddPermissionRequest")
 
-class AddNodePermitter(InsertionPermitter[T], ABC, Generic[T]):
+class NodeAppendPermitter(InsertionPermitter[T], ABC, Generic[T]):
     """
     Role:
         -   Permission Authorization

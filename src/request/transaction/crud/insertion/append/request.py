@@ -19,7 +19,7 @@ from request import InsertionRequest
 
 T = TypeVar("T", bound="Node")
 
-class AppendNodeRequest(
+class NodeAppendRequest(
     InsertionRequest[T], ABC, Generic[T]
 ):
     """
@@ -66,6 +66,6 @@ class AppendNodeRequest(
     def __eq__(self, other):
         if other is self: return True
         if other is None: return False
-        if isinstance(other, AppendNodeRequest):
+        if isinstance(other, NodeAppendRequest):
             return self.id == other.id
         return False

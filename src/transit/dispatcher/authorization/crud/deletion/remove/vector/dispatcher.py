@@ -12,16 +12,14 @@ from __future__ import annotations
 from typing import Any, Optional, cast
 
 from artifcat import VectorNodeRemovalDecision
-from authorization import RemoveVectorNodePermitter
-
-from err import RemoveVectorNodePermissionDispatcherException
-from request import VectorNodeRemovalPermissionRequest, VectorNodeRemovalRequest
-from transit import RemoveNodePermissionDispatcher
+from authorization import VectorNodeRemovalPermitter
+from request import VectorNodeRemovalPermissionRequest
+from transit import NodeRemovalPermissionDispatcher
 from util import LoggingLevelRouter
 
 
-class RemoveVectorNodePermissionDispatcher(
-    RemoveNodePermissionDispatcher[
+class VectorNodeRemovalPermissionDispatcher(
+    NodeRemovalPermissionDispatcher[
         VectorNodeRemovalPermissionRequest
     ]
 ):
@@ -33,64 +31,103 @@ class RemoveVectorNodePermissionDispatcher(
         1.  Distribute authorization jobs among VectorNodeRemovalPermitter instances.
 
     Attributes:
-        permitter: RemoveVectorNodePermitter
+        permitter: VectorNodeRemovalPermitter
 
     Provides:
-        -   def execute(candidate: Any) -> RemoveDecision
+        -   def execute(candidate: Any) -> VectorNodeRemovalDecision
 
     Super Class:
-        RemoveNodePermissionDispatcher
+       VectorPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[RemoveVectorNodePermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[VectorNodeRemovalPermitter] | None = None,
+    ):
         """
         Args:
-             permitter: Optional[RemoveVectorNodePermitter]
+             permitter: Optional[VectorNodeRemovalPermitter]
         """
-        super().__init__(permitter=permitter or RemoveVectorNodePermitter())
-        
+        super().__init__(permitter=permitter or VectorNodeRemovalPermitter())
+    
     @property
-    def permitter(self) -> RemoveVectorNodePermitter:
-        return cast(RemoveVectorNodePermitter, super().permitter)
+    def permitter(self) -> VectorNodeRemovalPermitter:
+        return cast(VectorNodeRemovalPermitter, super().permitter)
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> VectorNodeRemovalDecision:
         """
-        Issue a decision about an RemoveVectorNodeRequest.
-        
+        Issue a decision about a VectorNodeRemovalRequest.
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the RemoveVectorNodeRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
         Returns:
-            RemoveVectorNodeDecision
+            VectorNodeRemovalDecision
         Raises:
-            RemoveVectorNodePermissionDispatcherException
+            VectorNodeRemovalPermissionDispatcherException
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case where the permitter does not grant permission.
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return VectorNodeRemovalDecision.denial(
-                exception=RemoveVectorNodePermissionDispatcherException(
+                exception=VectorNodeRemovalPermissionDispatcherException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=RemoveVectorNodePermissionDispatcherException.MSG,
-                    err_code=RemoveVectorNodePermissionDispatcherException.ERR_CODE,
+                    msg=VectorNodeRemovalPermissionDispatcherException.MSG,
+                    err_code=VectorNodeRemovalPermissionDispatcherException.ERR_CODE,
                     ex=decision.exception,
                 )
             )
-        # --- Extract the requests for removeitional processing. ---#
-        permission_request = cast(VectorNodeRemovalPermissionRequest, decision.permission_request)
-        transaction_request = cast(VectorNodeRemovalRequest, decision.transaction_request)
-
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
+        permission_request = decision.permission_request
+        transaction_request = decision.transaction_request
+        
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            # Send the exception chain in the denial.
+            return VectorNodeRemovalDecision.denial(
+                exception=VectorNodeRemovalPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=VectorNodeRemovalPermissionDispatcherException.MSG,
+                    err_code=VectorNodeRemovalPermissionDispatcherException.ERR_CODE,
+                    ex=VectorNodeRemovalPermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=VectorNodeRemovalPermissionRequestNullException.MSG,
+                        err_code=VectorNodeRemovalPermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return VectorNodeRemovalDecision.denial(
+                exception=VectorNodeRemovalPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=VectorNodeRemovalPermissionDispatcherException.MSG,
+                    err_code=VectorNodeRemovalPermissionDispatcherException.ERR_CODE,
+                    ex=VectorNodeRemovalRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=VectorNodeRemovalRequestNullException.MSG,
+                        err_code=VectorNodeRemovalRequestNullException.ERR_CODE,
+                    )
+                )
+            )
         # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return VectorNodeRemovalDecision.grant(
             transaction_request=transaction_request,

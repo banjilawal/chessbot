@@ -13,14 +13,14 @@ from abc import ABC
 from typing import Any, Generic, TypeVar, cast
 
 from artifcat import NodeRemovalDecision
-from authorization import RemoveNodePermitter
+from authorization import NodeRemovalPermitter
 from request import NodeRemovalPermissionRequest
 from transit import DeletionPermissionDispatcher
 from util import LoggingLevelRouter
 
 T = TypeVar("T", bound="NodeRemovalPermissionRequest")
 
-class RemoveNodePermissionDispatcher(
+class NodeRemovalPermissionDispatcher(
     DeletionPermissionDispatcher[T], ABC, Generic[T]
 ):
     """
@@ -31,25 +31,25 @@ class RemoveNodePermissionDispatcher(
         1.  Distribute authorization jobs among NodeRemovalPermitter instances.
 
     Attributes:
-        permitter: RemoveNodePermitter[T]
+        permitter: NodeRemovalPermitter[T]
         
     Provides:
-        -   def execute(candidate: Any) -> RemoveNodeDecision
+        -   def execute(candidate: Any) -> NodeRemovalDecision
 
     Super Class:
         DeletionPermissionDispatcher
     """
     
-    def __init__(self, permitter:RemoveNodePermitter[T]):
+    def __init__(self, permitter: NodeRemovalPermitter[T]):
         """
         Args:
-            permitter: RemoveNodePermitter[T]
+            permitter: NodeRemovalPermitter[T]
         """
         super().__init__(permitter=permitter)
 
     @property
-    def permitter(self) -> RemoveNodePermitter[T]:
-        return cast(RemoveNodePermitter[T], super().permitter)
+    def permitter(self) -> NodeRemovalPermitter[T]:
+        return cast(NodeRemovalPermitter[T], super().permitter)
     
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> NodeRemovalDecision:
@@ -59,9 +59,9 @@ class RemoveNodePermissionDispatcher(
         Args:
             candidate: Any
         Returns:
-            RemoveNodeDecision
+            NodeRemovalDecision
         Raises:
-            RemoveNodePermissionDispatcherException
+            NodeRemovalPermissionDispatcherException
         """
         pass
     

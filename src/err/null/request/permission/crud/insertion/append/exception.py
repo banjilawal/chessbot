@@ -17,11 +17,11 @@ from err import InsertionPermissionRequestNullException
 
 __all__ = [
     # ======================# APPEND_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
-    "AppendNodePermissionRequestNullException",
+    "NodeAppendPermissionRequestNullException",
 ]
 
 # ======================# APPEND_NODE_AUTHORIZATION_LOADER_FAILURE #======================#
-class AppendNodePermissionRequestNullException(
+class NodeAppendPermissionRequestNullException(
     InsertionPermissionRequestNullException
 ):
     """
@@ -29,7 +29,7 @@ class AppendNodePermissionRequestNullException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an AppendNodePermissionRequest is null.
+        1.  Indicating that an NodeAppendPermissionRequest is null.
 
     Attributes:
             msg: Optional[str]
@@ -46,7 +46,7 @@ class AppendNodePermissionRequestNullException(
     Super Class:
         InsertionPermissionRequestNullException
     """
-    MSG = "AppendNodePermissionRequest cannot be null."
+    MSG = "NodeAppendPermissionRequest cannot be null."
     ERR_CODE = "APPEND_NODE_AUTHORIZATION_LOADER_FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.INSERTION_RESULT
     

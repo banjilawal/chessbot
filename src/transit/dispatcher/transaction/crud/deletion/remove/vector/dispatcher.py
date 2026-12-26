@@ -16,12 +16,12 @@ from domain import VectorNode
 from err import VectorNodeRemoverDispatcherException
 from operation import VectorNodeRemover
 from request import VectorNodeRemovalRequest
-from transit import RemoveNodeDispatcher
+from transit import NodeRemovalDispatcher
 
 from util import LoggingLevelRouter
 
 
-class RemoveVectorNodeDispatcher(RemoveNodeDispatcher[VectorNodeRemovalRequest]):
+class RemoveVectorNodeDispatcher(NodeRemovalDispatcher[VectorNodeRemovalRequest]):
     """
     Role
         -   Work Distribution
@@ -35,7 +35,7 @@ class RemoveVectorNodeDispatcher(RemoveNodeDispatcher[VectorNodeRemovalRequest])
     Provides:
 
     Super Class:
-        RemoveNodeDispatcher
+        NodeRemovalDispatcher
     """
     
     def __init__(self, worker: Optional[VectorNodeRemover] | None = None):

@@ -14,10 +14,10 @@ from typing import Generic, TypeVar, cast
 
 from artifcat import InsertionResult
 from operation import Inserter
-from request import AppendNodeRequest
+from request import NodeAppendRequest
 from util import LoggingLevelRouter
 
-Q = TypeVar("Q", bound="AppendNodeRequest")
+Q = TypeVar("Q", bound="NodeAppendRequest")
 
 
 class NodeAdder(Inserter[Q], ABC, Generic[Q]):

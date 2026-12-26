@@ -13,14 +13,19 @@ from typing import Any, Optional, cast
 
 from artifcat import ManeuverDecision
 from authorization import ManeuverPermitter
-from err import ManeuverPermissionDispatcherException
-from request import ManeuverPermissionRequest, ManeuverRequest
+from err import (
+    ManeuverPermissionDispatcherException,
+    ManeuverPermissionRequestNullException, ManeuverRequestNullException,
+)
+from request import ManeuverPermissionRequest
 from transit import PermissionDispatcher
 from util import LoggingLevelRouter
 
 
 class ManeuverPermissionDispatcher(
-    PermissionDispatcher[ManeuverPermissionRequest]
+    PermissionDispatcher[
+        ManeuverPermissionRequest
+    ]
 ):
     """
     Role
@@ -36,16 +41,19 @@ class ManeuverPermissionDispatcher(
         -   def execute(candidate: Any) -> ManeuverDecision
 
     Super Class:
-        PermissionDispatcher
+       SearchPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[ManeuverPermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[ManeuverPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[ManeuverPermitter]
         """
         super().__init__(permitter=permitter or ManeuverPermitter())
-        
+    
     @property
     def permitter(self) -> ManeuverPermitter:
         return cast(ManeuverPermitter, super().permitter)
@@ -54,13 +62,13 @@ class ManeuverPermissionDispatcher(
     def execute(self, candidate: Any) -> ManeuverDecision:
         """
         Issue a decision about a ManeuverRequest.
-        
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the ManeuverRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
@@ -71,8 +79,10 @@ class ManeuverPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case where the permitter does not grant permission.
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return ManeuverDecision.denial(
@@ -84,13 +94,13 @@ class ManeuverPermissionDispatcher(
                     ex=decision.exception,
                 )
             )
-        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
         permission_request = decision.permission_request
         transaction_request = decision.transaction_request
         
         # Handle the case where permission_request is null.
         if permission_request is None:
-            # Send an exception chain in the denial.
+            # Send the exception chain in the denial.
             return ManeuverDecision.denial(
                 exception=ManeuverPermissionDispatcherException(
                     cls_mthd=method,
@@ -107,7 +117,7 @@ class ManeuverPermissionDispatcher(
             )
         # Handle the case where transaction_request is null.
         if transaction_request is None:
-            # Send an exception chain in the denial.
+            # Send the exception chain in the denial.
             return ManeuverDecision.denial(
                 exception=ManeuverPermissionDispatcherException(
                     cls_mthd=method,
@@ -122,7 +132,7 @@ class ManeuverPermissionDispatcher(
                     )
                 )
             )
-        # --- Otherwise, prepare and forward the transaction approval. ---#
+        # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return ManeuverDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,

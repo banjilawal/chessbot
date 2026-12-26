@@ -13,7 +13,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from artifcat import DeletionResult
-from authorization import RemoveNodePermitter
+from authorization import NodeRemovalPermitter
 from operation import Deleter, NodeSearcher
 from request import NodeRemovalRequest
 from util import LoggingLevelRouter
@@ -31,7 +31,7 @@ class NodeRemover(Deleter[T], ABC, Generic[T]):
 
     Attributes:
         searcher: NodeSearcher
-        permitter: RemoveNodePermitter
+        permitter: NodeRemovalPermitter
 
     Provides:
         -   def execute(request: AddNodeRequest) -> DeletionResult
@@ -41,7 +41,7 @@ class NodeRemover(Deleter[T], ABC, Generic[T]):
     """
     _searcher: NodeSearcher
     
-    def __init__(self, searcher: NodeSearcher, permitter: RemoveNodePermitter,):
+    def __init__(self, searcher: NodeSearcher, permitter: NodeRemovalPermitter, ):
         """
         Args:
             searcher: NodeSearcher
@@ -55,8 +55,8 @@ class NodeRemover(Deleter[T], ABC, Generic[T]):
         return self._searcher
         
     @property
-    def permitter(self) -> RemoveNodePermitter:
-        return cast(RemoveNodePermitter, super().permitter)
+    def permitter(self) -> NodeRemovalPermitter:
+        return cast(NodeRemovalPermitter, super().permitter)
     
     @abstractmethod
     @LoggingLevelRouter.monitor

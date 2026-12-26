@@ -17,11 +17,11 @@ from err import InsertionPermitterException
 
 __all__ = [
     # ======================# APPEND_NODE_PERMITTER__FAILURE #======================#
-    "AppendNodePermitterException",
+    "NodeAppendPermitterException",
 ]
 
 # ======================# APPEND_NODE_PERMITTER__FAILURE #======================#
-class AppendNodePermitterException(
+class NodeAppendPermitterException(
     InsertionPermitterException
 ):
     """
@@ -29,7 +29,7 @@ class AppendNodePermitterException(
         - Error Tracing
 
     Responsibilities:
-        1.  Indicating that an AppendNodePermitter failed.
+        1.  Indicating that an NodeAppendPermitter failed.
 
     Attributes:
             msg: Optional[str]
@@ -46,7 +46,7 @@ class AppendNodePermitterException(
     Super Class:
         InsertionPermitterException
     """
-    MSG = "AppendNodePermitter failed."
+    MSG = "NodeAppendPermitter failed."
     ERR_CODE = "APPEND_NODE_PERMITTER__FAILURE"
     MTHD_RSLT_TYPE = MethodResultType.INSERTION_RESULT
     

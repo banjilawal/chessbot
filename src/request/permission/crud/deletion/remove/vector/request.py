@@ -28,7 +28,7 @@ class VectorNodeRemovalPermissionRequest(
      Provides:
 
      Super Class:
-        RemoveNodePermissionRequest
+        NodeRemovalPermissionRequest
      """
     
     def __init__(self, id: int, authorization_applicant: VectorNodeRemovalRequest):

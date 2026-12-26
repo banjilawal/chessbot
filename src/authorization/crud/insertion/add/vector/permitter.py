@@ -11,14 +11,14 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import AppendVectorNodeDecision
-from authorization import AddNodePermitter
+from artifcat import VectorNodeAppendDecision
+from authorization import NodeAppendPermitter
 from bootstrap import VectorNodeAppendAuthorizationLoader
 from request import AppendVectorNodePermissionRequest, AppendVectorNodeRequest
 from util import LoggingLevelRouter
 
 
-class AddVectorNodePermitter(AddNodePermitter[AppendVectorNodePermissionRequest]):
+class VectorNodeAppendPermitter(NodeAppendPermitter[AppendVectorNodePermissionRequest]):
     """
     Role:
         -   Permission Authorization
@@ -55,7 +55,7 @@ class AddVectorNodePermitter(AddNodePermitter[AppendVectorNodePermissionRequest]
     
 
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> AppendVectorNodeDecision:
+    def execute(self, candidate: Any) -> VectorNodeAppendDecision:
         """
         Grant permission for a stack add.
         
@@ -77,7 +77,7 @@ class AddVectorNodePermitter(AddNodePermitter[AppendVectorNodePermissionRequest]
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
-            return AppendVectorNodeDecision.denial(
+            return VectorNodeAppendDecision.denial(
                 exception=AddVectorNodePermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
@@ -108,7 +108,7 @@ class AddVectorNodePermitter(AddNodePermitter[AppendVectorNodePermissionRequest]
             authorization_applicant=transaction_request,
         )
         # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
-        return AppendVectorNodeDecision.grant(
+        return VectorNodeAppendDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
         )

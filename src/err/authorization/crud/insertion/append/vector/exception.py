@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from artifcat import MethodResultType
-from err import AppendNodePermitterException
+from err import NodeAppendPermitterException
 
 __all__ = [
     # ======================# APPEND_VECTOR_NODE_NODE_PERMITTER__FAILURE #======================#
@@ -21,7 +21,7 @@ __all__ = [
 
 # ======================# APPEND_VECTOR_NODE_NODE_PERMITTER__FAILURE #======================#
 class AppendVectorNodePermitterException(
-    AppendNodePermitterException
+    NodeAppendPermitterException
 ):
     """
     Role:
@@ -43,7 +43,7 @@ class AppendVectorNodePermitterException(
     Provides:
 
     Super Class:
-        AppendNodePermitterException
+        NodeAppendPermitterException
     """
     MSG = "AppendVectorNodePermitter failed."
     ERR_CODE = "APPEND_VECTOR_NODE_NODE_PERMITTER__FAILURE"

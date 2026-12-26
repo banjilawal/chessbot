@@ -10,11 +10,11 @@ version: 0.0.2
 from __future__ import annotations
 
 
-from request import AppendNodePermissionRequest, AppendVectorNodeRequest
+from request import NodeAppendPermissionRequest, AppendVectorNodeRequest
 
 
 class AppendVectorNodePermissionRequest(
-    AppendNodePermissionRequest[
+    NodeAppendPermissionRequest[
         AppendVectorNodeRequest
     ]
 ):
@@ -31,7 +31,7 @@ class AppendVectorNodePermissionRequest(
      Provides:
 
      Super Class:
-        AppendNodePermissionRequest
+        NodeAppendPermissionRequest
      """
     
     def __init__(

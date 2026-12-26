@@ -11,30 +11,30 @@ from __future__ import annotations
 
 from typing import Any, Optional, cast
 
-from artifcat import VectorNodeSearchDecision
-from authorization import NodeSearchPermitter
-from bootstrap import VectorNodeSearchAuthorizationLoader
-from err import VectorNodeSearchPermitterException
-from request import VectorNodeSearchPermissionRequest, VectorNodeSearchRequest
+from artifcat import VectorSearchDecision
+from authorization import SearchPermitter
+from bootstrap import VectorSearchAuthorizationLoader
+from err import VectorSearchPermitterException
+from request import VectorSearchPermissionRequest, VectorSearchRequest
 from util import LoggingLevelRouter
 
 
-class VectorNodeSearchPermitter(
-    NodeSearchPermitter[VectorNodeSearchPermissionRequest]
+class VectorSearchPermitter(
+    SearchPermitter[VectorSearchPermissionRequest]
 ):
     """
     Role:
         -   Permission Authorization
 
     Responsibilities:
-        1.  Forward a searchDecision about an VectorNodeSearchPermissionRequest to an
-            VectorNodeSearchPermitter.
+        1.  Forward a searchDecision about an VectorSearchPermissionRequest to an
+            VectorSearchPermitter.
 
     Attributes:
         loader: SearchAuthorizationLoader
         
     Provides:
-        -   def execute(request: VectorNodeSearchPermissionRequest) -> SearchDecision
+        -   def execute(request: VectorSearchPermissionRequest) -> SearchDecision
 
     Super Class:
         SearchPermitter
@@ -42,20 +42,20 @@ class VectorNodeSearchPermitter(
 
     
     def __init__(
-            self, loader: Optional[VectorNodeSearchAuthorizationLoader] | None = None,
+            self, loader: Optional[VectorSearchAuthorizationLoader] | None = None,
     ):
         """
         Args:
-            loader: Optional[VectorNodeSearchAuthorizationLoader]
+            loader: Optional[VectorSearchAuthorizationLoader]
         """
-        super().__init__(loader=loader or VectorNodeSearchAuthorizationLoader())
+        super().__init__(loader=loader or VectorSearchAuthorizationLoader())
         
     @property
-    def loader(self) -> VectorNodeSearchAuthorizationLoader:
-        return cast(VectorNodeSearchAuthorizationLoader, super().loader)
+    def loader(self) -> VectorSearchAuthorizationLoader:
+        return cast(VectorSearchAuthorizationLoader, super().loader)
 
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> VectorNodeSearchDecision:
+    def execute(self, candidate: Any) -> VectorSearchDecision:
         """
         Grant permission for a stack search.
         
@@ -69,7 +69,7 @@ class VectorNodeSearchPermitter(
         Returns:
            SearchDecision
         Raises:
-            VectorNodeSearchPermitterException
+            VectorSearchPermitterException
         """
         method = f"{self.__class__.__name__}.execute"
         
@@ -77,18 +77,18 @@ class VectorNodeSearchPermitter(
         bootstrap = self.loader.execute(candidate=candidate)
         if bootstrap.request_is_denied:
             # Send the exception chain in the denial.
-            return VectorNodeSearchDecision.denial(
-                exception=VectorNodeSearchPermitterException(
+            return VectorSearchDecision.denial(
+                exception=VectorSearchPermitterException(
                     cls_mthd=method,
                     cls_name=self.__class__.__name__,
-                    msg=VectorNodeSearchPermitterException.MSG,
-                    err_code=VectorNodeSearchPermitterException.ERR_CODE,
+                    msg=VectorSearchPermitterException.MSG,
+                    err_code=VectorSearchPermitterException.ERR_CODE,
                     ex=bootstrap.exception,
                 )
             )
         # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
-        permission_form = cast(VectorNodeSearchPermissionRequest, bootstrap.permission_request)
-        applicant = cast(VectorNodeSearchRequest, bootstrap.transaction_request)
+        permission_form = cast(VectorSearchPermissionRequest, bootstrap.permission_request)
+        applicant = cast(VectorSearchRequest, bootstrap.transaction_request)
         # Get the ids
         form_id = permission_form.id
         applicant_id = applicant.id
@@ -97,17 +97,17 @@ class VectorNodeSearchPermitter(
         collection = applicant.collection
         
         # --- Otherwise prepare an approval of the transaction. ---#
-        transaction_request = VectorNodeSearchRequest(
+        transaction_request = VectorSearchRequest(
             id=applicant_id,
             context=context,
             collection=collection,
         )
-        permission_request = VectorNodeSearchPermissionRequest(
+        permission_request = VectorSearchPermissionRequest(
             id=form_id,
             authorization_applicant=transaction_request,
         )
         # --- FORWARD_THE_TRANSACTION_APPROVAL ---#
-        return VectorNodeSearchDecision.grant(
+        return VectorSearchDecision.grant(
             transaction_request=transaction_request,
             permission_request=permission_request,
         )

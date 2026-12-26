@@ -12,13 +12,13 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar
 
-from artifcat import AppendNodeDecision
+from artifcat import NodeAppendDecision
 from bootstrap import InsertionAuthorizationLoader
 from microservice import NodeValidationService
-from request import AppendNodePermissionRequest
+from request import NodeAppendPermissionRequest
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="AppendNodePermissionRequest")
+T = TypeVar("T", bound="NodeAppendPermissionRequest")
 
 class NodeAppendAuthorizationLoader(
     InsertionAuthorizationLoader[T], ABC, Generic[T]
@@ -34,7 +34,7 @@ class NodeAppendAuthorizationLoader(
         validation_service: NodeValidationService
 
     Provides:
-        -   def execute(candidate: Any) -> AppendNodeDecision
+        -   def execute(candidate: Any) -> NodeAppendDecision
 
     Super Class:
         InsertionAuthorizationLoader
@@ -45,14 +45,14 @@ class NodeAppendAuthorizationLoader(
     
     @abstractmethod
     @LoggingLevelRouter.monitor
-    def execute(self, candidate: Any) -> AppendNodeDecision:
+    def execute(self, candidate: Any) -> NodeAppendDecision:
         """
         Checks if the AddRequest is the right type and not null.
         
         Args:
             candidate: Any
         Returns:
-           AppendNodeDecision
+           NodeAppendDecision
         Raises:
             NodeAppendAuthorizationLoaderException
         """

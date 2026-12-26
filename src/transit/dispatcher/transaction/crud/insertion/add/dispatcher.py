@@ -14,11 +14,11 @@ from typing import Generic, TypeVar
 
 from artifcat import InsertionResult
 from operation import NodeAdder
-from request import AppendNodeRequest
+from request import NodeAppendRequest
 from transit import InsertionDispatcher
 from util import LoggingLevelRouter
 
-T = TypeVar("T", bound="AppendNodeRequest")
+T = TypeVar("T", bound="NodeAppendRequest")
 
 class AddNodeDispatcher(InsertionDispatcher[T], ABC, Generic[T]):
     """

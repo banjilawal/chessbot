@@ -13,14 +13,19 @@ from typing import Any, Optional, cast
 
 from artifcat import AccountPushDecision
 from authorization import AccountPushPermitter
-from err import AccountPushPermissionDispatcherException
-from request import AccountPushPermissionRequest, AccountPushRequest
+from err import (
+    AccountPushPermissionDispatcherException,
+    AccountPushPermissionRequestNullException, AccountPushRequestNullException,
+)
+from request import AccountPushPermissionRequest
 from transit import PushPermissionDispatcher
 from util import LoggingLevelRouter
 
 
 class AccountPushPermissionDispatcher(
-    PushPermissionDispatcher[AccountPushPermissionRequest]
+    PushPermissionDispatcher[
+        AccountPushPermissionRequest
+    ]
 ):
     """
     Role
@@ -33,19 +38,22 @@ class AccountPushPermissionDispatcher(
         permitter: AccountPushPermitter
 
     Provides:
-        -   def execute(candidate: Any) -> PushDecision
+        -   def execute(candidate: Any) -> AccountPushDecision
 
     Super Class:
-        PushPermissionDispatcher
+       PushPermissionDispatcher
     """
     
-    def __init__(self, permitter: Optional[AccountPushPermitter] | None = None):
+    def __init__(
+        self,
+        permitter: Optional[AccountPushPermitter] | None = None,
+    ):
         """
         Args:
              permitter: Optional[AccountPushPermitter]
         """
         super().__init__(permitter=permitter or AccountPushPermitter())
-        
+    
     @property
     def permitter(self) -> AccountPushPermitter:
         return cast(AccountPushPermitter, super().permitter)
@@ -53,14 +61,14 @@ class AccountPushPermissionDispatcher(
     @LoggingLevelRouter.monitor
     def execute(self, candidate: Any) -> AccountPushDecision:
         """
-        Issue a decision about an AccountPushRequest.
-        
+        Issue a decision about a AccountPushRequest.
+
         Action:
-            1.  Send an exception chain in the denial if any of the
-                following occur.
-                    -   The permitter issues a denial.
-                    -   Either the AccountPushRequest or its PermissionRequest
-                        are null
+            1.  Send an exception chain in the denial if either.
+                -   The permitter issues a denial.
+                -   An approval decision contains either
+                    -   A null permission_request.
+                    -   A null transaction_request.
             2.  Otherwise, send a grant decision.
         Args:
             candidate: Any
@@ -71,8 +79,10 @@ class AccountPushPermissionDispatcher(
         """
         method = f"{self.__class__.__name__}.execution"
         
-        # Handle the case where the permitter does not grant permission.
+        # --- HANDOFF_JOB_TO_PERMITTER_INSTANCE ---#
         decision = self.permitter.execute(candidate)
+        
+        # Handle the case where the permitter does not grant permission.
         if decision.request_is_denied:
             # Send the exception chain in the denial.
             return AccountPushDecision.denial(
@@ -84,10 +94,44 @@ class AccountPushPermissionDispatcher(
                     ex=decision.exception,
                 )
             )
-        # --- EXTRACT_THE_TRANSACTION_REQUEST_FOR_ADDITIONAL_PROCESSING ---#
-        permission_request = cast(AccountPushPermissionRequest, decision.permission_request)
-        transaction_request = cast(AccountPushRequest, decision.transaction_request)
-
+        # --- EXTRACT_APPROVAL_FIELDS_FOR_NOT_NULL_CHECKS ---#
+        permission_request = decision.permission_request
+        transaction_request = decision.transaction_request
+        
+        # Handle the case where permission_request is null.
+        if permission_request is None:
+            # Send the exception chain in the denial.
+            return AccountPushDecision.denial(
+                exception=AccountPushPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=AccountPushPermissionDispatcherException.MSG,
+                    err_code=AccountPushPermissionDispatcherException.ERR_CODE,
+                    ex=AccountPushPermissionRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=AccountPushPermissionRequestNullException.MSG,
+                        err_code=AccountPushPermissionRequestNullException.ERR_CODE,
+                    )
+                )
+            )
+        # Handle the case where transaction_request is null.
+        if transaction_request is None:
+            # Send the exception chain in the denial.
+            return AccountPushDecision.denial(
+                exception=AccountPushPermissionDispatcherException(
+                    cls_mthd=method,
+                    cls_name=self.__class__.__name__,
+                    msg=AccountPushPermissionDispatcherException.MSG,
+                    err_code=AccountPushPermissionDispatcherException.ERR_CODE,
+                    ex=AccountPushRequestNullException(
+                        cls_mthd=method,
+                        cls_name=self.__class__.__name__,
+                        msg=AccountPushRequestNullException.MSG,
+                        err_code=AccountPushRequestNullException.ERR_CODE,
+                    )
+                )
+            )
         # --- PREPARE_AND_FORWARD_THE_TRANSACTION_APPROVAL ---#
         return AccountPushDecision.grant(
             transaction_request=transaction_request,
